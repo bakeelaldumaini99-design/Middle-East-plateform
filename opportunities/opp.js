@@ -24,7 +24,12 @@
       exchange: { ar: "التبادل الثقافي", en: "Cultural Exchange" },
       fileprep: { ar: "ملف المنحة", en: "Scholarship File" },
       csca:     { ar: "أكاديمية CSCA", en: "CSCA Academy" },
-      guides:   { ar: "مكتبة الأدلة", en: "Guides Library" }
+      guides:   { ar: "مكتبة الأدلة", en: "Guides Library" },
+      compare:  { ar: "مقارنة المنح", en: "Compare" },
+      calendar: { ar: "الرزنامة الأكاديمية", en: "Academic Calendar" },
+      map:      { ar: "خريطة الجامعات", en: "Universities Map" },
+      templates:{ ar: "نماذج جاهزة", en: "Templates" },
+      account:  { ar: "حسابي", en: "My account" }
     },
     status: {
       open:    { ar: "متاح التقديم", en: "Open" },
@@ -116,7 +121,11 @@
       ["hungary.html",         "hungary",  n.hungary],
       ["kazakhstan.html",      "kazakh",   n.kazakh],
       ["exchange.html",        "exchange", n.exchange],
-      ["file-prep.html",       "fileprep", n.fileprep]
+      ["file-prep.html",       "fileprep", n.fileprep],
+      ["compare.html",         "compare",  n.compare],
+      ["calendar.html",        "calendar", n.calendar],
+      ["map.html",             "map",      n.map],
+      ["templates.html",       "templates",n.templates]
     ];
     var nav = links.map(function (l) {
       return '<a href="' + l[0] + '"' + (l[1] === active ? ' class="active"' : "") + ">" + esc(t(l[2])) + "</a>";
@@ -126,6 +135,7 @@
       '<img class="mep-logo" src="../brand-logo.png" alt="">' +
       '<div class="mep-brand"><h1>' + esc(t(T.siteName)) + '</h1>' +
       '<span class="en">Middle East Educational Platform</span></div>' +
+      '<a class="mep-acct" id="mepAcct" href="account.html"></a>' +
       '<button class="mep-lang-btn" id="mepLangBtn">' + (lang === "ar" ? "English" : "العربية") + "</button>" +
     "</div></header>" +
     '<nav class="mep-nav"><div class="mep-wrap">' + nav + "</div></nav>";
@@ -162,6 +172,7 @@
       location.reload();
     });
     reveal();
+    if (window.MEPX) window.MEPX.afterMount("");
   }
 
   function reveal() {
@@ -196,12 +207,14 @@
     } catch (e) { return iso; }
   }
 
-  var favs = LS.get("mep-favs", []);
+  function sessUser() { var u = LS.get("meep:session", null); return u && u.sub ? u : null; }
+  function userKey(base) { var u = sessUser(); return u ? base + ":" + u.sub : base; }
+  var favs = LS.get(userKey("mep-favs"), []);
   function isFav(id) { return favs.indexOf(id) !== -1; }
   function toggleFav(id, el) {
     var i = favs.indexOf(id);
     if (i === -1) favs.push(id); else favs.splice(i, 1);
-    LS.set("mep-favs", favs);
+    LS.set(userKey("mep-favs"), favs);
     el.classList.toggle("on", isFav(id));
     el.textContent = isFav(id) ? "❤" : "♡";
   }
@@ -273,6 +286,7 @@
       '<div class="mep-wrap">' + toolsHtml() + '<div class="mep-list">' + cards + "</div></div>" +
       detailBlocksFor(cat));
     bindCards(document.body); bindTools();
+    if (window.MEPX) window.MEPX.bindDetail();
   }
 
   /* تفاصيل موسعة لجامعات اللغة داخل نفس الصفحة (مرساة #id) */
@@ -289,7 +303,7 @@
         '<div class="mep-card-foot"><a class="mep-btn" href="' + esc(o.applyUrl) + '" target="_blank" rel="noopener">' + esc(t(T.apply)) + ' ↗</a>' +
         '<span class="mep-src">' + esc(t(T.source)) + ': <a href="' + esc(o.sourceUrl) + '" target="_blank" rel="noopener">' + esc(o.sourceUrl.replace(/^https?:\/\//, "")) + "</a> — " + esc(t(T.lastUpd)) + ": " + esc(o.sourceDate) + "</span></div>" +
         '<p class="mep-note">' + esc(t(T.verifyWarn)) + "</p>" +
-      "</section>";
+      "</section>" + (window.MEPX ? window.MEPX.remindBlock(o.id) + window.MEPX.checklistBlock(o.id) : "");
     }).join("") + "</div>";
   }
 
@@ -404,15 +418,17 @@
       "<br><span class='mep-src'>" + esc(t(T.lastUpd)) + ": " + esc(d.sourceDate) + "</span></p>" +
       '<p class="mep-note">' + esc(t(T.verifyWarn)) + "</p></section>";
 
+    if (window.MEPX) html += window.MEPX.remindBlock(key) + window.MEPX.checklistBlock(key);
     html += '<p style="text-align:center;margin:26px 0"><a class="mep-btn ghost" href="file-prep.html">' + esc(t(T.nav.fileprep)) + " — " + esc(t({ ar: "جهّز وثائقك الآن", en: "prepare your documents now" })) + " ←</a></p></div>";
 
     mount(navKey, html);
+    if (window.MEPX) window.MEPX.bindDetail();
   }
 
   /* ---------- صفحة ملف المنحة ---------- */
   function renderFilePrep() {
     var fp = D.filePrep;
-    var checks = LS.get("mep-checks", {});
+    var checks = LS.get(userKey("mep-checks"), {});
     function block(title, items, srcUrl, upd) {
       var done = items.filter(function (i) { return checks[i.id]; }).length;
       var rows = items.map(function (i) {
@@ -443,7 +459,7 @@
         var id = el.getAttribute("data-cid");
         checks[id] = ev.target.checked;
         if (!ev.target.checked) delete checks[id];
-        LS.set("mep-checks", checks);
+        LS.set(userKey("mep-checks"), checks);
         el.classList.toggle("done", ev.target.checked);
         var sec = el.closest(".mep-section");
         var items = sec.querySelectorAll(".mep-check-item");
@@ -456,6 +472,8 @@
 
   /* ---------- تصدير ---------- */
   window.MEP = {
+    D: D, LS: LS, esc: esc, mount: mount, banner: banner, fmtDate: fmtDate, daysLeft: daysLeft,
+    countdownHtml: countdownHtml, userKey: userKey, sessUser: sessUser, isFav: isFav, lang: lang,
     renderHub: renderHub,
     renderCategory: renderCategory,
     renderDetail: renderDetail,

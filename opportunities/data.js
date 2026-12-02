@@ -237,4 +237,132 @@ window.MEP_DATA = {
       }
     ]
   }
+  ,
+
+  /* ---------- شريط الأرقام في الرئيسية ----------
+     students: عدد الطلاب المستفيدين — اكتب الرقم الحقيقي هنا (مثلاً 500)
+     ليظهر في الشريط. يبقى مخفيًا ما دام 0. */
+  stats: {
+    students: 0,
+    guides: 11,          // عدد الأدلة في مكتبة الأدلة
+    questions: 1400
+  },
+
+  /* ---------- تجارب الطلاب ----------
+     أضف تجارب حقيقية فقط بإذن أصحابها، بهذا الشكل:
+     { name: "اسم الطالب", from: "صنعاء", text: { ar: "...", en: "..." }, program: { ar: "...", en: "..." } } */
+  testimonials: [],
+
+  /* ---------- الأسئلة الشائعة ---------- */
+  faq: [
+    { q: { ar: "هل المنصة مجانية؟", en: "Is the platform free?" },
+      a: { ar: "نعم، كل محتوى المنصة مجاني: أدلة المنح، قوائم التحقق، أكاديمية CSCA ببنك أسئلتها، والنماذج الجاهزة للتحميل.", en: "Yes. Everything is free: scholarship guides, checklists, the CSCA academy with its question bank, and the downloadable templates." } },
+    { q: { ar: "هل تضمن المنصة القبول في المنحة؟", en: "Does the platform guarantee admission?" },
+      a: { ar: "لا. نحن نجمع المعلومات من المصادر الرسمية ونساعدك في التجهيز، لكن القرار النهائي للجهة المانحة. تحقّق دائمًا من الإعلان الرسمي قبل التقديم.", en: "No. We gather information from official sources and help you prepare, but the final decision belongs to the provider. Always check the official notice before applying." } },
+    { q: { ar: "ما هو اختبار CSCA ومن يحتاجه؟", en: "What is the CSCA exam and who needs it?" },
+      a: { ar: "اختبار القبول الأكاديمي الموحد للطلاب الدوليين في الجامعات الصينية (مرحلة البكالوريوس). يشمل الرياضيات والفيزياء والكيمياء واللغة الصينية حسب التخصص. تجد التحضير الكامل في أكاديمية CSCA.", en: "The unified academic admission exam for international undergraduate applicants to Chinese universities. It covers math, physics, chemistry and Chinese depending on the major. Full preparation is in the CSCA academy." } },
+    { q: { ar: "كيف أعرف موعد إغلاق التقديم؟", en: "How do I know when applications close?" },
+      a: { ar: "كل منحة تعرض موعدها وعدادًا تنازليًا. ومن «الرزنامة الأكاديمية» تضيف تذكيرًا إلى تقويم جوالك قبل الإغلاق بأسبوع.", en: "Each scholarship shows its deadline with a countdown. From the Academic Calendar you can add a reminder to your phone calendar one week before it closes." } },
+    { q: { ar: "ما الوثائق التي أحتاجها عادة؟", en: "Which documents do I usually need?" },
+      a: { ar: "غالبًا: جواز سفر، شهادات وكشوف درجات مترجمة، خطاب دافع، خطابات توصية، وشهادة طبية. افتح «ملف المنحة» أو صفحة المنحة لقائمة تحقق تفاعلية تحفظ تقدّمك.", en: "Usually: passport, translated diplomas and transcripts, motivation letter, recommendation letters and a medical certificate. Open File Prep or the scholarship page for an interactive checklist that saves your progress." } },
+    { q: { ar: "هل أحتاج إلى حساب؟", en: "Do I need an account?" },
+      a: { ar: "التصفح متاح للجميع. سجّل الدخول لتدخل أكاديمية CSCA ولتحفظ منحك المفضلة وتقدّمك في قوائم التحقق على حسابك.", en: "Browsing is open to everyone. Sign in to enter the CSCA academy and to keep your favorite scholarships and checklist progress on your account." } },
+    { q: { ar: "كيف أتواصل معكم؟", en: "How can I contact you?" },
+      a: { ar: "عبر واتساب أو الاتصال على الرقم ‎+967 716 621 214‎ — الأزرار في أسفل كل صفحة.", en: "Via WhatsApp or a call to +967 716 621 214 — the buttons are at the bottom of every page." } }
+  ],
+
+  /* ---------- جدول مقارنة المنح ---------- */
+  compare: [
+    { id: "hit-language", page: "china-language.html#hit-language", fp: "fp-hit", deadline: "2026-12-30",
+      name: { ar: "برنامج اللغة — معهد هاربين HIT", en: "HIT Chinese Language Program" },
+      country: { ar: "الصين", en: "China" },
+      type: { ar: "برنامج مدفوع (ليس منحة)", en: "Self-funded program (not a scholarship)" },
+      tuition: { ar: "7,300 يوان / فصل", en: "CNY 7,300 / semester" },
+      stipend: { ar: "لا يوجد", en: "None" },
+      housing: { ar: "سكن جامعي على حساب الطالب: 800–1,000 يوان/شهر", en: "On-campus housing at own cost: CNY 800–1,000/month" },
+      language: { ar: "لا يُشترط (برنامج لتعلّم اللغة)", en: "Not required (it is a language course)" } },
+    { id: "hungary", page: "hungary.html", fp: "fp-hungary", deadline: "2027-01-15",
+      name: { ar: "المنحة المجرية Stipendium Hungaricum", en: "Stipendium Hungaricum" },
+      country: { ar: "المجر", en: "Hungary" },
+      type: { ar: "منحة حكومية ممولة بالكامل", en: "Fully funded government scholarship" },
+      tuition: { ar: "إعفاء كامل", en: "Full waiver" },
+      stipend: { ar: "~43,700 فورنت مجري شهريًا", en: "~HUF 43,700 / month" },
+      housing: { ar: "سكن جامعي أو بدل سكن", en: "Dormitory or housing allowance" },
+      language: { ar: "إثبات إتقان لغة الدراسة (حسب البرنامج)", en: "Proof of proficiency in the study language (per program)" } },
+    { id: "kazakhstan", page: "kazakhstan.html", fp: "fp-kazakh", deadline: "2027-05-31",
+      name: { ar: "منحة حكومة كازاخستان", en: "Kazakhstan Government Scholarship" },
+      country: { ar: "كازاخستان", en: "Kazakhstan" },
+      type: { ar: "منحة حكومية", en: "Government scholarship" },
+      tuition: { ar: "تغطية كاملة", en: "Fully covered" },
+      stipend: { ar: "معاش شهري (المبلغ حسب الإعلان)", en: "Monthly stipend (amount per notice)" },
+      housing: { ar: "غير مذكور في المصدر — قيد التحقق", en: "Not stated in the source — pending verification" },
+      language: { ar: "للدراسات العليا: IELTS 5.5 أو TOEFL 46 للبرامج الإنجليزية", en: "Graduate: IELTS 5.5 or TOEFL 46 for English programs" } },
+    { id: "exchange", page: "exchange.html", fp: "fp-exchange", deadline: "",
+      name: { ar: "منح التبادل الثقافي — اليمن", en: "Cultural Exchange — Yemen" },
+      country: { ar: "عدة دول", en: "Several countries" },
+      type: { ar: "مقاعد عبر وزارة التعليم العالي", en: "Seats via the Ministry of Higher Education" },
+      tuition: { ar: "حسب الدولة والاتفاقية", en: "Per country and agreement" },
+      stipend: { ar: "حسب الدولة والاتفاقية", en: "Per country and agreement" },
+      housing: { ar: "حسب الدولة والاتفاقية", en: "Per country and agreement" },
+      language: { ar: "معدل فوق 85% — لا يوجد شرط لغة معلن", en: "GPA above 85% — no announced language requirement" } }
+  ],
+
+  /* ---------- خريطة الجامعات ----------
+     لإضافة مدينة: انسخ عنصرًا وعدّل الإحداثيات (lat, lng) والجامعات والروابط. */
+  mapCities: [
+    { id: "harbin", lat: 45.75, lng: 126.65, region: "china", city: { ar: "هاربين", en: "Harbin" }, country: { ar: "الصين", en: "China" },
+      unis: [{ ar: "معهد هاربين للتكنولوجيا (HIT)", en: "Harbin Institute of Technology" }],
+      links: [{ href: "opportunities/china-language.html#hit-language", label: { ar: "برنامج اللغة — مارس 2027", en: "Language program — March 2027" } }] },
+    { id: "beijing", lat: 39.90, lng: 116.40, region: "china", city: { ar: "بكين", en: "Beijing" }, country: { ar: "الصين", en: "China" },
+      unis: [{ ar: "جامعة بكين", en: "Peking University" }, { ar: "جامعة تسينغهوا", en: "Tsinghua University" }, { ar: "جامعة بكين للغات والثقافة", en: "Beijing Language and Culture University" }],
+      links: [{ href: "scholarships/china-comprehensive.html", label: { ar: "دليل المنحة الصينية الشاملة", en: "Chinese Government Scholarship guide" } }, { href: "csca/", label: { ar: "التحضير لاختبار CSCA", en: "CSCA preparation" } }] },
+    { id: "shanghai", lat: 31.23, lng: 121.47, region: "china", city: { ar: "شنغهاي", en: "Shanghai" }, country: { ar: "الصين", en: "China" },
+      unis: [{ ar: "جامعة فودان", en: "Fudan University" }, { ar: "جامعة شنغهاي جياو تونغ", en: "Shanghai Jiao Tong University" }, { ar: "جامعة تونغجي", en: "Tongji University" }],
+      links: [{ href: "scholarships/china-comprehensive.html", label: { ar: "دليل المنحة الصينية الشاملة", en: "Chinese Government Scholarship guide" } }, { href: "csca/", label: { ar: "التحضير لاختبار CSCA", en: "CSCA preparation" } }] },
+    { id: "hangzhou", lat: 30.27, lng: 120.15, region: "china", city: { ar: "هانغتشو", en: "Hangzhou" }, country: { ar: "الصين", en: "China" },
+      unis: [{ ar: "جامعة تشجيانغ", en: "Zhejiang University" }, { ar: "جامعة تشجيانغ للعلوم والتكنولوجيا", en: "Zhejiang Sci-Tech University" }],
+      links: [{ href: "scholarships/china-faq.html", label: { ar: "أسئلة شائعة عن الدراسة في الصين", en: "China study FAQ" } }, { href: "csca/", label: { ar: "التحضير لاختبار CSCA", en: "CSCA preparation" } }] },
+    { id: "wuhan", lat: 30.59, lng: 114.31, region: "china", city: { ar: "ووهان", en: "Wuhan" }, country: { ar: "الصين", en: "China" },
+      unis: [{ ar: "جامعة ووهان", en: "Wuhan University" }, { ar: "جامعة هواتشونغ للعلوم والتكنولوجيا", en: "Huazhong University of Science and Technology" }],
+      links: [{ href: "scholarships/china-comprehensive.html", label: { ar: "دليل المنحة الصينية الشاملة", en: "Chinese Government Scholarship guide" } }] },
+    { id: "riyadh", lat: 24.71, lng: 46.68, region: "me", city: { ar: "الرياض", en: "Riyadh" }, country: { ar: "السعودية", en: "Saudi Arabia" },
+      unis: [{ ar: "جامعة الملك سعود", en: "King Saud University" }, { ar: "جامعة الإمام محمد بن سعود الإسلامية", en: "Imam Mohammad Ibn Saud Islamic University" }],
+      links: [{ href: "scholarships/saudi-external.html", label: { ar: "دليل المنح السعودية للطلاب الدوليين", en: "Saudi scholarships guide" } }] },
+    { id: "madinah", lat: 24.47, lng: 39.61, region: "me", city: { ar: "المدينة المنورة", en: "Madinah" }, country: { ar: "السعودية", en: "Saudi Arabia" },
+      unis: [{ ar: "الجامعة الإسلامية بالمدينة المنورة", en: "Islamic University of Madinah" }],
+      links: [{ href: "scholarships/saudi-external.html", label: { ar: "دليل المنح السعودية للطلاب الدوليين", en: "Saudi scholarships guide" } }] },
+    { id: "jeddah", lat: 21.49, lng: 39.19, region: "me", city: { ar: "جدة", en: "Jeddah" }, country: { ar: "السعودية", en: "Saudi Arabia" },
+      unis: [{ ar: "جامعة الملك عبدالعزيز", en: "King Abdulaziz University" }],
+      links: [{ href: "scholarships/saudi-external.html", label: { ar: "دليل المنح السعودية للطلاب الدوليين", en: "Saudi scholarships guide" } }, { href: "scholarships/isdb-isfd.html", label: { ar: "منحة البنك الإسلامي للتنمية", en: "IsDB scholarship" } }] },
+    { id: "istanbul", lat: 41.01, lng: 28.98, region: "me", city: { ar: "إسطنبول", en: "Istanbul" }, country: { ar: "تركيا", en: "Türkiye" },
+      unis: [{ ar: "جامعة إسطنبول", en: "Istanbul University" }, { ar: "جامعة إسطنبول التقنية", en: "Istanbul Technical University" }, { ar: "جامعة مرمرة", en: "Marmara University" }],
+      links: [{ href: "scholarships/turkiye-application.html", label: { ar: "خطوات التقديم للمنح التركية", en: "Türkiye scholarships application" } }, { href: "scholarships/turkiye-faq.html", label: { ar: "أسئلة شائعة — تركيا", en: "Türkiye FAQ" } }] },
+    { id: "ankara", lat: 39.93, lng: 32.86, region: "me", city: { ar: "أنقرة", en: "Ankara" }, country: { ar: "تركيا", en: "Türkiye" },
+      unis: [{ ar: "جامعة الشرق الأوسط التقنية", en: "Middle East Technical University" }, { ar: "جامعة أنقرة", en: "Ankara University" }, { ar: "جامعة حاجي تبه", en: "Hacettepe University" }],
+      links: [{ href: "scholarships/turkiye-application.html", label: { ar: "خطوات التقديم للمنح التركية", en: "Türkiye scholarships application" } }] },
+    { id: "budapest", lat: 47.50, lng: 19.04, region: "other", city: { ar: "بودابست", en: "Budapest" }, country: { ar: "المجر", en: "Hungary" },
+      unis: [{ ar: "جامعة إيوتفوش لوراند (ELTE)", en: "Eötvös Loránd University (ELTE)" }, { ar: "جامعة بودابست للتكنولوجيا والاقتصاد (BME)", en: "Budapest University of Technology and Economics" }, { ar: "جامعة سيميلفايس", en: "Semmelweis University" }],
+      links: [{ href: "opportunities/hungary.html", label: { ar: "المنحة المجرية", en: "Stipendium Hungaricum" } }] },
+    { id: "debrecen", lat: 47.53, lng: 21.63, region: "other", city: { ar: "دبرتسن", en: "Debrecen" }, country: { ar: "المجر", en: "Hungary" },
+      unis: [{ ar: "جامعة دبرتسن", en: "University of Debrecen" }],
+      links: [{ href: "opportunities/hungary.html", label: { ar: "المنحة المجرية", en: "Stipendium Hungaricum" } }] },
+    { id: "almaty", lat: 43.24, lng: 76.89, region: "other", city: { ar: "ألماتي", en: "Almaty" }, country: { ar: "كازاخستان", en: "Kazakhstan" },
+      unis: [{ ar: "جامعة الفارابي الوطنية الكازاخية", en: "Al-Farabi Kazakh National University" }],
+      links: [{ href: "opportunities/kazakhstan.html", label: { ar: "منحة حكومة كازاخستان", en: "Kazakhstan Government Scholarship" } }] },
+    { id: "astana", lat: 51.17, lng: 71.45, region: "other", city: { ar: "أستانا", en: "Astana" }, country: { ar: "كازاخستان", en: "Kazakhstan" },
+      unis: [{ ar: "جامعة نزارباييف", en: "Nazarbayev University" }, { ar: "جامعة غوميليوف الأوراسية الوطنية", en: "L.N. Gumilyov Eurasian National University" }],
+      links: [{ href: "opportunities/kazakhstan.html", label: { ar: "منحة حكومة كازاخستان", en: "Kazakhstan Government Scholarship" } }] },
+    { id: "moscow", lat: 55.76, lng: 37.62, region: "other", city: { ar: "موسكو", en: "Moscow" }, country: { ar: "روسيا", en: "Russia" },
+      unis: [{ ar: "جامعة موسكو الحكومية", en: "Lomonosov Moscow State University" }, { ar: "جامعة الصداقة بين الشعوب (RUDN)", en: "RUDN University" }],
+      links: [{ href: "scholarships/russia-government.html", label: { ar: "منحة الحكومة الروسية", en: "Russian Government Scholarship" } }] }
+  ],
+
+  /* ---------- مكتبة النماذج (ملفات Word في مجلد templates/) ---------- */
+  templates: [
+    { file: "academic-cv.docx", ico: "📄", name: { ar: "السيرة الذاتية الأكاديمية", en: "Academic CV" }, desc: { ar: "نموذج سيرة ذاتية أكاديمية ثنائي اللغة (عربي/إنجليزي) لطلبات المنح والقبول.", en: "Bilingual (Arabic/English) academic CV for scholarship and admission applications." } },
+    { file: "study-plan.docx", ico: "🗂️", name: { ar: "الخطة الدراسية / البحثية", en: "Study / Research Plan" }, desc: { ar: "هيكل جاهز للخطة الدراسية المطلوبة في المنحة الصينية وغيرها: الخلفية، الأهداف، الجدول الزمني.", en: "Ready structure for the study plan required by the Chinese Government Scholarship and others: background, goals, timeline." } },
+    { file: "motivation-letter.docx", ico: "✍️", name: { ar: "خطاب الدافع", en: "Motivation Letter" }, desc: { ar: "خطاب دافع بفقرات موجّهة: من أنت، لماذا هذا البرنامج، لماذا هذا البلد، خططك بعد التخرج.", en: "Guided motivation letter: who you are, why this program, why this country, your plans after graduation." } },
+    { file: "recommendation-letter.docx", ico: "🎓", name: { ar: "خطاب التوصية", en: "Recommendation Letter" }, desc: { ar: "نموذج يُعطى للأستاذ أو المشرف ليكتب توصيته على ورق رسمي.", en: "A template to give your professor or supervisor to write their recommendation on letterhead." } },
+    { file: "supervisor-email.docx", ico: "📧", name: { ar: "مراسلة مشرف أكاديمي", en: "Email to a Prospective Supervisor" }, desc: { ar: "صيغة بريد إلكتروني مختصرة ومهنية لطلب خطاب قبول مبدئي من أستاذ (للدراسات العليا).", en: "A short professional email to request a pre-admission letter from a professor (graduate studies)." } }
+  ]
 };
