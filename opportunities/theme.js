@@ -30,10 +30,31 @@
     paint(b);
     b.addEventListener("click", function () {
       var v = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      apply(v); set(v); syncAcademy(v); paint(b);
+      var done = function () { apply(v); set(v); syncAcademy(v); paint(b); };
+      var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (rm) return done();
+      // انتقال يشبه الغروب/الشروق ينطلق من الزر (~0.5 ثانية)
+      var r = b.getBoundingClientRect();
+      root.style.setProperty("--vt-x", (r.left + r.width / 2) + "px"); root.style.setProperty("--vt-y", (r.top + r.height / 2) + "px");
+      if (document.startViewTransition) {
+        root.classList.add("mep-theme-vt");
+        var vt = document.startViewTransition(done);
+        vt.finished.then(function () { root.classList.remove("mep-theme-vt"); }, function () { root.classList.remove("mep-theme-vt"); });
+      } else {
+        root.classList.add("mep-theme-anim"); done();
+        setTimeout(function () { root.classList.remove("mep-theme-anim"); }, 600);
+      }
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+  // لمسات الهوية والحركة المشتركة
+  (function () {
+    var s = document.currentScript && document.currentScript.src, base;
+    try { base = new URL("./", s).href; } catch (e) { return; }
+    var v = "?v=20261205a";
+    if (!document.getElementById("mepTouchCss")) { var l = document.createElement("link"); l.id = "mepTouchCss"; l.rel = "stylesheet"; l.href = base + "touches.css" + v; document.head.appendChild(l); }
+    if (!document.getElementById("mepTouchJs")) { var j = document.createElement("script"); j.id = "mepTouchJs"; j.src = base + "touches.js" + v; j.defer = true; document.head.appendChild(j); }
+  })();
   window.MEPTheme = { apply: apply };
 })();
 

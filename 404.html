@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1638">
+  <meta name="robots" content="noindex">
+  <title>الوجهة غير موجودة | منصة الشرق الأوسط التعليمية</title>
+  <link rel="icon" href="/brand-logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; font-family: 'Tajawal', system-ui, sans-serif;
+      background: radial-gradient(ellipse at top, #1b2766 0%, #0b1030 60%, #070a20 100%); color: #e9e6f5; }
+    .wrap { width: min(720px, 100%); text-align: center; }
+    .gate { font: 700 .82rem 'Cairo', sans-serif; letter-spacing: 2px; color: #f2c56b; margin-bottom: 10px; }
+    .board { background: #101317; border-radius: 14px; padding: 14px; box-shadow: 0 30px 60px rgba(0,0,0,.5), inset 0 0 0 2px #1d2229; text-align: right; }
+    .head, .row { display: grid; grid-template-columns: 1.1fr 2.6fr 1fr; gap: 8px; align-items: center; }
+    .head { font: 700 .72rem 'Cairo', sans-serif; color: #8a93a6; padding: 0 4px 8px; }
+    .row + .row { margin-top: 8px; }
+    .flap { position: relative; height: 46px; perspective: 400px; font: 800 clamp(.82rem, 3.4vw, 1.15rem) 'Cairo', sans-serif; color: #f4f1e4; }
+    .flap .half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: #1c2027; display: flex; justify-content: center; }
+    .flap .half span { display: block; height: 46px; line-height: 46px; white-space: nowrap; padding: 0 10px; }
+    .flap .top { top: 0; border-radius: 6px 6px 0 0; border-bottom: 1px solid #07080a; }
+    .flap .bot { bottom: 0; border-radius: 0 0 6px 6px; background: #20252d; }
+    .flap .bot span { margin-top: -23px; }
+    .flap .fold { z-index: 2; transform-origin: bottom; backface-visibility: hidden; }
+    .flap.go .fold { animation: fold .11s ease-in forwards; }
+    @keyframes fold { to { transform: rotateX(-90deg); } }
+    .row.final .flap { color: #ffd37a; }
+    .row.final .st { color: #ff8597; }
+    h1 { font: 800 clamp(1.3rem, 5vw, 1.8rem) 'Cairo', sans-serif; margin: 26px 0 8px; }
+    p { color: #b9b4cc; margin: 0 0 22px; line-height: 1.8; }
+    .acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .acts a { text-decoration: none; padding: 11px 20px; border-radius: 12px; font: 800 .95rem 'Tajawal', sans-serif; }
+    .acts .main { background: linear-gradient(135deg, #f2b24a, #e19a2c); color: #2b1a02; }
+    .acts .alt { border: 1.5px solid rgba(255,255,255,.5); color: #fff; }
+    .code { margin-top: 26px; font: 700 .78rem 'Cairo', sans-serif; color: #5f6886; letter-spacing: 3px; }
+    @media (prefers-reduced-motion: reduce) { .flap.go .fold { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="gate">✈ لوحة المغادرة — منصة الشرق الأوسط</div>
+    <div class="board" role="img" aria-label="هذه الوجهة غير موجودة">
+      <div class="head"><span>الرحلة</span><span>الوجهة</span><span>الحالة</span></div>
+      <div class="row"><div class="flap" data-final="ME 404"></div><div class="flap" data-final="هذه الوجهة غير موجودة"></div><div class="flap st" data-final="ملغاة"></div></div>
+      <div class="row"><div class="flap" data-final="ME 101"></div><div class="flap" data-final="الصفحة الرئيسية"></div><div class="flap st" data-final="البوابة مفتوحة"></div></div>
+    </div>
+    <h1>هذه الوجهة غير موجودة</h1>
+    <p>ربما تغيّر الرابط أو كُتب بشكل غير صحيح. لا تقلق، رحلتك الدراسية ما زالت في موعدها.</p>
+    <div class="acts"><a class="main" href="/">العودة إلى الصفحة الرئيسية</a><a class="alt" href="/opportunities/">تصفح المنح</a></div>
+    <div class="code">ERROR 404 · GATE NOT FOUND</div>
+  </main>
+  <script>
+    (function () {
+      var POOL = ["بكين", "إسطنبول", "هاربين", "شنغهاي", "كوالالمبور", "القاهرة", "عمّان", "ووهان", "أنقرة", "صنعاء", "عدن", "قوانغتشو"];
+      var CODES = ["ME 210", "ME 318", "ME 077", "ME 562", "ME 940"], STAT = ["في الموعد", "تأخير", "صعود", "مغادرة"];
+      var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function html(t) { return '<div class="half top"><span>' + t + '</span></div><div class="half bot"><span>' + t + '</span></div>'; }
+      function set(el, t) {
+        var prev = el.getAttribute("data-cur") || "";
+        el.innerHTML = html(t) + (prev ? '<div class="half top fold"><span>' + prev + "</span></div>" : "");
+        el.setAttribute("data-cur", t); el.classList.remove("go"); void el.offsetWidth; el.classList.add("go");
+      }
+      document.querySelectorAll(".flap").forEach(function (el, i) {
+        var fin = el.getAttribute("data-final"), col = i % 3, pool = col === 0 ? CODES : col === 1 ? POOL : STAT;
+        if (rm) { el.innerHTML = html(fin); return; }
+        var n = 7 + i * 2 + Math.floor(Math.random() * 3), k = 0;
+        (function step() {
+          if (k++ >= n) { set(el, fin); if (i === 2) el.parentNode.classList.add("final"); return; }
+          set(el, pool[Math.floor(Math.random() * pool.length)]);
+          setTimeout(step, 70 + k * 5);
+        })();
+      });
+    })();
+  </script>
+</body>
+</html>
