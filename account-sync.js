@@ -38,9 +38,22 @@
         tokenClient = google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope: SCOPE, callback: onToken, error_callback: function (e) { setStatus(user ? "needs" : "off", e && e.type); if (pendingCb) { pendingCb(false); pendingCb = null; } } });
       } catch (e) { tokenClient = null; }
     }
-    if (user) { if (token) { setStatus("idle"); pullAll(); } else setStatus("needs"); }
+    if (user) { if (token) { setStatus("idle"); pullAll(); } else { setStatus("needs"); armRenew(); } }
     return user;
   });
+
+  // انتهت صلاحية الرمز (ساعة): يُجدَّد تلقائياً مع أول لمسة للطالب ويجلب آخر تقدمه من حسابه، دون أن يُطلب منه شيء
+  var armed = false;
+  function armRenew() {
+    if (armed || !tokenClient) return; armed = true;
+    var go = function (e) {
+      if (e && e.target && e.target.closest && e.target.closest("[data-mep-acc]")) return; // زر الحساب له تصرفه الخاص
+      document.removeEventListener("pointerup", go, true); document.removeEventListener("keydown", go, true);
+      armed = false;
+      if (user && !token && tokenClient) { try { tokenClient.requestAccessToken({ prompt: "", login_hint: user.email || "" }); } catch (er) {} }
+    };
+    document.addEventListener("pointerup", go, true); document.addEventListener("keydown", go, true);
+  }
 
   function onToken(r) {
     if (!r || r.error || !r.access_token) { setStatus(user ? "needs" : "off", r && r.error); if (pendingCb) { pendingCb(false); pendingCb = null; } return; }
@@ -91,7 +104,7 @@
         .then(function (r) { return r.json(); }).then(function (j) { fileIds[app] = j.id; });
     });
   }
-  function fail(err) { if (err && err.auth) setStatus("needs"); else setStatus("error", err && err.message); }
+  function fail(err) { if (err && err.auth) { setStatus("needs"); armRenew(); } else setStatus("error", err && err.message); }
 
   function pull(app) {
     var a = apps[app]; if (!user || !token || !a) return Promise.resolve();
@@ -141,15 +154,15 @@
   function closeModal() { if (modal) { modal.remove(); modal = null; } }
   function openModal() {
     css(); closeModal();
-    modal = document.createElement("div"); modal.className = "mep-acc-bg"; modal.setAttribute("dir", lang() === "ar" ? "rtl" : "ltr");
+    modal = document.createElement("div"); modal.className = "mep-acc-bg"; modal.setAttribute("data-mep-acc", ""); modal.setAttribute("dir", lang() === "ar" ? "rtl" : "ltr");
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
     var h = '<div class="mep-acc" role="dialog" aria-modal="true">';
     if (!tokenClient) {
-      h += "<h3>" + tx("الدخول غير متاح الآن", "Sign-in unavailable", "暂时无法登录") + "</h3><p>" + tx("تعذر الاتصال بخدمة Google. تقدمك محفوظ على هذا الجهاز.", "Could not reach Google. Your progress is saved on this device.", "无法连接 Google，进度已保存在本设备。") + '</p><button class="sec" data-x>' + tx("إغلاق", "Close", "关闭") + "</button>";
+      h += "<h3>" + tx("الدخول غير متاح الآن", "Sign-in unavailable", "暂时无法登录") + "</h3><p>" + tx("تعذر الاتصال بخدمة Google الآن. تقدمك محفوظ وتكمل من حيث توقفت، وحاول الدخول لاحقاً.", "Could not reach Google right now. Your progress is saved — keep going and try again later.", "暂时无法连接 Google。进度已保存，可继续学习，稍后再试。") + '</p><button class="sec" data-x>' + tx("إغلاق", "Close", "关闭") + "</button>";
     } else if (user) {
       h += (user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : "") + "<h3>" + esc(user.user_metadata.full_name) + "</h3><p>" + esc(user.email) + "<br>" +
-        (status === "needs" ? tx("اضغط «مزامنة» ليُحفظ آخر تقدمك في حسابك.", "Tap Sync to save your latest progress to your account.", "点击同步以保存最新进度。") : tx("تقدمك محفوظ في حساب Google ويظهر على أي جهاز تدخل منه.", "Your progress is saved to your Google account and appears on any device.", "进度已保存到 Google 账户，任何设备都可继续。")) + "</p>" +
-        (status === "error" ? '<p class="err">' + tx("تعذرت المزامنة، حاول لاحقاً.", "Sync failed, try again later.", "同步失败，请稍后再试。") + "</p>" : "") +
+        (status === "needs" ? tx("تقدمك محفوظ وتكمل من حيث توقفت. «مزامنة» تجلب أيضاً آخر ما حللته على أجهزتك الأخرى.", "Your progress is saved — continue where you left off. Sync also brings in what you did on other devices.", "进度已保存，可从上次停下处继续。同步会带来其他设备上的进度。") : tx("تقدمك محفوظ في حساب Google ويظهر على أي جهاز تدخل منه.", "Your progress is saved to your Google account and appears on any device.", "进度已保存到 Google 账户，任何设备都可继续。")) + "</p>" +
+        (status === "error" ? '<p class="err">' + tx("لم تكتمل المزامنة الآن، وتقدمك محفوظ على هذا الجهاز. ستُعاد تلقائياً.", "Sync didn't finish; your progress is safe on this device and will sync again.", "同步未完成，进度已保存在本设备，稍后自动重试。") + "</p>" : "") +
         '<button class="pri" data-sync>☁️ ' + tx("مزامنة الآن", "Sync now", "立即同步") + '</button><button class="sec" data-out>' + tx("تسجيل الخروج", "Sign out", "退出") + "</button>";
     } else {
       h += "<h3>" + tx("احفظ تقدمك في حسابك", "Save your progress", "保存你的进度") + "</h3><p>" + tx("ادخل بحساب Google، وكمّل من أي جهاز من حيث توقفت.", "Sign in with Google and continue on any device.", "用 Google 登录，在任何设备继续学习。") + '</p><button class="g" data-g>' + GLOGO + tx("الدخول بحساب Google", "Continue with Google", "使用 Google 登录") + '</button><button class="sec" data-x>' + tx("لاحقاً", "Later", "稍后") + "</button>";
@@ -170,11 +183,12 @@
   }
 
   function button(el) {
+    el.setAttribute("data-mep-acc", "");
     if (!CLIENT_ID) { el.style.display = "none"; return; }
     ready.then(function () { if (!tokenClient) el.style.display = "none"; });
     function paint() {
-      var s = status, icon = !user ? GLOGO : s === "sync" ? "⏳" : s === "error" || s === "needs" ? "🔄" : "☁️";
-      el.innerHTML = icon + " <span>" + (!user ? tx("دخول بحساب Google", "Sign in with Google", "Google 登录") : s === "needs" ? tx("اضغط للمزامنة", "Tap to sync", "点击同步") : s === "error" ? tx("تعذرت المزامنة", "Sync error", "同步失败") : tx("محفوظ في حسابك", "Saved to account", "已保存")) + "</span>";
+      var s = status, icon = !user ? GLOGO : s === "sync" ? "⏳" : "☁️";
+      el.innerHTML = icon + " <span>" + (!user ? tx("دخول بحساب Google", "Sign in with Google", "Google 登录") : s === "needs" ? tx("محفوظ · مزامنة", "Saved · Sync", "已保存 · 同步") : s === "error" ? tx("محفوظ · أعد المزامنة", "Saved · Retry sync", "已保存 · 重试") : tx("محفوظ في حسابك", "Saved to account", "已保存")) + "</span>";
       el.title = user ? user.email : tx("ادخل بحساب Google ليُحفظ تقدمك على كل الأجهزة", "Sign in with Google to keep progress on all devices", "登录以在所有设备保存进度");
     }
     el.addEventListener("click", function () { if (user && status === "needs" && tokenClient) signIn(); else openModal(); });
