@@ -467,3 +467,38 @@ html[dir=rtl] .opt .zh { text-align: right; }
 .tl-q { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .tl-q div { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; text-align: center; }
 .tl-q b { font-size: 14px; }
+
+/* مراجعة ليلة الاختبار */
+.rv-hero { background: linear-gradient(135deg, #0f1638, #26306a 60%, #4a2a5e); color: #fff; border-radius: 20px; padding: 22px 20px 16px; margin-bottom: 18px; position: relative; overflow: hidden; }
+.rv-hero::after { content: '✦ ✧ ✦'; position: absolute; top: 12px; inset-inline-end: 18px; color: #e8cf8a; opacity: .6; letter-spacing: 6px; }
+.rv-hero h1 { margin: 0 0 6px; font-size: 24px; color: #fff; }
+.rv-hero p { margin: 0 0 14px; opacity: .85; font-size: 14.5px; line-height: 1.8; }
+.rv-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 480px) { .rv-tabs { grid-template-columns: 1fr 1fr; } .rv-tabs a { flex-direction: row; justify-content: center; gap: 8px; padding: 10px 8px; } .rv-tabs a span { font-size: 17px; } }
+.rv-tabs a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.18); color: #fff; text-decoration: none; font-weight: 800; font-size: 13.5px; text-align: center; }
+.rv-tabs a span { font-size: 20px; }
+.rv-tabs a.on { background: var(--c); border-color: #e8cf8a; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.rv-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 13px; opacity: .9; }
+.rv-bar .btn { color: #fff !important; background: rgba(255,255,255,.12) !important; border: 1.5px solid rgba(255,255,255,.5) !important; }
+.rv-unit { font-size: 18px; margin: 22px 0 10px; padding-inline-start: 10px; border-inline-start: 4px solid var(--c); }
+.rv-page { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow, none); break-inside: avoid; }
+.rv-ph { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.rv-ph h3 { margin: 0; flex: 1; font-size: 16.5px; }
+.rv-no { flex: none; min-width: 34px; height: 26px; padding: 0 6px; border-radius: 8px; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; font-size: 13px; }
+.rv-open { font-size: 13px; font-weight: 700; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.rv-fs { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin-bottom: 10px; }
+.rv-f { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; overflow-x: auto; }
+.rv-m { font-size: 17px; }
+.rv-f small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+.rv-ki { margin: 4px 0 8px; padding-inline-start: 20px; line-height: 1.9; font-size: 14.5px; }
+.rv-trap, .rv-tip { font-size: 14px; line-height: 1.8; border-radius: 10px; padding: 8px 12px; margin-top: 6px; }
+.rv-trap { background: color-mix(in srgb, #c92a2a 9%, transparent); border: 1px solid color-mix(in srgb, #c92a2a 30%, transparent); }
+.rv-tip { background: color-mix(in srgb, #1f9d55 9%, transparent); border: 1px solid color-mix(in srgb, #1f9d55 30%, transparent); }
+.rv-extra .tl-list { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+@media print {
+  .side, .topbar, header, .scrim, .rv-bar, .rv-tabs, .rv-open, .crumbs, #asstFab, .asst-fab, [class*="assistant"] { display: none !important; }
+  .rv-hero { background: none; color: #000; padding: 0; }
+  .rv-hero h1, .rv-hero p { color: #000; }
+  .rv-page { box-shadow: none; border-color: #999; }
+  body { background: #fff !important; }
+}

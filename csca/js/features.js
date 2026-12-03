@@ -596,9 +596,45 @@
     draw();
   }
 
+  /* --------------------------------------------------- مراجعة ليلة الاختبار */
+  function vReview(v, params) {
+    const subs = ['math', 'physics', 'chemistry', 'chinese'];
+    let s = params.get('s'); if (subs.indexOf(s) === -1) s = 'math';
+    const sj = M.SUBJ[s], lang = M.prefs().lang, dg = M.prefs().digits;
+    const fm = (m, ctx) => window.MathR.renderMath(m, { lang, digits: dg, ctx });
+    const tx = (o, ctx) => o ? M.R(M.L(o), ctx) : '';
+    let n = 0, pages = '';
+    sj.units.forEach((u, ui) => {
+      const ls = u.lessons.map((l, li) => {
+        const c = M.LESSONS[l.id] || {}, ctx = l.ctx || SUBJ_CTX[s];
+        const ki = c.ki ? (c.ki[lang] || c.ki.en || []) : [];
+        let body = '';
+        if (c.f && c.f.length) body += '<div class="rv-fs">' + c.f.map(f => '<div class="rv-f"><div class="rv-m">' + fm(f.m, f.ctx || ctx) + '</div>' + (f.l ? '<small>' + esc(M.L(f.l)) + '</small>' : '') + '</div>').join('') + '</div>';
+        if (l.id === 'm-triglaws' && typeof c.extra === 'function') body += '<div class="rv-extra">' + c.extra(lang) + '</div>';
+        // بدون قوانين (اللغة الصينية): الأفكار الأساسية كاملة، ومع القوانين: أهم فكرتين
+        const kis = c.f && c.f.length ? ki.slice(0, 2) : ki;
+        if (kis.length) body += '<ul class="rv-ki">' + kis.map(x => '<li>' + M.R(x, ctx) + '</li>').join('') + '</ul>';
+        if (c.trap) body += '<div class="rv-trap">⚠️ <b>' + M.t('trap') + ':</b> ' + tx(c.trap, ctx) + '</div>';
+        if (c.tip) body += '<div class="rv-tip">💡 <b>' + M.t('tip') + ':</b> ' + tx(c.tip, ctx) + '</div>';
+        if (!body) return '';
+        n++;
+        return '<section class="rv-page" id="rv-' + l.id + '"><div class="rv-ph"><span class="rv-no">' + M.N(ui + 1) + '.' + M.N(li + 1) + '</span><h3>' + esc(M.L(l.title)) + '</h3><a class="rv-open" href="#/lesson/' + l.id + '">' + X('الدرس', 'Lesson', '课程') + (lang === 'ar' ? ' ←' : ' →') + '</a></div>' + body + '</section>';
+      }).join('');
+      if (ls) pages += '<h2 class="rv-unit">' + M.t('unit') + ' ' + M.N(ui + 1) + ': ' + esc(M.L(u.title)) + '</h2>' + ls;
+    });
+    v.innerHTML = crumbs(X('مراجعة ليلة الاختبار', 'Exam-night review', '考前复习')) +
+      '<div class="rv-hero"><h1>🌙 ' + X('مراجعة ليلة الاختبار', 'Exam-night review', '考前一晚复习') + '</h1><p>' +
+      X('كل قوانين المادة وأهم الأفكار والأخطاء الشائعة في صفحات قصيرة — اقرأها في الليلة التي قبل الاختبار، أو اطبعها.', 'Every formula, the key ideas and the common traps of the subject on short pages — read them the night before the exam, or print them.', '本科全部公式、要点与易错点汇总成简短页面——考前一晚阅读，或打印出来。') + '</p>' +
+      '<div class="rv-tabs">' + subs.map(id => '<a class="' + (id === s ? 'on' : '') + '" href="#/review?s=' + id + '" style="--c:' + M.SUBJ[id].color + '"><span>' + M.SUBJ[id].sym + '</span>' + esc(M.L(M.SUBJ[id].name)) + '</a>').join('') + '</div>' +
+      '<div class="rv-bar"><span>' + M.N(n) + ' ' + X('صفحة', 'pages', '页') + '</span><button class="btn sm ghost" id="rvPrint" type="button">🖨 ' + X('اطبع / احفظ PDF', 'Print / save PDF', '打印 / 保存PDF') + '</button></div></div>' +
+      '<div class="rv-pages" style="--c:' + sj.color + '">' + pages + '</div>';
+    $('#rvPrint', v).onclick = () => window.print();
+  }
+
   window.MEEP_FEATURES = {
-    views: { placement: W8(vPlacement), certs: W8(vCerts), certexam: W8(vCertExam), tri: W8(vTri), words: W8(vWords) },
+    views: { review: W8(vReview), placement: W8(vPlacement), certs: W8(vCerts), certexam: W8(vCertExam), tri: W8(vTri), words: W8(vWords) },
     nav: () => { M = window.MEEP; return [
+      ['review', '🌙', X('مراجعة ليلة الاختبار', 'Exam-night review', '考前复习')],
       ['placement', '🎯', X('تحديد المستوى', 'Placement test', '水平测试')],
       ['tri', '🌐', X('عربي + إنجليزي', 'Arabic + English', '阿英对照')],
       ['words', '📖', X('بنك الكلمات', 'Word bank', '词汇库')],

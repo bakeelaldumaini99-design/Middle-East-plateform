@@ -629,7 +629,7 @@
         <div class="card kpi"><span class="l">${t('lessonsDone')}</span><span class="v">${N(st.lessonsDone)} / ${N(st.lessons)}</span></div>
         <div class="card kpi"><span class="l">${t('solved')}</span><span class="v">${N(st.attempted)} / ${N(st.total)}</span></div>
         <div class="card kpi"><span class="l">${t('accuracy')}</span><span class="v">${st.acc == null ? '—' : N(Math.round(st.acc * 100)) + '%'}</span></div>
-        <div class="card kpi" style="justify-content:center;gap:8px"><a class="btn" href="#/practice?s=${sid}&n=10">✍️ ${t('randomPractice')}</a><a class="btn ghost" href="#/bank?s=${sid}">❖ ${t('bank')}</a></div>
+        <div class="card kpi" style="justify-content:center;gap:8px"><a class="btn" href="#/practice?s=${sid}&n=10">✍️ ${t('randomPractice')}</a><a class="btn ghost" href="#/bank?s=${sid}">❖ ${t('bank')}</a><a class="btn ghost" href="#/review?s=${sid}">🌙 ${prefs.lang === 'ar' ? 'مراجعة ليلة الاختبار' : prefs.lang === 'zh' ? '考前复习' : 'Exam-night review'}</a></div>
       </div>
       ${s.examInfo ? '<div class="callout ex" style="margin-bottom:20px"><span class="ic">ℹ️</span><div>' + R(L(s.examInfo), 'none') + '</div></div>' : ''}
       ${s.units.map((u, ui) => `
