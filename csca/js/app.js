@@ -71,7 +71,7 @@
   function saveData() { safeSet(dataKey(), D); cloudChanged(); }
   /* ---------- مكان توقف الطالب في كل مادة: الدرس، والقسم داخل الدرس، ونسبة ما قرأه ---------- */
   const SEC_IDS = ['s-ki', 's-f', 's-sim', 's-ex', 's-q'];
-  function secName(id) { return ({ 's-ki': t('keyIdeas'), 's-f': t('formulas'), 's-sim': t('interactive').split('—')[0].trim(), 's-ex': t('example'), 's-q': t('lessonQuiz') })[id] || ''; }
+  function secName(id, lid) { if (id && id.indexOf('k-') === 0) { const c = LESSON_CONTENT[lid] || {}; const x = (c.sec || []).find(z => 'k-' + z.k === id); return x ? L(x.t).replace(/\$/g, '') : ''; } return ({ 's-ki': t('keyIdeas'), 's-f': t('formulas'), 's-sim': t('interactive').split('—')[0].trim(), 's-ex': t('example'), 's-q': t('lessonQuiz') })[id] || ''; }
   function markAt(lid, extra) {
     const l = CUR.lessonById[lid]; if (!l) return;
     D.at = D.at || {}; const prev = D.at[l.s];
@@ -82,7 +82,7 @@
     const m = /^#\/lesson\/([^?]+)/.exec(location.hash); if (!m) return;
     const lid = decodeURIComponent(m[1]); if (!CUR.lessonById[lid] || lessonRestoring) return;
     const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    let sec = ''; SEC_IDS.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .5) sec = id; });
+    let sec = ''; SEC_IDS.concat($$('.lsec').map(e => e.id)).forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .5) sec = id; });
     markAt(lid, { p: Math.round(p * 1000) / 1000, sec });
   }
   let lessonRestoring = false;
@@ -107,7 +107,7 @@
     if (!it.length && !extra.length) return '';
     return '<section class="cont"><h2>↩ ' + T3('كمّل من حيث توقفت', 'Continue where you left off', '从上次停下的地方继续') + '</h2><div class="cont-list">' + extra.join('') + it.map(x =>
       '<a class="cont-item" href="#/lesson/' + x.l.id + '" style="--c:' + x.s.color + '"><span class="sym">' + x.s.sym + '</span><span class="tx"><small>' + L(x.s.name) + ' · ' + t('lesson') + ' ' + lessonNum(x.s, x.l) + '</small><b>' + L(x.l.title) + '</b><em>' +
-      (x.next ? T3('أنهيت «' + esc(x.doneTitle) + '» — هذا الدرس التالي', 'You finished “' + esc(x.doneTitle) + '” — this is next', '已完成「' + esc(x.doneTitle) + '」— 下一课') : x.p > .03 ? T3('وصلت إلى', 'You reached', '读到') + (x.sec ? ': ' + esc(secName(x.sec)) : '') + ' · ' + N(Math.round(x.p * 100)) + '%' : T3('فتحته ولم تكمله', 'Opened, not finished', '已打开，未完成')) +
+      (x.next ? T3('أنهيت «' + esc(x.doneTitle) + '» — هذا الدرس التالي', 'You finished “' + esc(x.doneTitle) + '” — this is next', '已完成「' + esc(x.doneTitle) + '」— 下一课') : x.p > .03 ? T3('وصلت إلى', 'You reached', '读到') + (x.sec ? ': ' + esc(secName(x.sec, x.l.id)) : '') + ' · ' + N(Math.round(x.p * 100)) + '%' : T3('فتحته ولم تكمله', 'Opened, not finished', '已打开，未完成')) +
       '</em><span class="bar"><i style="width:' + Math.round((x.next ? 0 : x.p) * 100) + '%"></i></span></span><span class="go">' + T3('كمّل', 'Continue', '继续') + (ar ? ' ←' : ' →') + '</span></a>').join('') + '</div></section>';
   }
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -428,7 +428,7 @@
     $$('#nav a').forEach(a => a.classList.toggle('on', path === a.dataset.r || (parts[0] === 'subject' && a.dataset.r === path) || (parts[0] === 'lesson' && CUR.lessonById[parts[1]] && a.dataset.r === 'subject/' + CUR.lessonById[parts[1]].s)));
     toggleSide(false);
     const v = $('#view');
-    const views = { home: vHome, subject: () => vSubject(parts[1]), lesson: () => vLesson(parts[1]), bank: vBank, practice: vPractice, mocks: vMocks, mock: () => vMockRun(parts[1], params), plan: vPlan, progress: vProgress, settings: vSettings, about: vAbout, q: () => vSingle(parts[1]) };
+    const views = { home: vHome, subject: () => vSubject(parts[1]), lesson: (v2, p2) => vLesson(parts[1], v2, p2), bank: vBank, practice: vPractice, mocks: vMocks, mock: () => vMockRun(parts[1], params), plan: vPlan, progress: vProgress, settings: vSettings, about: vAbout, q: () => vSingle(parts[1]) };
     if (window.MEEP_FEATURES) Object.assign(views, MEEP_FEATURES.views);
     (views[parts[0]] || vHome)(v, params);
     v.focus({ preventScroll: true });
@@ -473,7 +473,12 @@
     const body = lines.length > 1 ? '<ol class="steps">' + lines.map(x => '<li>' + R(x, ctx) + '</li>').join('') + '</ol>' : '<p>' + R(e, ctx) + '</p>';
     const L8 = 'ABCDEFGH';
     return '<div class="sol"><h4>✦ ' + t('solution') + ' — ' + t('answer') + ': <span style="font-family:var(--font-en)">' + L8[q.a] + '</span></h4>' + body +
-      (q.src && q.src.k === 'trial' ? '<p class="muted" style="font-size:13px;margin-top:10px">◇ ' + t('trialNote') + '</p>' : '') + '</div>';
+      (q.src && q.src.k === 'trial' ? '<p class="muted" style="font-size:13px;margin-top:10px">◇ ' + t('trialNote') + '</p>' : '') + ideaLink(q) + '</div>';
+  }
+  function ideaLink(q) {
+    const c = q.k && LESSON_CONTENT[q.l]; const x = c && (c.sec || []).find(z => z.k === q.k); if (!x) return '';
+    const ar = prefs.lang === 'ar', zh = prefs.lang === 'zh';
+    return '<a class="idea-link" href="#/lesson/' + q.l + '?k=' + q.k + '">📖 ' + (ar ? 'فكرة هذا السؤال مشروحة في الدرس: ' : zh ? '本题思路在课程中讲解：' : 'This idea is explained in the lesson: ') + '<b>' + R(L(x.t), ctxOf(q)) + '</b> ' + (ar ? '←' : '→') + '</a>';
   }
 
   /* interactive question card. opts: {onAnswer, num, mock:{sel, onSelect}, review} */
@@ -627,7 +632,7 @@
     v.innerHTML = `
       <div class="crumbs"><a href="#/home">${t('home')}</a> / ${L(s.name)}</div>
       <div class="subj-head"><span class="sym" style="background:${s.color}">${s.sym}</span><div><h1 style="margin:0">${L(s.name)}</h1><div class="muted">${L(s.desc)}</div></div></div>
-      ${(() => { const x = contItems().find(c => c.s.id === sid); if (!x) return ''; const ar = prefs.lang === 'ar', zh = prefs.lang === 'zh'; return '<a class="cont-item cont-one" href="#/lesson/' + x.l.id + '" style="--c:' + s.color + '"><span class="sym">📍</span><span class="tx"><small>' + (x.next ? (ar ? 'الدرس التالي لك' : zh ? '你的下一课' : 'Your next lesson') : (ar ? 'وقفت هنا' : zh ? '你停在这里' : 'You stopped here')) + ' · ' + t('lesson') + ' ' + lessonNum(s, x.l) + '</small><b>' + L(x.l.title) + '</b>' + (!x.next && x.p > .03 ? '<em>' + (x.sec ? esc(secName(x.sec)) + ' · ' : '') + N(Math.round(x.p * 100)) + '%</em>' : '') + '</span><span class="go">' + (ar ? 'كمّل ←' : zh ? '继续 →' : 'Continue →') + '</span></a>'; })()}
+      ${(() => { const x = contItems().find(c => c.s.id === sid); if (!x) return ''; const ar = prefs.lang === 'ar', zh = prefs.lang === 'zh'; return '<a class="cont-item cont-one" href="#/lesson/' + x.l.id + '" style="--c:' + s.color + '"><span class="sym">📍</span><span class="tx"><small>' + (x.next ? (ar ? 'الدرس التالي لك' : zh ? '你的下一课' : 'Your next lesson') : (ar ? 'وقفت هنا' : zh ? '你停在这里' : 'You stopped here')) + ' · ' + t('lesson') + ' ' + lessonNum(s, x.l) + '</small><b>' + L(x.l.title) + '</b>' + (!x.next && x.p > .03 ? '<em>' + (x.sec ? esc(secName(x.sec, x.l.id)) + ' · ' : '') + N(Math.round(x.p * 100)) + '%</em>' : '') + '</span><span class="go">' + (ar ? 'كمّل ←' : zh ? '继续 →' : 'Continue →') + '</span></a>'; })()}
       <div class="grid g4" style="margin-bottom:22px">
         <div class="card kpi"><span class="l">${t('lessonsDone')}</span><span class="v">${N(st.lessonsDone)} / ${N(st.lessons)}</span></div>
         <div class="card kpi"><span class="l">${t('solved')}</span><span class="v">${N(st.attempted)} / ${N(st.total)}</span></div>
@@ -648,8 +653,9 @@
         </section>`).join('')}`;
   }
 
-  function vLesson(lid, v) {
+  function vLesson(lid, v, params) {
     v = v || $('#view');
+    const focusK = params && params.get ? params.get('k') : '';
     const l = CUR.lessonById[lid]; if (!l) return vHome(v);
     const s = SUBJ[l.s], u = CUR.unitById[l.u];
     const c = LESSON_CONTENT[lid] || {};
@@ -659,7 +665,7 @@
     const qs = BANK.filter(q => q.l === lid);
     const sec = [];
     const atPrev = (D.at || {})[l.s];
-    const resumeP = atPrev && atPrev.l === lid && !D.les[lid] && atPrev.p > .03 ? atPrev.p : 0, resumeSec = resumeP ? atPrev.sec : '';
+    const resumeP = !focusK && atPrev && atPrev.l === lid && !D.les[lid] && atPrev.p > .03 ? atPrev.p : 0, resumeSec = resumeP ? atPrev.sec : '';
     markAt(lid);
     v.innerHTML = `
       <div class="crumbs"><a href="#/home">${t('home')}</a> / <a href="#/subject/${s.id}">${L(s.name)}</a> / ${L(u.title)}</div>
@@ -672,6 +678,7 @@
           ${c.f && c.f.length ? '<div class="card" id="s-f"><h3>∑ ' + t('formulas') + '</h3><div class="formula">' + c.f.map(f => '<div class="f">' + MathR.renderMath(f.m, { lang: prefs.lang, digits: prefs.digits, ctx: f.ctx || ctx }) + (f.l ? '<small>' + esc(L(f.l)) + '</small>' : '') + '</div>').join('') + '</div></div>' : ''}
           ${l.sim && window.SIMS && SIMS[l.sim] ? '<div class="card" id="s-sim"><h3>◉ ' + t('interactive') + '</h3><div id="simMount"></div></div>' : ''}
           ${c.ex ? '<div class="card" id="s-ex"><h3>✎ ' + t('example') + '</h3><div class="callout ex"><span class="ic">❓</span><div>' + R(L(c.ex.q), ctx) + '</div></div><div style="margin-top:12px">' + exSteps(L(c.ex.s), ctx) + '</div></div>' : ''}
+          ${lsecHTML(lid, c, ctx, s)}
           ${c.extra ? '<div class="card">' + (typeof c.extra === 'function' ? c.extra(prefs.lang) : R(L(c.extra), ctx)) + '</div>' : ''}
           ${c.tip || c.trap ? '<div class="grid g2" style="margin-bottom:16px">' + (c.tip ? '<div class="callout tip"><span class="ic">💡</span><div><b>' + t('tip') + '</b><br>' + R(L(c.tip), ctx) + '</div></div>' : '') + (c.trap ? '<div class="callout trap"><span class="ic">⚠️</span><div><b>' + t('trap') + '</b><br>' + R(L(c.trap), ctx) + '</div></div>' : '') + '</div>' : ''}
           <div class="card" id="s-q"><div class="row" style="justify-content:space-between"><h3 style="margin:0">✍️ ${t('lessonQuiz')}</h3><span class="muted">${N(qs.length)} ${t('questions')}</span></div><div id="lq" style="margin-top:14px"></div></div>
@@ -688,6 +695,7 @@
             ${c.f ? '<a href="#" data-go="s-f">∑ ' + t('formulas') + '</a>' : ''}
             ${l.sim ? '<a href="#" data-go="s-sim">◉ ' + t('interactive') + '</a>' : ''}
             ${c.ex ? '<a href="#" data-go="s-ex">✎ ' + t('example') + '</a>' : ''}
+            ${(c.sec || []).map((x, i) => '<a href="#" data-go="k-' + x.k + '" class="tsec">' + N(i + 1) + '. ' + R(L(x.t), ctx) + '</a>').join('')}
             <a href="#" data-go="s-q">✍️ ${t('lessonQuiz')}</a>
           </div>
           <div style="margin-top:14px">${ring(lessonStats(lid).acc, s.color)}</div>
@@ -697,7 +705,9 @@
       </div>`;
     $('#asstLesson', v).onclick = () => window.Assistant && Assistant.openForLesson(lid);
     $$('[data-go]', v).forEach(a => a.onclick = e => { e.preventDefault(); const el = document.getElementById(a.dataset.go); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    if (l.sim && window.SIMS && SIMS[l.sim]) { const m = $('#simMount'); const api = { lang: prefs.lang, t, R: (x, c2) => R(x, c2 || ctx), N, L }; cleanup = SIMS[l.sim].mount(m, api) || null; }
+    if (l.sim && window.SIMS && SIMS[l.sim]) { const m = $('#simMount'); const api = { lang: prefs.lang, t, R: (x, c2) => Rtag(x, c2 || ctx), N, L }; cleanup = SIMS[l.sim].mount(m, api) || null; }
+    mountLsims(v, ctx);
+    if (focusK) setTimeout(() => { const el = document.getElementById('k-' + focusK); if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('lsec-hit'); setTimeout(() => el.classList.remove('lsec-hit'), 2600); } }, 60);
     // quiz: first 5 (prefer exam questions first)
     const pick = qs.slice().sort((a, b) => (a.src && a.src.k !== 'trial' ? 0 : 1) - (b.src && b.src.k !== 'trial' ? 0 : 1)).slice(0, 5);
     const box = $('#lq');
@@ -712,9 +722,35 @@
       const go = () => { const max = document.documentElement.scrollHeight - innerHeight, y = Math.round(resumeP * max); if (Math.abs(scrollY - y) > 40) scrollTo(0, y); };
       [80, 450, 1200].forEach(ms => setTimeout(go, ms));
       setTimeout(() => { lessonRestoring = false; }, 1500);
-      setTimeout(() => toast('↩ ' + (prefs.lang === 'ar' ? 'رجعناك لمكان توقفك' : prefs.lang === 'zh' ? '已回到你停下的位置' : 'Back where you stopped') + (resumeSec ? ': ' + secName(resumeSec) : '')), 500);
+      setTimeout(() => toast('↩ ' + (prefs.lang === 'ar' ? 'رجعناك لمكان توقفك' : prefs.lang === 'zh' ? '已回到你停下的位置' : 'Back where you stopped') + (resumeSec ? ': ' + secName(resumeSec, lid) : '')), 500);
     }
   }
+  // شروح تفصيلية لكل فكرة في الدرس: كل سؤال في البنك يشير إلى قسمه (q.k)
+  function lsecHTML(lid, c, ctx, s) {
+    if (!c.sec || !c.sec.length) return '';
+    const ar = prefs.lang === 'ar', zh = prefs.lang === 'zh';
+    return '<h2 class="lsec-h">📖 ' + (ar ? 'الشرح التفصيلي — كل أفكار الأسئلة' : zh ? '详细讲解——题目涉及的全部思路' : 'In depth — every idea used in the questions') + '</h2>' + c.sec.map((x, i) => {
+      const n = BANK.filter(q => q.l === lid && q.k === x.k).length;
+      const fig = x.fig ? '<div class="lfig">' + x.fig(prefs.lang) + '</div>' : '';
+      const sim = x.sim && window.SIMS && SIMS[x.sim] ? '<div class="lsim-wrap"><div class="lsim-t">◉ ' + (ar ? 'جرّب بنفسك' : zh ? '动手试一试' : 'Try it yourself') + '</div><div class="lsim" data-sim="' + x.sim + '"></div></div>' : '';
+      const ex = (x.ex || []).map(e => '<div class="lsec-ex"><div class="callout ex"><span class="ic">✎</span><div>' + R(L(e.q), ctx) + '</div></div><div style="margin-top:10px">' + exSteps(L(e.s), ctx) + '</div></div>').join('');
+      const link = n ? '<a class="btn sm ghost lsec-go" href="#/practice?s=' + s.id + '&l=' + lid + '&k=' + x.k + '&n=' + Math.min(10, n) + '">✍️ ' + (ar ? 'تدرّب على أسئلة هذه الفكرة' : zh ? '练习这一思路的题目' : 'Practise this idea') + ' (' + N(n) + ')</a>' : '';
+      return '<div class="card lsec" id="k-' + x.k + '"><h3><span class="lsec-n" style="background:' + s.color + '">' + N(i + 1) + '</span> ' + R(L(x.t), ctx) + '</h3>' +
+        (x.p || []).map(p => '<p>' + R(L(p), ctx) + '</p>').join('') + fig + sim + ex + link + '</div>';
+    }).join('');
+  }
+  function mountLsims(v, ctx) {
+    const boxes = $$('.lsim', v); if (!boxes.length) return;
+    const cls = [], prev = cleanup;
+    const api = { lang: prefs.lang, t, R: (x, c2) => Rtag(x, c2 || ctx), N, L };
+    const mount = b => { if (b.dataset.on) return; b.dataset.on = 1; try { const f = SIMS[b.dataset.sim].mount(b, api); if (f) cls.push(f); } catch (e) { console.error(e); } };
+    let io = null;
+    if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); mount(e.target); } }), { rootMargin: '400px' }); boxes.forEach(b => io.observe(b)); }
+    else boxes.forEach(mount);
+    cleanup = () => { if (prev) try { prev(); } catch (e) { } if (io) io.disconnect(); cls.forEach(f => { try { f(); } catch (e) { } }); };
+  }
+  // sims build their read-outs with a few tags; render only the text between them
+  function Rtag(x, ctx) { return String(x).split(/(<\/?(?:b|br|span|i|small|div|em|sub|sup)\b[^>]*>)/).map((g, i) => i % 2 ? g : R(g, ctx)).join(''); }
   function exSteps(s, ctx) {
     const lines = (s || '').split('\n').filter(Boolean);
     return '<b>' + t('stepByStep') + '</b><ol class="steps" style="list-style:none;padding:0;display:grid;gap:8px;margin-top:8px">' + lines.map((x, i) => '<li style="display:flex;gap:10px"><span class="pill" style="height:fit-content">' + N(i + 1) + '</span><div>' + R(x, ctx) + '</div></li>').join('') + '</ol>';
@@ -780,7 +816,7 @@
     let pool;
     if (params.get('ids') && sessionIds) pool = sessionIds.map(id => QBY[id]).filter(Boolean);
     else {
-      pool = BANK.filter(q => (!params.get('s') || q.s === params.get('s')) && (!params.get('l') || q.l === params.get('l')));
+      pool = BANK.filter(q => (!params.get('s') || q.s === params.get('s')) && (!params.get('l') || q.l === params.get('l')) && (!params.get('k') || q.k === params.get('k')));
       if (params.get('wrong')) { const w = pool.filter(q => D.ans[q.id] && !D.ans[q.id][0]); if (w.length) pool = w; }
       // prefer unseen questions
       const unseen = pool.filter(q => !D.ans[q.id]);

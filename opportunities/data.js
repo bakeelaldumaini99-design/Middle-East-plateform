@@ -245,7 +245,7 @@ window.MEP_DATA = {
   stats: {
     students: 0,
     guides: 11,          // عدد الأدلة في مكتبة الأدلة
-    questions: 2900
+    questions: 4300
   },
 
   /* ---------- تجارب الطلاب ----------

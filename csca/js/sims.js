@@ -71,6 +71,8 @@
   const C = { red: '#b0263a', blue: '#2f5fb3', gold: '#c9a24a', green: '#0f8a7a', violet: '#7a3fc4', orange: '#d9822b' };
   const txt = (ctx, s, x, y, color, size, align) => { ctx.fillStyle = color || css('--ink'); ctx.font = (size || 14) + 'px "IBM Plex Sans Arabic",Manrope,"Noto Sans SC",sans-serif'; ctx.textAlign = align || 'left'; ctx.fillText(s, x, y); ctx.textAlign = 'left'; };
 
+  Object.defineProperty(S, '_h', { value: { lab, grid, plot, arrow, C, txt, tr, fx, css }, enumerable: false });
+
   /* ============================ MATH ============================ */
   S.venn = { mount: (el, api) => lab(el, api, {
     title: tr(api, 'مخطط فن: الاتحاد والتقاطع والمكمّلة', 'Venn diagram: union, intersection, complement', '韦恩图：并、交、补'),

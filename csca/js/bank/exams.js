@@ -35,6 +35,12 @@ window.EXAMS = {
     note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
   'phys-book-U12': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الوحدة ١٢: البصريات الهندسية', en: 'Physics workbook — Unit 12: Geometrical optics', zh: '物理练习册 — 第12单元 几何光学' },
     note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
+  'math-book': { kind: 'book', date: '2026-12', name: { ar: 'كتاب الرياضيات التحضيري — أمثلة وتمارين', en: 'Preparatory mathematics book — examples & exercises', zh: '数学预科教材 — 例题与练习' },
+    note: { ar: 'أسئلة من ملف الرياضيات التحضيري، حلّتها المنصة بنفسها وترجمتها وشرحتها، ولكل فكرة مرجع في الدرس', en: 'From the preparatory mathematics file, solved independently, translated and explained by the platform; every idea is covered in its lesson', zh: '选自数学预科资料，由平台独立解答、翻译与讲解，每个考点都能在对应课程中找到' } },
+  'math-bank': { kind: 'book', date: '2026-12', name: { ar: 'بنك أسئلة الرياضيات التحضيري', en: 'Preparatory mathematics question bank', zh: '数学预科题库' },
+    note: { ar: 'أسئلة من ملف الرياضيات التحضيري، حلّتها المنصة بنفسها وترجمتها وشرحتها، ولكل فكرة مرجع في الدرس', en: 'From the preparatory mathematics file, solved independently, translated and explained by the platform; every idea is covered in its lesson', zh: '选自数学预科资料，由平台独立解答、翻译与讲解，每个考点都能在对应课程中找到' } },
+  'math-hw': { kind: 'book', date: '2026-12', name: { ar: 'واجبات الرياضيات التحضيرية', en: 'Preparatory mathematics homework sheets', zh: '数学预科作业' },
+    note: { ar: 'أسئلة من ملف الرياضيات التحضيري، حلّتها المنصة بنفسها وترجمتها وشرحتها، ولكل فكرة مرجع في الدرس', en: 'From the preparatory mathematics file, solved independently, translated and explained by the platform; every idea is covered in its lesson', zh: '选自数学预科资料，由平台独立解答、翻译与讲解，每个考点都能在对应课程中找到' } },
 };
 window.BANK = window.BANK || [];
 window.PASSAGES = window.PASSAGES || {};

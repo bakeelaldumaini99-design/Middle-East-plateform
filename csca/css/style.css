@@ -511,3 +511,20 @@ html[dir=rtl] .opt .zh { text-align: right; }
 
 /* وسم المصدر الطويل يلتف داخل البطاقة على الجوال */
 .qcard .pill { white-space: normal; max-width: 100%; overflow-wrap: anywhere; line-height: 1.6; }
+
+/* detailed lesson sections (every idea used by a bank question) */
+.lsec-h { font-size: 22px; margin: 26px 0 12px; }
+.lsec { scroll-margin-top: 80px; transition: box-shadow .4s; }
+.lsec h3 { display: flex; align-items: center; gap: 10px; }
+.lsec-n { display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: 50%; color: #fff; font-size: 14px; flex: none; }
+.lsec p { line-height: 1.9; margin: 0 0 10px; }
+.lfig { margin: 14px 0; padding: 12px; background: var(--card-2); border-radius: 14px; overflow-x: auto; }
+.lsim-wrap { margin: 14px 0; }
+.lsim-t { font-weight: 700; font-size: 14px; color: var(--ink-2); margin-bottom: 6px; }
+.lsec-ex { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.lsec-go { margin-top: 14px; }
+.lsec.lsec-hit { box-shadow: 0 0 0 3px var(--gold); }
+.toc { max-height: calc(100vh - 100px); overflow-y: auto; }
+.toc a.tsec { font-size: 13px; padding: 4px 10px; }
+.idea-link { display: block; margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--info-soft); color: var(--ink); text-decoration: none; font-size: 14px; border: 1px solid var(--line); }
+.idea-link:hover { border-color: var(--gold); }

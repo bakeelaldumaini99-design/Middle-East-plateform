@@ -404,7 +404,7 @@
     ];
     var offers = [
       ["🎓", tx("فرص ومنح موثقة", "Verified opportunities"), "index.html"],
-      ["🧮", tx("أكاديمية CSCA — أكثر من 2900 سؤال", "CSCA academy — 2,900+ questions"), "../csca/"],
+      ["🧮", tx("أكاديمية CSCA — أكثر من 4300 سؤال", "CSCA academy — 4,300+ questions"), "../csca/"],
       ["📚", tx("مكتبة أدلة سؤال وجواب", "Q&A guides library"), "../scholarships/"],
       ["📋", tx("ملف المنحة وقوائم التحقق", "Scholarship file & checklists"), "file-prep.html"],
       ["📝", tx("نماذج Word جاهزة", "Ready Word templates"), "templates.html"],

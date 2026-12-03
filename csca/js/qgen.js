@@ -2,10 +2,10 @@
    Trial‑question generator — platform‑written practice questions in CSCA style.
    Every generated question is labelled src:{k:'trial'} ("سؤال تجريبي").
    Deterministic (seeded) so IDs and content stay stable between visits.
-   The bank is topped up so that real + trial ≈ 2,940 questions.
+   The bank is topped up so that real + trial ≈ 4,340 questions.
    ========================================================================== */
 (function () {
-  const TARGET = { math: 800, physics: 900, chemistry: 680, chinese: 560 };
+  const TARGET = { math: 2200, physics: 900, chemistry: 680, chinese: 560 };
 
   /* ---------- utilities ---------- */
   function RNG(seed) { let s = (seed >>> 0) || 7; const r = () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
