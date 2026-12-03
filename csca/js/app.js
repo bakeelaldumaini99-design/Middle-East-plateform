@@ -23,7 +23,7 @@
   function rsTouch() { safeSet(rk('ts'), Date.now()); cloudChanged(); }
   function cloudChanged() { if (window.MEPAccount && typeof user !== 'undefined' && user && user.cloud) MEPAccount.changed('csca'); }
   let scrollT = null;
-  window.addEventListener('scroll', () => { if (scrollT) return; scrollT = setTimeout(() => { scrollT = null; if (typeof user !== 'undefined' && user) rsSet(('last'), { h: location.hash, y: Math.round(window.scrollY) }); }, 400); }, { passive: true });
+  window.addEventListener('scroll', () => { if (scrollT) return; scrollT = setTimeout(() => { scrollT = null; if (typeof user !== 'undefined' && user) { rsSet(('last'), { h: location.hash, y: Math.round(window.scrollY) }); if (D) lessonPos(); } }, 400); }, { passive: true });
   function savePrefs() { safeSet(PREF_KEY, prefs); }
 
   const t = k => (I18N[prefs.lang] && I18N[prefs.lang][k]) || I18N.en[k] || k;
@@ -69,6 +69,47 @@
   function dataKey() { return 'meep:u:' + (user ? user.sub : 'anon'); }
   function loadData() { D = Object.assign({ ans: {}, les: {}, act: {}, mocks: [], plan: null, xp: 0, last: null }, safeGet(dataKey()) || {}); }
   function saveData() { safeSet(dataKey(), D); cloudChanged(); }
+  /* ---------- مكان توقف الطالب في كل مادة: الدرس، والقسم داخل الدرس، ونسبة ما قرأه ---------- */
+  const SEC_IDS = ['s-ki', 's-f', 's-sim', 's-ex', 's-q'];
+  function secName(id) { return ({ 's-ki': t('keyIdeas'), 's-f': t('formulas'), 's-sim': t('interactive').split('—')[0].trim(), 's-ex': t('example'), 's-q': t('lessonQuiz') })[id] || ''; }
+  function markAt(lid, extra) {
+    const l = CUR.lessonById[lid]; if (!l) return;
+    D.at = D.at || {}; const prev = D.at[l.s];
+    D.at[l.s] = Object.assign({ l: lid, ts: Date.now(), p: 0, sec: '' }, prev && prev.l === lid ? { p: prev.p || 0, sec: prev.sec || '' } : {}, extra || {});
+    saveData();
+  }
+  function lessonPos() {
+    const m = /^#\/lesson\/([^?]+)/.exec(location.hash); if (!m) return;
+    const lid = decodeURIComponent(m[1]); if (!CUR.lessonById[lid] || lessonRestoring) return;
+    const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    let sec = ''; SEC_IDS.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .5) sec = id; });
+    markAt(lid, { p: Math.round(p * 1000) / 1000, sec });
+  }
+  let lessonRestoring = false;
+  function lessonNum(s, l) { const ui = s.units.findIndex(u => u.lessons.indexOf(l) !== -1); return ui < 0 ? '' : N(ui + 1) + '.' + N(s.units[ui].lessons.indexOf(l) + 1); }
+  // لكل مادة: آخر درس وصل له الطالب (وإن أنهاه: الدرس التالي)
+  function contItems() {
+    const at = D.at || {}, out = [];
+    CUR.subjects.forEach(s => {
+      const a = at[s.id]; if (!a) return; let l = CUR.lessonById[a.l]; if (!l) return;
+      const all = s.units.flatMap(u => u.lessons); let next = false;
+      if (D.les[l.id]) { const n = all.slice(all.indexOf(l) + 1).find(x => !D.les[x.id]); if (!n) return; l = n; next = true; }
+      out.push({ s, l, ts: a.ts || 0, next, p: next ? 0 : (a.p || 0), sec: next ? '' : a.sec, doneTitle: next ? L(CUR.lessonById[a.l].title) : '' });
+    });
+    return out.sort((x, y) => y.ts - x.ts);
+  }
+  function contHtml() {
+    const it = contItems(), ar = prefs.lang === 'ar', zh = prefs.lang === 'zh';
+    const T3 = (a, e, z) => ar ? a : zh ? z : e;
+    const extra = [];
+    const pr = safeGet(rk('prac')); if (pr && pr.ids && pr.h) { const sm = /s=(\w+)/.exec(pr.h); const sj = sm && SUBJ[sm[1]]; extra.push('<a class="cont-item" href="' + esc(pr.h) + '" style="--c:' + (sj ? sj.color : 'var(--gold)') + '"><span class="sym">✍️</span><span class="tx"><small>' + T3('تدريب لم يكتمل', 'Unfinished practice', '未完成的练习') + (sj ? ' · ' + L(sj.name) : '') + '</small><b>' + T3('السؤال ', 'Question ', '第') + N((pr.i || 0) + 1) + T3(' من ', ' of ', ' / ') + N(pr.ids.length) + '</b></span><span class="go">' + T3('كمّل', 'Continue', '继续') + (ar ? ' ←' : ' →') + '</span></a>'); }
+    const mk = safeGet(rk('mock')); if (mk && mk.sig) { const [ss, ee] = mk.sig.split('|'); if (SUBJ[ss]) extra.push('<a class="cont-item" href="#/mock/' + ss + (ee ? '?exam=' + ee : '') + '" style="--c:' + SUBJ[ss].color + '"><span class="sym">⏱</span><span class="tx"><small>' + T3('اختبار لم يكتمل', 'Unfinished mock exam', '未完成的模拟考') + ' · ' + L(SUBJ[ss].name) + '</small><b>' + T3('بقي ', '', '剩余 ') + N(Math.ceil((mk.left || 0) / 60000)) + T3(' دقيقة — الوقت متوقف حتى تعود', ' min left — paused until you return', ' 分钟 — 计时已暂停') + '</b></span><span class="go">' + T3('كمّل', 'Continue', '继续') + (ar ? ' ←' : ' →') + '</span></a>'); }
+    if (!it.length && !extra.length) return '';
+    return '<section class="cont"><h2>↩ ' + T3('كمّل من حيث توقفت', 'Continue where you left off', '从上次停下的地方继续') + '</h2><div class="cont-list">' + extra.join('') + it.map(x =>
+      '<a class="cont-item" href="#/lesson/' + x.l.id + '" style="--c:' + x.s.color + '"><span class="sym">' + x.s.sym + '</span><span class="tx"><small>' + L(x.s.name) + ' · ' + t('lesson') + ' ' + lessonNum(x.s, x.l) + '</small><b>' + L(x.l.title) + '</b><em>' +
+      (x.next ? T3('أنهيت «' + esc(x.doneTitle) + '» — هذا الدرس التالي', 'You finished “' + esc(x.doneTitle) + '” — this is next', '已完成「' + esc(x.doneTitle) + '」— 下一课') : x.p > .03 ? T3('وصلت إلى', 'You reached', '读到') + (x.sec ? ': ' + esc(secName(x.sec)) : '') + ' · ' + N(Math.round(x.p * 100)) + '%' : T3('فتحته ولم تكمله', 'Opened, not finished', '已打开，未完成')) +
+      '</em><span class="bar"><i style="width:' + Math.round((x.next ? 0 : x.p) * 100) + '%"></i></span></span><span class="go">' + T3('كمّل', 'Continue', '继续') + (ar ? ' ←' : ' →') + '</span></a>').join('') + '</div></section>';
+  }
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   function act(field, n) { const k = today(); D.act[k] = D.act[k] || { q: 0, c: 0, m: 0, l: 0 }; D.act[k][field] = (D.act[k][field] || 0) + (n || 1); }
   function recordAnswer(q, ok) {
@@ -234,6 +275,7 @@
     o.act = Object.assign({}, b.act || {}); Object.keys(a.act || {}).forEach(d => { const x = a.act[d], y = o.act[d] || {}; const z = {}; new Set(Object.keys(x).concat(Object.keys(y))).forEach(f => { z[f] = Math.max(x[f] || 0, y[f] || 0); }); o.act[d] = z; });
     const seen = {}; o.mocks = (b.mocks || []).concat(a.mocks || []).filter(m => { const k = m.s + '|' + m.date; if (seen[k]) return false; seen[k] = 1; return true; }).sort((x, y) => x.date - y.date);
     o.xp = Math.max(a.xp || 0, b.xp || 0);
+    o.at = Object.assign({}, b.at || {}); Object.keys(a.at || {}).forEach(k => { const x = a.at[k], y = o.at[k]; if (!y || (x.ts || 0) >= (y.ts || 0)) o.at[k] = x; });
     o.plan = a.plan || b.plan || null;
     return o;
   }
@@ -475,6 +517,7 @@
           <div><b>${N(Object.keys(window.SIMS || {}).length)}</b>${t('interactiveCount')}</div>
         </div>
       </section>
+      ${contHtml()}
       <a class="card place-cta" href="#/placement"><span class="ic">🎯</span><span><b>${L({ ar: 'اختبار تحديد المستوى المجاني — 10 أسئلة', en: 'Free placement test — 10 questions', zh: '免费水平测试 — 10道题' })}</b><small>${L({ ar: 'رياضيات أو لغة صينية · نتيجة فورية وخطة مذاكرة مقترحة', en: 'Math or Chinese · instant result and a suggested study plan', zh: '数学或中文 · 即时出分并推荐学习计划' })}</small></span><span class="btn gold sm">${L({ ar: 'ابدأ', en: 'Start', zh: '开始' })}</span></a>
       <div class="grid g4" style="margin-top:18px">
         <div class="card kpi"><span class="l">${t('level')} ${N(lv.lv)}</span><span class="v">${lv.name}</span><div class="bar"><i style="width:${lv.pct * 100}%"></i></div><span class="l">${N(lv.xp)} ${t('xp')}</span></div>
@@ -565,6 +608,7 @@
     v.innerHTML = `
       <div class="crumbs"><a href="#/home">${t('home')}</a> / ${L(s.name)}</div>
       <div class="subj-head"><span class="sym" style="background:${s.color}">${s.sym}</span><div><h1 style="margin:0">${L(s.name)}</h1><div class="muted">${L(s.desc)}</div></div></div>
+      ${(() => { const x = contItems().find(c => c.s.id === sid); if (!x) return ''; const ar = prefs.lang === 'ar', zh = prefs.lang === 'zh'; return '<a class="cont-item cont-one" href="#/lesson/' + x.l.id + '" style="--c:' + s.color + '"><span class="sym">📍</span><span class="tx"><small>' + (x.next ? (ar ? 'الدرس التالي لك' : zh ? '你的下一课' : 'Your next lesson') : (ar ? 'وقفت هنا' : zh ? '你停在这里' : 'You stopped here')) + ' · ' + t('lesson') + ' ' + lessonNum(s, x.l) + '</small><b>' + L(x.l.title) + '</b>' + (!x.next && x.p > .03 ? '<em>' + (x.sec ? esc(secName(x.sec)) + ' · ' : '') + N(Math.round(x.p * 100)) + '%</em>' : '') + '</span><span class="go">' + (ar ? 'كمّل ←' : zh ? '继续 →' : 'Continue →') + '</span></a>'; })()}
       <div class="grid g4" style="margin-bottom:22px">
         <div class="card kpi"><span class="l">${t('lessonsDone')}</span><span class="v">${N(st.lessonsDone)} / ${N(st.lessons)}</span></div>
         <div class="card kpi"><span class="l">${t('solved')}</span><span class="v">${N(st.attempted)} / ${N(st.total)}</span></div>
@@ -576,7 +620,7 @@
         <section class="unit">
           <div class="unit-h"><span class="no">${t('unit')} ${N(ui + 1)}</span><h2 style="margin:0;font-size:20px">${L(u.title)}</h2>${u.track ? '<span class="pill">' + t('track_' + u.track) + '</span>' : ''}</div>
           <div class="lessons">${u.lessons.map((l, li) => { const ls = lessonStats(l.id); return `
-            <a class="lcard ${D.les[l.id] ? 'done' : ''}" href="#/lesson/${l.id}">
+            <a class="lcard ${D.les[l.id] ? 'done' : ''} ${(() => { const x = contItems().find(c => c.s.id === sid); return x && x.l.id === l.id ? 'here' : ''; })()}" href="#/lesson/${l.id}">
               <span class="muted" style="font-size:12px;font-weight:700">${t('lesson')} ${N(ui + 1)}.${N(li + 1)}</span>
               <b>${L(l.title)}</b>
               <div class="meta">${l.sim ? '<span>◉ ' + t('interactive').split('—')[0].trim() + '</span>' : ''}<span>${N(ls.total)} ${t('questions')}</span>${ls.acc != null ? '<span>· ' + N(Math.round(ls.acc * 100)) + '%</span>' : ''}</div>
@@ -595,6 +639,9 @@
     const allL = s.units.flatMap(x => x.lessons); const idx = allL.indexOf(l);
     const qs = BANK.filter(q => q.l === lid);
     const sec = [];
+    const atPrev = (D.at || {})[l.s];
+    const resumeP = atPrev && atPrev.l === lid && !D.les[lid] && atPrev.p > .03 ? atPrev.p : 0, resumeSec = resumeP ? atPrev.sec : '';
+    markAt(lid);
     v.innerHTML = `
       <div class="crumbs"><a href="#/home">${t('home')}</a> / <a href="#/subject/${s.id}">${L(s.name)}</a> / ${L(u.title)}</div>
       <div class="lesson">
@@ -638,8 +685,16 @@
     if (!pick.length) box.innerHTML = '<p class="muted">—</p>';
     pick.forEach((q, i) => { const c2 = questionCard(q, { num: i + 1 }); c2.style.marginBottom = '12px'; box.appendChild(c2); });
     if (qs.length > 5) box.insertAdjacentHTML('beforeend', '<a class="btn ghost" href="#/practice?s=' + s.id + '&l=' + lid + '&n=' + Math.min(20, qs.length) + '">' + t('practiceThese') + ' (' + N(qs.length) + ')</a>');
-    $('#doneBtn').onclick = () => { if (!D.les[lid]) { D.les[lid] = Date.now(); act('l'); saveData(); } toast('✓ ' + t('done')); $('#doneBtn').disabled = true; };
+    $('#doneBtn').onclick = () => { if (!D.les[lid]) { D.les[lid] = Date.now(); act('l'); markAt(lid, { p: 1 }); } toast('✓ ' + t('done')); $('#doneBtn').disabled = true; };
     if (D.les[lid]) $('#doneBtn').disabled = true;
+    // يرجع الطالب لنفس المكان داخل الدرس
+    if (resumeP) {
+      lessonRestoring = true;
+      const go = () => { const max = document.documentElement.scrollHeight - innerHeight, y = Math.round(resumeP * max); if (Math.abs(scrollY - y) > 40) scrollTo(0, y); };
+      [80, 450, 1200].forEach(ms => setTimeout(go, ms));
+      setTimeout(() => { lessonRestoring = false; }, 1500);
+      setTimeout(() => toast('↩ ' + (prefs.lang === 'ar' ? 'رجعناك لمكان توقفك' : prefs.lang === 'zh' ? '已回到你停下的位置' : 'Back where you stopped') + (resumeSec ? ': ' + secName(resumeSec) : '')), 500);
+    }
   }
   function exSteps(s, ctx) {
     const lines = (s || '').split('\n').filter(Boolean);

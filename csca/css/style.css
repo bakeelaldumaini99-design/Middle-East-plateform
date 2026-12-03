@@ -432,3 +432,20 @@ html[dir=rtl] .opt .zh { text-align: right; }
 .gate-card .gate-note { margin: 8px 0 4px; line-height: 1.7; }
 .gate-or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; margin: 12px 0; }
 .gate-or::before, .gate-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* كمّل من حيث توقفت — لكل مادة */
+.cont { margin: 18px 0 4px; }
+.cont h2 { font-size: 20px; margin: 0 0 10px; }
+.cont-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.cont-item { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); border-inline-start: 5px solid var(--c, var(--gold)); color: inherit; text-decoration: none; box-shadow: var(--shadow, none); transition: transform .2s, border-color .2s; }
+.cont-item:hover { transform: translateY(-2px); border-color: var(--c, var(--gold)); }
+.cont-item .sym { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; color: #fff; background: var(--c, var(--gold)); font-weight: 800; }
+.cont-item .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.cont-item small { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+.cont-item b { font-size: 15.5px; line-height: 1.5; }
+.cont-item em { font-style: normal; font-size: 13px; color: var(--muted); }
+.cont-item .bar { height: 5px; border-radius: 5px; background: var(--line); overflow: hidden; margin-top: 4px; }
+.cont-item .bar i { display: block; height: 100%; background: var(--c, var(--gold)); border-radius: 5px; }
+.cont-item .go { flex: none; font-weight: 800; font-size: 14px; color: var(--c, var(--gold)); white-space: nowrap; }
+.cont-one { margin-bottom: 20px; }
+.lcard.here { border: 2px solid var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 18%, transparent); }
+.lcard.here::before { content: '📍'; position: absolute; top: -10px; inset-inline-end: 14px; font-size: 18px; }

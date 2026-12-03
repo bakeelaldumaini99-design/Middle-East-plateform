@@ -28,6 +28,9 @@
   var RKEY = "exx:resume";
   var RS = (function () { try { var v = JSON.parse(localStorage.getItem(RKEY)); if (v && typeof v === "object") return v; } catch (e) {} return {}; })();
   RS.past = RS.past || {};
+  // لكل مادة تدريبها الخاص: الانتقال لمادة أخرى لا يمسح مكان الطالب في المادة الأولى
+  function normRS() { RS.past = RS.past || {}; RS.drills = RS.drills || {}; RS.drillsEnd = RS.drillsEnd || {}; RS.topic = RS.topic || {}; if (RS.drill && RS.drill.s && !RS.drills[RS.drill.s]) RS.drills[RS.drill.s] = RS.drill; delete RS.drill; }
+  normRS();
   function rsave() { RS.ts = Date.now(); try { localStorage.setItem(RKEY, JSON.stringify(RS)); } catch (e) {} cloud(); }
   var scrollT = null;
   window.addEventListener("scroll", function () { if (scrollT) return; scrollT = setTimeout(function () { scrollT = null; RS.last = { h: location.hash, y: Math.round(window.scrollY), ts: Date.now() }; rsave(); }, 400); }, { passive: true });
@@ -94,14 +97,17 @@
       var e = RS.exam, done = e.picks.filter(function (x) { return x != null; }).length;
       items.push(['#/exam/' + e.kind, "⏱️ اختبار " + (e.kind === "full" ? "الامتحان الكامل" : SUBJ[e.kind].name) + " غير مكتمل", "أجبت " + done + " من " + e.ids.length + " — بقي " + Math.ceil(e.left / 60000) + " دقيقة (الوقت متوقف حتى تعود)"]);
     }
-    if (RS.drill && RS.drill.ids && SUBJ[RS.drill.s]) {
-      var d = RS.drill;
-      items.push([d.h, "✍️ تدريب " + SUBJ[d.s].name + " — " + (TOPICS[d.s][d.t] || (d.t === "wrong" ? "أخطائي" : "أسئلة عشوائية")), "وصلت إلى السؤال " + (d.cur + 1) + " من " + d.ids.length]);
-    }
+    ORDER.forEach(function (s) {
+      var d = RS.drills[s], tp = RS.topic[s];
+      if (d && d.ids) items.push([d.h, "✍️ " + SUBJ[s].name + " — " + (TOPICS[s][d.t] || (d.t === "wrong" ? "أخطائي" : "أسئلة عشوائية")), "وقفت عند السؤال " + (d.cur + 1) + " من " + d.ids.length, d.ts || 0]);
+      else if (tp && tp.t && TOPICS[s][tp.t]) items.push(["#/drill/" + s + "/" + tp.t, "📘 " + SUBJ[s].name + " — " + TOPICS[s][tp.t], "آخر موضوع تدربت عليه — أسئلة جديدة منه", tp.ts || 0]);
+    });
     if (RS.last && RS.last.h && !/^#?\/?$/.test(RS.last.h) && !/^#\/(exam|drill)\//.test(RS.last.h)) {
       items.push([RS.last.h, "📍 آخر صفحة كنت فيها", pageName(RS.last.h)]);
     }
     if (!items.length) return "";
+    var head = items[0] && /^#\/exam\//.test(items[0][0]) ? [items.shift()] : [];
+    items = head.concat(items.sort(function (a, b) { return (b[3] || 0) - (a[3] || 0); }));
     return '<section class="exx-resume"><h2>↩ تابع من حيث توقفت</h2>' + items.map(function (x) {
       return '<a class="exx-resume-item" href="' + esc(x[0]) + '"><b>' + esc(x[1]) + "</b><span>" + esc(x[2]) + '</span><i>متابعة ←</i></a>';
     }).join("") + "</section>";
@@ -212,12 +218,14 @@
     var fresh = shuffle(pool.filter(function (q) { return !(q.id in ST.q); })), old = shuffle(pool.filter(function (q) { return q.id in ST.q; }));
     var list = fresh.concat(old).slice(0, 10), cur = 0, state = list.map(function () { return {}; }), score = 0;
     var byId = {}; b.forEach(function (q) { byId[q.id] = q; });
-    if (RS.drill && RS.drill.h === location.hash && RS.drill.ids) {
-      var rl = RS.drill.ids.map(function (x) { return byId[x]; }).filter(Boolean);
-      if (rl.length === RS.drill.ids.length) { list = rl; cur = RS.drill.cur || 0; score = RS.drill.score || 0; state = RS.drill.state || list.map(function () { return {}; }); }
+    var sv = RS.drills[s];
+    if (sv && sv.h === location.hash && sv.ids) {
+      var rl = sv.ids.map(function (x) { return byId[x]; }).filter(Boolean);
+      if (rl.length === sv.ids.length) { list = rl; cur = sv.cur || 0; score = sv.score || 0; state = sv.state || list.map(function () { return {}; }); }
     }
+    if (TOPICS[s][t]) RS.topic[s] = { t: t, ts: Date.now() };
     function keep() {
-      if (cur < list.length) RS.drill = { h: location.hash, s: s, t: t, ids: list.map(function (q) { return q.id; }), cur: cur, score: score, state: state, ts: Date.now() }; else { delete RS.drill; RS.drillEnd = Date.now(); }
+      if (cur < list.length) RS.drills[s] = { h: location.hash, s: s, t: t, ids: list.map(function (q) { return q.id; }), cur: cur, score: score, state: state, ts: Date.now() }; else { delete RS.drills[s]; RS.drillsEnd[s] = Date.now(); }
       rsave();
     }
     function draw() {
@@ -387,7 +395,14 @@
     var lr = l.rs || {}, rr = r.rs || {}, res = { ts: Math.max(lr.ts || 0, rr.ts || 0) };
     var pick = function (k) { var a = lr[k], b = rr[k]; return !a ? b : !b ? a : (a.ts || 0) >= (b.ts || 0) ? a : b; };
     res.last = pick("last");
-    ["drill", "exam"].forEach(function (k) {
+    res.drills = {}; res.drillsEnd = {}; res.topic = {};
+    ORDER.forEach(function (s) {
+      var a = (lr.drills || {})[s] || (lr.drill && lr.drill.s === s ? lr.drill : null), b = (rr.drills || {})[s] || (rr.drill && rr.drill.s === s ? rr.drill : null);
+      var v = !a ? b : !b ? a : (a.ts || 0) >= (b.ts || 0) ? a : b, end = Math.max((lr.drillsEnd || {})[s] || 0, (rr.drillsEnd || {})[s] || 0);
+      if (end) res.drillsEnd[s] = end; if (v && (v.ts || 0) > end) res.drills[s] = v;
+      var ta = (lr.topic || {})[s], tb = (rr.topic || {})[s], tv = !ta ? tb : !tb ? ta : (ta.ts || 0) >= (tb.ts || 0) ? ta : tb; if (tv) res.topic[s] = tv;
+    });
+    ["exam"].forEach(function (k) {
       var end = Math.max(lr[k + "End"] || 0, rr[k + "End"] || 0), v = pick(k);
       if (end) res[k + "End"] = end;
       if (v && (v.ts || 0) > end) res[k] = v;
@@ -400,7 +415,7 @@
     MEPAccount.register("exchange", {
       get: function () { return { st: ST, rs: RS }; },
       set: function (o) {
-        ST = o.st && o.st.q ? o.st : { q: {}, mocks: [] }; RS = o.rs || {}; RS.past = RS.past || {};
+        ST = o.st && o.st.q ? o.st : { q: {}, mocks: [] }; RS = o.rs || {}; normRS();
         try { localStorage.setItem(KEY, JSON.stringify(ST)); localStorage.setItem(RKEY, JSON.stringify(RS)); } catch (e) {}
         if (!keepExam) route();
       },
@@ -408,7 +423,7 @@
       onSignOut: function () {
         // عند الخروج من الحساب يُمسح التقدم من هذا الجهاز ويبقى محفوظاً في الحساب
         if (keepExam) keepExam = null;
-        ST = { q: {}, mocks: [] }; RS = { past: {} };
+        ST = { q: {}, mocks: [] }; RS = { past: {} }; normRS();
         try { localStorage.removeItem(KEY); localStorage.removeItem(RKEY); } catch (e) {}
         location.hash = "#/"; route();
       }
