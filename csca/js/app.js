@@ -379,11 +379,18 @@
     $('#outBtn').onclick = signOut;
     $('#accChip').onclick = () => { if (window.MEPAccount) MEPAccount.open(); };
     $('#menuBtn').onclick = () => toggleSide(true);
+    // أي اختيار من القائمة يغلقها فوراً، حتى لو كان الطالب في نفس الصفحة
+    $('#side').addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      toggleSide(false);
+      if (a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
+    });
     setupSearch();
   }
   function navItem(n, count) {
     return '<a href="#/' + n[0] + '" data-r="' + n[0] + '"><span class="ico">' + n[1] + '</span>' + n[2] + (count != null ? '<span class="cnt">' + count + '</span>' : '') + '</a>';
   }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSide(false); });
   function toggleSide(open) {
     const s = $('#side'); if (!s) return;
     s.classList.toggle('open', open);
