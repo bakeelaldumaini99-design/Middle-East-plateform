@@ -135,3 +135,5 @@ a.exx-card:hover { transform: translateY(-2px); }
   .exx-subject { min-height: 0; }
   .exx-subject .nm { font-size: 1.7rem; }
 }
+.exx-acc { flex: none; display: inline-flex; align-items: center; gap: 5px; color: #fff; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.6); border-radius: 999px; padding: 5px 12px; font: 700 .82rem 'Tajawal', sans-serif; cursor: pointer; white-space: nowrap; }
+@media (max-width: 560px) { .exx-acc span { display: none; } .exx-acc { padding: 5px 9px; } }
