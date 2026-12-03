@@ -411,6 +411,11 @@
           "<span style='color:#fff'>📅 " + esc(t(T.deadline)) + ": <strong style='color:#ffd9a0'>" + fmtDate(d.deadline) + "</strong></span>" + countdownHtml(d) + "</div>" +
         '<p class="mep-note" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff">' + esc(t(d.deadlineNote)) + "</p>" +
       "</section>";
+    if (key === "exchange") {
+      html += '<section class="mep-section mep-fade" style="border:2px solid var(--mep-gold)"><h3>📝 ' + esc(t({ ar: "منصة التدريب على امتحان المفاضلة", en: "Exchange exam practice platform" })) + "</h3>" +
+        "<p>" + esc(t({ ar: "تدرّب على امتحان المفاضلة لمنح التبادل الثقافي في الكيمياء والإنجليزية والرياضيات: النماذج الرسمية السابقة محلولة من الكتاب المدرسي، و1500 سؤال تدريبي، واختبارات محاكاة بتوقيت.", en: "Practise the cultural-exchange selection exam in chemistry, English and math: solved official past papers, 1500 practice questions and timed mock exams." })) + "</p>" +
+        '<p style="margin-top:12px"><a class="mep-btn" href="../exchange-exam/">' + esc(t({ ar: "ابدأ التدريب الآن", en: "Start practising" })) + " ←</a></p></section>";
+    }
 
     if (d.coverage && d.coverage.length)
       html += '<section class="mep-section mep-fade"><h3>💠 ' + esc(t(T.coverage)) + "</h3><ul>" +
