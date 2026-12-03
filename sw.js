@@ -1,5 +1,5 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261205a";
+var VERSION = "mep-20261205b";
 var CORE = [
   "./", "index.html", "guide.html", "brand-logo.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/data.js?v=20261204b", "opportunities/opp.js?v=20261204b",
@@ -25,7 +25,7 @@ self.addEventListener("fetch", function (e) {
   if (url.origin !== location.origin) return;            // الخطوط والخرائط والخدمات الخارجية: بدون تخزين
   if (req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") !== -1) {
     // الصفحات: الشبكة أولًا (لتظهر التحديثات فورًا)، والنسخة المحفوظة عند انقطاع الإنترنت
-    e.respondWith(fetch(req).then(function (res) {
+    e.respondWith(fetch(req, { cache: "no-cache" }).then(function (res) {
       if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
       return res;
     }).catch(function () {

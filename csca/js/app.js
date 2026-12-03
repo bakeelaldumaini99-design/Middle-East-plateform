@@ -364,6 +364,7 @@
           <div class="top-right">
             ${langPills()}
             <button type="button" class="user-chip" id="accChip" data-mep-acc style="cursor:pointer;font:inherit;color:inherit" title="${user.cloud ? esc(user.email) : (prefs.lang === 'ar' ? 'احفظ تقدمك في حساب ليظهر على كل الأجهزة' : prefs.lang === 'zh' ? '登录账户以同步进度' : 'Save your progress to an account')}">${user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ph">' + (user.cloud ? '☁️' : '👤') + '</span>'}<span>${esc(user.name)}${user.cloud ? '' : ' · ' + (prefs.lang === 'ar' ? 'احفظ تقدمك' : prefs.lang === 'zh' ? '保存进度' : 'Save progress')}</span></button>
+            <button type="button" class="btn ghost sm" id="viewBtn" title="${desk() ? (prefs.lang === 'ar' ? 'عرض الجوال' : prefs.lang === 'zh' ? '手机视图' : 'Phone view') : (prefs.lang === 'ar' ? 'عرض الكمبيوتر' : prefs.lang === 'zh' ? '电脑视图' : 'Computer view')}">${desk() ? '📱' : '🖥'}</button>
             <button class="btn ghost sm" id="outBtn" title="${t('signOut')}">⎋</button>
           </div>
         </header>
@@ -377,6 +378,7 @@
     </div>`;
     bindLang($('#root'));
     $('#outBtn').onclick = signOut;
+    $('#viewBtn').onclick = () => { try { localStorage.setItem('mep-view', desk() ? 'phone' : 'desk'); } catch (e) {} location.reload(); };
     $('#accChip').onclick = () => { if (window.MEPAccount) MEPAccount.open(); };
     $('#menuBtn').onclick = () => toggleSide(true);
     // أي اختيار من القائمة يغلقها فوراً، حتى لو كان الطالب في نفس الصفحة
@@ -391,6 +393,7 @@
     return '<a href="#/' + n[0] + '" data-r="' + n[0] + '"><span class="ico">' + n[1] + '</span>' + n[2] + (count != null ? '<span class="cnt">' + count + '</span>' : '') + '</a>';
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSide(false); });
+  function desk() { try { return localStorage.getItem('mep-view') === 'desk'; } catch (e) { return false; } }
   function toggleSide(open) {
     const s = $('#side'); if (!s) return;
     s.classList.toggle('open', open);
