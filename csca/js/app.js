@@ -170,7 +170,14 @@
       [['ar', 'ع'], ['en', 'EN'], ['zh', '中']].map(([k, l]) => '<button data-lang="' + k + '" class="' + (prefs.lang === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>';
   }
   function bindLang(root) {
-    $$('[data-lang]', root).forEach(b => b.onclick = () => { prefs.lang = b.dataset.lang; savePrefs(); applyPrefs(); boot(); });
+    // تغيير اللغة يبقي الطالب في نفس الصفحة ونفس المكان منها
+    $$('[data-lang]', root).forEach(b => b.onclick = () => {
+      const h = location.hash, max = document.documentElement.scrollHeight - innerHeight, f = max > 0 ? scrollY / max : 0;
+      prefs.lang = b.dataset.lang; savePrefs(); applyPrefs(); lessonRestoring = true; boot();
+      if (location.hash !== h) { try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) { } route(); }
+      const go = () => { const m = document.documentElement.scrollHeight - innerHeight; scrollTo(0, Math.round(f * m)); };
+      [30, 300, 900].forEach(ms => setTimeout(go, ms)); setTimeout(() => { lessonRestoring = false; }, 1100);
+    });
   }
   function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200); }
 
