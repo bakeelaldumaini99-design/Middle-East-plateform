@@ -4,11 +4,13 @@
   var PAST = window.EXX_PAST || [], BANK = window.EXX_BANK || {};
   var app = document.getElementById("app");
   var SUBJ = {
-    chem: { name: "الكيمياء", ic: "⚗️", n: 15, min: 30, letters: ["أ", "ب", "ج", "د"] },
-    eng: { name: "اللغة الإنجليزية", ic: "🔤", n: 20, min: 30, letters: ["A", "B", "C", "D"], en: true },
-    math: { name: "الرياضيات", ic: "📐", n: 15, min: 30, letters: ["أ", "ب", "ج", "د"] }
+    chem: { name: "الكيمياء", ic: "⚗️", n: 15, min: 36, cls: "s-chem", letters: ["أ", "ب", "ج", "د"] },
+    eng: { name: "اللغة الإنجليزية", ic: "🔤", n: 20, min: 48, cls: "s-eng", letters: ["A", "B", "C", "D"], en: true },
+    math: { name: "الرياضيات", ic: "📐", n: 15, min: 36, cls: "s-math", letters: ["أ", "ب", "ج", "د"] }
   };
   var ORDER = ["chem", "eng", "math"];
+  // المدة الرسمية: ساعتان للامتحان كاملاً (50 سؤالاً) — وللمادة الواحدة نصيبها بنفس النسبة
+  var FULL_MIN = 120;
   var TOPICS = {
     chem: { thermo: "الكيمياء الحرارية", electro: "الكيمياء الكهربائية", redox: "الأكسدة والاختزال", nuc: "الكيمياء النووية", tr: "العناصر الانتقالية", org: "الكيمياء العضوية", bio: "الكيمياء الحيوية والصناعية" },
     math: { cx: "الأعداد المركبة", bin: "نظرية ذات الحدين", cnt: "التباديل والتوافيق", prob: "الاحتمالات", con: "القطوع المخروطية", lim: "النهايات والاتصال", der: "الاشتقاق وتطبيقاته", int: "التكامل وتطبيقاته" },
@@ -21,10 +23,16 @@
   var ST = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
   function record(id, ok) { ST.q[id] = ok ? 1 : 0; save(); }
+  // حفظ مكان الطالب: آخر صفحة، موضع التمرير، التدريب والاختبار غير المكتملين، وإجابات النماذج
+  var RKEY = "exx:resume";
+  var RS = (function () { try { var v = JSON.parse(localStorage.getItem(RKEY)); if (v && typeof v === "object") return v; } catch (e) {} return {}; })();
+  RS.past = RS.past || {};
+  function rsave() { try { localStorage.setItem(RKEY, JSON.stringify(RS)); } catch (e) {} }
+  var scrollT = null;
+  window.addEventListener("scroll", function () { if (scrollT) return; scrollT = setTimeout(function () { scrollT = null; RS.last = { h: location.hash, y: Math.round(window.scrollY) }; rsave(); }, 400); }, { passive: true });
 
   /* ---------- أدوات ---------- */
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  // الأعداد السالبة تُعرض من اليسار لليمين داخل النص العربي
   // داخل النص العربي: الأعداد ذات الإشارة (−3، +2) والصيغ اللاتينية (Fe³⁺، CH₃COOH) تُعرض من اليسار لليمين
   var LTR_RE = /(^|[\s(\[،,=:])([+−\-][0-9][0-9.,/]*)|([A-Za-z][A-Za-z0-9₀-₉⁰-⁹¹²³⁺⁻()]*)/g;
   function fmt(s, en) {
@@ -79,21 +87,52 @@
   }
 
   /* ---------- الرئيسية ---------- */
+  function resumeCard() {
+    var items = [];
+    if (RS.exam && RS.exam.ids && (RS.exam.kind === "full" || SUBJ[RS.exam.kind])) {
+      var e = RS.exam, done = e.picks.filter(function (x) { return x != null; }).length;
+      items.push(['#/exam/' + e.kind, "⏱️ اختبار " + (e.kind === "full" ? "الامتحان الكامل" : SUBJ[e.kind].name) + " غير مكتمل", "أجبت " + done + " من " + e.ids.length + " — بقي " + Math.ceil(e.left / 60000) + " دقيقة (الوقت متوقف حتى تعود)"]);
+    }
+    if (RS.drill && RS.drill.ids && SUBJ[RS.drill.s]) {
+      var d = RS.drill;
+      items.push([d.h, "✍️ تدريب " + SUBJ[d.s].name + " — " + (TOPICS[d.s][d.t] || (d.t === "wrong" ? "أخطائي" : "أسئلة عشوائية")), "وصلت إلى السؤال " + (d.cur + 1) + " من " + d.ids.length]);
+    }
+    if (RS.last && RS.last.h && !/^#?\/?$/.test(RS.last.h) && !/^#\/(exam|drill)\//.test(RS.last.h)) {
+      items.push([RS.last.h, "📍 آخر صفحة كنت فيها", pageName(RS.last.h)]);
+    }
+    if (!items.length) return "";
+    return '<section class="exx-resume"><h2>↩ تابع من حيث توقفت</h2>' + items.map(function (x) {
+      return '<a class="exx-resume-item" href="' + esc(x[0]) + '"><b>' + esc(x[1]) + "</b><span>" + esc(x[2]) + '</span><i>متابعة ←</i></a>';
+    }).join("") + "</section>";
+  }
+  function pageName(h) {
+    var p = h.replace(/^#\/?/, "").split("?")[0].split("/");
+    if (p[0] === "past" && p[1]) { var e = PAST.filter(function (x) { return x.id === p[1]; })[0]; return (e ? e.title : "نموذج") + (SUBJ[p[2]] ? " — " + SUBJ[p[2]].name : ""); }
+    if (p[0] === "past") return "النماذج الرسمية";
+    if (p[0] === "practice" && SUBJ[p[1]]) return "بنك أسئلة " + SUBJ[p[1]].name;
+    if (p[0] === "mock") return "اختبارات المحاكاة";
+    if (p[0] === "stats") return "تقدّمي";
+    return "الصفحة";
+  }
   function home() {
-    var h = '<section class="exx-hero"><h1>التدريب على امتحان المفاضلة لمنح التبادل الثقافي</h1>' +
-      "<p>أسئلة وتمارين فقط في الكيمياء والإنجليزية والرياضيات، بنفس شكل الامتحان: كل سؤال له أربعة خيارات.</p>" +
-      '<div class="exx-chips"><span class="exx-chip">كيمياء 15 سؤالاً</span><span class="exx-chip">إنجليزي 20 سؤالاً</span><span class="exx-chip">رياضيات 15 سؤالاً</span><span class="exx-chip">' + PAST.length + " نماذج رسمية محلولة</span></div></section>";
-    h += '<div class="exx-grid">' +
-      '<a class="exx-card" href="#/past"><span class="ic">📜</span><h3>النماذج الرسمية السابقة</h3><p>أسئلة الامتحانات الفعلية بنصها، مع الحل من الكتاب المدرسي ورقم الصفحة.</p></a>' +
-      '<a class="exx-card" href="#/mock"><span class="ic">⏱️</span><h3>اختبار محاكاة بتوقيت</h3><p>اختبار جديد في كل مرة بنفس عدد أسئلة الامتحان، وتصحيح فوري في النهاية.</p></a>' +
-      '<a class="exx-card" href="#/stats"><span class="ic">📊</span><h3>تقدّمي</h3><p>نسبة إجاباتك الصحيحة في كل مادة وكل موضوع، ونتائج اختباراتك.</p></a></div>';
-    h += '<h2 class="exx-sec-title">بنك الأسئلة التدريبية</h2><p class="exx-sub">1500 سؤال على نمط أسئلة المفاضلة — اختر المادة ثم الموضوع.</p><div class="exx-grid">';
+    var h = '<section class="exx-hero"><h1>تدرّب لامتحان المفاضلة</h1>' +
+      "<p>منح التبادل الثقافي — أسئلة وتمارين فقط في الكيمياء والإنجليزية والرياضيات، بنفس شكل الامتحان.</p>" +
+      '<div class="exx-chips"><span class="exx-chip">⏱️ المدة الرسمية: ساعتان</span><span class="exx-chip">50 سؤالاً: 15 + 20 + 15</span><span class="exx-chip">4 خيارات لكل سؤال</span></div></section>';
+    h += resumeCard();
+    h += '<h2 class="exx-big-title">ابدأ التدريب — اختر المادة</h2><div class="exx-subjects">';
     ORDER.forEach(function (s) {
-      var b = bankOf(s), x = stats(b);
-      h += '<a class="exx-card" href="#/practice/' + s + '"><span class="ic">' + SUBJ[s].ic + "</span><h3>" + SUBJ[s].name + "</h3><p>" + b.length + " سؤال</p>" +
-        '<div class="exx-bar"><i style="width:' + pct(x.done, x.total) + '%"></i></div><div class="exx-meta">حللت ' + x.done + " — صحيح " + pct(x.ok, x.done) + "%</div></a>";
+      var b = bankOf(s), x = stats(b), S = SUBJ[s], tops = Object.keys(TOPICS[s]);
+      h += '<a class="exx-subject ' + S.cls + '" href="#/practice/' + s + '"><span class="ic">' + S.ic + '</span><span class="nm">' + S.name + "</span>" +
+        '<span class="cnt">' + b.length + " سؤالاً · " + tops.length + " مواضيع</span>" +
+        '<span class="tops">' + tops.slice(0, 4).map(function (t) { return "<em>" + esc(TOPICS[s][t]) + "</em>"; }).join("") + (tops.length > 4 ? "<em>+" + (tops.length - 4) + "</em>" : "") + "</span>" +
+        '<span class="prog"><i style="width:' + pct(x.done, x.total) + '%"></i></span><span class="meta">حللت ' + x.done + (x.done ? " — صحيح " + pct(x.ok, x.done) + "%" : "") + '</span><span class="go">ابدأ التدريب ←</span></a>';
     });
-    mount(h + "</div>");
+    h += "</div>";
+    h += '<h2 class="exx-sec-title">بعد التدريب</h2><div class="exx-grid">' +
+      '<a class="exx-card" href="#/past"><span class="ic">📜</span><h3>النماذج الرسمية السابقة</h3><p>' + PAST.length + " امتحانات فعلية بنص أسئلتها، والحل من الكتاب المدرسي مع رقم الصفحة.</p></a>" +
+      '<a class="exx-card" href="#/mock"><span class="ic">⏱️</span><h3>اختبار محاكاة بالوقت الرسمي</h3><p>امتحان كامل 50 سؤالاً في ساعتين، أو مادة واحدة بوقتها.</p></a>' +
+      '<a class="exx-card" href="#/stats"><span class="ic">📊</span><h3>تقدّمي</h3><p>نسبة إجاباتك الصحيحة في كل مادة وموضوع، ونتائج اختباراتك.</p></a></div>';
+    mount(h);
   }
 
   /* ---------- النماذج السابقة ---------- */
@@ -110,7 +149,9 @@
     var e = PAST.filter(function (x) { return x.id === id; })[0];
     if (!e || !SUBJ[s]) return home();
     var list = e.secs[s].map(function (q, i) { q.id = "p:" + id + ":" + s + ":" + i; q.subj = s; return q; });
-    var state = list.map(function () { return {}; });
+    var pk = id + "/" + s;
+    var state = (RS.past[pk] && RS.past[pk].length === list.length) ? RS.past[pk] : list.map(function () { return {}; });
+    function keep() { RS.past[pk] = state; rsave(); }
     function draw() {
       var x = 0, ok = 0;
       state.forEach(function (st, i) { if (st.reveal && st.pick != null) { x++; if (st.pick === list[i].a) ok++; } });
@@ -119,7 +160,7 @@
       ORDER.forEach(function (k) { h += '<a class="exx-tab' + (k === s ? " on" : "") + '" href="#/past/' + id + "/" + k + '">' + SUBJ[k].name + "</a>"; });
       h += "</div>" + (e.note ? '<div class="exx-banner">ℹ️ ' + esc(e.note) + "</div>" : "") +
         '<div class="exx-nav"><span class="exx-meta">اختر إجابة لكل سؤال لتظهر لك النتيجة والحل. أجبت ' + x + " من " + list.length + " — صحيح " + ok + "</span>" +
-        '<button class="exx-btn ghost sm" id="revAll" type="button">إظهار كل الحلول</button></div>';
+        '<span><button class="exx-btn ghost sm" id="revAll" type="button">إظهار كل الحلول</button> <button class="exx-btn ghost sm" id="rstP" type="button">إعادة النموذج</button></span></div>';
       list.forEach(function (q, i) { h += qHtml(q, { num: i + 1, total: list.length, meta: q.p ? "الكتاب ص " + q.p : "", state: state[i] }); });
       return h;
     }
@@ -127,14 +168,16 @@
       app.querySelectorAll(".exx-q").forEach(function (el, i) {
         el.querySelectorAll(".exx-opt").forEach(function (b) {
           b.onclick = function () {
-            var p = +b.getAttribute("data-i"); state[i] = { pick: p, reveal: true };
+            var p = +b.getAttribute("data-i"); state[i] = { pick: p, reveal: true }; keep();
             if (list[i].a >= 0) record(list[i].id, p === list[i].a);
             var y = window.scrollY; app.innerHTML = draw(); bind(); window.scrollTo(0, y);
           };
         });
       });
       var r = document.getElementById("revAll");
-      if (r) r.onclick = function () { state.forEach(function (st) { st.reveal = true; }); var y = window.scrollY; app.innerHTML = draw(); bind(); window.scrollTo(0, y); };
+      var rp = document.getElementById("rstP");
+      if (rp) rp.onclick = function () { state = list.map(function () { return {}; }); delete RS.past[pk]; rsave(); app.innerHTML = draw(); bind(); };
+      if (r) r.onclick = function () { state.forEach(function (st) { st.reveal = true; }); keep(); var y = window.scrollY; app.innerHTML = draw(); bind(); window.scrollTo(0, y); };
     }
     mount(draw()); bind();
   }
@@ -167,7 +210,17 @@
     // الأسئلة التي لم تُحل أولاً
     var fresh = shuffle(pool.filter(function (q) { return !(q.id in ST.q); })), old = shuffle(pool.filter(function (q) { return q.id in ST.q; }));
     var list = fresh.concat(old).slice(0, 10), cur = 0, state = list.map(function () { return {}; }), score = 0;
+    var byId = {}; b.forEach(function (q) { byId[q.id] = q; });
+    if (RS.drill && RS.drill.h === location.hash && RS.drill.ids) {
+      var rl = RS.drill.ids.map(function (x) { return byId[x]; }).filter(Boolean);
+      if (rl.length === RS.drill.ids.length) { list = rl; cur = RS.drill.cur || 0; score = RS.drill.score || 0; state = RS.drill.state || list.map(function () { return {}; }); }
+    }
+    function keep() {
+      if (cur < list.length) RS.drill = { h: location.hash, s: s, t: t, ids: list.map(function (q) { return q.id; }), cur: cur, score: score, state: state }; else delete RS.drill;
+      rsave();
+    }
     function draw() {
+      keep();
       if (cur >= list.length) {
         mount(crumb([[SUBJ[s].name, "#/practice/" + s], [title]]) + '<div class="exx-card exx-score"><div class="big">' + score + " من " + list.length + "</div><p>انتهت المجموعة.</p>" +
           '<p><a class="exx-btn" href="#/drill/' + s + "/" + t + '?' + Date.now() + '">مجموعة جديدة</a> <a class="exx-btn ghost" href="#/practice/' + s + '">المواضيع</a></p></div>');
@@ -180,7 +233,7 @@
       app.querySelectorAll(".exx-opt").forEach(function (btn) {
         btn.onclick = function () {
           var p = +btn.getAttribute("data-i"); state[cur] = { pick: p, reveal: true };
-          if (p === q.a) score++; record(q.id, p === q.a); draw();
+          if (p === q.a) score++; record(q.id, p === q.a); draw(); window.scrollTo(0, 0);
         };
       });
       var nx = document.getElementById("nx"); if (nx) nx.onclick = function () { cur++; draw(); };
@@ -189,13 +242,21 @@
   }
 
   /* ---------- اختبار المحاكاة ---------- */
-  var timerId = null;
+  var timerId = null, keepExam = null;
+  function onHide() { if (keepExam) keepExam(); }
+  window.addEventListener("pagehide", onHide);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") onHide(); });
   function mockMenu() {
-    var h = crumb([["اختبار محاكاة"]]) + '<h2>اختبار محاكاة بتوقيت</h2><p class="exx-sub">أسئلة جديدة من البنك في كل مرة، موزعة على المواضيع. لا تظهر الإجابات إلا بعد التسليم. المدة مقترحة للتدريب.</p><div class="exx-grid">';
+    var h = crumb([["اختبار محاكاة"]]) + '<h2>اختبار محاكاة بالوقت الرسمي</h2><p class="exx-sub">مدة امتحان المفاضلة الرسمية ساعتان لكامل الامتحان (50 سؤالاً). اختبار المادة الواحدة يأخذ نصيبها من الوقت بنفس النسبة. أسئلة جديدة في كل مرة، ولا تظهر الإجابات إلا بعد التسليم. إذا خرجت من المنصة يتوقف الوقت ويُحفظ مكانك.</p>';
+    if (RS.exam && RS.exam.ids && (RS.exam.kind === "full" || SUBJ[RS.exam.kind])) {
+      var e = RS.exam;
+      h += '<div class="exx-banner"><b>↩ لديك اختبار غير مكتمل: ' + (e.kind === "full" ? "الامتحان الكامل" : SUBJ[e.kind].name) + "</b> — أجبت " + e.picks.filter(function (x) { return x != null; }).length + " من " + e.ids.length + "، وبقي " + Math.ceil(e.left / 60000) + ' دقيقة.<div style="margin-top:8px"><a class="exx-btn sm" href="#/exam/' + e.kind + '">أكمل من حيث توقفت</a> <a class="exx-btn ghost sm" href="#/exam/' + e.kind + "?new=" + Date.now() + '">ابدأ اختباراً جديداً</a></div></div>';
+    }
+    h += '<div class="exx-grid">';
     ORDER.forEach(function (s) {
       h += '<a class="exx-card" href="#/exam/' + s + '"><span class="ic">' + SUBJ[s].ic + "</span><h3>" + SUBJ[s].name + "</h3><p>" + SUBJ[s].n + " سؤالاً — " + SUBJ[s].min + " دقيقة</p></a>";
     });
-    h += '<a class="exx-card" href="#/exam/full"><span class="ic">🎯</span><h3>الامتحان الكامل</h3><p>50 سؤالاً (15 + 20 + 15) — 90 دقيقة</p></a></div>';
+    h += '<a class="exx-card" href="#/exam/full"><span class="ic">🎯</span><h3>الامتحان الكامل</h3><p>50 سؤالاً (15 + 20 + 15) — ساعتان (المدة الرسمية)</p></a></div>';
     mount(h);
   }
   function pickSpread(s, n) {
@@ -205,17 +266,32 @@
     while (out.length < n) { var added = false; keys.forEach(function (k) { if (out.length < n && groups[k].length) { out.push(groups[k].pop()); added = true; } }); if (!added) break; }
     return out;
   }
-  function exam(kind) {
+  function exam(kind, fresh) {
     var subs = kind === "full" ? ORDER : SUBJ[kind] ? [kind] : null;
     if (!subs) return mockMenu();
     var list = [];
-    subs.forEach(function (s) { list = list.concat(pickSpread(s, SUBJ[s].n)); });
-    var mins = kind === "full" ? 90 : SUBJ[kind].min, end = Date.now() + mins * 60000, picks = list.map(function () { return null; }), cur = 0, done = false;
+    var mins = kind === "full" ? FULL_MIN : SUBJ[kind].min, end, picks, cur = 0, done = false;
+    if (fresh) { delete RS.exam; rsave(); try { history.replaceState(null, "", location.pathname + location.search + "#/exam/" + kind); } catch (e) {} }
+    var sv = RS.exam;
+    if (sv && sv.kind === kind && sv.ids) {
+      var all = {}; subs.forEach(function (s) { bankOf(s).forEach(function (q) { all[q.id] = q; }); });
+      list = sv.ids.map(function (x) { return all[x]; }).filter(Boolean);
+      if (list.length !== sv.ids.length) list = [];
+      else { picks = sv.picks; cur = sv.cur || 0; end = Date.now() + sv.left; }
+    }
+    if (!list.length) {
+      subs.forEach(function (s) { list = list.concat(pickSpread(s, SUBJ[s].n)); });
+      picks = list.map(function () { return null; }); end = Date.now() + mins * 60000;
+    }
+    // الوقت يتجمّد عند الخروج من المنصة ويكمل من نفس النقطة عند العودة
+    function keep() { if (done) return; RS.exam = { kind: kind, ids: list.map(function (q) { return q.id; }), picks: picks, cur: cur, left: Math.max(0, end - Date.now()) }; rsave(); }
+    keepExam = keep;
     var title = kind === "full" ? "الامتحان الكامل" : SUBJ[kind].name;
     function tick() {
       var el = document.getElementById("tm"); if (!el) { clearInterval(timerId); return; }
       var left = Math.max(0, end - Date.now()), m = Math.floor(left / 60000), sec = Math.floor(left / 1000) % 60;
       el.textContent = (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec; el.className = "t" + (left < 120000 ? " low" : "");
+      if (sec % 5 === 0) keep();
       if (!left) finish();
     }
     function draw() {
@@ -225,7 +301,7 @@
       list.forEach(function (x, i) { h += '<button type="button" class="exx-dot' + (picks[i] != null ? " done" : "") + (i === cur ? " cur" : "") + '" data-j="' + i + '">' + (i + 1) + "</button>"; });
       h += "</div>" + qHtml(q, { num: cur + 1, total: list.length, meta: SUBJ[q.subj].name, state: { pick: picks[cur] } }) +
         '<div class="exx-nav"><button class="exx-btn ghost" id="pv" type="button"' + (cur ? "" : " disabled") + '>→ السابق</button><button class="exx-btn" id="nx" type="button"' + (cur + 1 < list.length ? "" : " disabled") + ">التالي ←</button></div>";
-      mount(h); tick();
+      mount(h); tick(); keep();
       app.querySelectorAll(".exx-opt").forEach(function (b) { b.onclick = function () { picks[cur] = +b.getAttribute("data-i"); if (cur + 1 < list.length) cur++; draw(); }; });
       app.querySelectorAll(".exx-dot").forEach(function (b) { b.onclick = function () { cur = +b.getAttribute("data-j"); draw(); }; });
       document.getElementById("pv").onclick = function () { if (cur) { cur--; draw(); } };
@@ -236,13 +312,13 @@
       };
     }
     function finish() {
-      if (done) return; done = true; clearInterval(timerId);
+      if (done) return; done = true; clearInterval(timerId); delete RS.exam; rsave(); keepExam = null;
       var score = 0, per = {};
       list.forEach(function (q, i) { var ok = picks[i] === q.a; if (ok) score++; per[q.subj] = per[q.subj] || [0, 0]; per[q.subj][1]++; if (ok) per[q.subj][0]++; if (picks[i] != null) record(q.id, ok); });
       ST.mocks.unshift({ k: kind, s: score, n: list.length, d: Date.now() }); ST.mocks = ST.mocks.slice(0, 30); save();
       var h = crumb([["اختبار محاكاة", "#/mock"], [title + " — النتيجة"]]) + '<div class="exx-card exx-score"><div class="big">' + score + " من " + list.length + "</div><p>النسبة " + pct(score, list.length) + "%</p>";
       Object.keys(per).forEach(function (s) { h += '<p class="exx-meta">' + SUBJ[s].name + ": " + per[s][0] + " من " + per[s][1] + "</p>"; });
-      h += '<p><a class="exx-btn" href="#/exam/' + kind + "?" + Date.now() + '">اختبار جديد</a> <a class="exx-btn ghost" href="#/mock">القائمة</a></p></div><h3 class="exx-sec-title">مراجعة الإجابات</h3>';
+      h += '<p><a class="exx-btn" href="#/exam/' + kind + "?new=" + Date.now() + '">اختبار جديد</a> <a class="exx-btn ghost" href="#/mock">القائمة</a></p></div><h3 class="exx-sec-title">مراجعة الإجابات</h3>';
       list.forEach(function (q, i) { h += qHtml(q, { num: i + 1, total: list.length, meta: SUBJ[q.subj].name, state: { pick: picks[i], reveal: true } }); });
       mount(h);
     }
@@ -281,17 +357,29 @@
 
   /* ---------- الموجّه ---------- */
   function route() {
+    if (keepExam) { keepExam(); keepExam = null; }
     clearInterval(timerId);
+    var qs = location.hash.split("?")[1] || "";
     var p = (location.hash.replace(/^#\/?/, "").split("?")[0] || "").split("/");
     if (p[0] === "past" && p[1]) return pastExam(p[1], p[2] || "chem");
     if (p[0] === "past") return pastList();
     if (p[0] === "practice") return practiceSubj(p[1]);
     if (p[0] === "drill") return drill(p[1], p[2] || "all");
     if (p[0] === "mock") return mockMenu();
-    if (p[0] === "exam") return exam(p[1]);
+    if (p[0] === "exam") return exam(p[1], /(^|&)new=/.test(qs));
     if (p[0] === "stats") return statsView();
     home();
   }
-  window.addEventListener("hashchange", route);
-  route();
+  function routeAndRemember() {
+    route();
+    RS.last = { h: location.hash, y: 0 }; rsave();
+  }
+  window.addEventListener("hashchange", routeAndRemember);
+  // عند فتح المنصة من جديد: نرجع الطالب لآخر صفحة وموضع كان فيه
+  var startY = 0;
+  if ((!location.hash || location.hash === "#" || location.hash === "#/") && RS.last && RS.last.h && !/^#?\/?$/.test(RS.last.h)) {
+    try { history.replaceState(null, "", location.pathname + location.search + RS.last.h); startY = RS.last.y || 0; } catch (e) {}
+  }
+  routeAndRemember();
+  if (startY) { [60, 400].forEach(function (ms) { setTimeout(function () { if (window.scrollY < startY - 40) window.scrollTo(0, startY); }, ms); }); RS.last.y = startY; rsave(); }
 })();

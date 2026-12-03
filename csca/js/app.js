@@ -14,6 +14,13 @@
   const prefs = Object.assign({ lang: 'ar', digits: 'ea', theme: 'auto' }, safeGet(PREF_KEY) || {});
   function safeGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+  // متابعة من حيث توقف الطالب: آخر صفحة وموضع التمرير والتدريب/الاختبار غير المكتمل
+  const INITIAL_HASH = location.hash;
+  let resumedOnce = false;
+  function rk(k) { return 'meep:resume:' + k + ':' + ((typeof user !== 'undefined' && user && user.sub) || 'guest'); }
+  function rmKey(k) { try { localStorage.removeItem(rk(k)); } catch (e) { } }
+  let scrollT = null;
+  window.addEventListener('scroll', () => { if (scrollT) return; scrollT = setTimeout(() => { scrollT = null; if (typeof user !== 'undefined' && user) safeSet(rk('last'), { h: location.hash, y: Math.round(window.scrollY) }); }, 400); }, { passive: true });
   function savePrefs() { safeSet(PREF_KEY, prefs); }
 
   const t = k => (I18N[prefs.lang] && I18N[prefs.lang][k]) || I18N.en[k] || k;
@@ -286,6 +293,7 @@
     (views[parts[0]] || vHome)(v, params);
     v.focus({ preventScroll: true });
     window.scrollTo(0, 0);
+    safeSet(rk('last'), { h: location.hash, y: 0 });
   }
 
   /* ------------------------------------------------------------------ components */
@@ -624,18 +632,24 @@
       const unseen = pool.filter(q => !D.ans[q.id]);
       if (unseen.length >= n) pool = unseen;
     }
-    const qs = shuffle(pool.slice()).slice(0, n);
+    let qs = shuffle(pool.slice()).slice(0, n);
     let i = 0, score = 0, answered = {};
+    const saved = safeGet(rk('prac'));
+    if (saved && saved.h === location.hash && Array.isArray(saved.ids)) {
+      const rq = saved.ids.map(id => QBY[id]).filter(Boolean);
+      if (rq.length) { qs = rq; i = Math.min(saved.i || 0, qs.length); score = saved.score || 0; answered = saved.answered || {}; }
+    }
     function draw() {
+      if (i < qs.length) safeSet(rk('prac'), { h: location.hash, ids: qs.map(q => q.id), i, score, answered }); else rmKey('prac');
       if (i >= qs.length) {
         v.innerHTML = `<div class="card" style="text-align:center;max-width:560px;margin:20px auto"><div class="score-big">${N(score)}/${N(qs.length)}</div><p class="muted">${t('accuracy')}: ${N(Math.round(score / Math.max(1, qs.length) * 100))}%</p>
-          <div class="row" style="justify-content:center"><a class="btn" href="${location.hash}">${t('tryAgain')}</a><a class="btn ghost" href="#/home">${t('home')}</a></div></div>`;
+          <div class="row" style="justify-content:center"><a class="btn" href="${location.hash.replace(/[?&]r=\d+/, '') + (location.hash.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now()}">${t('tryAgain')}</a><a class="btn ghost" href="#/home">${t('home')}</a></div></div>`;
         return;
       }
       const q = qs[i];
       v.innerHTML = `<div class="crumbs"><a href="#/home">${t('home')}</a> / ${t('randomPractice')}</div>
         <div class="row" style="justify-content:space-between;margin-bottom:12px"><b>${N(i + 1)} ${t('of')} ${N(qs.length)}</b><div class="bar" style="flex:1;max-width:400px"><i style="width:${(i) / qs.length * 100}%"></i></div><span class="pill ok">✓ ${N(score)}</span></div>`;
-      const c = questionCard(q, { num: i + 1, onAnswer: ok => { if (!answered[i]) { answered[i] = 1; if (ok) score++; } nb.disabled = false; } });
+      const c = questionCard(q, { num: i + 1, onAnswer: ok => { if (!answered[i]) { answered[i] = 1; if (ok) score++; safeSet(rk('prac'), { h: location.hash, ids: qs.map(q => q.id), i, score, answered }); } nb.disabled = false; } });
       v.appendChild(c);
       v.insertAdjacentHTML('beforeend', '<div class="qnav"><button class="btn ghost" id="pv" ' + (i === 0 ? 'disabled' : '') + '>' + t('prev') + '</button><button class="btn" id="nx">' + t('next') + '</button></div>');
       const nb = $('#nx', v);
@@ -654,6 +668,8 @@
     v.innerHTML = `
       <div class="crumbs"><a href="#/home">${t('home')}</a> / ${t('mocks')}</div>
       <h1>⏱ ${t('mockTitle')}</h1><p class="muted">${t('mockDesc')}</p>
+      ${(() => { const sv = safeGet(rk('mock')); if (!sv || !sv.sig) return ''; const [ss, ee] = sv.sig.split('|'); if (!SUBJ[ss]) return ''; const href = '#/mock/' + ss + (ee ? '?exam=' + ee : ''); const done = (sv.sel || []).filter(x => x != null).length; const ar = prefs.lang === 'ar', zh = prefs.lang === 'zh';
+        return '<div class="card" style="border:2px solid var(--gold,#d97b1f);margin-bottom:16px"><h3>↩ ' + (ar ? 'لديك اختبار غير مكتمل' : zh ? '你有未完成的模考' : 'You have an unfinished exam') + '</h3><p class="muted">' + L(SUBJ[ss].name) + ' — ' + (ar ? 'أجبت ' : '') + N(done) + ' ' + t('of') + ' ' + N((sv.ids || []).length) + ' — ' + (ar ? 'بقي ' : '') + N(Math.ceil((sv.left || 0) / 60000)) + ' ' + t('minutes') + '</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="' + href + '">' + (ar ? 'أكمل من حيث توقفت' : zh ? '继续' : 'Continue') + '</a><a class="btn ghost" href="' + href + (ee ? '&' : '?') + 'new=1">' + (ar ? 'ابدأ اختباراً جديداً' : zh ? '重新开始' : 'Start a new one') + '</a></div></div>'; })()}
       <div class="grid g4">${CUR.subjects.map(s => `<div class="card subj-card"><span class="sym" style="background:${s.color}">${s.sym}</span><h3>${L(s.name)}</h3>
         <div class="muted">${N(MOCK_FMT[s.id].n)} ${t('questions')} · ${N(MOCK_FMT[s.id].min)} ${t('minutes')}</div>
         <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="#/mock/${s.id}">${t('startMock')}</a><a class="btn ghost" href="#/mock/${s.id}?instant=1">${(prefs.lang === 'ar' ? '⚡ مع الحل الفوري' : prefs.lang === 'zh' ? '⚡ 即时解析' : '⚡ Instant solutions')}</a></div></div>`).join('')}</div>
@@ -677,9 +693,17 @@
       const ls = Object.keys(byL); qs = []; let k = 0;
       while (qs.length < fmt.n && ls.some(l => byL[l].length)) { const l = ls[k++ % ls.length]; if (byL[l].length) qs.push(byL[l].pop()); }
     }
+    const sig = sid + '|' + (exam || '');
+    if (params.get('new')) { try { history.replaceState(null, '', location.pathname + location.search + location.hash.replace(/[?&]new=1/, '')); } catch (e) { } }
+    const sv = safeGet(rk('mock'));
+    let resumed = false;
+    if (sv && sv.sig === sig && !params.get('new') && Array.isArray(sv.ids)) { const rq = sv.ids.map(id => QBY[id]).filter(Boolean); if (rq.length === sv.ids.length) { qs = rq; resumed = true; } }
     const total = qs.length; const minutes = exam ? Math.round(fmt.min * total / fmt.n) || fmt.min : fmt.min;
-    const sel = new Array(total).fill(null), flags = new Array(total).fill(false);
-    let cur = 0, end = Date.now() + minutes * 60000, finished = false, instant = params.get('instant') === '1';
+    const sel = resumed ? sv.sel : new Array(total).fill(null), flags = resumed ? sv.flags : new Array(total).fill(false);
+    let cur = resumed ? sv.cur || 0 : 0, end = Date.now() + (resumed ? sv.left : minutes * 60000), finished = false, instant = resumed ? !!sv.instant : params.get('instant') === '1';
+    // الوقت يتجمّد عند الخروج ويكمل من نفس النقطة عند العودة
+    function persist() { if (!finished) safeSet(rk('mock'), { sig, ids: qs.map(q => q.id), sel, flags, cur, instant, left: Math.max(0, end - Date.now()) }); }
+    if (resumed) setTimeout(() => toast(prefs.lang === 'ar' ? '↩ أكملت اختبارك من حيث توقفت' : prefs.lang === 'zh' ? '↩ 继续上次的模考' : '↩ Continuing your unfinished exam'), 300);
     function pal(review) {
       return '<div class="palette">' + qs.map((q, i) => '<button data-i="' + i + '" class="' + (review ? (sel[i] === q.a ? 'r-ok' : 'r-no') : (sel[i] != null ? (instant ? (sel[i] === q.a ? 'r-ok ' : 'r-no ') : 'ans ') : '') + (flags[i] ? 'flag ' : '')) + (i === cur ? ' cur' : '') + '">' + (i + 1) + '</button>').join('') + '</div>';
     }
@@ -697,6 +721,7 @@
       $$('.palette button', v).forEach(b => b.onclick = () => { cur = +b.dataset.i; draw(); });
       $('#fl').onclick = () => { flags[cur] = !flags[cur]; draw(); };
       $('#inst').onchange = e => { instant = e.target.checked; draw(); };
+      persist();
       $('#sb').onclick = () => { if (confirm(t('confirmSubmit') + (sel.includes(null) ? '\n' + t('unanswered') + ': ' + sel.filter(x => x == null).length : ''))) finish(); };
       tick();
     }
@@ -704,12 +729,15 @@
       const el = $('#tm'); if (!el) return;
       const left = Math.max(0, end - Date.now()); const m = Math.floor(left / 60000), sec = Math.floor(left % 60000 / 1000);
       el.textContent = String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0'); el.classList.toggle('low', left < 5 * 60000);
+      if (sec % 5 === 0) persist();
       if (left <= 0 && !finished) finish();
     }
     const iv = setInterval(tick, 1000);
-    cleanup = () => clearInterval(iv);
+    const onHide = () => persist();
+    window.addEventListener('pagehide', onHide); document.addEventListener('visibilitychange', onHide);
+    cleanup = () => { persist(); clearInterval(iv); window.removeEventListener('pagehide', onHide); document.removeEventListener('visibilitychange', onHide); };
     function finish() {
-      if (finished) return; finished = true; clearInterval(iv);
+      if (finished) return; finished = true; clearInterval(iv); rmKey('mock');
       let score = 0; qs.forEach((q, i) => { if (sel[i] != null) { const ok = sel[i] === q.a; if (ok) score++; recordAnswer(q, ok); } });
       D.mocks.push({ s: sid, exam, score, total, date: Date.now(), dur: minutes * 60000 - Math.max(0, end - Date.now()) }); D.xp += 50; saveData();
       // per-lesson breakdown
@@ -858,7 +886,19 @@
     if (!user) { renderGate(); return; }
     loadData();
     renderShell();
+    let restoreY = 0;
+    if (!resumedOnce) {
+      resumedOnce = true;
+      const last = safeGet(rk('last'));
+      const atStart = !INITIAL_HASH || INITIAL_HASH === '#' || INITIAL_HASH === '#/' || INITIAL_HASH === '#/home';
+      if (atStart && last && last.h && !/^#\/?(home)?$/.test(last.h)) {
+        try { history.replaceState(null, '', location.pathname + location.search + last.h); } catch (e) { }
+        restoreY = last.y || 0;
+        setTimeout(() => toast(prefs.lang === 'ar' ? '↩ تابعت من حيث توقفت' : prefs.lang === 'zh' ? '↩ 已回到上次学习的位置' : '↩ Resumed where you left off'), 300);
+      }
+    }
     route();
+    if (restoreY) { const y = restoreY; [60, 400, 1200].forEach(ms => setTimeout(() => { if (window.scrollY < y - 40) window.scrollTo(0, y); }, ms)); safeSet(rk('last'), { h: location.hash, y }); }
     if (window.Assistant) Assistant.mount();
   }
   window.addEventListener('hashchange', route);
