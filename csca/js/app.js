@@ -497,6 +497,7 @@
       opts.forEach(x => x.disabled = true);
       b.classList.add(ok ? 'ok' : 'no'); opts[q.a].classList.add('ok');
       recordAnswer(q, ok);
+      if (ok && window.MEPCelebrate) MEPCelebrate(b);
       foot.innerHTML = '<div style="margin-top:14px"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ ' + t('correct') : '✗ ' + t('wrong')) + '</span></div>' + solHTML(q);
       if (o.onAnswer) o.onAnswer(ok);
     });

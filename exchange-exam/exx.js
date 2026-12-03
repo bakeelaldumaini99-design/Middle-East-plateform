@@ -178,6 +178,7 @@
             var p = +b.getAttribute("data-i"); state[i] = { pick: p, reveal: true }; keep();
             if (list[i].a >= 0) record(list[i].id, p === list[i].a);
             var y = window.scrollY; app.innerHTML = draw(); bind(); window.scrollTo(0, y);
+            if (p === list[i].a && window.MEPCelebrate) MEPCelebrate(app.querySelectorAll(".exx-q")[i].querySelectorAll(".exx-opt")[p]);
           };
         });
       });
@@ -243,6 +244,7 @@
         btn.onclick = function () {
           var p = +btn.getAttribute("data-i"); state[cur] = { pick: p, reveal: true };
           if (p === q.a) score++; record(q.id, p === q.a); draw(); window.scrollTo(0, 0);
+          if (p === q.a && window.MEPCelebrate) MEPCelebrate(app.querySelectorAll(".exx-opt")[p]);
         };
       });
       var nx = document.getElementById("nx"); if (nx) nx.onclick = function () { cur++; draw(); };

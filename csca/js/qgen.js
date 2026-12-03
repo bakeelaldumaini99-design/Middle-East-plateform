@@ -30,7 +30,7 @@
   const G = {};
   G['m-sets'] = [
     r => { const a = r.int(-6, 0), c = r.int(a + 1, a + 4), b = r.int(c + 1, c + 4), d = r.int(b + 1, b + 4);
-      return Q(T('Let $A=\\{x|' + a + '<x<' + b + '\\}$ and $B=\\{x|' + c + '\\le x\\le ' + d + '\\}$. Find $A\\cap B$.', 'لتكن $A=\\{x|' + a + '<x<' + b + '\\}$ و $B=\\{x|' + c + '\\le x\\le ' + d + '\\}$. أوجد $A\\cap B$.', '设 $A=\\{x|' + a + '<x<' + b + '\\}$，$B=\\{x|' + c + '\\le x\\le ' + d + '\\}$，求 $A\\cap B$。'),
+      return Q(T('Let $A=\\{x|' + a + '<x<' + b + '\\}$ and $B=\\{x|' + c + '\\le x\\le ' + d + '\\}$. Find $A\\cap B$.', 'لتكن $A=\\{x|' + a + '<x<' + b + '\\}$، $B=\\{x|' + c + '\\le x\\le ' + d + '\\}$. أوجد $A\\cap B$.', '设 $A=\\{x|' + a + '<x<' + b + '\\}$，$B=\\{x|' + c + '\\le x\\le ' + d + '\\}$，求 $A\\cap B$。'),
         '[' + c + ',' + b + ')', ['(' + a + ',' + d + ']', '[' + c + ',' + b + ']', '(' + a + ',' + b + ')'],
         T('Overlap of the two intervals: from $' + c + '$ (included in B) to $' + b + '$ (excluded from A): $[' + c + ',' + b + ')$.', 'الجزء المشترك من $' + c + '$ (ضمن B) إلى $' + b + '$ (غير ضمن A): $[' + c + ',' + b + ')$.', '公共部分 $[' + c + ',' + b + ')$。'), 1); },
     r => { const n = r.int(2, 6), p = r.int(0, 1);
@@ -44,7 +44,7 @@
         S, [k ? T('necessary but not sufficient', 'لازم وغير كافٍ', '必要不充分') : T('sufficient but not necessary', 'كافٍ وغير لازم', '充分不必要'), T('necessary and sufficient', 'لازم وكافٍ', '充要'), T('neither sufficient nor necessary', 'لا كافٍ ولا لازم', '既不充分也不必要')],
         T('The smaller set implies the larger one. $\\{x>' + b + '\\}\\subset\\{x>' + a + '\\}$, so “$x>' + b + '$” ⇒ “$x>' + a + '$”.', 'المجموعة الأصغر تقتضي الأكبر: $\\{x>' + b + '\\}\\subset\\{x>' + a + '\\}$.', '小范围推出大范围。'), 2); },
     r => { const n = r.int(5, 8), A = r.shuf([...Array(n).keys()].map(i => i + 1)).slice(0, r.int(2, 3)).sort((x, y) => x - y), C = [...Array(n).keys()].map(i => i + 1).filter(x => !A.includes(x));
-      return Q(T('$U=\\{1,2,\\dots,' + n + '\\}$ and $A=\\{' + A.join(',') + '\\}$. How many elements are in the complement of $A$?', '$U=\\{1,2,\\dots,' + n + '\\}$ و $A=\\{' + A.join(',') + '\\}$. كم عنصرًا في مكمّلة $A$؟', '$U=\\{1,2,\\dots,' + n + '\\}$，$A=\\{' + A.join(',') + '\\}$，$A$ 的补集有几个元素？'),
+      return Q(T('$U=\\{1,2,\\dots,' + n + '\\}$ and $A=\\{' + A.join(',') + '\\}$. How many elements are in the complement of $A$?', '$U=\\{1,2,\\dots,' + n + '\\}$، $A=\\{' + A.join(',') + '\\}$. كم عنصرًا في مكمّلة $A$؟', '$U=\\{1,2,\\dots,' + n + '\\}$，$A=\\{' + A.join(',') + '\\}$，$A$ 的补集有几个元素？'),
         '' + C.length, ['' + A.length, '' + n, '' + (C.length + 1)], T('Complement $=\\{' + C.join(',') + '\\}$: ' + C.length + ' elements.', 'المكمّلة $=\\{' + C.join(',') + '\\}$ وفيها ' + C.length + ' عناصر.', '补集 $\\{' + C.join(',') + '\\}$。'), 1); }
   ];
   G['m-ineq'] = [
@@ -52,7 +52,7 @@
       const ex = 'x^2' + (B ? sg(B) + 'x' : '') + (C ? sg(C) : '') + (gt ? '>0' : '<0');
       const ins = p + '<x<' + q, out = 'x<' + p + '\\text{ or }x>' + q;
       return Q(T('Solve $' + ex + '$.', 'حل $' + ex + '$.', '解不等式 $' + ex + '$。'), gt ? out : ins, [gt ? ins : out, (-q) + '<x<' + (-p), 'x<' + (-q) + '\\text{ or }x>' + (-p)],
-        T('Roots $' + p + '$ and $' + q + '$. ' + (gt ? '“$>0$”: outside the roots.' : '“$<0$”: between the roots.'), 'الجذران $' + p + '$ و $' + q + '$. ' + (gt ? '«$>0$»: خارج الجذرين.' : '«$<0$»: بين الجذرين.'), '两根 $' + p + ',' + q + '$，' + (gt ? '大于取两边。' : '小于取中间。')), 1); },
+        T('Roots $' + p + '$ and $' + q + '$. ' + (gt ? '“$>0$”: outside the roots.' : '“$<0$”: between the roots.'), 'الجذران $' + p + '$، $' + q + '$. ' + (gt ? '«$>0$»: خارج الجذرين.' : '«$<0$»: بين الجذرين.'), '两根 $' + p + ',' + q + '$，' + (gt ? '大于取两边。' : '小于取中间。')), 1); },
     r => { const a = r.int(-4, 4), b = r.int(1, 5);
       return Q(T('Solve $|x' + sg(-a) + '|<' + b + '$.', 'حل $|x' + sg(-a) + '|<' + b + '$.', '解 $|x' + sg(-a) + '|<' + b + '$。'), (a - b) + '<x<' + (a + b), [(-a - b) + '<x<' + (-a + b), 'x<' + (a - b) + '\\text{ or }x>' + (a + b), (a - b) + '\\le x\\le ' + (a + b)],
         T('$-' + b + '<x' + sg(-a) + '<' + b + '$, so $' + (a - b) + '<x<' + (a + b) + '$.', '$-' + b + '<x' + sg(-a) + '<' + b + '$ ومنه $' + (a - b) + '<x<' + (a + b) + '$.', '$' + (a - b) + '<x<' + (a + b) + '$。'), 1); },
@@ -67,7 +67,7 @@
     r => { const a = r.int(-4, 2), b = r.int(a + 1, a + 5);
       return Q(T('Find the domain of $f(x)=\\sqrt{x' + sg(-a) + '}+\\frac{1}{x' + sg(-b) + '}$.', 'أوجد مجال $f(x)=\\sqrt{x' + sg(-a) + '}+\\frac{1}{x' + sg(-b) + '}$.', '求 $f(x)=\\sqrt{x' + sg(-a) + '}+\\frac{1}{x' + sg(-b) + '}$ 的定义域。'),
         '[' + a + ',' + b + ')\\cup(' + b + ',+\\infty)', ['(' + a + ',+\\infty)', '[' + a + ',+\\infty)', '(' + a + ',' + b + ')\\cup(' + b + ',+\\infty)'],
-        T('$x' + sg(-a) + '\\ge 0$ gives $x\\ge ' + a + '$; and $x\\ne ' + b + '$.', '$x\\ge ' + a + '$ و $x\\ne ' + b + '$.', '$x\\ge ' + a + '$ 且 $x\\ne ' + b + '$。'), 1); },
+        T('$x' + sg(-a) + '\\ge 0$ gives $x\\ge ' + a + '$; and $x\\ne ' + b + '$.', '$x\\ge ' + a + '$، $x\\ne ' + b + '$.', '$x\\ge ' + a + '$ 且 $x\\ne ' + b + '$。'), 1); },
     r => { const a = r.nz(-3, 3), h = r.int(-4, 4), b = -2 * a * h, c = r.int(-6, 6);
       return Q(T('Find the axis of symmetry of $y=' + poly([[a, 'x^2'], [b, 'x'], [c, '']]) + '$.', 'أوجد محور تماثل $y=' + poly([[a, 'x^2'], [b, 'x'], [c, '']]) + '$.', '求 $y=' + poly([[a, 'x^2'], [b, 'x'], [c, '']]) + '$ 的对称轴。'),
         'x=' + h, ['x=' + (-h || 1), 'x=' + (h + 1), 'x=' + c],
@@ -75,7 +75,7 @@
     r => { const L = [['x^3-x', 1], ['x^2+|x|', 0], ['x+1', 2], ['\\sin x', 1], ['\\cos x+x^2', 0], ['2^x', 2], ['\\frac{1}{x}', 1], ['x^4-3', 0], ['x^2+x', 2]];
       const [f, k] = r.pick(L); const nm = [T('Even', 'زوجية', '偶函数'), T('Odd', 'فردية', '奇函数'), T('Neither odd nor even', 'لا زوجية ولا فردية', '非奇非偶')];
       return Q(T('Classify $f(x)=' + f + '$.', 'صنّف الدالة $f(x)=' + f + '$.', '判断 $f(x)=' + f + '$ 的奇偶性。'), nm[k], [nm[(k + 1) % 3], nm[(k + 2) % 3], T('Both odd and even', 'زوجية وفردية معًا', '既奇又偶')],
-        T('Compute $f(-x)$ and compare with $f(x)$ and $-f(x)$.', 'احسب $f(-x)$ وقارنها بـ $f(x)$ و $-f(x)$.', '比较 $f(-x)$ 与 $\\pm f(x)$。'), 1); },
+        T('Compute $f(-x)$ and compare with $f(x)$ and $-f(x)$.', 'احسب $f(-x)$ وقارنها بـ $f(x)$، $-f(x)$.', '比较 $f(-x)$ 与 $\\pm f(x)$。'), 1); },
     r => { const k = r.nz(-3, 3), b = r.int(-4, 4), x = r.int(-2, 3), fx = k * x + b, ffx = k * fx + b;
       return Q(T('$f(x)=' + poly([[k, 'x'], [b, '']]) + '$. Find $f(f(' + x + '))$.', '$f(x)=' + poly([[k, 'x'], [b, '']]) + '$. أوجد $f(f(' + x + '))$.', '$f(x)=' + poly([[k, 'x'], [b, '']]) + '$，求 $f(f(' + x + '))$。'),
         '' + ffx, ['' + fx, '' + (ffx + k), '' + (k * k * x)],
@@ -92,8 +92,8 @@
       return Q(T('Compute $\\lg ' + a + '+\\lg ' + b + '$.', 'احسب $\\lg ' + a + '+\\lg ' + b + '$.', '计算 $\\lg ' + a + '+\\lg ' + b + '$。'), '' + k, ['' + (a + b), '' + (k + 1), '' + 10 ** k],
         T('$\\lg(' + a + '\\times ' + b + ')=\\lg ' + 10 ** k + '=' + k + '$.', '$\\lg ' + 10 ** k + '=' + k + '$.', '$\\lg ' + 10 ** k + '=' + k + '$。'), 1); },
     r => { const base = r.pick([0.3, 0.5, 0.7]), e = r.pick([2, 3]);
-      return Q(T('Order $a=2^{' + base + '}$, $b=' + base + '^' + e + '$, $c=\\log_2 ' + base + '$.', 'رتّب $a=2^{' + base + '}$ و $b=' + base + '^' + e + '$ و $c=\\log_2 ' + base + '$.', '比较 $a=2^{' + base + '}$，$b=' + base + '^' + e + '$，$c=\\log_2 ' + base + '$。'), 'a>b>c', ['b>a>c', 'c>a>b', 'a>c>b'],
-        T('$a>1$; $0<b<1$; $c<0$. So $a>b>c$.', '$a>1$ و $0<b<1$ و $c<0$ إذن $a>b>c$.', '$a>1>b>0>c$。'), 2); }
+      return Q(T('Order $a=2^{' + base + '}$, $b=' + base + '^' + e + '$, $c=\\log_2 ' + base + '$.', 'رتّب $a=2^{' + base + '}$، $b=' + base + '^' + e + '$، $c=\\log_2 ' + base + '$.', '比较 $a=2^{' + base + '}$，$b=' + base + '^' + e + '$，$c=\\log_2 ' + base + '$。'), 'a>b>c', ['b>a>c', 'c>a>b', 'a>c>b'],
+        T('$a>1$; $0<b<1$; $c<0$. So $a>b>c$.', '$a>1$، $0<b<1$، $c<0$ إذن $a>b>c$.', '$a>1>b>0>c$。'), 2); }
   ];
   const ANG = [[30, '\\frac{1}{2}', '\\frac{\\sqrt{3}}{2}', '\\frac{\\sqrt{3}}{3}'], [45, '\\frac{\\sqrt{2}}{2}', '\\frac{\\sqrt{2}}{2}', '1'], [60, '\\frac{\\sqrt{3}}{2}', '\\frac{1}{2}', '\\sqrt{3}']];
   const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]];
@@ -107,22 +107,22 @@
         pf(2, w), [pf(1, w), pf(2 * w, 1), pf(1, 2 * w)],
         T('$T=\\frac{2\\pi}{' + w + '}$.', '$T=\\frac{2\\pi}{' + w + '}$.', '$T=\\frac{2\\pi}{' + w + '}$。'), 1); },
     r => { const [a, b, c] = r.pick(TRIPLES), qd = r.int(1, 2);
-      return Q(T('$\\sin\\alpha=' + fr(a, c) + '$ and $\\alpha$ is in quadrant ' + (qd === 1 ? 'II' : 'I') + '. Find $\\tan\\alpha$.', '$\\sin\\alpha=' + fr(a, c) + '$ و $\\alpha$ في الربع ' + (qd === 1 ? 'الثاني' : 'الأول') + '. أوجد $\\tan\\alpha$.', '$\\sin\\alpha=' + fr(a, c) + '$，$\\alpha$ 在第' + (qd === 1 ? '二' : '一') + '象限，求 $\\tan\\alpha$。'),
+      return Q(T('$\\sin\\alpha=' + fr(a, c) + '$ and $\\alpha$ is in quadrant ' + (qd === 1 ? 'II' : 'I') + '. Find $\\tan\\alpha$.', '$\\sin\\alpha=' + fr(a, c) + '$، $\\alpha$ في الربع ' + (qd === 1 ? 'الثاني' : 'الأول') + '. أوجد $\\tan\\alpha$.', '$\\sin\\alpha=' + fr(a, c) + '$，$\\alpha$ 在第' + (qd === 1 ? '二' : '一') + '象限，求 $\\tan\\alpha$。'),
         (qd === 1 ? '-' : '') + fr(a, b), [(qd === 1 ? '' : '-') + fr(a, b), (qd === 1 ? '-' : '') + fr(b, a), fr(b, c)],
         T('$\\cos\\alpha=' + (qd === 1 ? '-' : '') + fr(b, c) + '$, so $\\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}=' + (qd === 1 ? '-' : '') + fr(a, b) + '$.', '$\\cos\\alpha=' + (qd === 1 ? '-' : '') + fr(b, c) + '$ إذن $\\tan\\alpha=' + (qd === 1 ? '-' : '') + fr(a, b) + '$.', '$\\tan\\alpha=' + (qd === 1 ? '-' : '') + fr(a, b) + '$。'), 2); }
   ];
   G['m-trigid'] = [
     r => { const [a, b, c] = r.pick(TRIPLES);
-      return Q(T('$\\sin\\alpha=' + fr(a, c) + '$, $\\cos\\alpha=' + fr(b, c) + '$. Find $\\sin 2\\alpha$.', '$\\sin\\alpha=' + fr(a, c) + '$ و $\\cos\\alpha=' + fr(b, c) + '$. أوجد $\\sin 2\\alpha$.', '$\\sin\\alpha=' + fr(a, c) + '$，$\\cos\\alpha=' + fr(b, c) + '$，求 $\\sin 2\\alpha$。'),
+      return Q(T('$\\sin\\alpha=' + fr(a, c) + '$, $\\cos\\alpha=' + fr(b, c) + '$. Find $\\sin 2\\alpha$.', '$\\sin\\alpha=' + fr(a, c) + '$، $\\cos\\alpha=' + fr(b, c) + '$. أوجد $\\sin 2\\alpha$.', '$\\sin\\alpha=' + fr(a, c) + '$，$\\cos\\alpha=' + fr(b, c) + '$，求 $\\sin 2\\alpha$。'),
         fr(2 * a * b, c * c), [fr(a * b, c * c), fr(b * b - a * a, c * c), fr(2 * a, c)],
         T('$\\sin 2\\alpha=2\\sin\\alpha\\cos\\alpha=' + fr(2 * a * b, c * c) + '$.', '$\\sin 2\\alpha=2\\sin\\alpha\\cos\\alpha=' + fr(2 * a * b, c * c) + '$.', '$2\\sin\\alpha\\cos\\alpha=' + fr(2 * a * b, c * c) + '$。'), 1); },
     r => { const [a, b, C, c] = r.pick([[3, 5, 120, 7], [5, 8, 60, 7], [3, 8, 60, 7], [5, 3, 120, 7], [7, 8, 120, 13], [8, 15, 60, 13], [5, 16, 120, 19], [3, 5, 60, null]]);
       const cc = c || '\\sqrt{19}';
-      return Q(T('In $\\triangle ABC$, $a=' + a + '$, $b=' + b + '$, $C=' + C + '°$. Find $c$.', 'في المثلث $ABC$: $a=' + a + '$ و $b=' + b + '$ و $C=' + C + '°$. أوجد $c$.', '$\\triangle ABC$ 中 $a=' + a + ',b=' + b + ',C=' + C + '°$，求 $c$。'),
+      return Q(T('In $\\triangle ABC$, $a=' + a + '$, $b=' + b + '$, $C=' + C + '°$. Find $c$.', 'في المثلث $ABC$: $a=' + a + '$، $b=' + b + '$، $C=' + C + '°$. أوجد $c$.', '$\\triangle ABC$ 中 $a=' + a + ',b=' + b + ',C=' + C + '°$，求 $c$。'),
         '' + cc, [C === 60 ? '\\sqrt{' + (a * a + b * b + a * b) + '}' : '\\sqrt{' + (a * a + b * b - a * b) + '}', '\\sqrt{' + (a * a + b * b) + '}', '' + (a + b - 1)],
         T('$c^2=a^2+b^2-2ab\\cos C=' + (a * a + b * b) + (C === 60 ? '-' : '+') + a * b + '$.', '$c^2=a^2+b^2-2ab\\cos C=' + (a * a + b * b) + (C === 60 ? '-' : '+') + a * b + '$.', '余弦定理 $c^2=' + (a * a + b * b) + (C === 60 ? '-' : '+') + a * b + '$。'), 2); },
     r => { const a = r.int(2, 8), b = r.int(2, 8), C = r.pick([30, 150, 90]), S = C === 90 ? a * b / 2 : a * b / 4;
-      return Q(T('In $\\triangle ABC$, $a=' + a + '$, $b=' + b + '$, $C=' + C + '°$. Find the area.', 'في المثلث $ABC$: $a=' + a + '$ و $b=' + b + '$ و $C=' + C + '°$. أوجد المساحة.', '$a=' + a + ',b=' + b + ',C=' + C + '°$，求面积。'),
+      return Q(T('In $\\triangle ABC$, $a=' + a + '$, $b=' + b + '$, $C=' + C + '°$. Find the area.', 'في المثلث $ABC$: $a=' + a + '$، $b=' + b + '$، $C=' + C + '°$. أوجد المساحة.', '$a=' + a + ',b=' + b + ',C=' + C + '°$，求面积。'),
         fr(C === 90 ? a * b : a * b, C === 90 ? 2 : 4), [fr(a * b, C === 90 ? 4 : 2), '' + a * b, fr(a * b * 3, 4)].filter(x => x !== fr(C === 90 ? a * b : a * b, C === 90 ? 2 : 4)).concat([fr(a + b, 2)]).slice(0, 3),
         T('$S=\\frac{1}{2}ab\\sin C=' + fr(C === 90 ? a * b : a * b, C === 90 ? 2 : 4) + '$.', '$S=\\frac{1}{2}ab\\sin C=' + fr(C === 90 ? a * b : a * b, C === 90 ? 2 : 4) + '$.', '$S=\\frac{1}{2}ab\\sin C$。'), 1); },
     r => { const d = r.pick([2, 3, 4, 5]);
@@ -131,16 +131,16 @@
   ];
   G['m-seq'] = [
     r => { const a = r.int(-5, 8), d = r.nz(-4, 5), n = r.int(8, 30);
-      return Q(T('Arithmetic sequence: $a_1=' + a + '$, $d=' + d + '$. Find $a_{' + n + '}$.', 'متتابعة حسابية: $a_1=' + a + '$ و $d=' + d + '$. أوجد $a_{' + n + '}$.', '等差数列 $a_1=' + a + ',d=' + d + '$，求 $a_{' + n + '}$。'), '' + (a + (n - 1) * d), ['' + (a + n * d), '' + (a + (n - 2) * d), '' + (n * d)],
+      return Q(T('Arithmetic sequence: $a_1=' + a + '$, $d=' + d + '$. Find $a_{' + n + '}$.', 'متتابعة حسابية: $a_1=' + a + '$، $d=' + d + '$. أوجد $a_{' + n + '}$.', '等差数列 $a_1=' + a + ',d=' + d + '$，求 $a_{' + n + '}$。'), '' + (a + (n - 1) * d), ['' + (a + n * d), '' + (a + (n - 2) * d), '' + (n * d)],
         T('$a_n=a_1+(n-1)d=' + a + '+' + (n - 1) + '\\times(' + d + ')$.', '$a_n=a_1+(n-1)d=' + (a + (n - 1) * d) + '$.', '$a_n=' + (a + (n - 1) * d) + '$。'), 1); },
     r => { const a = r.nz(-3, 3), q = r.pick([2, -2, 3, -3]), n = r.int(3, 6);
-      return Q(T('Geometric sequence: $a_1=' + a + '$, $q=' + q + '$. Find $a_{' + n + '}$.', 'متتابعة هندسية: $a_1=' + a + '$ و $q=' + q + '$. أوجد $a_{' + n + '}$.', '等比数列 $a_1=' + a + ',q=' + q + '$，求 $a_{' + n + '}$。'), '' + a * q ** (n - 1), ['' + a * q ** n, '' + (-a * q ** (n - 1)), '' + a * q * (n - 1)],
+      return Q(T('Geometric sequence: $a_1=' + a + '$, $q=' + q + '$. Find $a_{' + n + '}$.', 'متتابعة هندسية: $a_1=' + a + '$، $q=' + q + '$. أوجد $a_{' + n + '}$.', '等比数列 $a_1=' + a + ',q=' + q + '$，求 $a_{' + n + '}$。'), '' + a * q ** (n - 1), ['' + a * q ** n, '' + (-a * q ** (n - 1)), '' + a * q * (n - 1)],
         T('$a_n=a_1q^{n-1}=' + a + '\\times(' + q + ')^{' + (n - 1) + '}$.', '$a_n=a_1q^{n-1}=' + a * q ** (n - 1) + '$.', '$a_n=' + a * q ** (n - 1) + '$。'), 1); },
     r => { const a = r.int(-3, 6), d = r.nz(-3, 4), n = r.int(5, 20), S = n * (2 * a + (n - 1) * d) / 2;
-      return Q(T('Arithmetic: $a_1=' + a + '$, $d=' + d + '$. Find $S_{' + n + '}$.', 'حسابية: $a_1=' + a + '$ و $d=' + d + '$. أوجد $S_{' + n + '}$.', '等差数列 $a_1=' + a + ',d=' + d + '$，求 $S_{' + n + '}$。'), '' + S, ['' + (S + d * n), '' + (n * a), '' + (S - a)],
+      return Q(T('Arithmetic: $a_1=' + a + '$, $d=' + d + '$. Find $S_{' + n + '}$.', 'حسابية: $a_1=' + a + '$، $d=' + d + '$. أوجد $S_{' + n + '}$.', '等差数列 $a_1=' + a + ',d=' + d + '$，求 $S_{' + n + '}$。'), '' + S, ['' + (S + d * n), '' + (n * a), '' + (S - a)],
         T('$S_n=na_1+\\frac{n(n-1)}{2}d=' + S + '$.', '$S_n=na_1+\\frac{n(n-1)}{2}d=' + S + '$.', '$S_n=' + S + '$。'), 2); },
     r => { const a = r.int(1, 3), n = r.int(3, 7), S = a * (2 ** n - 1);
-      return Q(T('Geometric: $a_1=' + a + '$, $q=2$. Find $S_{' + n + '}$.', 'هندسية: $a_1=' + a + '$ و $q=2$. أوجد $S_{' + n + '}$.', '等比数列 $a_1=' + a + ',q=2$，求 $S_{' + n + '}$。'), '' + S, ['' + a * 2 ** n, '' + (S - a), '' + a * (2 ** (n - 1))],
+      return Q(T('Geometric: $a_1=' + a + '$, $q=2$. Find $S_{' + n + '}$.', 'هندسية: $a_1=' + a + '$، $q=2$. أوجد $S_{' + n + '}$.', '等比数列 $a_1=' + a + ',q=2$，求 $S_{' + n + '}$。'), '' + S, ['' + a * 2 ** n, '' + (S - a), '' + a * (2 ** (n - 1))],
         T('$S_n=\\frac{a_1(q^n-1)}{q-1}=' + a + '(2^' + n + '-1)=' + S + '$.', '$S_n=' + a + '(2^' + n + '-1)=' + S + '$.', '$S_n=' + S + '$。'), 2); },
     r => { const m = r.int(2, 6), n = r.int(m + 1, 12), s = r.int(10, 40);
       return Q(T('In an arithmetic sequence $a_' + m + '+a_{' + n + '}=' + s + '$. Find $a_' + (m + 1) + '+a_{' + (n - 1) + '}$.', 'في متتابعة حسابية $a_' + m + '+a_{' + n + '}=' + s + '$. أوجد $a_' + (m + 1) + '+a_{' + (n - 1) + '}$.', '等差数列中 $a_' + m + '+a_{' + n + '}=' + s + '$，求 $a_' + (m + 1) + '+a_{' + (n - 1) + '}$。'), '' + s, ['' + (s + 2), '' + s / 2, '' + 2 * s],
@@ -149,15 +149,15 @@
   G['m-vec'] = [
     r => { const a = [r.int(-5, 5), r.int(-5, 5)], b = [r.int(-5, 5), r.int(-5, 5)], k = r.pick([2, 3, -1]);
       const res = [a[0] + k * b[0], a[1] + k * b[1]];
-      return Q(T('$\\vec{a}=(' + a + ')$, $\\vec{b}=(' + b + ')$. Find $\\vec{a}' + (k < 0 ? '-' : '+' + k) + '\\vec{b}$.', '$\\vec{a}=(' + a + ')$ و $\\vec{b}=(' + b + ')$. أوجد $\\vec{a}' + (k < 0 ? '-' : '+' + k) + '\\vec{b}$.', '$\\vec{a}=(' + a + ')$，$\\vec{b}=(' + b + ')$，求 $\\vec{a}' + (k < 0 ? '-' : '+' + k) + '\\vec{b}$。'),
+      return Q(T('$\\vec{a}=(' + a + ')$, $\\vec{b}=(' + b + ')$. Find $\\vec{a}' + (k < 0 ? '-' : '+' + k) + '\\vec{b}$.', '$\\vec{a}=(' + a + ')$، $\\vec{b}=(' + b + ')$. أوجد $\\vec{a}' + (k < 0 ? '-' : '+' + k) + '\\vec{b}$.', '$\\vec{a}=(' + a + ')$，$\\vec{b}=(' + b + ')$，求 $\\vec{a}' + (k < 0 ? '-' : '+' + k) + '\\vec{b}$。'),
         '(' + res + ')', ['(' + [a[0] - k * b[0], a[1] - k * b[1]] + ')', '(' + [res[1], res[0]] + ')', '(' + [k * a[0] + b[0], k * a[1] + b[1]] + ')'],
         T('Work coordinate by coordinate.', 'نحسب كل إحداثي على حدة.', '坐标运算。'), 1); },
     r => { const a = [r.int(-4, 4), r.int(-4, 4)], b = [r.int(-4, 4), r.int(-4, 4)], d = a[0] * b[0] + a[1] * b[1];
-      return Q(T('$\\vec{a}=(' + a + ')$, $\\vec{b}=(' + b + ')$. Find $\\vec{a}\\cdot\\vec{b}$.', '$\\vec{a}=(' + a + ')$ و $\\vec{b}=(' + b + ')$. أوجد $\\vec{a}\\cdot\\vec{b}$.', '求 $\\vec{a}\\cdot\\vec{b}$，$\\vec{a}=(' + a + ')$，$\\vec{b}=(' + b + ')$。'), '' + d, ['' + (a[0] * b[1] + a[1] * b[0]), '' + (d + 1), '' + (a[0] * b[0] - a[1] * b[1])],
+      return Q(T('$\\vec{a}=(' + a + ')$, $\\vec{b}=(' + b + ')$. Find $\\vec{a}\\cdot\\vec{b}$.', '$\\vec{a}=(' + a + ')$، $\\vec{b}=(' + b + ')$. أوجد $\\vec{a}\\cdot\\vec{b}$.', '求 $\\vec{a}\\cdot\\vec{b}$，$\\vec{a}=(' + a + ')$，$\\vec{b}=(' + b + ')$。'), '' + d, ['' + (a[0] * b[1] + a[1] * b[0]), '' + (d + 1), '' + (a[0] * b[0] - a[1] * b[1])],
         T('$x_1x_2+y_1y_2=' + d + '$.', '$x_1x_2+y_1y_2=' + d + '$.', '$x_1x_2+y_1y_2=' + d + '$。'), 1); },
     r => { const a = [r.nz(-4, 4), r.nz(-4, 4)], y = r.nz(-3, 3), m = -a[1] * y / a[0], ok = Number.isInteger(m);
       const mm = ok ? '' + m : fr(-a[1] * y, a[0]);
-      return Q(T('$\\vec{a}=(' + a + ')$, $\\vec{b}=(m,' + y + ')$ and $\\vec{a}\\perp\\vec{b}$. Find $m$.', '$\\vec{a}=(' + a + ')$ و $\\vec{b}=(m,' + y + ')$ و $\\vec{a}\\perp\\vec{b}$. أوجد $m$.', '$\\vec{a}=(' + a + ')$，$\\vec{b}=(m,' + y + ')$，$\\vec{a}\\perp\\vec{b}$，求 $m$。'),
+      return Q(T('$\\vec{a}=(' + a + ')$, $\\vec{b}=(m,' + y + ')$ and $\\vec{a}\\perp\\vec{b}$. Find $m$.', '$\\vec{a}=(' + a + ')$، $\\vec{b}=(m,' + y + ')$، $\\vec{a}\\perp\\vec{b}$. أوجد $m$.', '$\\vec{a}=(' + a + ')$，$\\vec{b}=(m,' + y + ')$，$\\vec{a}\\perp\\vec{b}$，求 $m$。'),
         mm, [fr(a[0] * y, a[1]), fr(a[1] * y, a[0]), '' + (a[0] + a[1] + y)].filter(x => x !== mm),
         T('$' + a[0] + 'm+' + '(' + a[1] + ')(' + y + ')=0$.', '$' + a[0] + 'm+(' + a[1] + ')(' + y + ')=0$.', '数量积为零。'), 2); },
     r => { const [p, q, c] = r.pick(TRIPLES), s1 = r.pick([1, -1]), s2 = r.pick([1, -1]);
@@ -178,10 +178,10 @@
   ];
   G['m-line'] = [
     r => { const x1 = r.int(-5, 5), y1 = r.int(-5, 5), dx = r.nz(-4, 4), dy = r.int(-6, 6), x2 = x1 + dx, y2 = y1 + dy;
-      return Q(T('Find the slope of the line through $(' + x1 + ',' + y1 + ')$ and $(' + x2 + ',' + y2 + ')$.', 'أوجد ميل المستقيم المار بـ $(' + x1 + ',' + y1 + ')$ و $(' + x2 + ',' + y2 + ')$.', '求过 $(' + x1 + ',' + y1 + ')$、$(' + x2 + ',' + y2 + ')$ 的直线斜率。'), fr(dy, dx), [fr(dx || 1, dy || 1), fr(-dy, dx), fr(dy + 1, dx)].filter(x => x !== fr(dy, dx)),
+      return Q(T('Find the slope of the line through $(' + x1 + ',' + y1 + ')$ and $(' + x2 + ',' + y2 + ')$.', 'أوجد ميل المستقيم المار بـ $(' + x1 + ',' + y1 + ')$، $(' + x2 + ',' + y2 + ')$.', '求过 $(' + x1 + ',' + y1 + ')$、$(' + x2 + ',' + y2 + ')$ 的直线斜率。'), fr(dy, dx), [fr(dx || 1, dy || 1), fr(-dy, dx), fr(dy + 1, dx)].filter(x => x !== fr(dy, dx)),
         T('$k=\\frac{' + y2 + '-(' + y1 + ')}{' + x2 + '-(' + x1 + ')}=' + fr(dy, dx) + '$.', '$k=\\frac{y_2-y_1}{x_2-x_1}=' + fr(dy, dx) + '$.', '$k=' + fr(dy, dx) + '$。'), 1); },
     r => { const [p, q, c] = r.pick(TRIPLES), x1 = r.int(-4, 4), y1 = r.int(-4, 4);
-      return Q(T('Distance between $(' + x1 + ',' + y1 + ')$ and $(' + (x1 + p) + ',' + (y1 - q) + ')$?', 'المسافة بين $(' + x1 + ',' + y1 + ')$ و $(' + (x1 + p) + ',' + (y1 - q) + ')$؟', '两点 $(' + x1 + ',' + y1 + ')$、$(' + (x1 + p) + ',' + (y1 - q) + ')$ 的距离？'), '' + c, ['' + (p + q), '\\sqrt{' + (p + q) + '}', '' + (c - 1)],
+      return Q(T('Distance between $(' + x1 + ',' + y1 + ')$ and $(' + (x1 + p) + ',' + (y1 - q) + ')$?', 'المسافة بين $(' + x1 + ',' + y1 + ')$، $(' + (x1 + p) + ',' + (y1 - q) + ')$؟', '两点 $(' + x1 + ',' + y1 + ')$、$(' + (x1 + p) + ',' + (y1 - q) + ')$ 的距离？'), '' + c, ['' + (p + q), '\\sqrt{' + (p + q) + '}', '' + (c - 1)],
         T('$\\sqrt{' + p * p + '+' + q * q + '}=' + c + '$.', '$\\sqrt{' + p * p + '+' + q * q + '}=' + c + '$.', '$d=' + c + '$。'), 1); },
     r => { const x0 = r.int(-3, 3), y0 = r.int(-3, 3), C = r.int(-12, 12), N = Math.abs(3 * x0 + 4 * y0 + C);
       return Q(T('Distance from $(' + x0 + ',' + y0 + ')$ to $3x+4y' + sg(C) + '=0$?', 'بعد النقطة $(' + x0 + ',' + y0 + ')$ عن $3x+4y' + sg(C) + '=0$؟', '点 $(' + x0 + ',' + y0 + ')$ 到 $3x+4y' + sg(C) + '=0$ 的距离？'), fr(N, 5), ['' + N, fr(N, 25), fr(N + 5, 5)].filter(x => x !== fr(N, 5)),
@@ -200,7 +200,7 @@
         T('$c^2=a^2-b^2=' + c * c + '$, foci on the $x$‑axis.', '$c^2=a^2-b^2=' + c * c + '$ والبؤرتان على محور السينات.', '$c^2=a^2-b^2$。'), 1); },
     r => { const a = r.int(1, 5), b = r.int(1, 5);
       return Q(T('Asymptotes of $\\frac{x^2}{' + a * a + '}-\\frac{y^2}{' + b * b + '}=1$?', 'الخطان المقاربان لـ $\\frac{x^2}{' + a * a + '}-\\frac{y^2}{' + b * b + '}=1$؟', '双曲线 $\\frac{x^2}{' + a * a + '}-\\frac{y^2}{' + b * b + '}=1$ 的渐近线？'), 'y=\\pm ' + fr(b, a) + 'x', ['y=\\pm ' + fr(a, b) + 'x', 'y=\\pm ' + fr(b * b, a * a) + 'x', 'y=\\pm ' + fr(a * a, b * b) + 'x'].filter(x => x !== 'y=\\pm ' + fr(b, a) + 'x').concat(['y=\\pm ' + (a + b) + 'x']).slice(0, 3),
-        T('$y=\\pm\\frac{b}{a}x$ with $a=' + a + '$, $b=' + b + '$.', '$y=\\pm\\frac{b}{a}x$ حيث $a=' + a + '$ و $b=' + b + '$.', '$y=\\pm\\frac{b}{a}x$。'), 1); },
+        T('$y=\\pm\\frac{b}{a}x$ with $a=' + a + '$, $b=' + b + '$.', '$y=\\pm\\frac{b}{a}x$ حيث $a=' + a + '$، $b=' + b + '$.', '$y=\\pm\\frac{b}{a}x$。'), 1); },
     r => { const p = r.int(1, 6), s = r.pick([1, -1]);
       return Q(T('Find the directrix of $y^2=' + (s * 2 * p) + 'x$.', 'أوجد دليل القطع $y^2=' + (s * 2 * p) + 'x$.', '求 $y^2=' + (s * 2 * p) + 'x$ 的准线。'), 'x=' + fr(-s * p, 2), ['x=' + fr(s * p, 2), 'y=' + fr(-s * p, 2), 'x=' + (-s * p)],
         T('$2p=' + 2 * p + '$, $\\frac{p}{2}=' + fr(p, 2) + '$; directrix on the opposite side of the opening.', '$\\frac{p}{2}=' + fr(p, 2) + '$ والدليل في الجهة المعاكسة لفتحة القطع.', '准线 $x=' + fr(-s * p, 2) + '$。'), 1); },
@@ -217,7 +217,7 @@
       return Q(T('A cube has edge $' + a + '$. Find its space diagonal.', 'مكعب طول حرفه $' + a + '$. أوجد قطره.', '棱长为 $' + a + '$ 的正方体的体对角线？'), (a === 1 ? '' : a) + '\\sqrt{3}', [(a === 1 ? '' : a) + '\\sqrt{2}', '' + 3 * a, '' + a * a], T('$d=\\sqrt{3}a$.', '$d=\\sqrt{3}a$.', '$d=\\sqrt{3}a$。'), 1); },
     r => { const a = r.int(1, 4), R2 = 3 * a * a;
       return Q(T('A cube of edge $' + 2 * a + '$ is inscribed in a sphere. Find the sphere’s surface area.', 'مكعب طول حرفه $' + 2 * a + '$ تمر كرة برؤوسه. أوجد مساحة سطح الكرة.', '棱长 $' + 2 * a + '$ 的正方体内接于球，求球的表面积。'), 4 * R2 + '\\pi', [R2 + '\\pi', 2 * R2 + '\\pi', 16 * a * a + '\\pi'],
-        T('$2R=' + 2 * a + '\\sqrt{3}$, $R^2=' + R2 + '$, $S=4\\pi R^2$.', '$2R=' + 2 * a + '\\sqrt{3}$ و $R^2=' + R2 + '$.', '$S=4\\pi R^2=' + 4 * R2 + '\\pi$。'), 2); }
+        T('$2R=' + 2 * a + '\\sqrt{3}$, $R^2=' + R2 + '$, $S=4\\pi R^2$.', '$2R=' + 2 * a + '\\sqrt{3}$، $R^2=' + R2 + '$.', '$S=4\\pi R^2=' + 4 * R2 + '\\pi$。'), 2); }
   ];
   const C_ = (n, k) => { let r = 1; for (let i = 0; i < k; i++) r = r * (n - i) / (i + 1); return Math.round(r); };
   G['m-prob'] = [
@@ -259,7 +259,7 @@
       return Q(T('A $' + m + U('kg') + '$ box slides on a floor with $\\mu=' + mu + '$ ($g=10$). Find the kinetic friction.', 'صندوق $' + m + U('kg') + '$ ينزلق على أرض $\\mu=' + mu + '$. أوجد الاحتكاك الحركي.', '$' + m + U('kg') + '$ 木箱在 $\\mu=' + mu + '$ 的地面滑动，滑动摩擦力？'), num(mu * m * 10, 'N'), near(mu * m * 10, 'N', r), T('$f=\\mu mg=' + nf(mu * m * 10) + U('N') + '$.', '$f=\\mu mg=' + nf(mu * m * 10) + U('N') + '$.', '$f=\\mu mg$。'), 1); },
     r => { const a = r.int(2, 12), b = r.int(2, 12), c = r.int(1, 30);
       const ok = c >= Math.abs(a - b) && c <= a + b;
-      return Q(T('Can forces of $' + a + U('N') + '$ and $' + b + U('N') + '$ have a resultant of $' + c + U('N') + '$?', 'هل يمكن أن تكون محصلة قوتين $' + a + U('N') + '$ و $' + b + U('N') + '$ تساوي $' + c + U('N') + '$؟', '$' + a + U('N') + '$ 与 $' + b + U('N') + '$ 的合力能否为 $' + c + U('N') + '$？'),
+      return Q(T('Can forces of $' + a + U('N') + '$ and $' + b + U('N') + '$ have a resultant of $' + c + U('N') + '$?', 'هل يمكن أن تكون محصلة قوتين $' + a + U('N') + '$، $' + b + U('N') + '$ تساوي $' + c + U('N') + '$؟', '$' + a + U('N') + '$ 与 $' + b + U('N') + '$ 的合力能否为 $' + c + U('N') + '$？'),
         ok ? T('Yes', 'نعم', '能') : T('No', 'لا', '不能'), [ok ? T('No', 'لا', '不能') : T('Yes', 'نعم', '能'), T('Only if perpendicular', 'فقط إذا كانتا متعامدتين', '仅当垂直时'), T('Only if parallel', 'فقط إذا كانتا متوازيتين', '仅当同向时')],
         T('Range: $' + Math.abs(a - b) + '\\le F\\le ' + (a + b) + U('N') + '$.', 'المدى: من $' + Math.abs(a - b) + '$ إلى $' + (a + b) + U('N') + '$.', '合力范围 $' + Math.abs(a - b) + '\\sim ' + (a + b) + U('N') + '$。'), 1); },
     r => { const m = r.int(1, 10), th = r.pick([30, 37, 53, 60]), s = { 30: 0.5, 37: 0.6, 53: 0.8, 60: 0.866 }[th];
@@ -268,18 +268,18 @@
   ];
   G['p-newton'] = [
     r => { const m = r.int(1, 10), F = r.int(2, 10) * m, mu = r.pick([0, 0.1, 0.2]), a = (F - mu * m * 10) / m;
-      return Q(T('A $' + m + U('kg') + '$ body is pulled horizontally by $' + F + U('N') + '$; $\\mu=' + mu + '$. Find $a$ ($g=10$).', 'جسم $' + m + U('kg') + '$ يُسحب أفقيًا بقوة $' + F + U('N') + '$ و $\\mu=' + mu + '$. أوجد $a$.', '$' + m + U('kg') + '$ 物体受 $' + F + U('N') + '$ 水平拉力，$\\mu=' + mu + '$，求加速度。'), num(a, 'm/s^2'), near(a, 'm/s^2', r),
+      return Q(T('A $' + m + U('kg') + '$ body is pulled horizontally by $' + F + U('N') + '$; $\\mu=' + mu + '$. Find $a$ ($g=10$).', 'جسم $' + m + U('kg') + '$ يُسحب أفقيًا بقوة $' + F + U('N') + '$، $\\mu=' + mu + '$. أوجد $a$.', '$' + m + U('kg') + '$ 物体受 $' + F + U('N') + '$ 水平拉力，$\\mu=' + mu + '$，求加速度。'), num(a, 'm/s^2'), near(a, 'm/s^2', r),
         T('$a=\\frac{F-\\mu mg}{m}=' + nf(a) + U('m/s^2') + '$.', '$a=\\frac{F-\\mu mg}{m}=' + nf(a) + U('m/s^2') + '$.', '$a=\\frac{F-\\mu mg}{m}$。'), 2); },
     r => { const m1 = r.int(1, 5), m2 = r.int(1, 5), F = r.int(2, 6) * (m1 + m2), a = F / (m1 + m2), Tn = m2 * a;
-      return Q(T('Blocks $' + m1 + U('kg') + '$ and $' + m2 + U('kg') + '$ joined by a string on a smooth floor; $' + F + U('N') + '$ pulls the first. Find the tension.', 'جسمان $' + m1 + U('kg') + '$ و $' + m2 + U('kg') + '$ متصلان بخيط على سطح أملس، وتُسحب الأولى بـ $' + F + U('N') + '$. أوجد الشد.', '光滑面上 $' + m1 + U('kg') + '$、$' + m2 + U('kg') + '$ 物块用绳相连，$' + F + U('N') + '$ 拉前者，求绳拉力。'), num(Tn, 'N'), near(Tn, 'N', r),
-        T('$a=\\frac{F}{m_1+m_2}=' + nf(a) + '$, $T=m_2a=' + nf(Tn) + U('N') + '$.', '$a=' + nf(a) + '$ و $T=m_2a=' + nf(Tn) + U('N') + '$.', '整体法求 a，隔离法求 T。'), 2); },
+      return Q(T('Blocks $' + m1 + U('kg') + '$ and $' + m2 + U('kg') + '$ joined by a string on a smooth floor; $' + F + U('N') + '$ pulls the first. Find the tension.', 'جسمان $' + m1 + U('kg') + '$، $' + m2 + U('kg') + '$ متصلان بخيط على سطح أملس، وتُسحب الأولى بـ $' + F + U('N') + '$. أوجد الشد.', '光滑面上 $' + m1 + U('kg') + '$、$' + m2 + U('kg') + '$ 物块用绳相连，$' + F + U('N') + '$ 拉前者，求绳拉力。'), num(Tn, 'N'), near(Tn, 'N', r),
+        T('$a=\\frac{F}{m_1+m_2}=' + nf(a) + '$, $T=m_2a=' + nf(Tn) + U('N') + '$.', '$a=' + nf(a) + '$، $T=m_2a=' + nf(Tn) + U('N') + '$.', '整体法求 a，隔离法求 T。'), 2); },
     r => { const m = r.int(40, 80), a = r.int(1, 3), up = r.int(0, 1), N = m * (10 + (up ? a : -a));
       return Q(T('A $' + m + U('kg') + '$ person in a lift accelerating ' + (up ? 'upward' : 'downward') + ' at $' + a + U('m/s^2') + '$. Scale reading?', 'شخص $' + m + U('kg') + '$ في مصعد يتسارع ' + (up ? 'لأعلى' : 'لأسفل') + ' بـ $' + a + U('m/s^2') + '$. قراءة الميزان؟', '$' + m + U('kg') + '$ 的人在以 $' + a + U('m/s^2') + '$ 向' + (up ? '上' : '下') + '加速的电梯中，台秤示数？'),
         num(N, 'N'), [num(m * 10, 'N'), num(m * (10 + (up ? -a : a)), 'N'), num(m * a, 'N')], T('$N=m(g' + (up ? '+' : '-') + 'a)=' + N + U('N') + '$.', '$N=m(g' + (up ? '+' : '-') + 'a)=' + N + U('N') + '$.', (up ? '超重' : '失重') + '，$N=' + N + U('N') + '$。'), 2); }
   ];
   G['p-circ'] = [
     r => { const w = r.int(1, 6), rr = r.pick([0.2, 0.5, 1, 1.5, 2]);
-      return Q(T('$\\omega=' + w + U('rad/s') + '$, $r=' + rr + U('m') + '$. Find $v$.', '$\\omega=' + w + U('rad/s') + '$ و $r=' + rr + U('m') + '$. أوجد $v$.', '$\\omega=' + w + U('rad/s') + '$，$r=' + rr + U('m') + '$，求线速度。'), num(w * rr, 'm/s'), near(w * rr, 'm/s', r), T('$v=\\omega r=' + nf(w * rr) + U('m/s') + '$.', '$v=\\omega r$.', '$v=\\omega r$。'), 1); },
+      return Q(T('$\\omega=' + w + U('rad/s') + '$, $r=' + rr + U('m') + '$. Find $v$.', '$\\omega=' + w + U('rad/s') + '$، $r=' + rr + U('m') + '$. أوجد $v$.', '$\\omega=' + w + U('rad/s') + '$，$r=' + rr + U('m') + '$，求线速度。'), num(w * rr, 'm/s'), near(w * rr, 'm/s', r), T('$v=\\omega r=' + nf(w * rr) + U('m/s') + '$.', '$v=\\omega r$.', '$v=\\omega r$。'), 1); },
     r => { const v = r.int(2, 10), rr = r.pick([0.5, 1, 2, 4, 5]);
       return Q(T('Centripetal acceleration for $v=' + v + U('m/s') + '$ on radius $' + rr + U('m') + '$?', 'التسارع المركزي لسرعة $' + v + U('m/s') + '$ ونصف قطر $' + rr + U('m') + '$؟', '$v=' + v + U('m/s') + '$，$r=' + rr + U('m') + '$ 的向心加速度？'), num(v * v / rr, 'm/s^2'), near(v * v / rr, 'm/s^2', r), T('$a=\\frac{v^2}{r}=' + nf(v * v / rr) + U('m/s^2') + '$.', '$a=\\frac{v^2}{r}$.', '$a=\\frac{v^2}{r}$。'), 1); },
     r => { const k = r.pick([2, 3, 4]);
@@ -333,7 +333,7 @@
     r => { const R = r.int(2, 30), I = r.pick([0.5, 1, 1.5, 2, 3]);
       return Q(T('A $' + R + U('Ω') + '$ resistor carries $' + I + U('A') + '$. Voltage?', 'مقاومة $' + R + U('Ω') + '$ يمر بها $' + I + U('A') + '$. الجهد؟', '$' + R + U('Ω') + '$ 电阻通过 $' + I + U('A') + '$，电压？'), num(R * I, 'V'), near(R * I, 'V', r), T('$U=IR$.', '$U=IR$.', '$U=IR$。'), 1); },
     r => { const a = r.pick([2, 3, 4, 6, 12]), b = r.pick([3, 4, 6, 12]), par = r.int(0, 1), Rq = par ? a * b / (a + b) : a + b;
-      return Q(T('$' + a + U('Ω') + '$ and $' + b + U('Ω') + '$ in ' + (par ? 'parallel' : 'series') + '. Equivalent resistance?', '$' + a + U('Ω') + '$ و $' + b + U('Ω') + '$ على ' + (par ? 'التوازي' : 'التوالي') + '. المقاومة المكافئة؟', '$' + a + U('Ω') + '$ 与 $' + b + U('Ω') + '$ ' + (par ? '并联' : '串联') + '，等效电阻？'), num(Rq, 'Ω'), [num(par ? a + b : a * b / (a + b), 'Ω'), num(Math.abs(a - b) || 1, 'Ω'), num(a * b, 'Ω')].filter(x => x !== num(Rq, 'Ω')),
+      return Q(T('$' + a + U('Ω') + '$ and $' + b + U('Ω') + '$ in ' + (par ? 'parallel' : 'series') + '. Equivalent resistance?', '$' + a + U('Ω') + '$، $' + b + U('Ω') + '$ على ' + (par ? 'التوازي' : 'التوالي') + '. المقاومة المكافئة؟', '$' + a + U('Ω') + '$ 与 $' + b + U('Ω') + '$ ' + (par ? '并联' : '串联') + '，等效电阻？'), num(Rq, 'Ω'), [num(par ? a + b : a * b / (a + b), 'Ω'), num(Math.abs(a - b) || 1, 'Ω'), num(a * b, 'Ω')].filter(x => x !== num(Rq, 'Ω')),
         T(par ? '$R=\\frac{R_1R_2}{R_1+R_2}$.' : '$R=R_1+R_2$.', par ? '$R=\\frac{R_1R_2}{R_1+R_2}$.' : '$R=R_1+R_2$.', par ? '并联 $\\frac{R_1R_2}{R_1+R_2}$。' : '串联相加。'), 1); },
     r => { const U0 = r.pick([6, 12, 24, 220]), R = r.pick([2, 4, 6, 10, 20, 44]);
       return Q(T('Power of a $' + R + U('Ω') + '$ resistor on $' + U0 + U('V') + '$?', 'قدرة مقاومة $' + R + U('Ω') + '$ على جهد $' + U0 + U('V') + '$؟', '$' + R + U('Ω') + '$ 电阻接在 $' + U0 + U('V') + '$ 上的功率？'), num(U0 * U0 / R, 'W'), near(U0 * U0 / R, 'W', r), T('$P=\\frac{U^2}{R}$.', '$P=\\frac{U^2}{R}$.', '$P=\\frac{U^2}{R}$。'), 2); },
@@ -354,12 +354,12 @@
     r => { const B = r.pick([0.2, 0.5, 1]), L = r.pick([0.2, 0.5, 1]), v = r.int(1, 10);
       return Q(T('A rod $' + L + U('m') + '$ moves at $' + v + U('m/s') + '$ across $B=' + B + U('T') + '$. emf?', 'قضيب $' + L + U('m') + '$ يتحرك بسرعة $' + v + U('m/s') + '$ عموديًا على $B=' + B + U('T') + '$. القوة الدافعة؟', '导体棒长 $' + L + U('m') + '$ 以 $' + v + U('m/s') + '$ 切割 $' + B + U('T') + '$ 磁场，电动势？'), num(B * L * v, 'V'), near(B * L * v, 'V', r), T('$E=BLv$.', '$E=BLv$.', '$E=BLv$。'), 1); },
     r => { const U1 = r.pick([220, 110, 240]), n1 = r.pick([1100, 2200, 1000]), n2 = r.pick([50, 100, 200, 550]);
-      return Q(T('Ideal transformer: $U_1=' + U1 + U('V') + '$, $n_1=' + n1 + '$, $n_2=' + n2 + '$. $U_2$?', 'محول مثالي: $U_1=' + U1 + U('V') + '$ و $n_1=' + n1 + '$ و $n_2=' + n2 + '$. $U_2$؟', '理想变压器 $U_1=' + U1 + U('V') + '$，$n_1=' + n1 + '$，$n_2=' + n2 + '$，求 $U_2$。'), num(U1 * n2 / n1, 'V'), near(U1 * n2 / n1, 'V', r), T('$\\frac{U_1}{U_2}=\\frac{n_1}{n_2}$.', '$\\frac{U_1}{U_2}=\\frac{n_1}{n_2}$.', '$\\frac{U_1}{U_2}=\\frac{n_1}{n_2}$。'), 1); }
+      return Q(T('Ideal transformer: $U_1=' + U1 + U('V') + '$, $n_1=' + n1 + '$, $n_2=' + n2 + '$. $U_2$?', 'محول مثالي: $U_1=' + U1 + U('V') + '$، $n_1=' + n1 + '$، $n_2=' + n2 + '$. $U_2$؟', '理想变压器 $U_1=' + U1 + U('V') + '$，$n_1=' + n1 + '$，$n_2=' + n2 + '$，求 $U_2$。'), num(U1 * n2 / n1, 'V'), near(U1 * n2 / n1, 'V', r), T('$\\frac{U_1}{U_2}=\\frac{n_1}{n_2}$.', '$\\frac{U_1}{U_2}=\\frac{n_1}{n_2}$.', '$\\frac{U_1}{U_2}=\\frac{n_1}{n_2}$。'), 1); }
   ];
   G['p-kinetic'] = [
     r => { const [nm, M] = r.pick([['H_2O', 18], ['O_2', 32], ['CO_2', 44], ['N_2', 28]]), k = r.pick([0.5, 1, 2, 3]);
       return Q(T('How many molecules are in $' + k * M + U('g') + '$ of $' + nm + '$?', 'كم جزيئًا في $' + k * M + U('g') + '$ من $' + nm + '$؟', '$' + k * M + U('g') + '$ $' + nm + '$ 含多少个分子？'), nf(k * 6.02) + '\\times 10^{23}', [nf(k * 6.02 * 2) + '\\times 10^{23}', nf(6.02 / k) + '\\times 10^{23}', nf(k * M) + '\\times 10^{23}'],
-        T('$n=\\frac{m}{M}=' + k + U('mol') + '$, $N=nN_A$.', '$n=' + k + U('mol') + '$ و $N=nN_A$.', '$N=nN_A$。'), 1); },
+        T('$n=\\frac{m}{M}=' + k + U('mol') + '$, $N=nN_A$.', '$n=' + k + U('mol') + '$، $N=nN_A$.', '$N=nN_A$。'), 1); },
     r => { const t = r.int(-50, 150);
       return Q(T('Convert $' + t + '°C$ to kelvin.', 'حوّل $' + t + '°C$ إلى كلفن.', '$' + t + '°C$ 等于多少开尔文？'), num(t + 273, 'K'), [num(t - 273, 'K'), num(t, 'K'), num(t + 100, 'K')], T('$T=t+273$.', '$T=t+273$.', '$T=t+273$。'), 1); },
     r => { const L = [[T('Brownian motion is the motion of liquid molecules themselves', 'الحركة البراونية هي حركة جزيئات السائل نفسها', '布朗运动就是液体分子的运动'), 0], [T('Diffusion is faster at higher temperature', 'الانتشار أسرع عند درجة حرارة أعلى', '温度越高扩散越快'), 1], [T('Temperature measures the average molecular kinetic energy', 'درجة الحرارة مقياس لمتوسط طاقة حركة الجزيئات', '温度是分子平均动能的标志'), 1], [T('At $0°C$ molecular motion stops', 'عند $0°C$ تتوقف حركة الجزيئات', '$0°C$ 时分子停止运动'), 0], [T('An ideal gas’s internal energy depends only on temperature', 'الطاقة الداخلية للغاز المثالي تعتمد على الحرارة فقط', '理想气体内能只与温度有关'), 1]];
@@ -369,7 +369,7 @@
   ];
   G['p-gas'] = [
     r => { const p1 = r.pick([1, 2, 3]), V1 = r.pick([2, 4, 6, 8, 12]), V2 = r.pick([1, 2, 3, 4, 6].filter(x => x !== V1));
-      return Q(T('Isothermal: $p_1=' + p1 + U('atm') + '$, $V_1=' + V1 + U('L') + '$, $V_2=' + V2 + U('L') + '$. $p_2$?', 'ثبوت الحرارة: $p_1=' + p1 + U('atm') + '$ و $V_1=' + V1 + U('L') + '$ و $V_2=' + V2 + U('L') + '$. $p_2$؟', '等温变化：$p_1=' + p1 + U('atm') + '$，$V_1=' + V1 + U('L') + '$，$V_2=' + V2 + U('L') + '$，求 $p_2$。'), num(p1 * V1 / V2, 'atm'), near(p1 * V1 / V2, 'atm', r), T('$p_1V_1=p_2V_2$.', '$p_1V_1=p_2V_2$.', '玻意耳定律。'), 1); },
+      return Q(T('Isothermal: $p_1=' + p1 + U('atm') + '$, $V_1=' + V1 + U('L') + '$, $V_2=' + V2 + U('L') + '$. $p_2$?', 'ثبوت الحرارة: $p_1=' + p1 + U('atm') + '$، $V_1=' + V1 + U('L') + '$، $V_2=' + V2 + U('L') + '$. $p_2$؟', '等温变化：$p_1=' + p1 + U('atm') + '$，$V_1=' + V1 + U('L') + '$，$V_2=' + V2 + U('L') + '$，求 $p_2$。'), num(p1 * V1 / V2, 'atm'), near(p1 * V1 / V2, 'atm', r), T('$p_1V_1=p_2V_2$.', '$p_1V_1=p_2V_2$.', '玻意耳定律。'), 1); },
     r => { const t1 = r.pick([27, 127, 227, 77]), V1 = r.pick([2, 3, 4, 6]), t2 = r.pick([327, 427, 527, 177].filter(x => x !== t1)), V2 = V1 * (t2 + 273) / (t1 + 273);
       return Q(T('Isobaric: $V_1=' + V1 + U('L') + '$ at $' + t1 + '°C$. Volume at $' + t2 + '°C$?', 'ثبوت الضغط: $V_1=' + V1 + U('L') + '$ عند $' + t1 + '°C$. الحجم عند $' + t2 + '°C$؟', '等压：$' + t1 + '°C$ 时 $' + V1 + U('L') + '$，$' + t2 + '°C$ 时体积？'), num(V2, 'L'), [num(V1 * t2 / t1, 'L'), num(V1, 'L'), num(V2 * 2, 'L')].filter(x => x !== num(V2, 'L')),
         T('Use kelvin: $\\frac{V_1}{T_1}=\\frac{V_2}{T_2}$ with $T=t+273$.', 'استخدم الكلفن: $\\frac{V_1}{T_1}=\\frac{V_2}{T_2}$.', '用热力学温度。'), 2); }
@@ -378,14 +378,14 @@
     r => { const Q0 = r.int(1, 9) * 100, W0 = r.int(1, 9) * 50, absorb = r.int(0, 1), onGas = r.int(0, 1), dU = (absorb ? Q0 : -Q0) + (onGas ? W0 : -W0);
       return Q(T('A gas ' + (absorb ? 'absorbs' : 'releases') + ' $' + Q0 + U('J') + '$ of heat and ' + (onGas ? 'has $' + W0 + U('J') + '$ of work done on it' : 'does $' + W0 + U('J') + '$ of work') + '. $\\Delta U$?', 'غاز ' + (absorb ? 'يمتص' : 'يطلق') + ' $' + Q0 + U('J') + '$ حرارة و' + (onGas ? 'يُبذل عليه شغل $' + W0 + U('J') + '$' : 'يبذل شغلًا $' + W0 + U('J') + '$') + '. $\\Delta U$؟', '气体' + (absorb ? '吸热' : '放热') + ' $' + Q0 + U('J') + '$，' + (onGas ? '外界对气体做功' : '气体对外做功') + ' $' + W0 + U('J') + '$，内能变化？'),
         (dU > 0 ? '+' : '') + dU + U('J'), [(Q0 + W0) + U('J'), (-(dU) > 0 ? '+' : '') + (-dU) + U('J'), (absorb ? Q0 : -Q0) + U('J')].filter(x => x !== (dU > 0 ? '+' : '') + dU + U('J')),
-        T('$\\Delta U=Q+W$ with $Q=' + (absorb ? '+' : '-') + Q0 + '$, $W=' + (onGas ? '+' : '-') + W0 + '$.', '$\\Delta U=Q+W$ حيث $Q=' + (absorb ? '+' : '-') + Q0 + '$ و $W=' + (onGas ? '+' : '-') + W0 + '$.', '$\\Delta U=Q+W$。'), 2); },
+        T('$\\Delta U=Q+W$ with $Q=' + (absorb ? '+' : '-') + Q0 + '$, $W=' + (onGas ? '+' : '-') + W0 + '$.', '$\\Delta U=Q+W$ حيث $Q=' + (absorb ? '+' : '-') + Q0 + '$، $W=' + (onGas ? '+' : '-') + W0 + '$.', '$\\Delta U=Q+W$。'), 2); },
     r => { const k = r.int(0, 2), L = [[T('isothermal', 'متساوية الحرارة', '等温'), '\\Delta U=0'], [T('adiabatic', 'كظومة', '绝热'), 'Q=0'], [T('isochoric', 'متساوية الحجم', '等容'), 'W=0']];
       return Q(T('For an ' + L[k][0].en + ' process of an ideal gas, which is true?', 'في عملية ' + L[k][0].ar + ' لغاز مثالي، أي مما يلي صحيح؟', '理想气体' + L[k][0].zh + '过程中正确的是'), L[k][1], L.filter((_, i) => i !== k).map(x => x[1]).concat(['Q=W']),
         T('Isothermal → $T$ constant → $\\Delta U=0$; adiabatic → no heat; isochoric → no work.', 'ثبوت الحرارة ← $\\Delta U=0$؛ كظومة ← لا حرارة؛ ثبوت الحجم ← لا شغل.', '等温内能不变；绝热不吸放热；等容不做功。'), 1); }
   ];
   G['p-geo'] = [
     r => { const [i, rr, n] = r.pick([[60, 30, '\\sqrt{3}'], [45, 30, '\\sqrt{2}'], [60, 45, '\\frac{\\sqrt{6}}{2}'], [90, 45, '\\sqrt{2}'], [45, 45, '1']]);
-      return Q(T('Light goes from air into a medium: $i=' + i + '°$, $r=' + rr + '°$. Refractive index?', 'ضوء من الهواء إلى وسط: $i=' + i + '°$ و $r=' + rr + '°$. معامل الانكسار؟', '光从空气进入介质，$i=' + i + '°,r=' + rr + '°$，折射率？'), n, ['\\sqrt{3}', '\\sqrt{2}', '1.5', '\\frac{\\sqrt{3}}{3}'].filter(x => x !== n).slice(0, 3),
+      return Q(T('Light goes from air into a medium: $i=' + i + '°$, $r=' + rr + '°$. Refractive index?', 'ضوء من الهواء إلى وسط: $i=' + i + '°$، $r=' + rr + '°$. معامل الانكسار؟', '光从空气进入介质，$i=' + i + '°,r=' + rr + '°$，折射率？'), n, ['\\sqrt{3}', '\\sqrt{2}', '1.5', '\\frac{\\sqrt{3}}{3}'].filter(x => x !== n).slice(0, 3),
         T('$n=\\frac{\\sin i}{\\sin r}$.', '$n=\\frac{\\sin i}{\\sin r}$.', '$n=\\frac{\\sin i}{\\sin r}$。'), 1); },
     r => { const [n, C] = r.pick([['\\sqrt{2}', '45°'], ['2', '30°'], ['\\frac{2\\sqrt{3}}{3}', '60°']]);
       return Q(T('Critical angle for a medium with $n=' + n + '$ (to air)?', 'الزاوية الحرجة لوسط $n=' + n + '$ (إلى الهواء)؟', '折射率 $' + n + '$ 的介质的临界角？'), C, ['45°', '30°', '60°', '90°'].filter(x => x !== C).slice(0, 3), T('$\\sin C=\\frac{1}{n}$.', '$\\sin C=\\frac{1}{n}$.', '$\\sin C=\\frac{1}{n}$。'), 1); },
@@ -416,7 +416,7 @@
         T('$' + k + '$ half‑lives: $(\\frac{1}{2})^' + k + '$.', '$' + k + '$ أعمار نصف: $(\\frac{1}{2})^' + k + '$.', '$(\\frac{1}{2})^' + k + '$。'), 1); },
     r => { const A = r.int(210, 238), Z = r.int(82, 92), a = r.int(1, 3), b = r.int(0, 2);
       return Q(T('A nucleus $^{' + A + '}_{' + Z + '}X$ undergoes ' + a + ' α and ' + b + ' β decays. New $(A,Z)$?', 'نواة $^{' + A + '}_{' + Z + '}X$ تعاني ' + a + ' اضمحلال ألفا و ' + b + ' بيتا. الجديدة $(A,Z)$؟', '$^{' + A + '}_{' + Z + '}X$ 经 ' + a + ' 次 α、' + b + ' 次 β 衰变后'), '(' + (A - 4 * a) + ',' + (Z - 2 * a + b) + ')', ['(' + (A - 4 * a) + ',' + (Z - 2 * a - b) + ')', '(' + (A - 2 * a) + ',' + (Z - 2 * a + b) + ')', '(' + (A - 4 * a - b) + ',' + (Z - a + b) + ')'],
-        T('α: $A-4$, $Z-2$; β: $Z+1$.', 'ألفا: $A-4$ و $Z-2$؛ بيتا: $Z+1$.', 'α：A−4，Z−2；β：Z+1。'), 2); },
+        T('α: $A-4$, $Z-2$; β: $Z+1$.', 'ألفا: $A-4$، $Z-2$؛ بيتا: $Z+1$.', 'α：A−4，Z−2；β：Z+1。'), 2); },
     r => { const n = r.int(3, 6);
       return Q(T('Hydrogen atoms in level $n=' + n + '$ fall to lower levels. How many spectral lines can appear?', 'ذرات هيدروجين في المستوى $n=' + n + '$ تنتقل إلى مستويات أدنى. كم خطًا طيفيًا يمكن أن يظهر؟', '处于 $n=' + n + '$ 能级的大量氢原子向低能级跃迁，最多发出几种谱线？'), '' + n * (n - 1) / 2, ['' + (n - 1), '' + n, '' + n * (n - 1)], T('$C_n^2=\\frac{n(n-1)}{2}$.', '$C_n^2=\\frac{n(n-1)}{2}$.', '$C_n^2$。'), 1); }
   ];
@@ -501,7 +501,7 @@
   ];
   G['c-thermo'] = [
     r => { const [f, Mm, dH] = r.pick([['H2', 2, 286], ['CH4', 16, 890], ['C', 12, 393], ['CO', 28, 283]]), k = r.pick([0.5, 1, 2, 3]);
-      return Q(T('$\\Delta H=-' + dH + U('kJ/mol') + '$ for burning $' + ce(f) + '$. Heat from $' + k * Mm + U('g') + '$?', '$\\Delta H=-' + dH + U('kJ/mol') + '$ لاحتراق $' + ce(f) + '$. الحرارة من $' + k * Mm + U('g') + '$؟', '$' + ce(f) + '$ 燃烧 $\\Delta H=-' + dH + U('kJ/mol') + '$，$' + k * Mm + U('g') + '$ 放热？'), num(k * dH, 'kJ'), near(k * dH, 'kJ', r), T('$n=' + k + U('mol') + '$; $Q=n|\\Delta H|$.', '$n=' + k + U('mol') + '$ و $Q=n|\\Delta H|$.', '$Q=n|\\Delta H|$。'), 1); },
+      return Q(T('$\\Delta H=-' + dH + U('kJ/mol') + '$ for burning $' + ce(f) + '$. Heat from $' + k * Mm + U('g') + '$?', '$\\Delta H=-' + dH + U('kJ/mol') + '$ لاحتراق $' + ce(f) + '$. الحرارة من $' + k * Mm + U('g') + '$؟', '$' + ce(f) + '$ 燃烧 $\\Delta H=-' + dH + U('kJ/mol') + '$，$' + k * Mm + U('g') + '$ 放热？'), num(k * dH, 'kJ'), near(k * dH, 'kJ', r), T('$n=' + k + U('mol') + '$; $Q=n|\\Delta H|$.', '$n=' + k + U('mol') + '$، $Q=n|\\Delta H|$.', '$Q=n|\\Delta H|$。'), 1); },
     r => { const exo = [T('Combustion of methane', 'احتراق الميثان', '甲烷燃烧'), T('Neutralisation of HCl by NaOH', 'تعادل HCl مع NaOH', '盐酸与氢氧化钠中和'), T('Na reacting with water', 'تفاعل Na مع الماء', '钠与水反应')], endo = [T('Decomposition of $CaCO_3$', 'تفكك $CaCO_3$', '碳酸钙分解'), T('C reacting with $CO_2$ at high temperature', 'تفاعل C مع $CO_2$ عند حرارة عالية', '碳与二氧化碳高温反应'), T('$Ba(OH)_2\\cdot 8H_2O$ with $NH_4Cl$', '$Ba(OH)_2\\cdot 8H_2O$ مع $NH_4Cl$', '氢氧化钡晶体与氯化铵')], e = r.int(0, 1);
       return Q(T('Which is ' + (e ? 'exothermic' : 'endothermic') + '?', 'أي التفاعلات ' + (e ? 'طارد' : 'ماص') + ' للحرارة؟', '下列属于' + (e ? '放' : '吸') + '热反应的是'), r.pick(e ? exo : endo), r.shuf(e ? endo : exo), T('Combustion/neutralisation release heat; most thermal decompositions absorb heat.', 'الاحتراق والتعادل طاردان، ومعظم التفككات الحرارية ماصة.', '燃烧中和放热，分解多吸热。'), 1); }
   ];
@@ -536,7 +536,7 @@
       return Q(T('Molecular formula of ' + nm + ' (alkane, ' + n + ' C)?', 'الصيغة الجزيئية للألكان ذي ' + n + ' ذرات كربون؟', '含 ' + n + ' 个碳原子的烷烃分子式？'), ce('C' + (n > 1 ? n : '') + 'H' + (2 * n + 2)), [ce('C' + (n > 1 ? n : '') + 'H' + 2 * n), ce('C' + (n > 1 ? n : '') + 'H' + (2 * n - 2)), ce('C' + (n > 1 ? n : '') + 'H' + (2 * n + 4))],
         T('Alkanes: $C_nH_{2n+2}$.', 'الألكانات: $C_nH_{2n+2}$.', '烷烃通式 $C_nH_{2n+2}$。'), 1); },
     r => { const n = r.int(1, 4), k = r.pick([0.1, 0.2, 0.5]), co2 = r2(k * n), h2o = r2(k * (n + 1));
-      return Q(T('$' + k + U('mol') + '$ of an alkane burns to $' + co2 + U('mol') + '$ $' + ce('CO2') + '$ and $' + h2o + U('mol') + '$ $' + ce('H2O') + '$. Formula?', '$' + k + U('mol') + '$ من ألكان تحترق فتعطي $' + co2 + U('mol') + '$ $' + ce('CO2') + '$ و $' + h2o + U('mol') + '$ $' + ce('H2O') + '$. الصيغة؟', '$' + k + U('mol') + '$ 烷烃燃烧生成 $' + co2 + U('mol') + '$ CO₂ 和 $' + h2o + U('mol') + '$ H₂O，分子式？'), ce('C' + (n > 1 ? n : '') + 'H' + (2 * n + 2)), [ce('C' + (n + 1) + 'H' + (2 * n + 4)), ce('C' + (n > 1 ? n : '') + 'H' + 2 * n), ce('C' + (n + 1) + 'H' + (2 * n + 2))],
+      return Q(T('$' + k + U('mol') + '$ of an alkane burns to $' + co2 + U('mol') + '$ $' + ce('CO2') + '$ and $' + h2o + U('mol') + '$ $' + ce('H2O') + '$. Formula?', '$' + k + U('mol') + '$ من ألكان تحترق فتعطي $' + co2 + U('mol') + '$ $' + ce('CO2') + '$، $' + h2o + U('mol') + '$ $' + ce('H2O') + '$. الصيغة؟', '$' + k + U('mol') + '$ 烷烃燃烧生成 $' + co2 + U('mol') + '$ CO₂ 和 $' + h2o + U('mol') + '$ H₂O，分子式？'), ce('C' + (n > 1 ? n : '') + 'H' + (2 * n + 2)), [ce('C' + (n + 1) + 'H' + (2 * n + 4)), ce('C' + (n > 1 ? n : '') + 'H' + 2 * n), ce('C' + (n + 1) + 'H' + (2 * n + 2))],
         T('C: $\\frac{' + co2 + '}{' + k + '}=' + n + '$; H: $\\frac{2\\times ' + h2o + '}{' + k + '}=' + (2 * n + 2) + '$.', 'C = ' + n + ' و H = ' + (2 * n + 2) + '.', 'C=' + n + '，H=' + (2 * n + 2) + '。'), 2); },
     r => { const L = [['C2H4', 1], ['C2H6', 0], ['CH4', 0], ['C3H6 (propene)', 1], ['C6H6', 0], ['C2H2', 1]], [f, y] = r.pick(L);
       return Q(T('Does $' + ce(f.split(' ')[0]) + '$ decolourise bromine water by addition?', 'هل يزيل $' + ce(f.split(' ')[0]) + '$ لون ماء البروم بالإضافة؟', '$' + ce(f.split(' ')[0]) + '$ 能否与溴水加成褪色？'), y ? T('Yes', 'نعم', '能') : T('No', 'لا', '不能'), [y ? T('No', 'لا', '不能') : T('Yes', 'نعم', '能'), T('Only in sunlight', 'فقط في ضوء الشمس', '只在光照下'), T('Only when heated', 'فقط عند التسخين', '只在加热时')],
@@ -626,7 +626,7 @@
 
   /* ---- extra templates for lessons with small parameter spaces ---- */
   G['p-phys'].push(r => { const lam = r.pick([400, 450, 500, 550, 600, 650, 700]), d = r.pick([0.1, 0.2, 0.25, 0.5]), L = r.pick([0.5, 1, 1.5, 2]), dx = L * lam * 1e-9 / (d * 1e-3) * 1000;
-    return Q(T('Double slit: $\\lambda=' + lam + U('nm') + '$, $d=' + d + U('mm') + '$, $L=' + L + U('m') + '$. Fringe spacing?', 'شقّا يونغ: $\\lambda=' + lam + U('nm') + '$ و $d=' + d + U('mm') + '$ و $L=' + L + U('m') + '$. عرض الهدبة؟', '双缝干涉：$\\lambda=' + lam + U('nm') + '$，$d=' + d + U('mm') + '$，$L=' + L + U('m') + '$，条纹间距？'), num(r2(dx), 'mm'), near(r2(dx), 'mm', r),
+    return Q(T('Double slit: $\\lambda=' + lam + U('nm') + '$, $d=' + d + U('mm') + '$, $L=' + L + U('m') + '$. Fringe spacing?', 'شقّا يونغ: $\\lambda=' + lam + U('nm') + '$، $d=' + d + U('mm') + '$، $L=' + L + U('m') + '$. عرض الهدبة؟', '双缝干涉：$\\lambda=' + lam + U('nm') + '$，$d=' + d + U('mm') + '$，$L=' + L + U('m') + '$，条纹间距？'), num(r2(dx), 'mm'), near(r2(dx), 'mm', r),
       T('$\\Delta x=\\frac{L}{d}\\lambda$ (convert to metres).', '$\\Delta x=\\frac{L}{d}\\lambda$ مع توحيد الوحدات.', '$\\Delta x=\\frac{L}{d}\\lambda$。'), 2); });
   G['c-bond'].push(r => { const L = [['NaCl', 0], ['MgO', 0], ['KBr', 0], ['CaF2', 0], ['HCl', 1], ['H2O', 1], ['NH3', 1], ['HF', 1], ['H2S', 1], ['Cl2', 2], ['N2', 2], ['O2', 2], ['H2', 2], ['CO2', 1]], [f, k] = r.pick(L), nm = [T('ionic bond', 'رابطة أيونية', '离子键'), T('polar covalent bond', 'رابطة تساهمية قطبية', '极性共价键'), T('non‑polar covalent bond', 'رابطة تساهمية غير قطبية', '非极性共价键')];
     return Q(T('Bond type in $' + ce(f) + '$?', 'نوع الرابطة في $' + ce(f) + '$؟', '$' + ce(f) + '$ 中的化学键类型？'), nm[k], nm.filter((_, i) => i !== k).concat([T('metallic bond', 'رابطة فلزية', '金属键')]), T('Metal + non‑metal → ionic; different non‑metals → polar; identical atoms → non‑polar.', 'فلز مع لافلز ← أيونية؛ لافلزان مختلفان ← قطبية؛ ذرتان متماثلتان ← غير قطبية.', '同种非金属原子间为非极性键。'), 1); });
@@ -641,7 +641,7 @@
   G['c-nonmetal'].push(r => { const n = r.pick([0.1, 0.2, 0.5, 1]), V = r2(n * 22.4);
     return Q(T('$' + ce('MnO2 + 4HCl(conc) -> MnCl2 + Cl2 + 2H2O') + '$. $' + n + U('mol') + '$ $' + ce('MnO2') + '$ reacts fully. Volume of $' + ce('Cl2') + '$ at STP?', 'في $' + ce('MnO2 + 4HCl -> MnCl2 + Cl2 + 2H2O') + '$ تفاعل $' + n + U('mol') + '$ من $' + ce('MnO2') + '$. حجم $' + ce('Cl2') + '$ القياسي؟', '$' + n + U('mol') + '$ $' + ce('MnO2') + '$ 与浓盐酸完全反应，标况下 $' + ce('Cl2') + '$ 体积？'), num(V, 'L'), near(V, 'L', r), T('Ratio $MnO_2:Cl_2=1:1$.', 'النسبة $MnO_2:Cl_2=1:1$.', '1:1。'), 2); });
   G['c-func'].push(r => { const c = r.pick([0.1, 0.2, 0.5, 1]), V = r.pick([10, 20, 25, 50, 100]), m = r2(c * V / 1000 * 60);
-    return Q(T('How many grams of $' + ce('CH3COOH') + '$ neutralise $' + V + U('mL') + '$ of $' + c + U('mol/L') + '$ NaOH?', 'كم جرامًا من $' + ce('CH3COOH') + '$ تعادل $' + V + U('mL') + '$ من NaOH تركيزه $' + c + U('mol/L') + '$؟', '中和 $' + V + U('mL') + '$ $' + c + U('mol/L') + '$ NaOH 需乙酸多少克？'), num(m, 'g'), near(m, 'g', r), T('1:1; $n=cV$, $m=60n$.', 'النسبة ١:١، $n=cV$ و $m=60n$.', '$n=cV$，$m=60n$。'), 2); });
+    return Q(T('How many grams of $' + ce('CH3COOH') + '$ neutralise $' + V + U('mL') + '$ of $' + c + U('mol/L') + '$ NaOH?', 'كم جرامًا من $' + ce('CH3COOH') + '$ تعادل $' + V + U('mL') + '$ من NaOH تركيزه $' + c + U('mol/L') + '$؟', '中和 $' + V + U('mL') + '$ $' + c + U('mol/L') + '$ NaOH 需乙酸多少克？'), num(m, 'g'), near(m, 'g', r), T('1:1; $n=cV$, $m=60n$.', 'النسبة ١:١، $n=cV$، $m=60n$.', '$n=cV$，$m=60n$。'), 2); });
   G['c-func'].push(r => { const L = [['CH3COOC2H5', 'CH3COOH', 'C2H5OH'], ['HCOOCH3', 'HCOOH', 'CH3OH'], ['CH3COOCH3', 'CH3COOH', 'CH3OH']], [e, a, al] = r.pick(L), w = r.int(0, 1);
     return Q(T('Acidic hydrolysis of $' + ce(e) + '$ gives the ' + (w ? 'alcohol' : 'acid') + ':', 'التحلل المائي الحمضي لـ $' + ce(e) + '$ يعطي ' + (w ? 'الكحول' : 'الحمض') + ':', '$' + ce(e) + '$ 酸性水解得到的' + (w ? '醇' : '酸') + '是'), ce(w ? al : a), [ce(w ? a : al), ce('C2H6'), ce('CH3CHO')], T('Ester + water ⇌ acid + alcohol.', 'إستر + ماء ⇌ حمض + كحول.', '酯水解生成酸和醇。'), 1); });
   G['c-ionic'].push(r => { const [f, k] = r.pick([['NaCl', 1], ['CaCl2', 2], ['AlCl3', 3], ['MgCl2', 2]]), c = r.pick([0.1, 0.2, 0.5, 1]), V = r.pick([50, 100, 200, 500]), n = r2(c * V / 1000 * k);

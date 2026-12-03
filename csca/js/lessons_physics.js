@@ -6,7 +6,7 @@
 
   L['p-kin'] = {
     lead: T('علم الحركة يصف الحركة دون أسبابها: الإزاحة والسرعة والتسارع، ومعادلات الحركة بتسارع ثابت والسقوط الحر.', 'Kinematics describes motion without its causes: displacement, velocity, acceleration, uniformly accelerated motion and free fall.', '运动学描述运动本身：位移、速度、加速度，匀变速直线运动与自由落体。'),
-    ki: K(['الإزاحة والسرعة والتسارع كميات متجهة، أما المسافة والزمن والسرعة القياسية فكميات قياسية.', 'ميل منحنى الموضع–الزمن = السرعة، وميل منحنى السرعة–الزمن = التسارع، والمساحة تحته = الإزاحة.', 'من السكون بتسارع ثابت: المسافات في ثوانٍ متتالية بنسبة $1:3:5:\\dots$', 'السقوط الحر: $v_0=0$ و $a=g\\approx 10\\u{m/s^2}$.', 'المقذوف الأفقي: حركة منتظمة أفقيًا وسقوط حر رأسيًا.'],
+    ki: K(['الإزاحة والسرعة والتسارع كميات متجهة، أما المسافة والزمن والسرعة القياسية فكميات قياسية.', 'ميل منحنى الموضع–الزمن = السرعة، وميل منحنى السرعة–الزمن = التسارع، والمساحة تحته = الإزاحة.', 'من السكون بتسارع ثابت: المسافات في ثوانٍ متتالية بنسبة $1:3:5:\\dots$', 'السقوط الحر: $v_0=0$، $a=g\\approx 10\\u{m/s^2}$.', 'المقذوف الأفقي: حركة منتظمة أفقيًا وسقوط حر رأسيًا.'],
       ['Displacement, velocity, acceleration are vectors; distance, time, speed are scalars.', 'Slope of $x$–$t$ = velocity; slope of $v$–$t$ = acceleration; area under $v$–$t$ = displacement.', 'From rest, distances in successive equal intervals are $1:3:5:\\dots$', 'Free fall: $v_0=0$, $a=g\\approx 10\\u{m/s^2}$.', 'Horizontal projectile: uniform horizontally, free fall vertically.'],
       ['位移、速度、加速度是矢量；路程、时间、速率是标量。', 'x-t 图斜率为速度；v-t 图斜率为加速度，面积为位移。', '初速度为零：连续相等时间内位移比 1:3:5。', '自由落体 $v_0=0,a=g$。', '平抛：水平匀速，竖直自由落体。']),
     f: [{ m: 'v=v_0+at' }, { m: 'x=v_0t+\\frac{1}{2}at^2' }, { m: 'v^2-v_0^2=2ax' }, { m: 'h=\\frac{1}{2}gt^2' }],
@@ -16,7 +16,7 @@
   };
   L['p-force'] = {
     lead: T('القوى الأساسية: الوزن، رد الفعل، الاحتكاك، الشد، قوة النابض. الاتزان يعني محصلة صفرية.', 'Basic forces: weight, normal force, friction, tension, spring force. Equilibrium means zero resultant.', '常见力：重力、弹力、摩擦力、拉力。平衡即合力为零。'),
-    ki: K(['قانون هوك: $F=kx$ حيث $x$ الاستطالة أو الانضغاط.', 'الاحتكاك الحركي $f=\\mu N$؛ أما السكوني فيساوي القوة التي يوازنها (حتى حدٍّ أقصى).', 'محصلة قوتين بين $|F_1-F_2|$ و $F_1+F_2$.', 'على المستوى المائل: مركبة الوزن على المستوى $mg\\sin\\theta$ وعموديًا $mg\\cos\\theta$.', 'شرط الاتزان: $\\sum F_x=0$ و $\\sum F_y=0$.'],
+    ki: K(['قانون هوك: $F=kx$ حيث $x$ الاستطالة أو الانضغاط.', 'الاحتكاك الحركي $f=\\mu N$؛ أما السكوني فيساوي القوة التي يوازنها (حتى حدٍّ أقصى).', 'محصلة قوتين بين $|F_1-F_2|$، $F_1+F_2$.', 'على المستوى المائل: مركبة الوزن على المستوى $mg\\sin\\theta$ وعموديًا $mg\\cos\\theta$.', 'شرط الاتزان: $\\sum F_x=0$، $\\sum F_y=0$.'],
       ['Hooke’s law: $F=kx$, $x$ the extension or compression.', 'Kinetic friction $f=\\mu N$; static friction equals whatever it balances (up to a maximum).', 'Resultant of two forces lies between $|F_1-F_2|$ and $F_1+F_2$.', 'On an incline: along the slope $mg\\sin\\theta$; perpendicular $mg\\cos\\theta$.', 'Equilibrium: $\\sum F_x=0$, $\\sum F_y=0$.'],
       ['胡克定律 $F=kx$。', '滑动摩擦 $f=\\mu N$，静摩擦由平衡决定。', '两力合力范围。', '斜面上重力分解。', '平衡条件。']),
     f: [{ m: 'F=kx' }, { m: 'f=\\mu N' }, { m: 'F_{\\parallel}=mg\\sin\\theta' }],
@@ -30,13 +30,13 @@
       ['First law: a body stays at rest or in uniform motion unless a net force acts. Mass measures inertia.', 'Second law: $F_{net}=ma$; acceleration points along the net force.', 'Third law: action and reaction are equal, opposite and act on different bodies.', 'Weight $G=mg$; accelerating upward, a scale reads more than $mg$.', 'Connected bodies: treat as one system for $a$, then isolate one to find tension.'],
       ['第一定律：惯性。质量是惯性大小的量度。', '第二定律 $F=ma$。', '第三定律：作用在两个物体上。', '超重与失重。', '整体法与隔离法。']),
     f: [{ m: 'F=ma' }, { m: 'G=mg' }, { m: 'N=m(g+a)', l: T('مصعد يتسارع لأعلى', 'lift accelerating up', '加速上升') }],
-    ex: { q: T('جسمان $2\\u{kg}$ و $3\\u{kg}$ متصلان بخيط على سطح أملس، ويُسحب الأول بقوة $10\\u{N}$. أوجد الشد.', 'Blocks of $2\\u{kg}$ and $3\\u{kg}$ joined by a string on a smooth surface; $10\\u{N}$ pulls the first. Find the tension.', '光滑面上 2 kg、3 kg 物块用绳连接，用 10 N 拉 2 kg 物块，求绳拉力。'), s: T('التسارع: $a=\\frac{10}{5}=2\\u{m/s^2}$.\nالشد يسحب الجسم $3\\u{kg}$: $T=3\\times 2=6\\u{N}$.', '$a=\\frac{10}{5}=2\\u{m/s^2}$.\nThe string pulls the $3\\u{kg}$ block: $T=6\\u{N}$.', '$a=2\\u{m/s^2}$，$T=6\\u{N}$。') },
+    ex: { q: T('جسمان $2\\u{kg}$، $3\\u{kg}$ متصلان بخيط على سطح أملس، ويُسحب الأول بقوة $10\\u{N}$. أوجد الشد.', 'Blocks of $2\\u{kg}$ and $3\\u{kg}$ joined by a string on a smooth surface; $10\\u{N}$ pulls the first. Find the tension.', '光滑面上 2 kg、3 kg 物块用绳连接，用 10 N 拉 2 kg 物块，求绳拉力。'), s: T('التسارع: $a=\\frac{10}{5}=2\\u{m/s^2}$.\nالشد يسحب الجسم $3\\u{kg}$: $T=3\\times 2=6\\u{N}$.', '$a=\\frac{10}{5}=2\\u{m/s^2}$.\nThe string pulls the $3\\u{kg}$ block: $T=6\\u{N}$.', '$a=2\\u{m/s^2}$，$T=6\\u{N}$。') },
     tip: T('اختر اتجاه الحركة موجبًا، واكتب $F_{net}=ma$ لكل جسم.', 'Choose the direction of motion as positive; write $F_{net}=ma$ for each body.', '规定正方向，分别列方程。'),
     trap: T('الفعل ورد الفعل لا يلغي أحدهما الآخر لأنهما على جسمين مختلفين.', 'Action and reaction never cancel — they act on different bodies.', '作用力与反作用力不能抵消。')
   };
   L['p-circ'] = {
     lead: T('في الحركة الدائرية المنتظمة يتغير اتجاه السرعة باستمرار، فيلزم تسارع مركزي. الجاذبية توفر القوة المركزية للأقمار.', 'In uniform circular motion the velocity direction keeps changing, requiring centripetal acceleration. Gravity provides it for satellites.', '匀速圆周运动需要向心加速度；万有引力提供卫星的向心力。'),
-    ki: K(['$v=\\omega r$ و $\\omega=\\frac{2\\pi}{T}$.', 'التسارع المركزي $a=\\frac{v^2}{r}=\\omega^2r$ نحو المركز.', 'النقاط على جسم صلب دوّار لها نفس $\\omega$؛ والنقاط على حزام أو تروس متلامسة لها نفس $v$.', 'الجذب العام: $F=G\\frac{Mm}{r^2}$.', 'للقمر الصناعي: كلما زاد $r$ قلّت $v$ وزاد الدور $T$.'],
+    ki: K(['$v=\\omega r$، $\\omega=\\frac{2\\pi}{T}$.', 'التسارع المركزي $a=\\frac{v^2}{r}=\\omega^2r$ نحو المركز.', 'النقاط على جسم صلب دوّار لها نفس $\\omega$؛ والنقاط على حزام أو تروس متلامسة لها نفس $v$.', 'الجذب العام: $F=G\\frac{Mm}{r^2}$.', 'للقمر الصناعي: كلما زاد $r$ قلّت $v$ وزاد الدور $T$.'],
       ['$v=\\omega r$, $\\omega=\\frac{2\\pi}{T}$.', 'Centripetal acceleration $a=\\frac{v^2}{r}=\\omega^2r$ toward the centre.', 'Points on one rigid rotating body share $\\omega$; points on a belt or meshing gears share $v$.', 'Gravitation: $F=G\\frac{Mm}{r^2}$.', 'Satellites: larger $r$ → smaller $v$, longer period $T$.'],
       ['$v=\\omega r$。', '向心加速度 $a=\\frac{v^2}{r}$。', '同轴转动角速度相同，皮带传动线速度相同。', '万有引力定律。', '高轨低速长周期。']),
     f: [{ m: 'a=\\frac{v^2}{r}=\\omega^2r' }, { m: 'F=G\\frac{Mm}{r^2}' }, { m: 'v=\\sqrt{\\frac{GM}{r}}', l: T('سرعة القمر المداري', 'orbital speed', '环绕速度') }],
@@ -80,7 +80,7 @@
       ['Coulomb’s law: $F=k\\frac{q_1q_2}{r^2}$.', 'Point‑charge field $E=\\frac{kQ}{r^2}$; denser field lines mean a stronger field.', 'When identical spheres touch, the total charge (with signs) is shared equally.', 'Electric work $W_{AB}=qU_{AB}$; potential energy falls when the field does positive work.', 'Uniform field: $U=Ed$, $d$ measured along the field.'],
       ['库仑定律。', '点电荷场强 $E=\\frac{kQ}{r^2}$。', '相同金属球接触平分总电荷。', '电场力做功 $W=qU$。', '匀强电场 $U=Ed$。']),
     f: [{ m: 'F=k\\frac{q_1q_2}{r^2}' }, { m: 'E=\\frac{F}{q}' }, { m: 'U=Ed' }, { m: 'C=\\frac{Q}{U}' }],
-    ex: { q: T('شحنتان $+2Q$ و $-Q$ على بعد $r$. إذا تلامستا ثم أُعيدتا لنفس البعد، فما نسبة القوة الجديدة إلى القديمة؟', 'Charges $+2Q$ and $-Q$ at distance $r$ touch and return to $r$. New/old force ratio?', '$+2Q$ 与 $-Q$ 接触后放回原处，力之比？'), s: T('قبل: $F=\\frac{2kQ^2}{r^2}$.\nبعد التلامس: كل منهما $\\frac{Q}{2}$ فتصبح $F\'=\\frac{kQ^2}{4r^2}$.\nالنسبة $\\frac{1}{8}$.', 'Before: $F=\\frac{2kQ^2}{r^2}$.\nAfter: each $\\frac{Q}{2}$, $F\'=\\frac{kQ^2}{4r^2}$.\nRatio $\\frac{1}{8}$.', '比值 $\\frac{1}{8}$。') },
+    ex: { q: T('شحنتان $+2Q$، $-Q$ على بعد $r$. إذا تلامستا ثم أُعيدتا لنفس البعد، فما نسبة القوة الجديدة إلى القديمة؟', 'Charges $+2Q$ and $-Q$ at distance $r$ touch and return to $r$. New/old force ratio?', '$+2Q$ 与 $-Q$ 接触后放回原处，力之比？'), s: T('قبل: $F=\\frac{2kQ^2}{r^2}$.\nبعد التلامس: كل منهما $\\frac{Q}{2}$ فتصبح $F\'=\\frac{kQ^2}{4r^2}$.\nالنسبة $\\frac{1}{8}$.', 'Before: $F=\\frac{2kQ^2}{r^2}$.\nAfter: each $\\frac{Q}{2}$, $F\'=\\frac{kQ^2}{4r^2}$.\nRatio $\\frac{1}{8}$.', '比值 $\\frac{1}{8}$。') },
     tip: T('ارسم خطوط المجال: تخرج من الموجب وتدخل في السالب.', 'Field lines leave positive charges and enter negative ones.', '电场线从正电荷出发。'),
     trap: T('عند التلامس اجمع الشحنات بإشاراتها قبل القسمة.', 'Add charges with their signs before sharing.', '接触时先中和再平分。')
   };
@@ -90,23 +90,23 @@
       ['Ohm’s law $I=\\frac{U}{R}$; current $I=\\frac{q}{t}$.', 'Series: $R=R_1+R_2$, same current. Parallel: $\\frac{1}{R}=\\frac{1}{R_1}+\\frac{1}{R_2}$, same voltage.', 'Resistance $R=\\rho\\frac{L}{S}$.', 'Power $P=UI=I^2R=\\frac{U^2}{R}$.', 'Closed circuit: $I=\\frac{E}{R+r}$.'],
       ['欧姆定律。', '串联、并联规律。', '电阻定律 $R=\\rho\\frac{L}{S}$。', '电功率。', '闭合电路欧姆定律。']),
     f: [{ m: 'I=\\frac{U}{R}' }, { m: 'P=UI' }, { m: 'I=\\frac{E}{R+r}' }, { m: 'R=\\rho\\frac{L}{S}' }],
-    ex: { q: T('مقاومتان $6\\u{Ω}$ و $3\\u{Ω}$ على التوازي مع مصدر $6\\u{V}$. أوجد التيار الكلي.', '$6\\u{Ω}$ and $3\\u{Ω}$ in parallel across $6\\u{V}$. Total current?', '6 Ω 与 3 Ω 并联接 6 V，求总电流。'), s: T('$R=\\frac{6\\times 3}{6+3}=2\\u{Ω}$.\n$I=\\frac{6}{2}=3\\u{A}$.', '$R=\\frac{6\\times 3}{9}=2\\u{Ω}$.\n$I=3\\u{A}$.', '$R=2\\u{Ω}$，$I=3\\u{A}$。') },
+    ex: { q: T('مقاومتان $6\\u{Ω}$، $3\\u{Ω}$ على التوازي مع مصدر $6\\u{V}$. أوجد التيار الكلي.', '$6\\u{Ω}$ and $3\\u{Ω}$ in parallel across $6\\u{V}$. Total current?', '6 Ω 与 3 Ω 并联接 6 V，求总电流。'), s: T('$R=\\frac{6\\times 3}{6+3}=2\\u{Ω}$.\n$I=\\frac{6}{2}=3\\u{A}$.', '$R=\\frac{6\\times 3}{9}=2\\u{Ω}$.\n$I=3\\u{A}$.', '$R=2\\u{Ω}$，$I=3\\u{A}$。') },
     tip: T('في التوازي المقاومة المكافئة أصغر من أصغر مقاومة.', 'In parallel, the equivalent is smaller than the smallest resistor.', '并联总电阻小于任一支路电阻。'),
     trap: T('$n$ مقاومات متساوية على التوازي: $\\frac{R}{n}$ وليس $nR$.', '$n$ equal resistors in parallel give $\\frac{R}{n}$, not $nR$.', '$n$ 个相同电阻并联为 $\\frac{R}{n}$。')
   };
   L['p-mag'] = {
     lead: T('المجال المغناطيسي يؤثر بقوة على التيارات (قوة أمبير) وعلى الشحنات المتحركة (قوة لورنتز).', 'Magnetic fields exert forces on currents (Ampère force) and moving charges (Lorentz force).', '磁场对电流有安培力，对运动电荷有洛伦兹力。'),
-    ki: K(['قوة أمبير $F=BIL\\sin\\theta$: أقصاها عندما يكون السلك عموديًا على المجال، وصفر عند التوازي.', 'قوة لورنتز $F=qvB$ عمودية على السرعة فلا تبذل شغلًا.', 'الشحنة في مجال منتظم تتحرك دائريًا: $r=\\frac{mv}{qB}$ و $T=\\frac{2\\pi m}{qB}$.', 'اتجاه القوة بقاعدة اليد اليسرى (أو اليمنى للشحنة السالبة بالعكس).', 'التدفق المغناطيسي $\\Phi=BS$ لمساحة عمودية.'],
+    ki: K(['قوة أمبير $F=BIL\\sin\\theta$: أقصاها عندما يكون السلك عموديًا على المجال، وصفر عند التوازي.', 'قوة لورنتز $F=qvB$ عمودية على السرعة فلا تبذل شغلًا.', 'الشحنة في مجال منتظم تتحرك دائريًا: $r=\\frac{mv}{qB}$، $T=\\frac{2\\pi m}{qB}$.', 'اتجاه القوة بقاعدة اليد اليسرى (أو اليمنى للشحنة السالبة بالعكس).', 'التدفق المغناطيسي $\\Phi=BS$ لمساحة عمودية.'],
       ['Ampère force $F=BIL\\sin\\theta$: maximum when the wire ⟂ field, zero when parallel.', 'Lorentz force $F=qvB$ is perpendicular to velocity, so it does no work.', 'A charge in a uniform field moves in a circle: $r=\\frac{mv}{qB}$, $T=\\frac{2\\pi m}{qB}$.', 'Direction by the left‑hand rule.', 'Magnetic flux $\\Phi=BS$ for a perpendicular area.'],
       ['安培力 $F=BIL\\sin\\theta$。', '洛伦兹力不做功。', '圆周运动半径与周期。', '左手定则。', '磁通量 $\\Phi=BS$。']),
     f: [{ m: 'F=BIL' }, { m: 'F=qvB' }, { m: 'r=\\frac{mv}{qB}' }],
     ex: { q: T('سلك طوله $0.2\\u{m}$ يحمل $5\\u{A}$ عموديًا على مجال $0.3\\u{T}$. أوجد القوة.', 'A $0.2\\u{m}$ wire with $5\\u{A}$ perpendicular to $0.3\\u{T}$. Force?', '0.2 m 导线通 5 A，垂直于 0.3 T 磁场，求安培力。'), s: T('$F=BIL=0.3\\times 5\\times 0.2=0.3\\u{N}$.', '$F=BIL=0.3\\u{N}$.', '$F=0.3\\u{N}$。') },
-    tip: T('أي قيمة بين $0$ و $BIL$ ممكنة حسب الزاوية.', 'Any value between $0$ and $BIL$ is possible depending on the angle.', '安培力在 0 到 $BIL$ 之间。'),
+    tip: T('أي قيمة بين $0$، $BIL$ ممكنة حسب الزاوية.', 'Any value between $0$ and $BIL$ is possible depending on the angle.', '安培力在 0 到 $BIL$ 之间。'),
     trap: T('سرعة الشحنة في المجال المغناطيسي لا يتغير مقدارها، يتغير اتجاهها فقط.', 'A magnetic field changes only the direction of a charge’s velocity, not its speed.', '洛伦兹力只改变速度方向。')
   };
   L['p-induct'] = {
     lead: T('تغير التدفق المغناطيسي يولّد قوة دافعة مستحثة (فاراداي)، واتجاه التيار يعاكس سبب حدوثه (لنز).', 'A changing magnetic flux induces an emf (Faraday); the induced current opposes its cause (Lenz).', '磁通量变化产生感应电动势（法拉第），感应电流阻碍变化（楞次）。'),
-    ki: K(['قانون فاراداي: $E=n\\frac{\\Delta\\Phi}{\\Delta t}$.', 'لموصل يتحرك عموديًا على المجال: $E=BLv$.', 'لا يتولد تيار إذا كان التدفق ثابتًا (مثل إبقاء المفتاح مغلقًا).', 'قاعدة لنز: «يعاكس الاقتراب ويقاوم الابتعاد».', 'المحول المثالي: $\\frac{U_1}{U_2}=\\frac{n_1}{n_2}$ و $P_1=P_2$.'],
+    ki: K(['قانون فاراداي: $E=n\\frac{\\Delta\\Phi}{\\Delta t}$.', 'لموصل يتحرك عموديًا على المجال: $E=BLv$.', 'لا يتولد تيار إذا كان التدفق ثابتًا (مثل إبقاء المفتاح مغلقًا).', 'قاعدة لنز: «يعاكس الاقتراب ويقاوم الابتعاد».', 'المحول المثالي: $\\frac{U_1}{U_2}=\\frac{n_1}{n_2}$، $P_1=P_2$.'],
       ['Faraday’s law: $E=n\\frac{\\Delta\\Phi}{\\Delta t}$.', 'Conductor moving across a field: $E=BLv$.', 'No current if the flux is steady (e.g. switch kept closed).', 'Lenz: it opposes approach and resists separation.', 'Ideal transformer: $\\frac{U_1}{U_2}=\\frac{n_1}{n_2}$, $P_1=P_2$.'],
       ['法拉第电磁感应定律。', '切割磁感线 $E=BLv$。', '磁通量不变无感应电流。', '楞次定律“来拒去留”。', '理想变压器。']),
     f: [{ m: 'E=n\\frac{\\Delta\\Phi}{\\Delta t}' }, { m: 'E=BLv' }, { m: '\\frac{U_1}{U_2}=\\frac{n_1}{n_2}' }],
@@ -140,7 +140,7 @@
       ['$\\Delta U=Q+W$: $Q>0$ heat absorbed; $W>0$ work done on the gas (compression).', 'When a gas expands it does work, so $W<0$.', 'Isothermal ideal gas: $\\Delta U=0$, so $Q=-W$.', 'Adiabatic: $Q=0$, so $\\Delta U=W$.', 'Second law: heat doesn’t flow spontaneously from cold to hot.'],
       ['符号规定。', '气体膨胀对外做功 $W<0$。', '等温 $\\Delta U=0$。', '绝热 $Q=0$。', '热力学第二定律。']),
     f: [{ m: '\\Delta U=Q+W' }],
-    ex: { q: T('غاز يمتص $300\\u{J}$ ويبذل شغلًا $100\\u{J}$. ما التغير في طاقته الداخلية؟', 'A gas absorbs $300\\u{J}$ and does $100\\u{J}$ of work. $\\Delta U$?', '气体吸热 300 J，对外做功 100 J，内能变化？'), s: T('$Q=+300$ و $W=-100$.\n$\\Delta U=200\\u{J}$ (تزداد).', '$Q=+300$, $W=-100$.\n$\\Delta U=200\\u{J}$ (increases).', '$\\Delta U=200\\u{J}$。') },
+    ex: { q: T('غاز يمتص $300\\u{J}$ ويبذل شغلًا $100\\u{J}$. ما التغير في طاقته الداخلية؟', 'A gas absorbs $300\\u{J}$ and does $100\\u{J}$ of work. $\\Delta U$?', '气体吸热 300 J，对外做功 100 J，内能变化？'), s: T('$Q=+300$، $W=-100$.\n$\\Delta U=200\\u{J}$ (تزداد).', '$Q=+300$, $W=-100$.\n$\\Delta U=200\\u{J}$ (increases).', '$\\Delta U=200\\u{J}$。') },
     tip: T('اكتب الإشارات بعناية قبل التعويض.', 'Fix the signs carefully before substituting.', '先确定符号。'),
     trap: T('في التمدد الحر في الفراغ لا يبذل الغاز شغلًا.', 'In free expansion into vacuum, the gas does no work.', '向真空自由膨胀不做功。')
   };
@@ -176,12 +176,12 @@
   };
   L['p-atom'] = {
     lead: T('نموذج بور للذرة، الأطياف، والنشاط الإشعاعي وعمر النصف، والانشطار والاندماج.', 'Bohr model, spectra, radioactivity and half‑life, fission and fusion.', '玻尔模型、原子光谱、放射性衰变与半衰期、核裂变与聚变。'),
-    ki: K(['انتقال الإلكترون بين مستويين: $h\\nu=E_m-E_n$.', 'عدد الخطوط الطيفية من المستوى $n$: $C_n^2=\\frac{n(n-1)}{2}$.', 'اضمحلال ألفا: $A-4$ و $Z-2$؛ بيتا: $A$ ثابت و $Z+1$.', 'عمر النصف: $N=N_0(\\frac{1}{2})^{t/T}$ ولا يتأثر بالحرارة أو الضغط.', 'الطاقة النووية: $\\Delta E=\\Delta mc^2$.'],
+    ki: K(['انتقال الإلكترون بين مستويين: $h\\nu=E_m-E_n$.', 'عدد الخطوط الطيفية من المستوى $n$: $C_n^2=\\frac{n(n-1)}{2}$.', 'اضمحلال ألفا: $A-4$، $Z-2$؛ بيتا: $A$ ثابت و $Z+1$.', 'عمر النصف: $N=N_0(\\frac{1}{2})^{t/T}$ ولا يتأثر بالحرارة أو الضغط.', 'الطاقة النووية: $\\Delta E=\\Delta mc^2$.'],
       ['Electron transition: $h\\nu=E_m-E_n$.', 'Spectral lines from level $n$: $C_n^2=\\frac{n(n-1)}{2}$.', 'Alpha decay: $A-4$, $Z-2$; beta: $A$ same, $Z+1$.', 'Half‑life: $N=N_0(\\frac{1}{2})^{t/T}$, unaffected by temperature or pressure.', 'Nuclear energy: $\\Delta E=\\Delta mc^2$.'],
       ['能级跃迁 $h\\nu=E_m-E_n$。', '谱线条数 $C_n^2$。', 'α、β 衰变规律。', '半衰期公式。', '质能方程。']),
     f: [{ m: 'h\\nu=E_m-E_n' }, { m: 'N=N_0(\\frac{1}{2})^{\\frac{t}{T}}' }, { m: '\\Delta E=\\Delta mc^2' }],
     ex: { q: T('عنصر عمر النصف له $5$ أيام. ما الكسر المتبقي بعد $15$ يومًا؟', 'Half‑life $5$ days. Fraction left after $15$ days?', '半衰期 5 天，15 天后剩余几分之几？'), s: T('$\\frac{15}{5}=3$ أعمار نصف.\n$(\\frac{1}{2})^3=\\frac{1}{8}$.', '$3$ half‑lives.\n$(\\frac{1}{2})^3=\\frac{1}{8}$.', '剩余 $\\frac{1}{8}$。') },
-    tip: T('في معادلات الاضمحلال حافظ على مجموعي $A$ و $Z$.', 'In decay equations conserve both $A$ and $Z$.', '核反应质量数、电荷数守恒。'),
+    tip: T('في معادلات الاضمحلال حافظ على مجموعي $A$، $Z$.', 'In decay equations conserve both $A$ and $Z$.', '核反应质量数、电荷数守恒。'),
     trap: T('عمر النصف إحصائي — لا معنى له لعدد قليل من الأنوية.', 'Half‑life is statistical — meaningless for a few nuclei.', '半衰期是统计规律。')
   };
 })();

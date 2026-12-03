@@ -20,7 +20,8 @@
           ] },
           { id: 'mu3', title: T('حساب المثلثات', 'Trigonometry', '三角函数'), lessons: [
             { id: 'm-trig', title: T('الدوال المثلثية ورسومها', 'Trigonometric functions & graphs', '三角函数及其图像'), sim: 'unitcircle', kw: 'sin cos tan period جا جتا دورة 周期' },
-            { id: 'm-trigid', title: T('المتطابقات وحل المثلث', 'Identities & solving triangles', '三角恒等变换与解三角形'), sim: 'triangle', kw: 'double angle sine law cosine law ضعف الزاوية قانون الجيب 正弦定理' }
+            { id: 'm-trigid', title: T('المتطابقات وحل المثلث', 'Identities & solving triangles', '三角恒等变换与解三角形'), sim: 'triangle', kw: 'double angle sine law cosine law ضعف الزاوية قانون الجيب 正弦定理' },
+            { id: 'm-triglaws', title: T('ملخص القوانين المثلثية', 'Trigonometry formulas — summary', '三角公式汇总'), kw: 'formulas identities quadrants special angles قوانين الأرباع الزوايا الخاصة 公式 诱导公式' }
           ] },
           { id: 'mu4', title: T('المتتابعات والمتجهات والأعداد المركبة', 'Sequences, vectors & complex numbers', '数列、向量与复数'), lessons: [
             { id: 'm-seq', title: T('المتتابعات الحسابية والهندسية', 'Arithmetic & geometric sequences', '等差数列与等比数列'), sim: 'sequence', kw: 'sequence series متتابعة 数列' },

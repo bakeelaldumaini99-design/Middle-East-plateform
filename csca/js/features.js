@@ -537,7 +537,7 @@
           $$('.tri-opt').forEach(b => { b.disabled = true; if (+b.dataset.k === q.a) b.classList.add('ok'); });
           $('#triSol').innerHTML = '<div class="sol"><h4>✦ ' + M.t('answer') + ': ' + L8[q.a] + '</h4>' + triBlock(lg => pick(q.e, lg).split('\n').filter(Boolean).map(x => '<div>' + R3(x, lg, ctx) + '</div>').join('')) + '</div>';
         };
-        $$('.tri-opt').forEach(b => b.onclick = () => { const k = +b.dataset.k; if (k !== q.a) b.classList.add('no'); M.record(q, k === q.a); showSol(); });
+        $$('.tri-opt').forEach(b => b.onclick = () => { const k = +b.dataset.k; if (k !== q.a) b.classList.add('no'); M.record(q, k === q.a); showSol(); if (k === q.a && window.MEPCelebrate) MEPCelebrate(b); });
         $('#ts').onclick = showSol;
         $('#tp').onclick = () => { i--; drawQ(); };
         $('#tn').onclick = () => { i++; drawQ(); window.scrollTo(0, 0); };
