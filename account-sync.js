@@ -1,202 +1,199 @@
-/* حساب الطالب ومزامنة التقدم بين الأجهزة (Supabase)
+/* الدخول بحساب Google وحفظ تقدم الطالب في حسابه (مجلد خاص بالتطبيق في Google Drive الخاص بالطالب)
    يُستخدم في أكاديمية CSCA ومنصة امتحان المفاضلة.
-   الجدول المطلوب: public.user_progress — راجع supabase_progress.sql */
+   المطلوب فقط: googleClientId في config.js */
 (function () {
   "use strict";
   var CFG = window.MEEF_CONFIG || {};
-  var URL_OK = /^https:\/\/[^/]+\.supabase\.co\/?$/.test((CFG.supabaseUrl || "").trim()) && (CFG.supabaseAnonKey || "").trim().length > 30;
-  var LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
-  var client = null, user = null, listeners = [], apps = {}, timers = {}, status = "off", lastError = "";
-  var lang = function () { var l = (document.documentElement.getAttribute("lang") || "ar").slice(0, 2); return l === "en" || l === "zh" ? l : "ar"; };
+  var CLIENT_ID = (CFG.googleClientId || (window.MEEP_CONFIG || {}).googleClientId || "").trim();
+  var SCOPE = "openid email profile https://www.googleapis.com/auth/drive.appdata";
+  var DRIVE = "https://www.googleapis.com/drive/v3/files", UPLOAD = "https://www.googleapis.com/upload/drive/v3/files";
+  var TK = "mep-gtoken", UK = "mep-guser";
+  var tokenClient = null, token = null, user = null, listeners = [], apps = {}, timers = {}, fileIds = {}, status = "off", lastError = "", pendingCb = null;
+
+  function lang() { var l = (document.documentElement.getAttribute("lang") || "ar").slice(0, 2); return l === "en" || l === "zh" ? l : "ar"; }
   function tx(ar, en, zh) { var l = lang(); return l === "en" ? en : l === "zh" ? (zh || en) : ar; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function put(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function emit() { listeners.forEach(function (fn) { try { fn(user, status); } catch (e) {} }); }
   function setStatus(s, err) { status = s; lastError = err || ""; emit(); }
 
-  function loadLib() {
+  // الطالب يبقى مسجلاً على جهازه؛ رمز Google صالح ساعة ويُجدَّد بنقرة واحدة دون إعادة الموافقة
+  user = get(UK);
+  var t0 = get(TK); if (t0 && t0.exp > Date.now() + 60000) token = t0.v;
+
+  function loadGis() {
     return new Promise(function (res) {
-      if (window.supabase && window.supabase.createClient) return res(true);
-      var s = document.createElement("script"); s.src = LIB; s.async = true;
-      s.onload = function () { res(!!(window.supabase && window.supabase.createClient)); };
+      if (!CLIENT_ID) return res(false);
+      if (window.google && google.accounts && google.accounts.oauth2) return res(true);
+      var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+      s.onload = function () { res(!!(window.google && google.accounts && google.accounts.oauth2)); };
       s.onerror = function () { res(false); };
       document.head.appendChild(s);
     });
   }
-
-  var ready = (URL_OK ? loadLib() : Promise.resolve(false)).then(function (ok) {
-    if (!ok) return null;
-    try { client = window.supabase.createClient(CFG.supabaseUrl.trim(), CFG.supabaseAnonKey.trim(), { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }); } catch (e) { client = null; return null; }
-    client.auth.onAuthStateChange(function (ev, session) {
-      var nu = session && session.user ? session.user : null;
-      var changed = (nu && nu.id) !== (user && user.id);
-      user = nu;
-      if (ev === "PASSWORD_RECOVERY") openModal("newpass");
-      if (changed) { setStatus(user ? "idle" : "off"); if (user) pullAll(); }
-    });
-    return client.auth.getSession().then(function (r) {
-      user = r && r.data && r.data.session ? r.data.session.user : null;
-      setStatus(user ? "idle" : "off");
-      if (user) return pullAll().then(function () { return user; });
-      return null;
-    }).catch(function () { return null; });
+  var ready = loadGis().then(function (ok) {
+    if (ok) {
+      try {
+        tokenClient = google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope: SCOPE, callback: onToken, error_callback: function (e) { setStatus(user ? "needs" : "off", e && e.type); if (pendingCb) { pendingCb(false); pendingCb = null; } } });
+      } catch (e) { tokenClient = null; }
+    }
+    if (user) { if (token) { setStatus("idle"); pullAll(); } else setStatus("needs"); }
+    return user;
   });
 
-  /* ---------- المزامنة ---------- */
+  function onToken(r) {
+    if (!r || r.error || !r.access_token) { setStatus(user ? "needs" : "off", r && r.error); if (pendingCb) { pendingCb(false); pendingCb = null; } return; }
+    token = r.access_token; put(TK, { v: token, exp: Date.now() + (r.expires_in || 3600) * 1000 });
+    fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + token } }).then(function (x) { return x.json(); }).then(function (p) {
+      var prev = user && user.id;
+      user = { id: p.sub, email: p.email || "", picture: p.picture || "", user_metadata: { full_name: p.name || (p.email || "").split("@")[0] } };
+      put(UK, user);
+      if (prev && prev !== user.id) fileIds = {};
+      setStatus("idle"); closeModal();
+      if (pendingCb) { pendingCb(true); pendingCb = null; }
+      pullAll();
+    }).catch(function (e) { setStatus("error", e && e.message); });
+  }
+  function signIn(cb) {
+    if (!tokenClient) { if (cb) cb(false); return openModal(); }
+    pendingCb = cb || null;
+    var opts = user && user.email ? { prompt: "", login_hint: user.email } : { prompt: "select_account" };
+    tokenClient.requestAccessToken(opts);
+  }
+
+  /* ---------- Google Drive (مجلد التطبيق المخفي) ---------- */
+  function api(url, opt) {
+    opt = opt || {}; opt.headers = opt.headers || {}; opt.headers.Authorization = "Bearer " + token;
+    return fetch(url, opt).then(function (r) {
+      if (r.status === 401) { token = null; put(TK, null); var e = new Error("auth"); e.auth = true; throw e; }
+      if (!r.ok) return r.text().then(function (t) { throw new Error(r.status + " " + t.slice(0, 120)); });
+      return r;
+    });
+  }
+  function fname(app) { return "mep-" + app + ".json"; }
+  function findFile(app) {
+    if (fileIds[app]) return Promise.resolve(fileIds[app]);
+    var q = encodeURIComponent("name='" + fname(app) + "' and trashed=false");
+    return api(DRIVE + "?spaces=appDataFolder&fields=files(id)&q=" + q).then(function (r) { return r.json(); }).then(function (j) {
+      var f = j.files && j.files[0]; if (f) fileIds[app] = f.id; return f ? f.id : null;
+    });
+  }
+  function readRemote(app) { return findFile(app).then(function (id) { return id ? api(DRIVE + "/" + id + "?alt=media").then(function (r) { return r.json(); }) : null; }); }
+  function writeRemote(app, data) {
+    var body = JSON.stringify(data);
+    return findFile(app).then(function (id) {
+      if (id) return api(UPLOAD + "/" + id + "?uploadType=media", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: body });
+      var b = "mepboundary" + Date.now();
+      var multi = "--" + b + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + JSON.stringify({ name: fname(app), parents: ["appDataFolder"] }) +
+        "\r\n--" + b + "\r\nContent-Type: application/json\r\n\r\n" + body + "\r\n--" + b + "--";
+      return api(UPLOAD + "?uploadType=multipart&fields=id", { method: "POST", headers: { "Content-Type": "multipart/related; boundary=" + b }, body: multi })
+        .then(function (r) { return r.json(); }).then(function (j) { fileIds[app] = j.id; });
+    });
+  }
+  function fail(err) { if (err && err.auth) setStatus("needs"); else setStatus("error", err && err.message); }
+
   function pull(app) {
-    var a = apps[app]; if (!client || !user || !a) return Promise.resolve();
+    var a = apps[app]; if (!user || !token || !a) return Promise.resolve();
     setStatus("sync");
-    return client.from("user_progress").select("data,updated_at").eq("user_id", user.id).eq("app", app).maybeSingle().then(function (r) {
-      if (r.error) throw r.error;
-      var local = a.get(), remote = r.data ? r.data.data : null;
-      var merged = remote ? a.merge(local, remote) : local;
-      if (remote) a.set(merged);
+    return readRemote(app).then(function (remote) {
+      if (remote) a.set(a.merge(a.get(), remote));
       a.synced = true;
       return push(app, true);
-    }).catch(function (err) { a.synced = false; setStatus("error", err && err.message); });
+    }).catch(function (e) { a.synced = false; fail(e); });
   }
   function pullAll() { return Promise.all(Object.keys(apps).map(pull)); }
   function push(app, now) {
-    var a = apps[app]; if (!client || !user || !a || !a.synced) return Promise.resolve();
-    clearTimeout(timers[app]);
-    var go = function () {
-      setStatus("sync");
-      return client.from("user_progress").upsert({ user_id: user.id, app: app, data: a.get(), updated_at: new Date().toISOString() }, { onConflict: "user_id,app" }).then(function (r) {
-        if (r.error) throw r.error; setStatus("saved");
-      }).catch(function (err) { setStatus("error", err && err.message); });
-    };
+    var a = apps[app]; if (!user || !a) return Promise.resolve();
+    if (!token || !a.synced) { if (user && !token) setStatus("needs"); return Promise.resolve(); }
+    clearTimeout(timers[app]); timers[app] = null;
+    var go = function () { setStatus("sync"); return writeRemote(app, a.get()).then(function () { setStatus("saved"); }).catch(fail); };
     if (now) return go();
-    timers[app] = setTimeout(go, 3000);
+    timers[app] = setTimeout(function () { timers[app] = null; go(); }, 3000);
     return Promise.resolve();
   }
   function flush() { Object.keys(timers).forEach(function (k) { if (timers[k]) { clearTimeout(timers[k]); timers[k] = null; push(k, true); } }); }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
   window.addEventListener("pagehide", flush);
 
-  /* ---------- دمج عام: الخرائط تُدمج، والأرقام بالأكبر، والمصفوفات بالاتحاد ---------- */
   function deepMerge(a, b) {
     if (a == null) return b; if (b == null) return a;
-    if (Array.isArray(a) && Array.isArray(b)) {
-      var seen = {}, out = [];
-      a.concat(b).forEach(function (x) { var k = JSON.stringify(x); if (!seen[k]) { seen[k] = 1; out.push(x); } });
-      return out;
-    }
-    if (typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {
-      var o = {}; Object.keys(b).forEach(function (k) { o[k] = b[k]; });
-      Object.keys(a).forEach(function (k) { o[k] = k in b ? deepMerge(a[k], b[k]) : a[k]; });
-      return o;
-    }
+    if (Array.isArray(a) && Array.isArray(b)) { var seen = {}, out = []; a.concat(b).forEach(function (x) { var k = JSON.stringify(x); if (!seen[k]) { seen[k] = 1; out.push(x); } }); return out; }
+    if (typeof a === "object" && typeof b === "object") { var o = {}; Object.keys(b).forEach(function (k) { o[k] = b[k]; }); Object.keys(a).forEach(function (k) { o[k] = k in b ? deepMerge(a[k], b[k]) : a[k]; }); return o; }
     if (typeof a === "number" && typeof b === "number") return Math.max(a, b);
     return a;
   }
 
-  /* ---------- نافذة الدخول والتسجيل ---------- */
+  /* ---------- النافذة ---------- */
   var modal = null;
+  var GLOGO = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   function css() {
     if (document.getElementById("mepAccCss")) return;
     var st = document.createElement("style"); st.id = "mepAccCss";
     st.textContent = ".mep-acc-bg{position:fixed;inset:0;z-index:200;background:rgba(10,8,30,.55);display:grid;place-items:center;padding:16px;font-family:'Tajawal','Cairo',system-ui,sans-serif}" +
-      ".mep-acc{width:min(420px,100%);background:#fff;color:#2a2430;border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-height:92vh;overflow:auto}" +
-      "html[data-theme=dark] .mep-acc{background:#1c1b26;color:#ebe8f2}" +
-      ".mep-acc h3{margin:0 0 4px;font:800 1.25rem 'Cairo','Tajawal',sans-serif}.mep-acc p{margin:4px 0 12px;font-size:.9rem;opacity:.8;line-height:1.6}" +
-      ".mep-acc label{display:block;font-weight:700;font-size:.88rem;margin:10px 0 4px}.mep-acc input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1.5px solid #d9d3e6;font:inherit;background:transparent;color:inherit}" +
-      ".mep-acc .row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.mep-acc button{font:700 .95rem 'Tajawal',sans-serif;border-radius:12px;padding:10px 18px;cursor:pointer;border:0}" +
-      ".mep-acc .pri{background:linear-gradient(90deg,#7a0d1e,#2b3a8f);color:#fff;flex:1}.mep-acc .sec{background:transparent;border:1.5px solid #b9b0cc;color:inherit}" +
-      ".mep-acc .lnk{background:none;border:0;padding:4px 0;color:#2b3a8f;text-decoration:underline;font-size:.88rem}html[data-theme=dark] .mep-acc .lnk{color:#a9b6ff}" +
-      ".mep-acc .err{color:#c92a2a;font-size:.88rem;margin-top:10px}.mep-acc .ok{color:#1e9e5a;font-size:.9rem;margin-top:10px}.mep-acc .tabs{display:flex;gap:6px;margin:12px 0 4px}" +
-      ".mep-acc .tabs button{flex:1;background:#f1eef7;color:inherit}html[data-theme=dark] .mep-acc .tabs button{background:#2a2838}.mep-acc .tabs button.on{background:#2b3a8f;color:#fff}";
+      ".mep-acc{width:min(400px,100%);background:#fff;color:#2a2430;border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}" +
+      "html[data-theme=dark] .mep-acc{background:#1c1b26;color:#ebe8f2}.mep-acc h3{margin:0 0 6px;font:800 1.25rem 'Cairo','Tajawal',sans-serif}.mep-acc p{margin:6px 0 14px;font-size:.92rem;opacity:.82;line-height:1.7}" +
+      ".mep-acc button{font:700 1rem 'Tajawal',sans-serif;border-radius:12px;padding:11px 18px;cursor:pointer;border:0;width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px}" +
+      ".mep-acc .g{background:#fff;color:#1f1f1f;border:1.5px solid #dadce0}.mep-acc .g:hover{background:#f6f8fc}.mep-acc .pri{background:linear-gradient(90deg,#7a0d1e,#2b3a8f);color:#fff}" +
+      ".mep-acc .sec{background:transparent;border:1.5px solid #b9b0cc;color:inherit}.mep-acc .err{color:#c92a2a;font-size:.88rem}.mep-acc img{width:56px;height:56px;border-radius:50%}";
     document.head.appendChild(st);
   }
   function closeModal() { if (modal) { modal.remove(); modal = null; } }
-  function openModal(mode) {
+  function openModal() {
     css(); closeModal();
-    mode = mode || (user ? "account" : "login");
     modal = document.createElement("div"); modal.className = "mep-acc-bg"; modal.setAttribute("dir", lang() === "ar" ? "rtl" : "ltr");
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
     var h = '<div class="mep-acc" role="dialog" aria-modal="true">';
-    if (!client) {
-      h += "<h3>" + tx("الحساب غير متاح الآن", "Accounts unavailable", "账户暂不可用") + "</h3><p>" + tx("تعذر الاتصال بخدمة الحسابات. تقدمك محفوظ على هذا الجهاز.", "Could not reach the account service. Your progress is saved on this device.", "无法连接账户服务，进度已保存在本设备。") + '</p><div class="row"><button class="sec" data-x>' + tx("إغلاق", "Close", "关闭") + "</button></div>";
-    } else if (mode === "account") {
-      h += "<h3>☁️ " + tx("حسابي", "My account", "我的账户") + "</h3><p>" + esc(user.email) + "</p><p>" + tx("تقدمك محفوظ في حسابك ويظهر على أي جهاز تدخل منه بنفس البريد.", "Your progress is saved to your account and appears on any device where you sign in.", "进度已保存到账户，在任何设备登录都可继续。") + "</p>" +
-        (status === "error" ? '<p class="err">' + tx("تعذرت المزامنة: ", "Sync failed: ", "同步失败：") + esc(lastError) + "</p>" : "") +
-        '<div class="row"><button class="pri" data-sync>' + tx("مزامنة الآن", "Sync now", "立即同步") + '</button><button class="sec" data-out>' + tx("تسجيل الخروج", "Sign out", "退出") + '</button></div>';
-    } else if (mode === "newpass") {
-      h += "<h3>" + tx("كلمة مرور جديدة", "New password", "新密码") + '</h3><form data-f="newpass"><label>' + tx("كلمة المرور الجديدة", "New password", "新密码") + '</label><input name="password" type="password" minlength="8" required autocomplete="new-password"><div class="row"><button class="pri" type="submit">' + tx("حفظ", "Save", "保存") + '</button></div><div class="msg"></div></form>';
+    if (!tokenClient) {
+      h += "<h3>" + tx("الدخول غير متاح الآن", "Sign-in unavailable", "暂时无法登录") + "</h3><p>" + tx("تعذر الاتصال بخدمة Google. تقدمك محفوظ على هذا الجهاز.", "Could not reach Google. Your progress is saved on this device.", "无法连接 Google，进度已保存在本设备。") + '</p><button class="sec" data-x>' + tx("إغلاق", "Close", "关闭") + "</button>";
+    } else if (user) {
+      h += (user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : "") + "<h3>" + esc(user.user_metadata.full_name) + "</h3><p>" + esc(user.email) + "<br>" +
+        (status === "needs" ? tx("اضغط «مزامنة» ليُحفظ آخر تقدمك في حسابك.", "Tap Sync to save your latest progress to your account.", "点击同步以保存最新进度。") : tx("تقدمك محفوظ في حساب Google ويظهر على أي جهاز تدخل منه.", "Your progress is saved to your Google account and appears on any device.", "进度已保存到 Google 账户，任何设备都可继续。")) + "</p>" +
+        (status === "error" ? '<p class="err">' + tx("تعذرت المزامنة، حاول لاحقاً.", "Sync failed, try again later.", "同步失败，请稍后再试。") + "</p>" : "") +
+        '<button class="pri" data-sync>☁️ ' + tx("مزامنة الآن", "Sync now", "立即同步") + '</button><button class="sec" data-out>' + tx("تسجيل الخروج", "Sign out", "退出") + "</button>";
     } else {
-      var reg = mode === "register", forgot = mode === "forgot";
-      h += "<h3>☁️ " + tx("احفظ تقدمك في حسابك", "Save your progress to an account", "将进度保存到账户") + "</h3><p>" + tx("سجّل مرة واحدة، وادخل من أي جهاز لتكمل من حيث توقفت.", "Register once and continue from any device.", "注册一次，在任何设备继续学习。") + "</p>";
-      if (!forgot) h += '<div class="tabs"><button type="button" data-m="login" class="' + (reg ? "" : "on") + '">' + tx("دخول", "Sign in", "登录") + '</button><button type="button" data-m="register" class="' + (reg ? "on" : "") + '">' + tx("حساب جديد", "Register", "注册") + "</button></div>";
-      h += '<form data-f="' + mode + '">' +
-        (reg ? "<label>" + tx("الاسم", "Name", "姓名") + '</label><input name="name" maxlength="80" required autocomplete="name">' : "") +
-        "<label>" + tx("البريد الإلكتروني", "Email", "邮箱") + '</label><input name="email" type="email" required autocomplete="email" dir="ltr">' +
-        (forgot ? "" : "<label>" + tx("كلمة المرور", "Password", "密码") + '</label><input name="password" type="password" minlength="8" required autocomplete="' + (reg ? "new-password" : "current-password") + '" dir="ltr">') +
-        '<div class="row"><button class="pri" type="submit">' + (forgot ? tx("أرسل رابط الاستعادة", "Send reset link", "发送重置链接") : reg ? tx("إنشاء الحساب", "Create account", "创建账户") : tx("دخول", "Sign in", "登录")) + '</button><button class="sec" type="button" data-x>' + tx("إلغاء", "Cancel", "取消") + "</button></div>" +
-        (mode === "login" ? '<button type="button" class="lnk" data-m="forgot">' + tx("نسيت كلمة المرور؟", "Forgot password?", "忘记密码？") + "</button>" : "") +
-        (forgot ? '<button type="button" class="lnk" data-m="login">' + tx("رجوع للدخول", "Back to sign in", "返回登录") + "</button>" : "") +
-        '<div class="msg"></div></form>';
+      h += "<h3>" + tx("احفظ تقدمك في حسابك", "Save your progress", "保存你的进度") + "</h3><p>" + tx("ادخل بحساب Google، وكمّل من أي جهاز من حيث توقفت.", "Sign in with Google and continue on any device.", "用 Google 登录，在任何设备继续学习。") + '</p><button class="g" data-g>' + GLOGO + tx("الدخول بحساب Google", "Continue with Google", "使用 Google 登录") + '</button><button class="sec" data-x>' + tx("لاحقاً", "Later", "稍后") + "</button>";
     }
     modal.innerHTML = h + "</div>";
     document.body.appendChild(modal);
     modal.querySelectorAll("[data-x]").forEach(function (b) { b.onclick = closeModal; });
-    modal.querySelectorAll("[data-m]").forEach(function (b) { b.onclick = function () { openModal(b.getAttribute("data-m")); }; });
-    var sy = modal.querySelector("[data-sync]"); if (sy) sy.onclick = function () { pullAll().then(function () { openModal("account"); }); };
-    var so = modal.querySelector("[data-out]"); if (so) so.onclick = function () { signOut(); };
-    var f = modal.querySelector("form"); if (f) { f.onsubmit = function (e) { e.preventDefault(); submit(f); }; var first = f.querySelector("input"); if (first) first.focus(); }
-  }
-  function msg(f, text, ok) { var m = f.querySelector(".msg"); m.className = "msg " + (ok ? "ok" : "err"); m.textContent = text; }
-  function niceErr(err) {
-    var m = (err && err.message) || "";
-    if (/invalid login/i.test(m)) return tx("البريد أو كلمة المرور غير صحيحة.", "Wrong email or password.", "邮箱或密码错误。");
-    if (/not confirmed/i.test(m)) return tx("لم يتم تأكيد البريد بعد. افتح الرسالة التي وصلتك واضغط رابط التأكيد.", "Email not confirmed yet. Open the message we sent and click the link.", "邮箱尚未确认，请点击邮件中的链接。");
-    if (/already registered|already exists/i.test(m)) return tx("هذا البريد مسجل مسبقاً — استخدم «دخول».", "This email is already registered — use Sign in.", "该邮箱已注册，请登录。");
-    if (/password/i.test(m) && /6|8|short|weak/i.test(m)) return tx("كلمة المرور قصيرة أو ضعيفة (8 أحرف على الأقل).", "Password is too short or weak (at least 8 characters).", "密码太短（至少8位）。");
-    return m || tx("حدث خطأ، حاول مرة أخرى.", "Something went wrong, try again.", "出错了，请重试。");
-  }
-  function submit(f) {
-    var fd = new FormData(f), mode = f.getAttribute("data-f"), btn = f.querySelector("button[type=submit]");
-    var email = String(fd.get("email") || "").trim().toLowerCase(), pw = String(fd.get("password") || "");
-    btn.disabled = true;
-    var here = location.href.split("#")[0];
-    var p;
-    if (mode === "login") p = client.auth.signInWithPassword({ email: email, password: pw }).then(function (r) { if (r.error) throw r.error; closeModal(); });
-    else if (mode === "register") p = client.auth.signUp({ email: email, password: pw, options: { data: { full_name: String(fd.get("name") || "").trim().slice(0, 80) }, emailRedirectTo: here } }).then(function (r) {
-      if (r.error) throw r.error;
-      if (r.data && r.data.session) { closeModal(); return; }
-      msg(f, tx("تم إنشاء الحساب. افتح بريدك واضغط رابط التأكيد، ثم ادخل.", "Account created. Check your email, click the confirmation link, then sign in.", "账户已创建。请查收邮件并点击确认链接后登录。"), true);
-    });
-    else if (mode === "forgot") p = client.auth.resetPasswordForEmail(email, { redirectTo: here }).then(function (r) { if (r.error) throw r.error; msg(f, tx("أرسلنا رابط الاستعادة إلى بريدك.", "We sent a reset link to your email.", "重置链接已发送到邮箱。"), true); });
-    else if (mode === "newpass") p = client.auth.updateUser({ password: pw }).then(function (r) { if (r.error) throw r.error; msg(f, tx("تم تغيير كلمة المرور.", "Password changed.", "密码已修改。"), true); setTimeout(closeModal, 1200); });
-    p.catch(function (err) { msg(f, niceErr(err)); }).then(function () { btn.disabled = false; });
+    var g = modal.querySelector("[data-g]"); if (g) g.onclick = function () { signIn(); };
+    var sy = modal.querySelector("[data-sync]"); if (sy) sy.onclick = function () { if (!token) signIn(); else pullAll().then(closeModal); };
+    var so = modal.querySelector("[data-out]"); if (so) so.onclick = signOut;
   }
   function signOut() {
     flush();
-    var done = function () { user = null; closeModal(); Object.keys(apps).forEach(function (k) { apps[k].synced = false; if (apps[k].onSignOut) apps[k].onSignOut(); }); setStatus("off"); };
-    if (!client) return done();
-    return client.auth.signOut().then(done, done);
+    try { if (token && window.google && google.accounts) google.accounts.oauth2.revoke(token, function () {}); } catch (e) {}
+    token = null; user = null; fileIds = {}; put(TK, null); put(UK, null); closeModal();
+    Object.keys(apps).forEach(function (k) { apps[k].synced = false; if (apps[k].onSignOut) apps[k].onSignOut(); });
+    setStatus("off");
   }
 
-  /* ---------- زر الحساب الجاهز ---------- */
   function button(el) {
+    if (!CLIENT_ID) { el.style.display = "none"; return; }
+    ready.then(function () { if (!tokenClient) el.style.display = "none"; });
     function paint() {
-      var s = status, icon = !user ? "👤" : s === "sync" ? "⏳" : s === "error" ? "⚠️" : "☁️";
-      el.innerHTML = icon + " <span>" + (user ? (s === "error" ? tx("تعذرت المزامنة", "Sync error", "同步失败") : tx("محفوظ في حسابك", "Saved to account", "已保存到账户")) : tx("احفظ تقدمك", "Save progress", "保存进度")) + "</span>";
-      el.title = user ? user.email : tx("دخول أو إنشاء حساب لحفظ التقدم على كل الأجهزة", "Sign in to keep progress on all devices", "登录以在所有设备保存进度");
+      var s = status, icon = !user ? GLOGO : s === "sync" ? "⏳" : s === "error" || s === "needs" ? "🔄" : "☁️";
+      el.innerHTML = icon + " <span>" + (!user ? tx("دخول بحساب Google", "Sign in with Google", "Google 登录") : s === "needs" ? tx("اضغط للمزامنة", "Tap to sync", "点击同步") : s === "error" ? tx("تعذرت المزامنة", "Sync error", "同步失败") : tx("محفوظ في حسابك", "Saved to account", "已保存")) + "</span>";
+      el.title = user ? user.email : tx("ادخل بحساب Google ليُحفظ تقدمك على كل الأجهزة", "Sign in with Google to keep progress on all devices", "登录以在所有设备保存进度");
     }
-    el.addEventListener("click", function () { openModal(); });
+    el.addEventListener("click", function () { if (user && status === "needs" && tokenClient) signIn(); else openModal(); });
     listeners.push(paint); paint();
   }
 
   window.MEPAccount = {
     ready: ready,
-    available: function () { return !!client; },
+    available: function () { return !!tokenClient; },
+    configured: function () { return !!CLIENT_ID; },
     user: function () { return user; },
     status: function () { return status; },
     onChange: function (fn) { listeners.push(fn); },
-    open: openModal,
+    open: function () { openModal(); },
+    signIn: signIn,
     signOut: signOut,
     button: button,
     deepMerge: deepMerge,
-    // تسجيل تطبيق للمزامنة: {get(), set(obj), merge(local, remote), onSignOut()}
-    register: function (app, a) { apps[app] = { get: a.get, set: a.set, merge: a.merge || deepMerge, onSignOut: a.onSignOut, synced: false }; if (user) pull(app); },
+    register: function (app, a) { apps[app] = { get: a.get, set: a.set, merge: a.merge || deepMerge, onSignOut: a.onSignOut, synced: false }; if (user && token) pull(app); },
     changed: function (app) { push(app, false); },
     pushNow: function (app) { return push(app, true); }
   };

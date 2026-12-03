@@ -164,8 +164,8 @@
           <img class="logo-lg" src="../brand-logo.png" alt="">
           <h2>${t('brand')}</h2>
           <div class="muted" style="font-weight:700;color:var(--gold)">${t('brandSub')}</div>
-          <div id="accBox" class="hidden" style="width:100%;text-align:center"><button class="btn" id="accLogin" style="width:100%;justify-content:center">☁️ ${prefs.lang === 'ar' ? 'الدخول بحسابك — يُحفظ تقدمك على كل الأجهزة' : prefs.lang === 'zh' ? '账户登录 — 所有设备同步进度' : 'Sign in — keep your progress on every device'}</button>
-            <p class="gate-note">${prefs.lang === 'ar' ? 'سجّل بالبريد الإلكتروني مرة واحدة، ثم ادخل من الجوال أو الكمبيوتر وكمّل من حيث توقفت.' : prefs.lang === 'zh' ? '用邮箱注册一次，手机或电脑登录即可继续。' : 'Register once with your email, then continue on phone or computer.'}</p></div>
+          <div id="accBox" class="hidden" style="width:100%;text-align:center"><button class="btn" id="accLogin" style="width:100%;justify-content:center;background:#fff;color:#1f1f1f;border:1.5px solid #dadce0">G&nbsp; ${t('signInGoogle')}</button>
+            <p class="gate-note">${prefs.lang === 'ar' ? 'يُحفظ تقدمك في حساب Google، وتكمل من أي جهاز من حيث توقفت.' : prefs.lang === 'zh' ? '进度保存到 Google 账户，任何设备都可继续。' : 'Your progress is saved to your Google account — continue on any device.'}</p></div>
           <div class="gbtn-wrap" id="gbtn"></div>
           <p class="gate-note">${t('signInNote')}</p>
           <div id="previewBox" class="hidden"><p class="gate-note" style="color:var(--bad)">${t('previewNote')}</p><button class="btn ghost" id="previewBtn">${t('previewEnter')}</button></div>
@@ -177,7 +177,13 @@
     </div>`;
     bindLang($('#root'));
     setupGoogle();
-    if (window.MEPAccount) MEPAccount.ready.then(() => { const b = $('#accBox'); if (b && MEPAccount.available()) { b.classList.remove('hidden'); $('#accLogin').onclick = () => MEPAccount.open('login'); } });
+    if (window.MEPAccount) MEPAccount.ready.then(() => {
+      const b = $('#accBox'); if (!b || !MEPAccount.available()) return;
+      b.classList.remove('hidden'); $('#accLogin').onclick = () => MEPAccount.signIn();
+      const g = $('#gbtn'); if (g) g.style.display = 'none';
+      const n = b.parentNode.querySelector('.gate-note:not(#accBox .gate-note)'); if (n) n.style.display = 'none';
+      const pb = $('#previewBox'); if (pb) { const pn = pb.querySelector('.gate-note'); if (pn) pn.textContent = prefs.lang === 'ar' ? 'أو ادخل بدون حساب (يُحفظ التقدم على هذا الجهاز فقط)' : prefs.lang === 'zh' ? '或不登录进入（进度仅保存在本设备）' : 'Or continue without an account (progress stays on this device)'; if (pn) pn.style.color = ''; const bt = $('#previewBtn'); if (bt) bt.textContent = prefs.lang === 'ar' ? 'دخول بدون حساب' : prefs.lang === 'zh' ? '不登录进入' : 'Continue without account'; }
+    });
   }
   function setupGoogle() {
     const id = CFG.googleClientId;
@@ -244,7 +250,7 @@
       }
     }
     const md = u.user_metadata || {};
-    const nu = { sub, name: md.full_name || (u.email || '').split('@')[0], email: u.email || '', picture: '', cloud: true };
+    const nu = { sub, name: md.full_name || (u.email || '').split('@')[0], email: u.email || '', picture: u.picture || '', cloud: true };
     if (user && user.sub === sub) { user = nu; safeSet('meep:session', nu); }
     else { user = nu; safeSet('meep:session', nu); loadData(); if (!location.hash || location.hash === '#/' || location.hash === '#') location.hash = '#/home'; boot(); }
     MEPAccount.register('csca', {
@@ -322,7 +328,7 @@
     </div>`;
     bindLang($('#root'));
     $('#outBtn').onclick = signOut;
-    $('#accChip').onclick = () => { if (window.MEPAccount) MEPAccount.open(user.cloud ? 'account' : 'login'); };
+    $('#accChip').onclick = () => { if (window.MEPAccount) MEPAccount.open(); };
     $('#menuBtn').onclick = () => toggleSide(true);
     setupSearch();
   }
