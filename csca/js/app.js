@@ -653,7 +653,7 @@
       <div class="crumbs"><a href="#/home">${t('home')}</a> / <a href="#/subject/${s.id}">${L(s.name)}</a> / ${L(u.title)}</div>
       <div class="lesson">
         <div class="lesson-body">
-          <div class="row" style="gap:8px;margin-bottom:6px"><span class="pill" style="background:${s.color};color:#fff;border:0">${L(s.name)}</span><span class="pill">${L(u.title)}</span>${D.les[lid] ? '<span class="pill ok">✓ ' + t('done') + '</span>' : ''}</div>
+          <div class="row" style="gap:8px;margin-bottom:6px"><span class="pill" style="background:${s.color};color:#fff;border:0">${L(s.name)}</span><span class="pill">${L(u.title)}</span>${D.les[lid] ? '<span class="pill ok">✓ ' + t('done') + '</span>' : ''}<a class="pill" href="#/tri?s=${s.id}&m=l&l=${lid}" style="text-decoration:none;border-color:var(--gold);font-weight:700">🌐 ${prefs.lang === 'ar' ? 'عربي + English' : prefs.lang === 'zh' ? '阿英对照' : 'Arabic + English'}</a></div>
           <h1>${L(l.title)}</h1>
           ${c.lead ? '<p class="lead">' + R(L(c.lead), ctx) + '</p>' : ''}
           ${list.length ? '<div class="card" id="s-ki"><h3>✦ ' + t('keyIdeas') + '</h3><ul class="ki">' + list.map(x => '<li>' + R(x, ctx) + '</li>').join('') + '</ul></div>' : ''}

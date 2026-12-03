@@ -409,8 +409,14 @@
       '<div class="tri-row" dir="' + dir + '" lang="' + lg + '"><span class="tri-tag">' + name + '</span><div class="tri-body' + (lg === 'zh' ? ' zh' : '') + '">' + render(lg) + '</div></div>').join('') + '</div>';
   }
   function vTri(v, params) {
-    ACTIVE = (params.get('s') || 'math') === 'chinese' ? LANGS.concat([['zh', '中文', 'ltr']]) : LANGS;
-    const s = params.get('s') || 'math', mode = params.get('m') || 'l', lid = params.get('l') || '';
+    // القسم الثنائي يفتح على المادة والدرس اللذين وقف عندهما الطالب
+    const D0 = M.data(); D0.at = D0.at || {};
+    let s = params.get('s');
+    if (!M.SUBJ[s]) { const rec = Object.keys(D0.at).filter(k => M.SUBJ[k]).sort((x, y) => (D0.at[y].ts || 0) - (D0.at[x].ts || 0))[0]; s = rec || 'math'; }
+    const mode = params.get('m') || 'l';
+    let lid = params.get('l') || '';
+    if (!lid && mode === 'l' && D0.at[s] && M.CUR.lessonById[D0.at[s].l]) lid = D0.at[s].l;
+    ACTIVE = s === 'chinese' ? LANGS.concat([['zh', '中文', 'ltr']]) : LANGS;
     const sj = M.SUBJ[s];
     const head = crumbs(X('عربي + إنجليزي معًا', 'Arabic + English together', '阿英对照')) +
       '<h1>🌐 ' + X('القسم الثنائي: عربي · English', 'Bilingual section: عربي · English', '双语对照：عربي · English') + '</h1>' +
@@ -421,8 +427,9 @@
     const selL = '<select id="triL" style="max-width:100%;margin-bottom:14px"><option value="">' + (mode === 'q' ? X('كل الدروس', 'All lessons', '全部课程') : X('اختر درسًا', 'Choose a lesson', '选择课程')) + '</option>' + lessons.map(l => '<option value="' + l.id + '"' + (l.id === lid ? ' selected' : '') + '>' + esc(l.title.ar) + ' · ' + esc(l.title.en) + (s === 'chinese' ? ' · ' + esc(l.title.zh) : '') + '</option>').join('') + '</select>';
     let body = '';
     if (mode === 'l') {
-      const l = M.CUR.lessonById[lid] || lessons[0];
+      const l = (M.CUR.lessonById[lid] && M.CUR.lessonById[lid].s === s && M.CUR.lessonById[lid]) || lessons[0];
       const c = M.LESSONS[l.id] || {}, ctx = l.ctx || SUBJ_CTX[s];
+      { const pv = D0.at[s]; D0.at[s] = Object.assign({ l: l.id, ts: Date.now(), p: 0, sec: '' }, pv && pv.l === l.id ? { p: pv.p || 0, sec: pv.sec || '' } : {}); M.save(); }
       body = selL.replace('value="' + l.id + '"', 'value="' + l.id + '" selected') +
         '<div class="card"><h3>📘 ' + X('عنوان الدرس', 'Lesson title', '课程标题') + '</h3>' + triBlock(lg => '<b>' + esc(l.title[lg]) + '</b>') + '</div>' +
         (c.lead ? '<div class="card"><h3>✦ ' + X('المقدمة', 'Introduction', '导入') + '</h3>' + triBlock(lg => R3(pick(c.lead, lg), lg, ctx)) + '</div>' : '') +
