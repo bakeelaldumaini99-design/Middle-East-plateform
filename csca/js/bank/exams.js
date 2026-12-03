@@ -18,7 +18,23 @@ window.EXAMS = {
   '2026-04-phys': { kind: 'official', date: '2026-04-25', name: { ar: 'ورقة رسمية — فيزياء ٢٥/٠٤/٢٠٢٦', en: 'Official paper — Physics 2026‑04‑25', zh: '官方试卷 — 物理 2026-04-25' },
     note: { ar: 'من ورقة اختبار الفيزياء الرسمية بتاريخ ٢٥ أبريل ٢٠٢٦', en: 'From the official physics examination paper of 25 April 2026', zh: '选自 2026年4月25日物理官方试卷' } },
   '2026-06': { kind: 'recalled', date: '2026-06', name: { ar: 'اختبار CSCA — يونيو ٢٠٢٦', en: 'CSCA exam — June 2026', zh: 'CSCA 考试 — 2026年6月' },
-    note: { ar: 'أسئلة مسترجعة من دورة يونيو ٢٠٢٦ (نسخة غير مكتملة)، أعيدت صياغتها وحُلّت وتُرجمت', en: 'Recalled from the June 2026 session (incomplete set); re‑typeset, solved and translated', zh: '2026年6月考试回忆题（不完整），由平台重新排版、解答并翻译' } }
+    note: { ar: 'أسئلة مسترجعة من دورة يونيو ٢٠٢٦ (نسخة غير مكتملة)، أعيدت صياغتها وحُلّت وتُرجمت', en: 'Recalled from the June 2026 session (incomplete set); re‑typeset, solved and translated', zh: '2026年6月考试回忆题（不完整），由平台重新排版、解答并翻译' } },
+  'phys-book-E': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الشغل والطاقة', en: 'Physics workbook — Work & energy', zh: '物理练习册 — 功和能' },
+    note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
+  'phys-book-U6': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الوحدة ٦: المجال الكهربائي', en: 'Physics workbook — Unit 6: Electric field', zh: '物理练习册 — 第6单元 电场' },
+    note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
+  'phys-book-U7': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الوحدة ٧: دوائر التيار المستمر', en: 'Physics workbook — Unit 7: DC circuits', zh: '物理练习册 — 第7单元 直流电路' },
+    note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
+  'phys-book-U8': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الوحدة ٨: المجال المغناطيسي', en: 'Physics workbook — Unit 8: Magnetic field', zh: '物理练习册 — 第8单元 磁场' },
+    note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
+  'phys-book-U9': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الوحدة ٩: الحث الكهرومغناطيسي', en: 'Physics workbook — Unit 9: Electromagnetic induction', zh: '物理练习册 — 第9单元 电磁感应' },
+    note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
+  'phys-book-U10': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الوحدة ١٠: الاهتزازات والموجات', en: 'Physics workbook — Unit 10: Oscillations & waves', zh: '物理练习册 — 第10单元 机械振动' },
+    note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
+  'phys-book-U11': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الوحدة ١١: الحرارة', en: 'Physics workbook — Unit 11: Heat', zh: '物理练习册 — 第11单元 热学' },
+    note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
+  'phys-book-U12': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الوحدة ١٢: البصريات الهندسية', en: 'Physics workbook — Unit 12: Geometrical optics', zh: '物理练习册 — 第12单元 几何光学' },
+    note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
 };
 window.BANK = window.BANK || [];
 window.PASSAGES = window.PASSAGES || {};

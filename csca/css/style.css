@@ -508,3 +508,6 @@ html[dir=rtl] .opt .zh { text-align: right; }
 /* لا يسمح لأي محتوى عريض بتكبير الصفحة على الجوال */
 .lesson > *, .main, .view { min-width: 0; }
 .tl-tw { max-width: 100%; }
+
+/* وسم المصدر الطويل يلتف داخل البطاقة على الجوال */
+.qcard .pill { white-space: normal; max-width: 100%; overflow-wrap: anywhere; line-height: 1.6; }
