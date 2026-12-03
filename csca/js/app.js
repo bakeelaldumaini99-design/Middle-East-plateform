@@ -282,6 +282,7 @@
     o.act = Object.assign({}, b.act || {}); Object.keys(a.act || {}).forEach(d => { const x = a.act[d], y = o.act[d] || {}; const z = {}; new Set(Object.keys(x).concat(Object.keys(y))).forEach(f => { z[f] = Math.max(x[f] || 0, y[f] || 0); }); o.act[d] = z; });
     const seen = {}; o.mocks = (b.mocks || []).concat(a.mocks || []).filter(m => { const k = m.s + '|' + m.date; if (seen[k]) return false; seen[k] = 1; return true; }).sort((x, y) => x.date - y.date);
     o.xp = Math.max(a.xp || 0, b.xp || 0);
+    o.certPass = Object.assign({}, b.certPass || {}); Object.keys(a.certPass || {}).forEach(k => { const x = a.certPass[k], y = o.certPass[k]; if (!y || x.score > y.score) o.certPass[k] = x; });
     o.at = Object.assign({}, b.at || {}); Object.keys(a.at || {}).forEach(k => { const x = a.at[k], y = o.at[k]; if (!y || (x.ts || 0) >= (y.ts || 0)) o.at[k] = x; });
     o.plan = a.plan || b.plan || null;
     return o;

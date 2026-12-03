@@ -104,10 +104,86 @@
     let a = 0, c = 0; qs.forEach(q => { const r = ans[q.id]; if (r) { a++; c += r[0]; } });
     return { total: qs.length, done: a, correct: c, pct: qs.length ? a / qs.length : 0 };
   }
-  function certStats(kind, P) {
-    if (kind !== 'all') return { total: P[kind].total, acc: Math.round(P[kind].correct / Math.max(1, P[kind].total) * 100) };
-    const tot = CERT_SUBS.reduce((a, s) => a + P[s].total, 0), cor = CERT_SUBS.reduce((a, s) => a + P[s].correct, 0);
+  /* ---- اختبار الشهادة: 15 سؤالاً لكل مادة، النجاح من 10 ---- */
+  const CERT_N = 15, CERT_PASS = 10, CERT_MIN = 30;
+  function certPass() { const D = M.data(); D.certPass = D.certPass || {}; return D.certPass; }
+  function passed(k) { return k === 'all' ? CERT_SUBS.every(s => !!certPass()[s]) : !!certPass()[k]; }
+  function certStats(kind) {
+    const cp = certPass();
+    if (kind !== 'all') { const r = cp[kind] || { score: 0, total: CERT_N }; return { total: r.total, acc: Math.round(r.score / Math.max(1, r.total) * 100) }; }
+    const tot = CERT_SUBS.reduce((a, s) => a + ((cp[s] || {}).total || CERT_N), 0), cor = CERT_SUBS.reduce((a, s) => a + ((cp[s] || {}).score || 0), 0);
     return { total: tot, acc: Math.round(cor / Math.max(1, tot) * 100) };
+  }
+  // أسئلة بمستوى الاختبار الحقيقي: 3 سهلة، 9 متوسطة، 3 صعبة — من أسئلة الاختبارات الرسمية أولاً وموزعة على الدروس
+  function certPick(sid) {
+    const sh = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    const isExam = q => q.src && q.src.k !== 'trial' ? 1 : 0;
+    const pool = M.BANK.filter(q => q.s === sid && !q.passage);
+    const out = [], usedL = {}, want = { 3: 3, 2: 9, 1: 3 };
+    [3, 2, 1].forEach(d => {
+      const c = sh(pool.filter(q => q.d === d)).sort((x, y) => isExam(y) - isExam(x));
+      let need = want[d];
+      for (const q of c) { if (!need) break; if (!usedL[q.l]) { out.push(q); usedL[q.l] = 1; need--; } }
+      for (const q of c) { if (!need) break; if (out.indexOf(q) === -1) { out.push(q); need--; } }
+    });
+    for (const q of sh(pool)) { if (out.length >= CERT_N) break; if (out.indexOf(q) === -1) out.push(q); }
+    return out.slice(0, CERT_N).sort((x, y) => x.d - y.d);
+  }
+  function vCertExam(v, params) {
+    const sid = params.get('s'), sj = M.SUBJ[sid]; if (!sj || CERT_SUBS.indexOf(sid) === -1) { location.hash = '#/certs'; return; }
+    const D = M.data(); D.certRun = D.certRun || {};
+    let run = D.certRun[sid];
+    if (!run || !Array.isArray(run.ids) || run.ids.some(id => !M.QBY[id])) { const qs0 = certPick(sid); run = D.certRun[sid] = { ids: qs0.map(q => q.id), sel: new Array(qs0.length).fill(null), cur: 0, left: CERT_MIN * 60000, ts: Date.now() }; M.save(); }
+    else setTimeout(() => toastMsg('↩ ' + X('أكملت اختبار الشهادة من حيث توقفت — الوقت كان متوقفاً', 'Continuing your certificate exam — the timer was paused', '继续证书考试 — 计时已暂停')), 300);
+    const qs = run.ids.map(id => M.QBY[id]), total = qs.length;
+    let end = Date.now() + run.left, finished = false;
+    const persist = () => { if (finished) return; run.left = Math.max(0, end - Date.now()); run.ts = Date.now(); M.save(); };
+    function draw() {
+      const answered = run.sel.filter(x => x != null).length;
+      v.innerHTML = crumbs(X('اختبار الشهادة', 'Certificate exam', '证书考试')) +
+        '<div class="card cx-head"><div><b>🏅 ' + X('اختبار شهادة ', 'Certificate exam: ', '证书考试：') + esc(M.L(sj.name)) + '</b><div class="muted" style="font-size:13px">' + X(CERT_N + ' سؤالاً بمستوى الاختبار الحقيقي · تنجح بـ ' + CERT_PASS + ' إجابات صحيحة · إذا خرجت يتوقف الوقت', CERT_N + ' exam-level questions · pass with ' + CERT_PASS + ' correct · timer pauses if you leave', CERT_N + '道真题难度题目 · 答对' + CERT_PASS + '题通过 · 离开时计时暂停') + '</div></div><div class="timer" id="ctm"></div></div>' +
+        '<div class="palette" style="margin:10px 0">' + qs.map((q, i) => '<button data-i="' + i + '" class="' + (run.sel[i] != null ? 'ans' : '') + (i === run.cur ? ' cur' : '') + '">' + (i + 1) + '</button>').join('') + '</div>' +
+        '<div id="cxq"></div>' +
+        '<div class="qnav"><button class="btn ghost" id="cpv"' + (run.cur ? '' : ' disabled') + '>' + M.t('prev') + '</button>' +
+        (run.cur < total - 1 ? '<button class="btn" id="cnx">' + M.t('next') + '</button>' : '<button class="btn gold" id="csb">' + X('سلّم الاختبار', 'Submit', '交卷') + ' (' + M.N(answered) + '/' + M.N(total) + ')</button>') + '</div>';
+      $('#cxq', v).appendChild(M.questionCard(qs[run.cur], { num: run.cur + 1, mock: { sel: run.sel[run.cur], onSelect: i => { run.sel[run.cur] = i; persist(); draw(); } } }));
+      $$('.palette button', v).forEach(b => b.onclick = () => { run.cur = +b.dataset.i; persist(); draw(); });
+      const pv = $('#cpv', v); if (pv) pv.onclick = () => { run.cur--; persist(); draw(); };
+      const nx = $('#cnx', v); if (nx) nx.onclick = () => { run.cur++; persist(); draw(); window.scrollTo(0, 0); };
+      const sb = $('#csb', v); if (sb) sb.onclick = () => { const un = run.sel.filter(x => x == null).length; if (!un || confirm(X('لم تجب عن ' + un + ' سؤال. تسليم الآن؟', un + ' unanswered. Submit now?', '还有' + un + '题未答，确定交卷？'))) finish(); };
+      tick();
+    }
+    function tick() {
+      const el = document.getElementById('ctm');
+      if (!el) { clearInterval(iv); return; } // خرج الطالب: الوقت محفوظ ومتوقف
+      const left = Math.max(0, end - Date.now()), m = Math.floor(left / 60000), sec = Math.floor(left % 60000 / 1000);
+      el.textContent = String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0'); el.classList.toggle('low', left < 5 * 60000);
+      if (sec % 5 === 0) persist();
+      if (left <= 0 && !finished) finish();
+    }
+    const iv = setInterval(tick, 1000);
+    const onHide = () => { if (document.getElementById('ctm')) persist(); };
+    document.addEventListener('visibilitychange', onHide); window.addEventListener('pagehide', onHide);
+    function finish() {
+      if (finished) return; finished = true; clearInterval(iv);
+      let score = 0; qs.forEach((q, i) => { if (run.sel[i] != null) { const ok = run.sel[i] === q.a; if (ok) score++; M.record(q, ok); } });
+      const ok = score >= CERT_PASS, cp = certPass(), sel = run.sel.slice();
+      if (ok && (!cp[sid] || score > cp[sid].score)) { cp[sid] = { score, total, date: Date.now() }; D.certSent = D.certSent || {}; delete D.certSent[sid]; delete D.certSent.all; }
+      D.certTries = D.certTries || {}; D.certTries[sid] = (D.certTries[sid] || 0) + 1;
+      delete D.certRun[sid]; M.save();
+      let rc = 0;
+      const rdraw = () => {
+        v.innerHTML = crumbs(X('اختبار الشهادة', 'Certificate exam', '证书考试')) +
+          '<div class="card" style="text-align:center"><div style="font-size:44px">' + (ok ? '🎉' : '💪') + '</div><div class="score-big">' + M.N(score) + '<span style="font-size:24px;color:var(--muted)">/' + M.N(total) + '</span></div>' +
+          '<p><b>' + (ok ? X('مبروك! نجحت في اختبار شهادة ', 'Congratulations! You passed the certificate exam: ', '恭喜！你通过了证书考试：') + esc(M.L(sj.name)) : X('تحتاج ' + CERT_PASS + ' إجابات صحيحة للنجاح — راجع الأسئلة أدناه وأعد المحاولة بأسئلة جديدة.', 'You need ' + CERT_PASS + ' correct answers — review below and try again with new questions.', '需答对' + CERT_PASS + '题 — 复习下方题目后用新题再试。')) + '</b></p>' +
+          '<div class="row" style="justify-content:center;gap:10px">' + (ok ? '<a class="btn gold" href="#/certs?show=' + sid + '">🏅 ' + X('اعرض شهادتك', 'View your certificate', '查看证书') + '</a>' : '<a class="btn" href="#/certexam?s=' + sid + '&r=' + Date.now() + '">🔁 ' + X('أعد الاختبار', 'Try again', '再试一次') + '</a>') + '<a class="btn ghost" href="#/certs">' + X('شهاداتي', 'My certificates', '我的证书') + '</a></div></div>' +
+          '<div class="sec-h"><h2>' + M.t('review') + '</h2></div><div class="palette" style="margin-bottom:10px">' + qs.map((q, i) => '<button data-i="' + i + '" class="' + (sel[i] === q.a ? 'r-ok' : 'r-no') + (i === rc ? ' cur' : '') + '">' + (i + 1) + '</button>').join('') + '</div><div id="crq"></div>';
+        $('#crq', v).appendChild(M.questionCard(qs[rc], { num: rc + 1, review: { sel: sel[rc] } }));
+        $$('.palette button', v).forEach(b => b.onclick = () => { rc = +b.dataset.i; rdraw(); });
+      };
+      rdraw();
+    }
+    draw();
   }
   function certId(kind) {
     let h = 2166136261; const str = (M.user().sub || '') + ':' + kind;
@@ -153,23 +229,23 @@
 
   function vCerts(v, params) {
     const P = {}; CERT_SUBS.forEach(s => P[s] = subjProgress(s));
-    const allDone = CERT_SUBS.every(s => P[s].pct >= 1);
+    const allDone = passed('all'), cp = certPass(), runs = M.data().certRun || {};
     const D = M.data(), p = profile(), ready = profileComplete(p);
     v.innerHTML = crumbs(X('شهاداتي', 'My certificates', '我的证书')) +
       '<h1>🏅 ' + X('شهادات الإنجاز', 'Completion certificates', '结业证书') + '</h1>' +
-      '<p class="muted">' + X('أنهِ 100% من أسئلة أي مادة (أجب عن كل أسئلتها) لتحصل على شهادة إلكترونية بثلاث لغات باسمك وصورتك. وعند إنهاء المواد الأربع تحصل على شهادة «البرنامج الكامل لاختبار CSCA».', 'Finish 100% of a subject\'s questions to earn a trilingual certificate with your name and photo. Finish all four for “The Complete CSCA Program” certificate.', '完成某科100%的题目即可获得印有你姓名和照片的三语电子证书；完成全部四科可获得“CSCA全科课程”证书。') + '</p>' +
+      '<p class="muted">' + X('لكل مادة اختبار شهادة من ' + CERT_N + ' سؤالاً بمستوى الاختبار الحقيقي (' + CERT_MIN + ' دقيقة). أجب عن ' + CERT_PASS + ' منها إجابة صحيحة لتحصل على شهادة إلكترونية بثلاث لغات باسمك وصورتك، ويمكنك الإعادة بأسئلة جديدة. وعند النجاح في المواد الأربع تحصل على شهادة «البرنامج الكامل لاختبار CSCA».', 'Each subject has a ' + CERT_N + '-question certificate exam at real exam level (' + CERT_MIN + ' min). Get ' + CERT_PASS + ' right to earn a trilingual certificate with your name and photo; retry any time with new questions. Pass all four for “The Complete CSCA Program” certificate.', '每科有' + CERT_N + '道真题难度的证书考试（' + CERT_MIN + '分钟），答对' + CERT_PASS + '题即可获得印有姓名和照片的三语电子证书，可用新题重考。四科全部通过可获得“CSCA全科课程”证书。') + '</p>' +
       profileForm(p) +
       '<div class="row" style="margin-top:14px"><button class="btn ghost" id="certPrev">👁 ' + X('معاينة شكل الشهادة', 'Preview the certificate design', '预览证书样式') + '</button></div>' +
       '<div class="grid g3" style="margin-top:16px">' + CERT_SUBS.concat(['all']).map(k => {
-        const pr = k === 'all' ? { pct: CERT_SUBS.reduce((a, s) => a + Math.min(1, P[s].pct), 0) / 4 } : P[k];
-        const ok = k === 'all' ? allDone : pr.pct >= 1;
+        const ok = passed(k), np = CERT_SUBS.filter(s => cp[s]).length;
+        const pr = { pct: k === 'all' ? np / 4 : ok ? 1 : 0 };
         const sj = M.SUBJ[k];
-        return '<div class="card cert-card' + (ok ? ' on' : '') + '"><div class="row" style="justify-content:space-between"><span class="sym" style="background:' + (sj ? sj.color : 'linear-gradient(135deg,#8e1b2b,#d4a843)') + '">' + (sj ? sj.sym : '★') + '</span><span class="pill ' + (ok ? 'ok' : '') + '">' + (ok ? '✓ ' + X('مكتملة', 'Unlocked', '已解锁') : '🔒 ' + M.N(Math.floor(pr.pct * 100)) + '%') + '</span></div>' +
+        return '<div class="card cert-card' + (ok ? ' on' : '') + '"><div class="row" style="justify-content:space-between"><span class="sym" style="background:' + (sj ? sj.color : 'linear-gradient(135deg,#8e1b2b,#d4a843)') + '">' + (sj ? sj.sym : '★') + '</span><span class="pill ' + (ok ? 'ok' : '') + '">' + (ok ? '✓ ' + X('ناجح', 'Passed', '已通过') : '🔒') + '</span></div>' +
           '<h3>' + esc(M.L(CERT_TITLE[k])) + '</h3>' +
-          (k === 'all' ? '' : '<div class="muted" style="font-size:14px">' + M.N(pr.done) + ' / ' + M.N(pr.total) + ' ' + M.t('questions') + '</div>') +
+          '<div class="muted" style="font-size:14px">' + (k === 'all' ? X('نجحت في ', 'Passed ', '已通过 ') + M.N(np) + ' / ' + M.N(4) + X(' مواد', ' subjects', ' 科') : ok ? X('نتيجتك: ', 'Your score: ', '成绩：') + M.N(cp[k].score) + ' / ' + M.N(cp[k].total) : runs[k] ? '⏸ ' + X('اختبار لم يكتمل — الوقت متوقف', 'Unfinished — timer paused', '未完成 — 计时暂停') : M.N(CERT_N) + ' ' + M.t('questions') + ' · ' + M.N(CERT_MIN) + X(' دقيقة', ' min', ' 分钟')) + '</div>' +
           '<div class="bar"><i style="width:' + Math.min(100, pr.pct * 100) + '%"></i></div>' +
           (ok ? '<button class="btn gold sm" data-cert="' + k + '" style="margin-top:10px">' + (ready ? X('إصدار / عرض الشهادة', 'Issue / view certificate', '生成 / 查看证书') : X('أكمل بياناتك أولًا', 'Complete your details first', '请先完善信息')) + '</button>'
-            : (k === 'all' ? '' : '<a class="btn ghost sm" style="margin-top:10px" href="#/practice?s=' + k + '&n=20">' + X('أكمل الأسئلة', 'Continue questions', '继续做题') + '</a>')) +
+            : (k === 'all' ? '' : '<a class="btn sm" style="margin-top:10px" href="#/certexam?s=' + k + '">' + (runs[k] ? '↩ ' + X('كمّل الاختبار', 'Continue the exam', '继续考试') : '🏅 ' + X('ابدأ اختبار الشهادة', 'Start the certificate exam', '开始证书考试')) + '</a>')) +
           (D.certSent && D.certSent[k] ? '<div class="muted" style="font-size:12px;margin-top:6px">✓ ' + X('مسجلة لدى إدارة المنصة', 'Recorded with the platform', '已在平台登记') + '</div>' : '') + '</div>';
       }).join('') + '</div><div id="certOut" style="margin-top:18px"></div>';
 
@@ -192,9 +268,9 @@
     });
     $('#certPrev', v).onclick = async () => {
       const out = $('#certOut'); out.innerHTML = '<div class="card"><p class="muted">⏳</p></div>';
-      const kind = CERT_SUBS.slice().sort((a, b) => P[b].pct - P[a].pct)[0];
+      const kind = CERT_SUBS.find(x => cp[x]) || 'math';
       const { cv } = await renderCert(kind, P, true); cv.className = 'cert-canvas';
-      out.innerHTML = '<div class="card"><p class="muted" style="margin-top:0">' + X('معاينة للشكل فقط — الشهادة الحقيقية تصدر بعد إكمال 100% من أسئلة المادة.', 'Design preview only — the real certificate is issued after completing 100% of a subject.', '仅为样式预览，完成某科100%题目后才会颁发正式证书。') + '</p></div>';
+      out.innerHTML = '<div class="card"><p class="muted" style="margin-top:0">' + X('معاينة للشكل فقط — الشهادة الحقيقية تصدر بعد النجاح في اختبار شهادة المادة.', 'Design preview only — the real certificate is issued after passing the subject\'s certificate exam.', '仅为样式预览，通过该科证书考试后才会颁发正式证书。') + '</p></div>';
       out.firstChild.appendChild(cv); out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     if (params.get('show')) { const b = $('[data-cert="' + params.get('show') + '"]', v); if (b) b.click(); }
@@ -521,7 +597,7 @@
   }
 
   window.MEEP_FEATURES = {
-    views: { placement: W8(vPlacement), certs: W8(vCerts), tri: W8(vTri), words: W8(vWords) },
+    views: { placement: W8(vPlacement), certs: W8(vCerts), certexam: W8(vCertExam), tri: W8(vTri), words: W8(vWords) },
     nav: () => { M = window.MEEP; return [
       ['placement', '🎯', X('تحديد المستوى', 'Placement test', '水平测试')],
       ['tri', '🌐', X('عربي + إنجليزي', 'Arabic + English', '阿英对照')],
