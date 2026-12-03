@@ -499,3 +499,26 @@ html[data-theme="dark"] .mep-feat-tag, html[data-theme="dark"] .mep-feat-foot sm
 html[data-theme="dark"] .mep-feat-badge { background: #ffd86b; color: #3b2603; }
 html[data-theme="dark"] .mep-feat-foot .mep-btn { background: #ffd86b; color: #3b2603 !important; }
 html[data-theme="dark"] .mep-feat::before { background: linear-gradient(90deg, transparent, rgba(255,230,160,.12), transparent); }
+
+/* شارة التحقق */
+.mep-verified { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 10px; padding: 3px 12px; border-radius: 999px;
+  font: 700 .78rem "Tajawal", sans-serif; background: #e3f7ec; color: #12784a; border: 1px solid #bfe6cf; }
+.mep-verified.pend { background: #fff4e0; color: #8a5a00; border-color: #f0dcb4; }
+.mep-hero-card .mep-verified { margin: 4px 0 8px; background: rgba(255,255,255,.16); color: #d6ffe6; border-color: rgba(255,255,255,.3); }
+.mep-hero-card .mep-verified.pend { color: #ffe2a8; }
+html[data-theme="dark"] .mep-verified { background: rgba(79,208,139,.12); color: #7ee2aa; border-color: #2c6b48; }
+html[data-theme="dark"] .mep-verified.pend { background: rgba(241,180,76,.12); color: #f1c46c; border-color: #5a4520; }
+
+/* من نحن */
+.mep-about-grid { display: grid; gap: 12px; }
+@media (min-width: 700px) { .mep-about-grid { grid-template-columns: 1fr 1fr; } }
+.mep-about-card { background: var(--mep-bg); border: 1px solid var(--mep-line); border-radius: 14px; padding: 14px 16px; }
+.mep-about-card .ico { font-size: 1.5rem; display: block; }
+.mep-about-card b { display: block; font: 800 1.02rem "Cairo", sans-serif; color: var(--mep-navy); margin: 4px 0; }
+.mep-about-card p { margin: 0; font-size: .9rem; color: var(--mep-muted); }
+.mep-about-links { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 12px; }
+.mep-about-links a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--mep-line); background: var(--mep-bg); color: var(--mep-ink); text-decoration: none; font-weight: 700; }
+.mep-about-links a:hover { border-color: var(--mep-wine); color: var(--mep-wine); }
+.mep-about-links span { font-size: 1.3rem; }
+.mep-foot-links { margin: 10px 0 0; }
+.mep-foot-links a { color: #fff; font-weight: 700; opacity: .9; }

@@ -392,6 +392,46 @@
     }
   }
 
+
+  /* ---------- من نحن ---------- */
+  function renderAbout() {
+    var c = D.contact;
+    var steps = [
+      ["🔎", tx("من المصدر الرسمي أولًا", "Official source first"), tx("نأخذ الشروط والمواعيد والمزايا من موقع الجهة المانحة أو الجامعة أو الوزارة نفسها، ونضع رابط المصدر في كل صفحة لتتأكد بنفسك.", "We take requirements, deadlines and benefits from the provider's, university's or ministry's own site, and link the source on every page so you can check it yourself.")],
+      ["📅", tx("تاريخ التحقق ظاهر", "Visible check date"), tx("كل منحة تحمل شارة «تم التحقق من المصدر الرسمي» مع تاريخ آخر مراجعة. وما لم يصدر إعلانه الرسمي بعد نكتب عليه بوضوح: «بانتظار الإعلان الرسمي».", "Every scholarship shows a “Verified with official source” badge with its last check date. Anything without an official notice yet is clearly marked “Awaiting official notice”.")],
+      ["🚫", tx("لا وعود بقبول مضمون", "No guaranteed admission"), tx("لا نبيع قبولات ولا نَعِد بنتيجة. القرار النهائي دائمًا للجهة المانحة، ودورنا أن نوصلك للمعلومة الصحيحة ونساعدك على تجهيز ملف قوي.", "We don't sell admissions or promise outcomes. The final decision is always the provider's; our role is to get you accurate information and help you build a strong file.")],
+      ["🔁", tx("تحديث مستمر", "Continuous updates"), tx("نراجع الصفحات عند صدور إعلانات جديدة، وإذا وجدت معلومة قديمة أو خاطئة راسلنا على واتساب ونصحّحها فورًا.", "We review pages when new notices come out. If you find outdated or wrong information, message us on WhatsApp and we'll fix it right away.")]
+    ];
+    var offers = [
+      ["🎓", tx("فرص ومنح موثقة", "Verified opportunities"), "index.html"],
+      ["🧮", tx("أكاديمية CSCA — 1400 سؤال", "CSCA academy — 1,400 questions"), "../csca/"],
+      ["📚", tx("مكتبة أدلة سؤال وجواب", "Q&A guides library"), "../scholarships/"],
+      ["📋", tx("ملف المنحة وقوائم التحقق", "Scholarship file & checklists"), "file-prep.html"],
+      ["📝", tx("نماذج Word جاهزة", "Ready Word templates"), "templates.html"],
+      ["🤖", tx("المستشار الذكي للتخصصات", "Smart majors advisor"), "#advisor"]
+    ];
+    var phone = c.phone ? String(c.phone).split(" ").join("") : "";
+    var html = M.banner({ ar: "من نحن", en: "About us" }, { ar: "منصة عربية مجانية تساعد الطلاب على الوصول إلى المنح الدراسية بثقة", en: "A free Arabic platform helping students reach scholarships with confidence" }) +
+      '<div class="mep-wrap mep-about">' +
+      '<section class="mep-section mep-fade"><h3>🌟 ' + esc(tx("رسالتنا", "Our mission")) + "</h3><p>" +
+      esc(tx("وُلدت منصة الشرق الأوسط التعليمية من حاجة حقيقية: معلومات المنح متفرقة، وكثير منها قديم أو مضلل، والطلاب يدفعون أحيانًا لمكاتب مقابل معلومات متاحة مجانًا. هدفنا أن يجد كل طالب عربي — وخاصة في اليمن والمنطقة — طريقه إلى الدراسة الجامعية في الخارج بمعلومة صحيحة وأدوات عملية، ومجانًا بالكامل.",
+        "The Middle East Educational Platform grew out of a real need: scholarship information is scattered, often outdated or misleading, and students sometimes pay agencies for information that is freely available. Our goal is for every Arab student — especially in Yemen and the region — to find their way to university abroad with accurate information and practical tools, completely free.")) + "</p></section>" +
+      '<section class="mep-section mep-fade"><h3>🛡️ ' + esc(tx("كيف نتحقق من المعلومات؟", "How do we verify information?")) + '</h3><div class="mep-about-grid">' +
+      steps.map(function (x) { return '<div class="mep-about-card"><span class="ico">' + x[0] + "</span><b>" + esc(x[1]) + "</b><p>" + esc(x[2]) + "</p></div>"; }).join("") + "</div></section>" +
+      '<section class="mep-section mep-fade"><h3>🧰 ' + esc(tx("ماذا نقدّم؟", "What do we offer?")) + '</h3><div class="mep-about-links">' +
+      offers.map(function (x) { return '<a href="' + x[2] + '"' + (x[2] === "#advisor" ? ' data-adv="1"' : "") + "><span>" + x[0] + "</span>" + esc(x[1]) + "</a>"; }).join("") + "</div>" +
+      '<p class="mep-note">' + esc(tx("كل محتوى المنصة مجاني. لا نطلب أي رسوم مقابل المعلومات أو التقديم، واحذر ممن يطلب منك مالًا باسم المنصة.", "All platform content is free. We never charge for information or applications — beware of anyone asking you for money in the platform's name.")) + "</p></section>" +
+      '<section class="mep-section mep-fade"><h3>💬 ' + esc(tx("تواصل معنا", "Contact us")) + "</h3><p>" +
+      esc(tx("عندك سؤال، أو وجدت معلومة تحتاج تصحيحًا، أو تريد مشاركة قصة قبولك؟ يسعدنا تواصلك.", "Have a question, found something to correct, or want to share your admission story? We'd love to hear from you.")) + "</p>" +
+      '<div class="mep-card-foot"><a class="mep-btn" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener">🟢 ' + esc(tx("راسلنا على واتساب", "Message us on WhatsApp")) + "</a>" +
+      (phone ? '<a class="mep-btn ghost" href="tel:' + esc(phone) + '">📞 ' + esc(c.phone) + "</a>" : "") + "</div></section>" +
+      "</div>";
+    M.mount("about", html);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-adv]"), function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); var f = document.querySelector(".adv-fab"); if (f) f.click(); });
+    });
+  }
+
   window.MEPX = { afterMount: afterMount, remindBlock: remindBlock, checklistBlock: checklistBlock, bindDetail: bindDetail, homeExtras: homeExtras };
-  M.renderCompare = renderCompare; M.renderCalendar = renderCalendar; M.renderTemplates = renderTemplates; M.renderMap = renderMap; M.renderAccount = renderAccount;
+  M.renderCompare = renderCompare; M.renderCalendar = renderCalendar; M.renderTemplates = renderTemplates; M.renderMap = renderMap; M.renderAccount = renderAccount; M.renderAbout = renderAbout;
 })();

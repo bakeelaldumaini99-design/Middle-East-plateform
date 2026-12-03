@@ -1,0 +1,24 @@
+{
+  "name": "منصة الشرق الأوسط التعليمية",
+  "short_name": "منصة الشرق الأوسط",
+  "description": "فرص ومنح دراسية موثقة، أكاديمية CSCA، ومكتبة أدلة — مجانًا.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f4fa",
+  "theme_color": "#7a0d1e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "الفرص والمنح", "url": "opportunities/", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "أكاديمية CSCA", "url": "csca/", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "الرزنامة الأكاديمية", "url": "opportunities/calendar.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

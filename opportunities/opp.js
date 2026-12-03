@@ -29,7 +29,8 @@
       calendar: { ar: "الرزنامة الأكاديمية", en: "Academic Calendar" },
       map:      { ar: "خريطة الجامعات", en: "Universities Map" },
       templates:{ ar: "نماذج جاهزة", en: "Templates" },
-      account:  { ar: "حسابي", en: "My account" }
+      account:  { ar: "حسابي", en: "My account" },
+      about:    { ar: "من نحن", en: "About us" }
     },
     status: {
       open:    { ar: "متاح التقديم", en: "Open" },
@@ -125,7 +126,8 @@
       ["compare.html",         "compare",  n.compare],
       ["calendar.html",        "calendar", n.calendar],
       ["map.html",             "map",      n.map],
-      ["templates.html",       "templates",n.templates]
+      ["templates.html",       "templates",n.templates],
+      ["about.html",           "about",    n.about]
     ];
     var nav = links.map(function (l) {
       return '<a href="' + l[0] + '"' + (l[1] === active ? ' class="active"' : "") + ">" + esc(t(l[2])) + "</a>";
@@ -156,6 +158,7 @@
     return '<footer class="mep-footer"><div class="mep-wrap">' +
       "<h3>" + esc(t(T.footerContact)) + "</h3>" +
       '<div class="mep-social">' + s.join("") + "</div>" +
+      '<p class="mep-foot-links"><a href="about.html">' + esc(t(T.nav.about)) + "</a></p>" +
       '<div class="copy">' + esc(t(T.rights)) + " — " + esc(t(T.lastUpd)) + ": " + esc(D.updated) + "</div>" +
       "</div></footer>" +
       (c.whatsapp ? '<a class="mep-wa" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener" aria-label="WhatsApp">' +
@@ -219,13 +222,26 @@
     el.textContent = isFav(id) ? "❤" : "♡";
   }
 
+  /* شارة «تم التحقق» — تاريخ آخر مراجعة للمصدر الرسمي (sourceDate في data.js) */
+  function fmtMonth(v) {
+    if (!v) return "";
+    var p = String(v).split("-"); if (p.length < 2) return v;
+    try { return new Date(+p[0], +p[1] - 1, +(p[2] || 1)).toLocaleDateString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB", p[2] ? { year: "numeric", month: "long", day: "numeric" } : { year: "numeric", month: "long" }); } catch (e) { return v; }
+  }
+  function verifiedHtml(date, hasSrc) {
+    if (!date) return "";
+    return hasSrc
+      ? '<span class="mep-verified" title="' + esc(t({ ar: "راجعنا هذه المعلومات من المصدر الرسمي", en: "We checked this against the official source" })) + '">✓ ' + esc(t({ ar: "تم التحقق من المصدر الرسمي: ", en: "Verified with official source: " })) + esc(fmtMonth(date)) + "</span>"
+      : '<span class="mep-verified pend">⏳ ' + esc(t({ ar: "بانتظار الإعلان الرسمي — آخر مراجعة: ", en: "Awaiting official notice — last reviewed: " })) + esc(fmtMonth(date)) + "</span>";
+  }
+
   function cardHtml(o, page) {
     var det = page || ("china-language.html#" + o.id);
     return '' +
     '<article class="mep-card mep-fade" data-id="' + esc(o.id) + '" data-status="' + esc(o.status) + '" data-text="' + esc((t(o.name) + " " + t(o.city) + " " + t(o.program)).toLowerCase()) + '">' +
       '<div class="mep-card-head"><div><h3>' + esc(t(o.name)) + '<span class="en">' + esc(t({ ar: o.name.en || "", en: o.name.ar || "" })) + "</span></h3></div>" +
         '<span class="mep-badge ' + esc(o.status) + '">' + (o.status === "open" ? "🟢 " : o.status === "closed" ? "🔴 " : "🟡 ") + esc(t(T.status[o.status])) + "</span></div>" +
-      '<div class="mep-card-body"><ul class="mep-rows">' +
+      '<div class="mep-card-body">' + verifiedHtml(o.sourceDate, !!o.sourceUrl) + '<ul class="mep-rows">' +
         "<li><span class='k'>" + esc(t(T.city)) + '</span><span class="v">📍 ' + esc(t(o.city)) + "</span></li>" +
         "<li><span class='k'>" + esc(t(T.degree)) + '</span><span class="v">' + esc(t(o.program)) + "</span></li>" +
         "<li><span class='k'>" + esc(t(T.duration)) + '</span><span class="v">' + esc(t(o.duration)) + "</span></li>" +
@@ -389,6 +405,7 @@
       '<section class="mep-hero-card mep-fade">' +
         '<span class="badge2">' + esc(t(d.badge)) + "</span>" +
         "<h2>" + esc(t(d.title)) + "</h2>" +
+        verifiedHtml(d.sourceDate, !!d.sourceUrl) +
         "<p>" + esc(t(d.about)) + "</p>" +
         '<div class="mep-deadline" style="border-top-color:rgba(255,255,255,.3);color:#fff;margin-top:16px">' +
           "<span style='color:#fff'>📅 " + esc(t(T.deadline)) + ": <strong style='color:#ffd9a0'>" + fmtDate(d.deadline) + "</strong></span>" + countdownHtml(d) + "</div>" +
