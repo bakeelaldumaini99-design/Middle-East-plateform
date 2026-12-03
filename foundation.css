@@ -85,3 +85,23 @@
   .foundation-panel { margin-block: 20px; }
 }
 .side-nav a.nav-link { text-decoration: none; }
+
+/* الوضع الليلي */
+html[data-theme="dark"] { color-scheme: dark;
+  --foundation-navy: #a9b6ff; --foundation-wine: #ff8597; --foundation-gold: #f1b44c;
+  --foundation-ink: #ebe8f2; --foundation-muted: #a9a3b8; --foundation-line: #2f2c3d; --foundation-tint: #1c1b26; }
+html[data-theme="dark"] .guide-site { background: #121119; color: var(--foundation-ink); }
+html[data-theme="dark"] .guide-nav,
+html[data-theme="dark"] .foundation-panel > header { background: linear-gradient(110deg, #5a0a17, #0f1638); }
+html[data-theme="dark"] .guide-hero { background: linear-gradient(125deg, #0f1638, #233766 60%, #5a1830); }
+html[data-theme="dark"] .foundation-panel,
+html[data-theme="dark"] .guide-qa details { background: #1c1b26; box-shadow: none; }
+html[data-theme="dark"] .foundation-mark,
+html[data-theme="dark"] .foundation-dark { background: #2b3a8f; }
+html[data-theme="dark"] .foundation-card:nth-child(3n+1) .foundation-mark { background: #8f1426; }
+html[data-theme="dark"] .foundation-button { color: #16224e; }
+html[data-theme="dark"] .foundation-secondary { color: #fff; }
+html[data-theme="dark"] .guide-note { background: #2a2216; color: #f0d59a; }
+.mep-theme-btn { flex: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; border: 1.5px solid rgba(255,255,255,.75);
+  background: rgba(255,255,255,.12); display: grid; place-items: center; font-size: 1rem; line-height: 1; padding: 0; }
+.mep-theme-btn.floating { position: fixed; top: 12px; left: 12px; z-index: 90; background: #16224e; border-color: #fff; }

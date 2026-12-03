@@ -86,7 +86,7 @@
     var left = M.daysLeft(c.deadline);
     if (left !== null && left < 0) return "";
     return '<section class="mep-section mep-remind mep-fade"><h3>⏰ ' + esc(tx("ذكّرني قبل إغلاق التقديم", "Remind me before applications close")) + "</h3>" +
-      "<p>" + esc(tx("يضيف الموعد إلى تقويم جوالك مع تنبيه قبل الإغلاق بأسبوع وتنبيه آخر قبله بيوم. يعمل مع تقويم آيفون وأندرويد وGoogle وOutlook.", "Adds the deadline to your phone calendar with an alert one week before and another one day before. Works with iPhone, Android, Google and Outlook calendars.")) + "</p>" +
+      "<p>" + esc(tx("يضيف الموعد إلى تقويم جوالك مع تنبيه قبل الإغلاق بأسبوع وتنبيه آخر قبله بيوم. يعمل مع تقويم آيفون وأندرويد، ومع تقويم Google و Outlook.", "Adds the deadline to your phone calendar with an alert one week before and another one day before. Works with iPhone, Android, Google and Outlook calendars.")) + "</p>" +
       remindButtons(it) + "</section>";
   }
 
@@ -332,8 +332,32 @@
   }
 
   /* ---------- أقسام الصفحة الرئيسية ---------- */
+
+  /* ---------- منحة الأسبوع ---------- */
+  function featuredPick() {
+    var F = D.featured; if (!F || !F.items || !F.items.length) return null;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var open = F.items.filter(function (x) { return !x.deadline || parse(x.deadline) >= today; });
+    if (!open.length) return null;
+    if (F.pin) { var p = open.filter(function (x) { return x.id === F.pin; })[0]; if (p) return p; }
+    var week = Math.floor((today.getTime() - Date.UTC(2026, 0, 5)) / 6048e5);
+    return open[((week % open.length) + open.length) % open.length];
+  }
+  function featuredHtml() {
+    var f = featuredPick(); if (!f) return "";
+    var left = f.deadline ? M.daysLeft(f.deadline) : null;
+    return '<article class="mep-feat mep-fade">' +
+      '<div class="mep-feat-top"><span class="mep-feat-badge">⭐ ' + esc(tx("منحة الأسبوع المميزة", "Scholarship of the Week")) + "</span>" +
+      (left != null ? '<span class="mep-feat-left">⏳ ' + esc(left > 0 ? tx("يغلق بعد " + left + " يوم", left + " days left") : tx("يغلق اليوم", "Closes today")) + "</span>" : "") + "</div>" +
+      '<div class="mep-feat-body"><span class="mep-feat-flag">' + f.flag + "</span><div>" +
+      "<h3>" + esc(t(f.name)) + "</h3><p class=\"mep-feat-tag\">" + esc(t(f.tag)) + "</p></div></div>" +
+      '<ul class="mep-feat-perks">' + f.perks.map(function (x) { return "<li>✓ " + esc(t(x)) + "</li>"; }).join("") + "</ul>" +
+      '<div class="mep-feat-foot"><a class="mep-btn" href="' + esc(f.page) + '">' + esc(tx("التفاصيل وطريقة التقديم ←", "Details & how to apply →")) + "</a>" +
+      (f.deadline ? "<small>" + esc(tx("آخر موعد: ", "Deadline: ") + M.fmtDate(f.deadline)) + "</small>" : "") + "</div></article>";
+  }
   function homeExtras() {
     afterMount("opportunities/");
+    var fe = $("#mepFeatured"); if (fe) fe.innerHTML = featuredHtml();
     var st = $("#mepStats");
     if (st) {
       var nums = [
@@ -341,14 +365,16 @@
         [D.stats.questions, tx("سؤال تدريبي في أكاديمية CSCA", "CSCA practice questions"), "+"],
         [4, tx("مواد حسب منهج CSCA", "CSCA subjects"), ""],
         [D.mapCities.length, tx("مدينة جامعية على الخريطة", "university cities on the map"), ""],
-        [D.templates.length, tx("نماذج Word جاهزة", "ready Word templates"), ""]
+        [D.templates.length, tx("نماذج Word جاهزة", "ready Word templates"), ""],
+        [100, tx("شروحات ومحتوى مجاني", "free lessons & content"), "", "%"]
       ];
-      if (D.stats.students > 0) nums.splice(2, 0, [D.stats.students, tx("طالب مستفيد", "students helped"), "+"]);
-      st.innerHTML = nums.map(function (n) { return '<div class="mep-stat"><b data-to="' + n[0] + '" data-p="' + n[2] + '">' + n[2] + "0</b><span>" + esc(n[1]) + "</span></div>"; }).join("");
+      // طالب مستفيد: يظهر فقط عند إدخال رقم حقيقي، ويحل محل بطاقة المواد ليبقى الصف متوازنًا (6 بطاقات)
+      if (D.stats.students > 0) nums.splice(2, 1, [D.stats.students, tx("طالب مستفيد", "students helped"), "+"]);
+      st.innerHTML = nums.map(function (n) { return '<div class="mep-stat"><b data-to="' + n[0] + '" data-p="' + n[2] + '" data-s="' + (n[3] || "") + '">' + n[2] + "0" + (n[3] || "") + "</b><span>" + esc(n[1]) + "</span></div>"; }).join("");
       var run = function () {
         $$("b[data-to]", st).forEach(function (b) {
-          var to = +b.getAttribute("data-to"), p = b.getAttribute("data-p"), t0 = null;
-          var step = function (ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1400); b.textContent = p + Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(step); };
+          var to = +b.getAttribute("data-to"), p = b.getAttribute("data-p"), sf = b.getAttribute("data-s") || "", t0 = null;
+          var step = function (ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1400); b.textContent = p + Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US") + sf; if (k < 1) requestAnimationFrame(step); };
           requestAnimationFrame(step);
         });
       };

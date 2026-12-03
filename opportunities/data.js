@@ -307,6 +307,33 @@ window.MEP_DATA = {
       language: { ar: "معدل فوق 85% — لا يوجد شرط لغة معلن", en: "GPA above 85% — no announced language requirement" } }
   ],
 
+  /* ---------- منحة الأسبوع المميزة ----------
+     تتبدّل تلقائيًا كل أسبوع بين المنح المفتوحة في القائمة (التي لم يمر موعد إغلاقها).
+     لتثبيت منحة معيّنة: اكتب معرّفها في pin، مثل pin: "hungary" — واتركه فارغًا للتبديل التلقائي. */
+  featured: {
+    pin: "",
+    items: [
+      { id: "hungary", page: "opportunities/hungary.html", deadline: "2027-01-15", flag: "🇭🇺",
+        name: { ar: "المنحة المجرية — Stipendium Hungaricum", en: "Stipendium Hungaricum (Hungary)" },
+        tag: { ar: "ممولة بالكامل — جميع المراحل", en: "Fully funded — all levels" },
+        perks: [
+          { ar: "إعفاء كامل من الرسوم الدراسية", en: "Full tuition waiver" },
+          { ar: "راتب شهري ~43,700 فورنت", en: "Monthly stipend ~HUF 43,700" },
+          { ar: "سكن جامعي أو بدل سكن", en: "Dormitory or housing allowance" },
+          { ar: "تأمين صحي", en: "Health insurance" }
+        ] },
+      { id: "kazakhstan", page: "opportunities/kazakhstan.html", deadline: "2027-05-31", flag: "🇰🇿",
+        name: { ar: "منحة حكومة كازاخستان", en: "Kazakhstan Government Scholarship" },
+        tag: { ar: "550 مقعدًا سنويًا", en: "550 seats a year" },
+        perks: [
+          { ar: "تغطية كاملة للرسوم الدراسية", en: "Tuition fully covered" },
+          { ar: "معاش شهري", en: "Monthly stipend" },
+          { ar: "بكالوريوس وماجستير ودكتوراه", en: "Bachelor, master's and PhD" },
+          { ar: "برامج بالإنجليزية للدراسات العليا", en: "English-taught graduate programs" }
+        ] }
+    ]
+  },
+
   /* ---------- خريطة الجامعات ----------
      لإضافة مدينة: انسخ عنصرًا وعدّل الإحداثيات (lat, lng) والجامعات والروابط. */
   mapCities: [

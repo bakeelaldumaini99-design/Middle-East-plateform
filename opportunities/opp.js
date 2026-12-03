@@ -271,7 +271,7 @@
 
   /* ---------- صفحات الفئات ---------- */
   var CATS = {
-    "china-language": { grad: "g-lang", ico: "🕐", title: { ar: "برامج اللغة الصينية — مارس 2027", en: "Chinese Language Programs — March 2027" }, sub: { ar: "مدة الدراسة: من 6 أشهر إلى سنة واحدة — يبدأ التقديم بمعهد هاربين وتُضاف جامعات أخرى تباعًا.", en: "Duration: 6 months to 1 year — starting with Harbin Institute of Technology; more universities to come." } },
+    "china-language": { grad: "g-lang", ico: "🏮", title: { ar: "برامج اللغة الصينية — مارس 2027", en: "Chinese Language Programs — March 2027" }, sub: { ar: "مدة الدراسة: من 6 أشهر إلى سنة واحدة — يبدأ التقديم بمعهد هاربين وتُضاف جامعات أخرى تباعًا.", en: "Duration: 6 months to 1 year — starting with Harbin Institute of Technology; more universities to come." } },
     "bachelor": { grad: "g-bach", ico: "🎓", title: { ar: "منح البكالوريوس", en: "Bachelor Scholarships" }, sub: { ar: "مدة الدراسة: من 4 إلى 6 سنوات — الجامعات والتخصصات والمنح وشروط التقديم.", en: "Duration: 4 to 6 years — universities, majors, scholarships and requirements." } },
     "graduate": { grad: "g-grad", ico: "🛡", title: { ar: "منح الدراسات العليا", en: "Graduate Scholarships" }, sub: { ar: "ماجستير ودكتوراه: من سنتين إلى 4 سنوات — الجامعات والتخصصات وشروط التقديم.", en: "Master's & PhD: 2 to 4 years — universities, majors and requirements." } }
   };
