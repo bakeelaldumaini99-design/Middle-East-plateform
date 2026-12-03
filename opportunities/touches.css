@@ -58,7 +58,7 @@ html.mep-theme-anim, html.mep-theme-anim * { transition: background-color .5s ea
 .mep-wordmark small { display: block; font: 600 .78rem "Tajawal", sans-serif; letter-spacing: 3px; color: rgba(255,255,255,.75); -webkit-text-fill-color: rgba(255,255,255,.75); margin-top: 6px; }
 
 /* 17. صوت المطر */
-.mep-sound { position: absolute; z-index: 4; bottom: 16px; inset-inline-start: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); background: rgba(10,12,40,.35); color: #fff; cursor: pointer; font-size: 1.05rem; display: grid; place-items: center; backdrop-filter: blur(4px); }
+.mep-sound { position: absolute; z-index: 4; top: 16px; inset-inline-start: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); background: rgba(10,12,40,.35); color: #fff; cursor: pointer; font-size: 1.05rem; display: grid; place-items: center; backdrop-filter: blur(4px); }
 .mep-sound.on { background: rgba(242,178,74,.35); border-color: #f2b24a; }
 /* 18. ليلة ثلج */
 .mep-snow { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
