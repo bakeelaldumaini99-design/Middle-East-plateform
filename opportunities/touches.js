@@ -56,7 +56,7 @@
     var wrap = $(".mep-wrap", h);
     if (wrap && !$(".mep-wordmark", h)) {
       var wm = document.createElement("div"); wm.className = "mep-wordmark"; wm.setAttribute("aria-hidden", "true");
-      wm.innerHTML = "الشرق الأوسط<small>منصة تعليمية · MIDDLE EAST</small>";
+      wm.innerHTML = '<span class="wm-row"><span>الشرق</span><span class="wm-en" lang="en">Middle East</span><span>الأوسط</span></span><small>منصة تعليمية</small>';
       wrap.insertBefore(wm, wrap.firstChild);
     }
 

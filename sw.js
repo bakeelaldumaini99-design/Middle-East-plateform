@@ -1,9 +1,9 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261206a";
+var VERSION = "mep-20261204h";
 var CORE = [
   "./", "index.html", "guide.html", "brand-logo.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/data.js?v=20261206a", "opportunities/opp.js?v=20261204b",
-  "opportunities/extras.js?v=20261206a", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261205a", "opportunities/touches.js?v=20261205a", "opportunities/touches.css?v=20261205a",
+  "opportunities/extras.js?v=20261206a", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261205a", "opportunities/touches.js?v=20261204h", "opportunities/touches.css?v=20261204h",
   "opportunities/china-language.html", "opportunities/hungary.html", "opportunities/kazakhstan.html", "opportunities/exchange.html",
   "opportunities/file-prep.html", "opportunities/calendar.html", "opportunities/compare.html", "opportunities/about.html",
   "offline.html"
