@@ -227,6 +227,7 @@
       </section>
     </div>`;
     bindLang($('#root'));
+    if (window.MEEP_ACADEMY) MEEP_ACADEMY.mountEmailLogin();
     $('#previewBtn').onclick = () => signIn({ sub: 'preview', name: L('طالب', 'Student', '同学'), email: '', picture: '', preview: true });
     const g = $('#accLogin');
     if (!window.MEPAccount || !MEPAccount.configured()) { g.style.display = 'none'; g.nextElementSibling.style.display = 'none'; $('.gate-or').style.display = 'none'; }
@@ -253,7 +254,9 @@
     try { const b = tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(atob(b).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''))); } catch (e) { return null; }
   }
   function signIn(u) { user = u; safeSet('meep:session', u); loadData(); act('l', 0); saveData(); if (!location.hash || location.hash === '#/' || location.hash === '#') location.hash = '#/home'; boot(); }
+  window.MEEP_SIGNIN = u => signIn(u);
   function signOut() {
+    if (window.MEEP_ACADEMY) MEEP_ACADEMY.onSignOut();
     if (user && user.cloud && window.MEPAccount && MEPAccount.user()) { MEPAccount.signOut(); return; } // يكمل عبر onSignOut
     localSignOut();
   }
