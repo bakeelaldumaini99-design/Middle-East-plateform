@@ -31,17 +31,17 @@
       tile: { ar: "منح حكومية وإقليمية وجامعية", en: "National, provincial and university awards" },
       sub: { ar: "منح حكومية وإقليمية وجامعية في الصين وتركيا وماليزيا والمجر، مع روابط المصادر الرسمية.", en: "National, provincial and university scholarships in China, Turkey, Malaysia and Hungary, with official source links." } },
     { r: "universities", kind: "university", ico: "🏛", name: { ar: "الجامعات", en: "Universities" },
-      tile: { ar: "الصين وتركيا وماليزيا", en: "China, Turkey and Malaysia" },
-      sub: { ar: "جامعات في الصين وتركيا وماليزيا: المدينة والنوع والرسوم الموثقة وروابط المواقع الرسمية.", en: "Universities in China, Turkey and Malaysia: city, type, documented fees and official website links." } },
+      tile: { ar: "الصين وتركيا وماليزيا وروسيا ودول أخرى", en: "China, Turkey, Malaysia, Russia and more" },
+      sub: { ar: "جامعات في الصين وتركيا وماليزيا وروسيا وأوروبا والعالم العربي وغيرها: المدينة والنوع والرسوم الموثقة وروابط المواقع الرسمية.", en: "Universities in China, Turkey, Malaysia, Russia, Europe, the Arab world and beyond: city, type, documented fees and official website links." } },
     { r: "countries", special: true, ico: "🌏", name: { ar: "الدول", en: "Countries" },
-      tile: { ar: "الصين وتركيا وماليزيا والمجر", en: "China, Turkey, Malaysia and Hungary" },
+      tile: { ar: "الصين وتركيا وماليزيا والمجر وروسيا وغيرها", en: "China, Turkey, Malaysia, Hungary, Russia and more" },
       sub: { ar: "الدول والمدن الدراسية: ماذا تقدّم كل وجهة وما المتاح فيها على المنصة.", en: "Study countries and cities: what each destination offers and what is available on the platform." } },
     { r: "majors", kind: "major", ico: "📚", name: { ar: "التخصصات", en: "Majors" },
       tile: { ar: "اختر مجالك الدراسي", en: "Choose your field" },
       sub: { ar: "نظرة عامة على أشهر التخصصات وما يناسب كلًّا منها.", en: "An overview of popular majors and what suits each." } },
-    { r: "courses", special: true, ico: "▶️", name: { ar: "الدورات", en: "Courses" },
-      tile: { ar: "دورات CSCA المسجّلة", en: "Recorded CSCA courses" },
-      sub: { ar: "الدورات والدروس والاختبارات التجريبية في أكاديمية CSCA.", en: "Courses, lessons and mock exams in the CSCA Academy." } },
+    { r: "courses", kind: "course", ico: "▶️", name: { ar: "الدورات", en: "Courses" },
+      tile: { ar: "دورات مجانية وأكاديمية CSCA", en: "Free courses and the CSCA Academy" },
+      sub: { ar: "دورات مجانية من جهات معروفة مع بيان واضح لحالة الشهادة، إضافة إلى دورات الأكاديمية المسجّلة والاختبارات التجريبية.", en: "Free courses from well-known providers with a clear statement of the certificate status, plus the academy's recorded courses and mock exams." } },
     { r: "languages", kind: "language", ico: "🗣", name: { ar: "اللغات", en: "Languages" },
       tile: { ar: "الصينية والتركية والإنجليزية", en: "Chinese, Turkish and English" },
       sub: { ar: "اللغات التي تحتاجها للدراسة: الصينية (HSK) والتركية والإنجليزية.", en: "The languages you need to study abroad: Chinese (HSK), Turkish and English." } },
@@ -71,9 +71,33 @@
     CN: { flag: "🇨🇳", name: { ar: "الصين", en: "China" }, blurb: { ar: "مئات الجامعات، ومنح حكومية وإقليمية وجامعية، واختبارا CSCA وHSK.", en: "Hundreds of universities, national, provincial and university scholarships, and the CSCA and HSK tests." } },
     TR: { flag: "🇹🇷", name: { ar: "تركيا", en: "Turkey" }, blurb: { ar: "جامعات حكومية ووقفية، ومنحة Türkiye Bursları، واختبار YÖS وسنة اللغة التركية.", en: "State and foundation universities, the Türkiye Scholarships, the YÖS exam and the Turkish language year." } },
     MY: { flag: "🇲🇾", name: { ar: "ماليزيا", en: "Malaysia" }, blurb: { ar: "جامعات حكومية وخاصة وفروع لجامعات أجنبية، ومنحتا MIS وMTCP للدراسات العليا.", en: "Public and private universities, branch campuses of foreign universities, and the MIS and MTCP scholarships for postgraduate study." } },
-    HU: { flag: "🇭🇺", name: { ar: "المجر", en: "Hungary" }, blurb: { ar: "منحة Stipendium Hungaricum الحكومية. تفاصيلها الكاملة في صفحة المنحة المجرية.", en: "The Stipendium Hungaricum government scholarship. Full details are on the Hungary scholarship page." } }
+    HU: { flag: "🇭🇺", name: { ar: "المجر", en: "Hungary" }, blurb: { ar: "جامعات في بودابست وديبريسين وسيغيد وغيرها، ومنحة Stipendium Hungaricum الحكومية. تفاصيل المنحة الكاملة في صفحة المنحة المجرية.", en: "Universities in Budapest, Debrecen, Szeged and elsewhere, plus the Stipendium Hungaricum government scholarship. Full scholarship details are on the Hungary scholarship page." } },
+    RU: { flag: "🇷🇺", name: { ar: "روسيا", en: "Russia" }, blurb: { ar: "جامعات حكومية عريقة في موسكو وسان بطرسبرغ وقازان وغيرها، وتقدّم روسيا منحًا حكومية للطلاب الأجانب.", en: "Long-established state universities in Moscow, Saint Petersburg, Kazan and elsewhere; Russia offers government scholarships to foreign students." } },
+    KZ: { flag: "🇰🇿", name: { ar: "كازاخستان", en: "Kazakhstan" }, blurb: { ar: "جامعات في ألماتي وأستانا، ومنحة حكومية كازاخستانية للأجانب؛ تفاصيلها في صفحة المنحة الكازاخستانية.", en: "Universities in Almaty and Astana, plus a Kazakh government scholarship for foreign students; details are on the Kazakhstan scholarship page." } },
+    IN: { flag: "🇮🇳", name: { ar: "الهند", en: "India" }, blurb: { ar: "جامعات ومعاهد تقنية كبرى مثل معاهد IIT، حكومية وخاصة، وتتوفر منح حكومية للأجانب مثل منح ICCR.", en: "Major universities and technical institutes such as the IITs, public and private; government scholarships for foreigners such as ICCR are available." } },
+    EG: { flag: "🇪🇬", name: { ar: "مصر", en: "Egypt" }, blurb: { ar: "جامعات حكومية وخاصة وجامعة الأزهر، وتستقبل طلابًا عربًا وأجانب.", en: "Public and private universities including Al-Azhar, welcoming Arab and international students." } },
+    JO: { flag: "🇯🇴", name: { ar: "الأردن", en: "Jordan" }, blurb: { ar: "جامعات حكومية وخاصة في عمّان وإربد والزرقاء وغيرها، وتستقبل طلابًا عربًا وأجانب.", en: "Public and private universities in Amman, Irbid, Zarqa and elsewhere, welcoming Arab and international students." } },
+    SA: { flag: "🇸🇦", name: { ar: "السعودية", en: "Saudi Arabia" }, blurb: { ar: "جامعات حكومية وخاصة كبرى، وتقدّم بعض الجامعات السعودية منحًا للطلاب الدوليين.", en: "Major public and private universities; some Saudi universities offer scholarships to international students." } },
+    AE: { flag: "🇦🇪", name: { ar: "الإمارات", en: "United Arab Emirates" }, blurb: { ar: "جامعات حكومية وخاصة وفروع لجامعات أجنبية في أبوظبي والشارقة والعين وعجمان.", en: "Public and private universities and branch campuses of foreign universities in Abu Dhabi, Sharjah, Al Ain and Ajman." } },
+    QA: { flag: "🇶🇦", name: { ar: "قطر", en: "Qatar" }, blurb: { ar: "جامعة قطر الحكومية وجامعة حمد بن خليفة، وفي الدوحة فروع لجامعات أجنبية.", en: "Qatar University and Hamad Bin Khalifa University, with branch campuses of foreign universities in Doha." } },
+    OM: { flag: "🇴🇲", name: { ar: "عُمان", en: "Oman" }, blurb: { ar: "جامعة السلطان قابوس، جامعة حكومية في مسقط.", en: "Sultan Qaboos University, a state university in Muscat." } },
+    KW: { flag: "🇰🇼", name: { ar: "الكويت", en: "Kuwait" }, blurb: { ar: "جامعة الكويت، جامعة حكومية في مدينة الكويت.", en: "Kuwait University, a state university in Kuwait City." } },
+    BH: { flag: "🇧🇭", name: { ar: "البحرين", en: "Bahrain" }, blurb: { ar: "جامعة البحرين، جامعة حكومية.", en: "The University of Bahrain, a state university." } },
+    LB: { flag: "🇱🇧", name: { ar: "لبنان", en: "Lebanon" }, blurb: { ar: "الجامعة الأمريكية في بيروت، من أعرق الجامعات الخاصة في المنطقة.", en: "The American University of Beirut, one of the region's oldest private universities." } },
+    YE: { flag: "🇾🇪", name: { ar: "اليمن", en: "Yemen" }, blurb: { ar: "جامعات يمنية حكومية عريقة مثل جامعة صنعاء وجامعة عدن.", en: "Long-established Yemeni state universities such as Sana'a University and the University of Aden." } },
+    DE: { flag: "🇩🇪", name: { ar: "ألمانيا", en: "Germany" }, blurb: { ar: "جامعات حكومية رسومها منخفضة أو معدومة في كثير من الولايات (تختلف حسب الولاية والبرنامج)، ومن المنح المعروفة DAAD.", en: "State universities with low or no tuition in many federal states (varies by state and programme); DAAD is a well-known scholarship." } },
+    GB: { flag: "🇬🇧", name: { ar: "المملكة المتحدة", en: "United Kingdom" }, blurb: { ar: "جامعات عريقة عالمية الصيت، ومن المنح المعروفة Chevening للدراسات العليا.", en: "Renowned long-established universities; Chevening is a well-known scholarship for postgraduate study." } },
+    FR: { flag: "🇫🇷", name: { ar: "فرنسا", en: "France" }, blurb: { ar: "جامعات حكومية ومعاهد كبرى، ومن المنح المعروفة Eiffel للماجستير والدكتوراه.", en: "State universities and leading institutes; Eiffel is a well-known scholarship for master's and PhD study." } },
+    IT: { flag: "🇮🇹", name: { ar: "إيطاليا", en: "Italy" }, blurb: { ar: "جامعات حكومية عريقة وكليات بوليتكنيك، وتتوفر منح للطلاب الدوليين.", en: "Long-established state universities and polytechnics, with scholarships available for international students." } },
+    PL: { flag: "🇵🇱", name: { ar: "بولندا", en: "Poland" }, blurb: { ar: "جامعات حكومية، ومن برامج المنح المعروفة منح وكالة NAWA للطلاب الأجانب.", en: "State universities; the NAWA agency's scholarships for foreign students are a well-known programme." } },
+    CZ: { flag: "🇨🇿", name: { ar: "التشيك", en: "Czechia" }, blurb: { ar: "جامعات حكومية عريقة في براغ وبرنو وأولوموك، وتتوفر منح حكومية للأجانب.", en: "Long-established state universities in Prague, Brno and Olomouc, with government scholarships available for foreigners." } },
+    US: { flag: "🇺🇸", name: { ar: "الولايات المتحدة", en: "United States" }, blurb: { ar: "جامعات خاصة وحكومية رائدة؛ التكلفة مرتفعة عمومًا، وتتوفر مساعدات مالية ومنح (مثل Fulbright للدراسات العليا).", en: "Leading private and public universities; costs are generally high, with financial aid and scholarships available (such as Fulbright for graduate study)." } },
+    CA: { flag: "🇨🇦", name: { ar: "كندا", en: "Canada" }, blurb: { ar: "جامعات حكومية بحثية كبرى؛ تتوفر منح وتمويل من الجامعات نفسها.", en: "Major public research universities; scholarships and funding are available from the universities themselves." } },
+    AU: { flag: "🇦🇺", name: { ar: "أستراليا", en: "Australia" }, blurb: { ar: "جامعات حكومية بحثية، ومن المنح المعروفة Australia Awards للدول المؤهلة.", en: "Public research universities; Australia Awards is a well-known scholarship for eligible countries." } },
+    JP: { flag: "🇯🇵", name: { ar: "اليابان", en: "Japan" }, blurb: { ar: "جامعات حكومية وخاصة رائدة، ومن المنح المعروفة منحة MEXT الحكومية.", en: "Leading public and private universities; the MEXT government scholarship is well known." } },
+    KR: { flag: "🇰🇷", name: { ar: "كوريا الجنوبية", en: "South Korea" }, blurb: { ar: "جامعات حكومية وخاصة رائدة، ومن المنح المعروفة منحة GKS الحكومية.", en: "Leading public and private universities; the GKS government scholarship is well known." } }
   };
-  var CORDER = ["CN", "TR", "MY", "HU"];
+  var CORDER = ["CN", "TR", "MY", "HU", "RU", "KZ", "IN", "EG", "JO", "SA", "AE", "QA", "OM", "KW", "BH", "LB", "YE", "DE", "GB", "FR", "IT", "PL", "CZ", "US", "CA", "AU", "JP", "KR"];
   function cName(c) { return COUNTRIES[c] ? pick(COUNTRIES[c].name) : (c || ""); }
 
   /* الوسوم مخزّنة بالعربية؛ هذا القاموس لعرضها بالإنجليزية */
@@ -84,9 +108,26 @@
     "هندسة": "Engineering", "علوم": "Science", "إنسانيات": "Humanities", "طب": "Medicine", "اقتصاد": "Economics", "حاسوب": "Computing",
     "تقنية": "Technology", "شامل": "Comprehensive", "رياضيات": "Maths", "فيزياء": "Physics", "كيمياء": "Chemistry",
     "لغة صينية": "Chinese language", "صيني": "Chinese", "إنجليزي": "English", "تركي": "Turkish", "تقديم": "Applying", "جامعات": "Universities",
-    "بكالوريوس": "Bachelor", "ماجستير": "Master", "دكتوراه": "PhD", "تركيا": "Turkey", "ماليزيا": "Malaysia"
+    "بكالوريوس": "Bachelor", "ماجستير": "Master", "دكتوراه": "PhD", "تركيا": "Turkey", "ماليزيا": "Malaysia",
+    "دراسات عليا": "Graduate study",
+    "شهادة مجانية": "Free certificate", "شارة رقمية": "Digital badge", "الشهادة تختلف": "Certificate varies", "بدون شهادة": "No certificate",
+    "برمجة": "Programming", "ذكاء اصطناعي": "Artificial intelligence", "علم البيانات": "Data science", "قواعد البيانات": "Databases",
+    "تطوير الويب": "Web development", "تطوير الألعاب": "Game development", "أعمال وتسويق": "Business & marketing",
+    "سحابة وشبكات": "Cloud & networking", "اللغة الإنجليزية": "English language", "رياضيات وعلوم": "Maths & science",
+    "مهارات مهنية": "Professional skills", "دورات عربية": "Arabic-language courses"
   };
   function tagLabel(t) { return lang === "en" && TAGS_EN[t] ? TAGS_EN[t] : t; }
+
+  /* حالة الشهادة في الدورات: الرمز يُخزَّن في meta.cert (free | badge | varies | none) */
+  var CERT = {
+    free: { ico: "🏅", name: { ar: "شهادة إتمام مجانية", en: "Free completion certificate" }, help: { ar: "تمنحها الجهة المقدِّمة مجانًا عند استيفاء شروط الدورة.", en: "Issued free by the provider once you meet the course requirements." } },
+    badge: { ico: "🎖", name: { ar: "شارة رقمية", en: "Digital badge" }, help: { ar: "إثبات رقمي يمكن مشاركته بدل الشهادة الورقية.", en: "A digital credential you can share instead of a paper certificate." } },
+    varies: { ico: "ℹ️", name: { ar: "تختلف حسب الدورة", en: "Varies by course" }, help: { ar: "الشروط تختلف أو لم نؤكد سياسة موحّدة؛ راجع صفحة الدورة.", en: "Conditions vary or we could not confirm one policy; check the course page." } },
+    none: { ico: "📖", name: { ar: "بدون شهادة", en: "No certificate" }, help: { ar: "مواد للتعلّم فقط دون شهادة.", en: "Learning material only, with no certificate." } }
+  };
+  var CERT_TAGS = ["شهادة مجانية", "شارة رقمية", "الشهادة تختلف", "بدون شهادة"];
+  function certOf(it) { var c = it.meta && it.meta.cert; return c && CERT.hasOwnProperty(c) ? CERT[c] : null; }
+  function certLine(it) { var c = certOf(it); return c ? c.ico + " " + pick(c.name) : ""; }
 
   /* ملاحظات الرسوم العامة فوق القوائم */
   var NOTES = {
@@ -105,7 +146,7 @@
     if (!list.length) return "";
     var body = list.map(function (f) { return "<p style='margin:0 0 6px'>ℹ " + esc(f()) + "</p>"; }).join("");
     return list.length > 1
-      ? '<details class="mep-note ex-notes"><summary>' + X("ℹ ملاحظات عن الرسوم في كل دولة (اضغط للعرض)", "ℹ Notes on fees in each country (tap to view)") + "</summary>" + body + "</details>"
+      ? '<details class="mep-note ex-notes"><summary>' + X("ℹ ملاحظات عن الرسوم في الصين وتركيا وماليزيا (اضغط للعرض)", "ℹ Notes on fees in China, Turkey and Malaysia (tap to view)") + "</summary>" + body + "</details>"
       : '<div class="mep-note">' + body + "</div>";
   }
 
@@ -211,6 +252,11 @@
     else if (m.stipend) r.push([X("المخصص الشهري", "Monthly stipend"), "💰 " + clip(pick(m.stipend), 80)]);
     else if (m.coverage) r.push([X("التغطية", "Coverage"), clip(pick(m.coverage), 80)]);
     if (m.deadline) r.push([X("الموعد", "Deadline"), "📅 " + clip(pick(m.deadline), 60)]);
+    if (it.kind === "course") {
+      if (m.provider) r.push([X("الجهة", "Provider"), pick(m.provider)]);
+      if (certOf(it)) r.push([X("الشهادة", "Certificate"), certLine(it)]);
+      if (m.language) r.push([X("اللغة", "Language"), pick(m.language)]);
+    }
     return r;
   }
   function cardHtml(it, showKind) {
@@ -263,10 +309,13 @@
         var small = s.kind ? (n ? num(n) + " · " : "") + pick(s.tile) : pick(s.tile);
         return '<a class="ex-tile" href="#/' + s.r + '"><span class="ico">' + s.ico + '</span><span class="tx"><b>' + esc(pick(s.name)) + "</b><small>" + esc(small) + "</small></span></a>";
       }).join("");
-      var ctiles = CORDER.filter(function (c) { return byC[c]; }).map(function (c) {
+      /* أكثر 12 دولة محتوى تظهر هنا بترتيبها المعتاد، وبقية الدول من بطاقة «كل الدول» */
+      var cl = CORDER.filter(function (c) { return byC[c]; });
+      var top = cl.slice().sort(function (a, b) { return byC[b] - byC[a] || cl.indexOf(a) - cl.indexOf(b); }).slice(0, 12);
+      var ctiles = cl.filter(function (c) { return top.indexOf(c) > -1; }).map(function (c) {
         return '<a class="ex-tile" href="#/country/' + c + '"><span class="ico">' + COUNTRIES[c].flag + '</span><span class="tx"><b>' + esc(cName(c)) + "</b><small>" + esc(num(byC[c]) + " " + X("عنصر", "items")) + "</small></span></a>";
-      }).join("");
-      var html = banner(X("استكشف", "Explore"), X("الجامعات والمنح والدول والتخصصات والدورات والاختبارات في مكان واحد — الصين وتركيا وماليزيا.", "Universities, scholarships, countries, majors, courses and tests in one place — China, Turkey and Malaysia.")) +
+      }).join("") + (cl.length > top.length ? '<a class="ex-tile" href="#/countries"><span class="ico">🌏</span><span class="tx"><b>' + X("كل الدول", "All countries") + "</b><small>" + esc(num(cl.length) + " " + X("دولة", "countries")) + "</small></span></a>" : "");
+      var html = banner(X("استكشف", "Explore"), X("الجامعات والمنح والدول والتخصصات والدورات والاختبارات في مكان واحد — من الصين وتركيا وماليزيا إلى روسيا وأوروبا والعالم.", "Universities, scholarships, countries, majors, courses and tests in one place — from China, Turkey and Malaysia to Russia, Europe and beyond.")) +
         '<div class="mep-wrap ex-wrap">' + crumbs() +
         '<div class="mep-tools"><input type="search" id="exq" placeholder="' + esc(X("ابحث في كل الأقسام: جامعة، منحة، مدينة، تخصص…", "Search everything: university, scholarship, city, major…")) + '" value="' + esc(qs.get("q") || "") + '" autocomplete="off"></div>' +
         '<div id="exRes"></div>' +
@@ -322,7 +371,52 @@
       ["🧠", { ar: "بنك أسئلة CSCA", en: "CSCA question bank" }, "../csca/#/bank", { ar: "رياضيات وفيزياء وكيمياء ولغة صينية", en: "Maths, physics, chemistry and Chinese" }],
       ["📘", { ar: "امتحان التبادل الثقافي", en: "Cultural exchange exam" }, "../exchange-exam/", { ar: "أسئلة سابقة محلولة وامتحانات تجريبية", en: "Solved past papers and practice exams" }]
     ]) + '<h2 class="ex-h">' + X("الاختبارات الدولية", "International tests") + "</h2>";
+    if (kind === "course") return '<div id="exown"></div>';
     return "";
+  }
+
+  /* شهادات المنصة نفسها: موجودة أصلًا في أكاديمية CSCA (اختبار شهادة لكل مادة)، لذلك نربط بها ولا نكرّرها */
+  function platformCerts() {
+    return '<h2 class="ex-h">' + X("شهادات المنصة", "The platform's certificates") + '</h2><p class="ex-sub">' + esc(X("الدورات الخارجية تُصدر شهاداتها (إن وُجدت) الجهة المقدِّمة نفسها بقالبها. أما شهادات المنصة فتُصدر من أكاديمية CSCA بقالب منصة الشرق الأوسط التعليمية بعد اجتياز اختبار الشهادة في المادة.", "For external courses, any certificate is issued by the provider in its own template. The platform's certificates are issued by the CSCA Academy in the Middle East Educational Platform template after you pass the subject's certificate exam.")) + "</p>" +
+      infoLinks([["🏅", { ar: "شهادات المنصة", en: "Platform certificates" }, "../csca/#/certs", { ar: "اختبار شهادة لكل مادة بقالب المنصة", en: "A certificate exam per subject in the platform's template" }]]);
+  }
+
+  /* أسفل قائمة الدورات: كيف نقرأ حالة الشهادة، وشهادات المنصة نفسها، وأقسام الأكاديمية */
+  function courseBottom() {
+    var legend = '<div class="mep-note ex-legend"><p style="margin:0 0 6px"><b>' + X("كيف نقرأ حالة الشهادة؟", "How to read the certificate status") + "</b></p><ul style=\"margin:0;padding-inline-start:18px\">" +
+      ["free", "badge", "varies", "none"].map(function (k) { return "<li>" + CERT[k].ico + " <b>" + esc(pick(CERT[k].name)) + "</b> — " + esc(pick(CERT[k].help)) + "</li>"; }).join("") + "</ul></div>";
+    var platform = platformCerts();
+    var academy = '<h2 class="ex-h">' + X("أقسام الأكاديمية", "Academy sections") + '</h2><p class="ex-sub">' + esc(X("تفتح هذه الروابط أكاديمية CSCA. الدخول بحسابك مطلوب لحفظ تقدّمك والاشتراك في الدورات المدفوعة.", "These links open the CSCA Academy. Sign in to save your progress and to join paid courses.")) + "</p>" + infoLinks([
+      ["▶️", { ar: "الدورات المسجّلة", en: "Recorded courses" }, "../csca/#/courses", { ar: "دورات بالفيديو مع شروحات وملفات ونقاش", en: "Video courses with explanations, files and discussion" }],
+      ["⏱", { ar: "اختبارات المحاكاة", en: "Mock exams" }, "../csca/#/mocks", { ar: "اختبارات CSCA بزمن حقيقي", en: "Timed CSCA exams" }],
+      ["🧠", { ar: "بنك الأسئلة", en: "Question bank" }, "../csca/#/bank", { ar: "آلاف الأسئلة مع الحل", en: "Thousands of questions with solutions" }],
+      ["∑", { ar: "الرياضيات", en: "Mathematics" }, "../csca/#/subject/math", { ar: "دروس وتمارين تفاعلية", en: "Interactive lessons and exercises" }],
+      ["⚛", { ar: "الفيزياء", en: "Physics" }, "../csca/#/subject/physics", { ar: "دروس وتمارين تفاعلية", en: "Interactive lessons and exercises" }],
+      ["⚗", { ar: "الكيمياء", en: "Chemistry" }, "../csca/#/subject/chemistry", { ar: "دروس وتمارين تفاعلية", en: "Interactive lessons and exercises" }],
+      ["中", { ar: "اللغة الصينية", en: "Chinese" }, "../csca/#/subject/chinese", { ar: "دروس ومفردات وبينيين", en: "Lessons, vocabulary and pinyin" }]
+    ]);
+    return legend + platform + academy;
+  }
+
+  /* دورات المنصة نفسها (جدول courses) تظهر أعلى القائمة إن وُجدت منشورة */
+  function loadOwnCourses(root) {
+    var box = $("#exown", root);
+    if (!box || !haveDb()) return;
+    api("courses?select=id,title,subtitle,price,currency,seats_left&published=eq.true&order=position.asc&limit=50")
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        if (!rows || !rows.length || !document.body.contains(box)) return;
+        var cards = rows.map(function (c) {
+          var price = Number(c.price) ? num(c.price) + " " + esc(c.currency || "") : X("مجاني", "Free");
+          return '<article class="mep-card ex-card"><div class="mep-card-head"><div><h3><a href="../csca/#/course/' + encodeURIComponent(c.id) + '">' + esc(c.title) + "</a></h3></div><span class=\"ex-badge\">" + price + "</span></div>" +
+            '<div class="mep-card-body">' + (c.subtitle ? '<p class="ex-sum">' + esc(c.subtitle) + "</p>" : "") +
+            (c.seats_left != null && c.seats_left !== "" ? '<ul class="mep-rows"><li><span class="k">' + X("المقاعد المتبقية", "Seats left") + '</span><span class="v">' + esc(num(c.seats_left)) + "</span></li></ul>" : "") +
+            '<div class="mep-card-foot"><a class="mep-btn" href="../csca/#/course/' + encodeURIComponent(c.id) + '">' + X("تفاصيل الدورة", "Course details") + " ←</a></div></div></article>";
+        }).join("");
+        box.innerHTML = '<h2 class="ex-h">' + X("دورات المنصة (أكاديمية CSCA)", "Platform courses (CSCA Academy)") + '</h2><div class="ex-grid">' + cards + "</div>" +
+          '<h2 class="ex-h">' + X("دورات مجانية من جهات أخرى", "Free courses from other providers") + "</h2>";
+      })
+      .catch(function () {});
   }
   function emptyList(sec, any) {
     if (sec.kind === "job" && !any) {
@@ -344,19 +438,26 @@
       var freq = {}; inC.forEach(function (i) { (i.tags || []).forEach(function (t) { freq[t] = (freq[t] || 0) + 1; }); });
       var tags = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; }).slice(0, 12);
       if (st.tag && tags.indexOf(st.tag) < 0) st.tag = "";
-      var cities = uniq(inC.map(function (i) { return i.city; }).filter(Boolean)).sort();
+      var cities = uniq(inC.map(function (i) { return i.city; }).filter(Boolean));
+      var cityLbl = {}; inC.forEach(function (i) { if (i.city && !cityLbl[i.city]) cityLbl[i.city] = cityLabel(i); });
+      cities.sort(function (a, b) { return cityLbl[a].localeCompare(cityLbl[b], lang === "en" ? "en" : "ar"); });
       if (st.city && cities.indexOf(st.city) < 0) st.city = "";
-      function cityOpt(c) { var it = inC.filter(function (i) { return i.city === c; })[0]; return it ? cityLabel(it) : c; }
+      function cityOpt(c) { return cityLbl[c] || c; }
+      /* أكثر من 8 دول: قائمة منسدلة بدل الأزرار؛ وقائمة المدن تظهر بعد اختيار دولة */
+      var manyC = countries.length > 8, cnt = {};
+      all.forEach(function (i) { if (i.country) cnt[i.country] = (cnt[i.country] || 0) + 1; });
+      var showCity = cities.length > 8 && (!manyC || !!st.c);
       var showTools = all.length > 6;
       var html = banner(pick(sec.name), pick(sec.sub)) + '<div class="mep-wrap ex-wrap">' + crumbs(esc(pick(sec.name))) +
         extraTop(kind) +
         (showTools ? '<div class="mep-tools"><input type="search" id="exq" placeholder="' + esc(X("ابحث…", "Search…")) + '" value="' + esc(st.q) + '" autocomplete="off">' +
-          (cities.length > 8 ? '<select id="excity" aria-label="' + esc(X("المدينة", "City")) + '"><option value="">' + X("كل المدن", "All cities") + "</option>" + cities.map(function (c) { return '<option value="' + esc(c) + '"' + (st.city === c ? " selected" : "") + ">" + esc(cityOpt(c)) + "</option>"; }).join("") + "</select>" : "") + "</div>" : "") +
-        (countries.length > 1 ? '<div class="ex-chips" id="exctry"><button type="button" class="mep-chip' + (st.c ? "" : " on") + '" data-c="">' + X("كل الدول", "All countries") + "</button>" + countries.map(function (c) { return '<button type="button" class="mep-chip' + (st.c === c ? " on" : "") + '" data-c="' + c + '">' + COUNTRIES[c].flag + " " + esc(cName(c)) + "</button>"; }).join("") + "</div>" : "") +
+          (manyC ? '<select id="exctrysel" aria-label="' + esc(X("الدولة", "Country")) + '"><option value="">' + X("كل الدول", "All countries") + " (" + num(all.length) + ")</option>" + countries.map(function (c) { return '<option value="' + c + '"' + (st.c === c ? " selected" : "") + ">" + COUNTRIES[c].flag + " " + esc(cName(c)) + " (" + num(cnt[c]) + ")</option>"; }).join("") + "</select>" : "") +
+          (showCity ? '<select id="excity" aria-label="' + esc(X("المدينة", "City")) + '"><option value="">' + X("كل المدن", "All cities") + "</option>" + cities.map(function (c) { return '<option value="' + esc(c) + '"' + (st.city === c ? " selected" : "") + ">" + esc(cityOpt(c)) + "</option>"; }).join("") + "</select>" : "") + "</div>" : "") +
+        (countries.length > 1 && !manyC ? '<div class="ex-chips" id="exctry"><button type="button" class="mep-chip' + (st.c ? "" : " on") + '" data-c="">' + X("كل الدول", "All countries") + "</button>" + countries.map(function (c) { return '<button type="button" class="mep-chip' + (st.c === c ? " on" : "") + '" data-c="' + c + '">' + COUNTRIES[c].flag + " " + esc(cName(c)) + "</button>"; }).join("") + "</div>" : "") +
         (tags.length > 1 && showTools ? '<div class="ex-chips" id="extags"><button type="button" class="mep-chip' + (st.tag ? "" : " on") + '" data-t="">' + X("الكل", "All") + "</button>" + tags.map(function (t) { return '<button type="button" class="mep-chip' + (st.tag === t ? " on" : "") + '" data-t="' + esc(t) + '">' + esc(tagLabel(t)) + "</button>"; }).join("") + "</div>" : "") +
         (kind === "university" || kind === "scholarship" ? notesHtml(kind, st.c) : "") +
         '<p class="ex-count" id="excount"></p><div id="exlist" class="ex-grid"></div><div class="ex-more"><button type="button" class="mep-btn ghost" id="exmore" hidden></button></div>' +
-        (extraBottom(kind) ? '<h2 class="ex-h">' + X("روابط مفيدة", "Useful links") + "</h2>" + extraBottom(kind) : "") + "</div>";
+        (kind === "course" ? courseBottom() : (extraBottom(kind) ? '<h2 class="ex-h">' + X("روابط مفيدة", "Useful links") + "</h2>" + extraBottom(kind) : "")) + "</div>";
       paint(tok, { nav: navKey(sec), title: pick(sec.name), html: html, wire: function (root) {
         function draw() {
           var q = norm(st.q.trim());
@@ -372,24 +473,32 @@
         function rerender() { vList(TOKEN, sec, null); }
         var q = $("#exq", root); if (q) q.addEventListener("input", function (e) { st.q = e.target.value; st.n = PAGE; draw(); });
         var cs = $("#excity", root); if (cs) cs.addEventListener("change", function (e) { st.city = e.target.value; st.n = PAGE; draw(); });
-        $$("#exctry [data-c]", root).forEach(function (b) { b.addEventListener("click", function () { st.c = b.getAttribute("data-c"); st.city = ""; st.tag = ""; st.n = PAGE; try { history.replaceState(null, "", "#/" + sec.r + (st.c ? "?c=" + st.c : "")); } catch (e) {} rerender(); }); });
+        function pickCountry(code) { st.c = code; st.city = ""; st.tag = ""; st.n = PAGE; try { history.replaceState(null, "", "#/" + sec.r + (st.c ? "?c=" + st.c : "")); } catch (e) {} rerender(); }
+        $$("#exctry [data-c]", root).forEach(function (b) { b.addEventListener("click", function () { pickCountry(b.getAttribute("data-c")); }); });
+        var cc = $("#exctrysel", root); if (cc) cc.addEventListener("change", function (e) { pickCountry(e.target.value); });
         $$("#extags [data-t]", root).forEach(function (b) { b.addEventListener("click", function () { st.tag = b.getAttribute("data-t"); st.n = PAGE; rerender(); }); });
+        if (kind === "course") loadOwnCourses(root);
         draw();
       } });
     });
   }
 
   /* ---------- صفحة عنصر ---------- */
-  var FACTS = [["tuition", X("الرسوم", "Tuition")], ["coverage", X("ما تغطيه", "Coverage")], ["stipend", X("المخصص الشهري", "Monthly stipend")], ["scholarships", X("المنح المتاحة", "Scholarships")], ["deadline", X("موعد التقديم", "Deadline")]];
+  var FACTS = [["tuition", X("الرسوم", "Tuition")], ["coverage", X("ما تغطيه", "Coverage")], ["stipend", X("المخصص الشهري", "Monthly stipend")], ["scholarships", X("المنح المتاحة", "Scholarships")], ["deadline", X("موعد التقديم", "Deadline")],
+    ["provider", X("الجهة المقدّمة", "Provider")], ["certificate", X("الشهادة", "Certificate")], ["language", X("لغة الدورة", "Course language")]];
   function factsHtml(it) {
     var m = it.meta || {};
-    var rows = FACTS.filter(function (f) { return m[f[0]]; }).map(function (f) { return "<div><dt>" + esc(f[1]) + "</dt><dd>" + esc(pick(m[f[0]])) + "</dd></div>"; }).join("");
+    var rows = FACTS.filter(function (f) { return m[f[0]]; }).map(function (f) {
+      var v = pick(m[f[0]]), cf = f[0] === "certificate" ? certOf(it) : null;
+      if (cf) v = v === pick(cf.name) ? certLine(it) : certLine(it) + " — " + v;
+      return "<div><dt>" + esc(f[1]) + "</dt><dd>" + esc(v) + "</dd></div>";
+    }).join("");
     var src = (m.sources || []).filter(function (u) { return /^https?:\/\//i.test(u); }).map(function (u) {
       return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + " ↗</a>";
     }).join(" · ");
     var noFee = it.kind === "university" && !m.tuition ? '<p class="mep-note" style="margin:0 0 4px">ℹ ' + esc(X("لا تتوفر لدينا رسوم موثقة لهذه الجامعة بعد. راجع صفحة القبول الدولي في موقعها الرسمي.", "We do not have documented fees for this university yet. Check the international admissions page on its official site.")) + "</p>" : "";
     if (!rows) return noFee ? '<section class="mep-section">' + noFee + "</section>" : "";
-    return '<section class="mep-section"><h3>' + X("الرسوم والتفاصيل", "Fees and details") + '</h3><dl class="ex-facts">' + rows + "</dl>" +
+    return '<section class="mep-section"><h3>' + (it.kind === "course" ? X("تفاصيل الدورة", "Course details") : X("الرسوم والتفاصيل", "Fees and details")) + '</h3><dl class="ex-facts">' + rows + "</dl>" +
       (m.caution ? '<p class="mep-note">⚠ ' + esc(pick(m.caution)) + "</p>" : "") + noFee +
       (src ? '<p class="ex-src">' + X("المصادر", "Sources") + (m.asof ? " — " + esc(m.asof) : "") + ": " + src + "</p>" : "") + "</section>";
   }
@@ -435,13 +544,17 @@
       var it = live(items).filter(function (i) { return i.kind === sec.kind && i.slug === slug; })[0];
       if (!it) return vList(tok, sec, null);
       var c = COUNTRIES[it.country], on = !!favs()[fkey(it)], sub = subTitle(it);
-      var related = live(items).filter(function (i) { return i.kind === it.kind && i.slug !== it.slug && i.country === it.country; }).slice(0, 3);
+      function topics(x) { return (x.tags || []).filter(function (t) { return CERT_TAGS.indexOf(t) < 0; }); }
+      var tp = topics(it);
+      var related = live(items).filter(function (i) {
+        return i.kind === it.kind && i.slug !== it.slug && (it.kind === "course" ? topics(i).some(function (t) { return tp.indexOf(t) > -1; }) : i.country === it.country);
+      }).slice(0, 3);
       var l = linkOf(it);
       var needForm = it.kind === "service" && (it.url === "wa" || !it.url);
       var html = banner(pick(sec.name), "") + '<div class="mep-wrap ex-wrap">' + crumbs(secLink(sec), esc(clip(pick(it.title), 60))) +
-        '<section class="mep-hero-card"><span class="badge2">' + sec.ico + " " + esc(pick(sec.name)) + (it.city ? " · " + esc(cityLabel(it)) : "") + (c ? " · " + c.flag + " " + esc(cName(it.country)) : "") + "</span>" +
+        '<section class="mep-hero-card"><span class="badge2">' + sec.ico + " " + esc(pick(sec.name)) + (it.city ? " · " + esc(cityLabel(it)) : "") + (c ? " · " + c.flag + " " + esc(cName(it.country)) : "") + (it.kind === "course" && certOf(it) ? " · " + esc(certLine(it)) : "") + "</span>" +
         "<h2>" + esc(pick(it.title)) + "</h2>" + (sub ? '<p class="ex-hero-sub">' + esc(sub) + "</p>" : "") + "<p>" + esc(pick(it.summary)) + "</p></section>" +
-        '<div class="ex-detail">' + factsHtml(it) +
+        '<div class="ex-detail">' + factsHtml(it) + (it.kind === "course" ? '<section class="mep-section">' + platformCerts() + "</section>" : "") +
         (it.body ? '<section class="mep-section ex-body">' + bodyHtml(pick(it.body)) + srcOnly(it) + "</section>" : "") +
         (it.tags && it.tags.length ? '<div>' + tagsHtml(it) + "</div>" : "") +
         '<div class="ex-actions">' + (l ? linkBtn(it, "") : "") +
@@ -501,41 +614,6 @@
     });
   }
 
-  /* ---------- الدورات ---------- */
-  function vCourses(tok) {
-    var sec = secByR("courses");
-    var fixed = infoLinks([
-      ["▶️", { ar: "الدورات المسجّلة", en: "Recorded courses" }, "../csca/#/courses", { ar: "دورات بالفيديو مع شروحات وملفات ونقاش", en: "Video courses with explanations, files and discussion" }],
-      ["⏱", { ar: "اختبارات المحاكاة", en: "Mock exams" }, "../csca/#/mocks", { ar: "اختبارات CSCA بزمن حقيقي", en: "Timed CSCA exams" }],
-      ["🧠", { ar: "بنك الأسئلة", en: "Question bank" }, "../csca/#/bank", { ar: "آلاف الأسئلة مع الحل", en: "Thousands of questions with solutions" }],
-      ["∑", { ar: "الرياضيات", en: "Mathematics" }, "../csca/#/subject/math", { ar: "دروس وتمارين تفاعلية", en: "Interactive lessons and exercises" }],
-      ["⚛", { ar: "الفيزياء", en: "Physics" }, "../csca/#/subject/physics", { ar: "دروس وتمارين تفاعلية", en: "Interactive lessons and exercises" }],
-      ["⚗", { ar: "الكيمياء", en: "Chemistry" }, "../csca/#/subject/chemistry", { ar: "دروس وتمارين تفاعلية", en: "Interactive lessons and exercises" }],
-      ["中", { ar: "اللغة الصينية", en: "Chinese" }, "../csca/#/subject/chinese", { ar: "دروس ومفردات وبينيين", en: "Lessons, vocabulary and pinyin" }]
-    ]);
-    function page(liveHtml) {
-      var html = banner(pick(sec.name), pick(sec.sub)) + '<div class="mep-wrap ex-wrap">' + crumbs(esc(pick(sec.name))) +
-        liveHtml + '<h2 class="ex-h">' + X("أقسام الأكاديمية", "Academy sections") + '</h2><p class="ex-sub">' + esc(X("تفتح هذه الروابط أكاديمية CSCA. الدخول بحسابك مطلوب لحفظ تقدّمك والاشتراك في الدورات المدفوعة.", "These links open the CSCA Academy. Sign in to save your progress and to join paid courses.")) + "</p>" + fixed + "</div>";
-      paint(tok, { nav: "ex-courses", title: pick(sec.name), html: html });
-    }
-    page("");
-    if (!haveDb()) return Promise.resolve();
-    return api("courses?select=id,title,subtitle,price,currency,seats_left&published=eq.true&order=position.asc&limit=50")
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (rows) {
-        if (!rows || !rows.length) return;
-        var cards = rows.map(function (c) {
-          var price = Number(c.price) ? num(c.price) + " " + esc(c.currency || "") : X("مجاني", "Free");
-          return '<article class="mep-card ex-card"><div class="mep-card-head"><div><h3><a href="../csca/#/course/' + encodeURIComponent(c.id) + '">' + esc(c.title) + "</a></h3></div><span class=\"ex-badge\">" + price + "</span></div>" +
-            '<div class="mep-card-body">' + (c.subtitle ? '<p class="ex-sum">' + esc(c.subtitle) + "</p>" : "") +
-            (c.seats_left != null && c.seats_left !== "" ? '<ul class="mep-rows"><li><span class="k">' + X("المقاعد المتبقية", "Seats left") + '</span><span class="v">' + esc(num(c.seats_left)) + "</span></li></ul>" : "") +
-            '<div class="mep-card-foot"><a class="mep-btn" href="../csca/#/course/' + encodeURIComponent(c.id) + '">' + X("تفاصيل الدورة", "Course details") + " ←</a></div></div></article>";
-        }).join("");
-        page('<h2 class="ex-h">' + X("الدورات المتاحة", "Available courses") + '</h2><div class="ex-grid">' + cards + "</div>");
-      })
-      .catch(function () {});
-  }
-
   /* ---------- الأدوات ---------- */
   function vTools(tok) {
     var sec = secByR("tools");
@@ -560,6 +638,7 @@
         ["🗺️", { ar: "خريطة الجامعات", en: "Universities map" }, "../opportunities/map.html", { ar: "الصين والشرق الأوسط ودول أخرى", en: "China, the Middle East and more" }],
         ["📝", { ar: "نماذج جاهزة", en: "Ready templates" }, "../opportunities/templates.html", { ar: "سيرة ذاتية وخطاب دافع وتوصية", en: "CV, motivation and recommendation letters" }],
         ["📖", { ar: "الدليل الشامل", en: "Comprehensive guide" }, "../guide.html", { ar: "16 فصلًا من الحلم إلى القبول", en: "16 chapters from dream to admission" }],
+        ["🏅", { ar: "شهادات المنصة", en: "Platform certificates" }, "../csca/#/certs", { ar: "اختبار شهادة لكل مادة بقالب المنصة", en: "A certificate exam per subject in the platform's template" }],
         ["⭐", { ar: "المفضلة", en: "Saved items" }, "#/favs", { ar: "ما حفظته من جامعات ومنح", en: "The universities and scholarships you saved" }]
       ]) + "</div>";
     paint(tok, { nav: "ex-tools", title: pick(sec.name), html: html, wire: function (root) {
@@ -605,7 +684,6 @@
     else if (r.a === "country") p = r.b ? vCountry(tok, r.b) : vCountries(tok);
     else if (!sec) p = notFoundToHub(tok);
     else if (sec.r === "countries") p = vCountries(tok);
-    else if (sec.r === "courses") p = vCourses(tok);
     else if (sec.r === "tools") p = vTools(tok);
     else if (r.b) p = vItem(tok, sec, r.b);
     else p = vList(tok, sec, r.qs);
