@@ -1,0 +1,30 @@
+/* ============================================================
+   بلاطات الأقسام — تُستخدم في الصفحة الرئيسية وفي صفحة «استكشف».
+   تبني على ألوان وخطوط opp.css نفسها (لا تغيّر شيئًا من التصميم الحالي).
+   ============================================================ */
+.ex-tiles { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 16px 0 6px; }
+@media (min-width: 640px) { .ex-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .ex-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ex-tile {
+  display: flex; align-items: center; gap: 12px; min-width: 0;
+  background: var(--mep-card); border: 1px solid var(--mep-line); border-radius: 16px;
+  padding: 13px 14px; text-decoration: none; color: var(--mep-ink);
+  box-shadow: 0 4px 14px rgba(22, 20, 60, .06);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
+}
+.ex-tile:hover { transform: translateY(-3px); box-shadow: var(--mep-shadow); border-color: var(--mep-wine); }
+.ex-tile .ico {
+  flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 1.4rem; color: #fff; background: var(--mep-grad-btn);
+}
+.ex-tile:nth-child(3n+1) .ico { background: var(--mep-grad-lang); }
+.ex-tile:nth-child(3n+2) .ico { background: var(--mep-grad-bach); }
+.ex-tile:nth-child(3n)   .ico { background: var(--mep-grad-grad); }
+.ex-tile .tx { min-width: 0; }
+.ex-tile b { display: block; font: 800 1rem "Cairo", "Tajawal", sans-serif; color: var(--mep-wine); line-height: 1.35; }
+.ex-tile small { display: block; color: var(--mep-muted); font-size: .8rem; line-height: 1.45; }
+@media (max-width: 400px) {
+  .ex-tile { padding: 11px 10px; gap: 9px; }
+  .ex-tile .ico { width: 40px; height: 40px; font-size: 1.2rem; border-radius: 12px; }
+  .ex-tile b { font-size: .92rem; }
+}

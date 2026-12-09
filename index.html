@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="opportunities/opp.css?v=20261204b">
+  <link rel="stylesheet" href="explore/tiles.css?v=20261209a">
   <style>
     .home-hero { background: var(--mep-grad-head); color: #fff; padding: 44px 0 40px; text-align: center; }
     .home-hero h2 { margin: 0 0 10px; font-size: clamp(1.5rem, 5vw, 2.3rem); }
@@ -58,6 +59,17 @@
     <div class="mep-wrap">
       <a href="./" class="active">الرئيسية</a>
       <a href="opportunities/">الفرص والمنح</a>
+      <a href="explore/#/scholarships">المنح الدراسية</a>
+      <a href="explore/#/universities">الجامعات</a>
+      <a href="explore/#/countries">الدول</a>
+      <a href="explore/#/majors">التخصصات</a>
+      <a href="explore/#/courses">الدورات</a>
+      <a href="explore/#/languages">اللغات</a>
+      <a href="explore/#/articles">المقالات</a>
+      <a href="explore/#/services">الخدمات</a>
+      <a href="explore/#/tests">الاختبارات</a>
+      <a href="explore/#/jobs">الوظائف</a>
+      <a href="explore/#/tools">الأدوات</a>
       <a href="opportunities/china-language.html">برامج اللغة الصينية</a>
       <a href="opportunities/bachelor.html">البكالوريوس</a>
       <a href="opportunities/graduate.html">الدراسات العليا</a>
@@ -87,6 +99,24 @@
     <div class="mep-stats" id="mepStats" aria-label="أرقام المنصة"></div>
 
     <section class="mep-wrap" id="featured"><div id="mepFeatured"></div></section>
+
+    <section class="mep-wrap" id="explore">
+      <h2 class="home-sec-title">استكشف حسب القسم</h2>
+      <p class="home-sec-sub">جامعات ومنح ودول وتخصصات ودورات واختبارات — كل ما تحتاجه في مكان واحد</p>
+      <div class="ex-tiles">
+        <a class="ex-tile" href="explore/#/scholarships"><span class="ico">🎓</span><span class="tx"><b>المنح الدراسية</b><small>منح حكومية وإقليمية وجامعية</small></span></a>
+        <a class="ex-tile" href="explore/#/universities"><span class="ico">🏛</span><span class="tx"><b>الجامعات</b><small>الصين وتركيا وماليزيا</small></span></a>
+        <a class="ex-tile" href="explore/#/countries"><span class="ico">🌏</span><span class="tx"><b>الدول</b><small>الصين وتركيا وماليزيا والمجر</small></span></a>
+        <a class="ex-tile" href="explore/#/majors"><span class="ico">📚</span><span class="tx"><b>التخصصات</b><small>اختر مجالك الدراسي</small></span></a>
+        <a class="ex-tile" href="explore/#/courses"><span class="ico">▶️</span><span class="tx"><b>الدورات</b><small>دورات CSCA المسجّلة</small></span></a>
+        <a class="ex-tile" href="explore/#/languages"><span class="ico">🗣</span><span class="tx"><b>اللغات</b><small>الصينية والتركية والإنجليزية</small></span></a>
+        <a class="ex-tile" href="explore/#/articles"><span class="ico">📰</span><span class="tx"><b>المقالات</b><small>أدلة ونصائح للتقديم</small></span></a>
+        <a class="ex-tile" href="explore/#/services"><span class="ico">🛎</span><span class="tx"><b>الخدمات</b><small>استشارة ودعم من الفريق</small></span></a>
+        <a class="ex-tile" href="explore/#/tests"><span class="ico">📝</span><span class="tx"><b>الاختبارات</b><small>CSCA وHSK وIELTS وغيرها</small></span></a>
+        <a class="ex-tile" href="explore/#/jobs"><span class="ico">💼</span><span class="tx"><b>الوظائف</b><small>فرص العمل والتدريب</small></span></a>
+        <a class="ex-tile" href="explore/#/tools"><span class="ico">🧮</span><span class="tx"><b>الأدوات</b><small>حاسبات وأدوات التقديم</small></span></a>
+      </div>
+    </section>
 
     <section class="mep-wrap">
       <h2 class="home-sec-title">أنواع المنح الدراسية</h2>
@@ -223,7 +253,7 @@
   </a>
 
   <script src="opportunities/data.js?v=20261206a"></script>
-  <script src="opportunities/opp.js?v=20261204b"></script>
+  <script src="opportunities/opp.js?v=20261209a"></script>
   <script src="opportunities/extras.js?v=20261206a"></script>
   <script src="opportunities/advisor.js?v=20261204b"></script>
   <script>MEPX.homeExtras();</script>

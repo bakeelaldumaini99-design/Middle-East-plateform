@@ -30,7 +30,18 @@
       map:      { ar: "خريطة الجامعات", en: "Universities Map" },
       templates:{ ar: "نماذج جاهزة", en: "Templates" },
       account:  { ar: "حسابي", en: "My account" },
-      about:    { ar: "من نحن", en: "About us" }
+      about:    { ar: "من نحن", en: "About us" },
+      exScholarships: { ar: "المنح الدراسية", en: "Scholarships" },
+      exUniversities: { ar: "الجامعات", en: "Universities" },
+      exCountries:    { ar: "الدول", en: "Countries" },
+      exMajors:       { ar: "التخصصات", en: "Majors" },
+      exCourses:      { ar: "الدورات", en: "Courses" },
+      exLanguages:    { ar: "اللغات", en: "Languages" },
+      exArticles:     { ar: "المقالات", en: "Articles" },
+      exServices:     { ar: "الخدمات", en: "Services" },
+      exTests:        { ar: "الاختبارات", en: "Tests" },
+      exJobs:         { ar: "الوظائف", en: "Jobs" },
+      exTools:        { ar: "الأدوات", en: "Tools" }
     },
     status: {
       open:    { ar: "متاح التقديم", en: "Open" },
@@ -112,10 +123,21 @@
 
   /* ---------- ترويسة + تنقل + تذييل ---------- */
   function header(active) {
-    var n = T.nav;
+    var n = T.nav, B = window.MEP_NAV_BASE || "";   /* صفحات خارج مجلد opportunities (مثل explore/) تضبط المسار الأساسي */
     var links = [
       ["../index.html",        "home",     n.home],
       ["index.html",           "hub",      n.hub],
+      ["../explore/#/scholarships", "ex-scholarships", n.exScholarships],
+      ["../explore/#/universities", "ex-universities", n.exUniversities],
+      ["../explore/#/countries",    "ex-countries",    n.exCountries],
+      ["../explore/#/majors",       "ex-majors",       n.exMajors],
+      ["../explore/#/courses",      "ex-courses",      n.exCourses],
+      ["../explore/#/languages",    "ex-languages",    n.exLanguages],
+      ["../explore/#/articles",     "ex-articles",     n.exArticles],
+      ["../explore/#/services",     "ex-services",     n.exServices],
+      ["../explore/#/tests",        "ex-tests",        n.exTests],
+      ["../explore/#/jobs",         "ex-jobs",         n.exJobs],
+      ["../explore/#/tools",        "ex-tools",        n.exTools],
       ["china-language.html",  "lang",     n.lang],
       ["bachelor.html",        "bachelor", n.bachelor],
       ["graduate.html",        "graduate", n.graduate],
@@ -130,14 +152,14 @@
       ["about.html",           "about",    n.about]
     ];
     var nav = links.map(function (l) {
-      return '<a href="' + l[0] + '"' + (l[1] === active ? ' class="active"' : "") + ">" + esc(t(l[2])) + "</a>";
+      return '<a href="' + B + l[0] + '"' + (l[1] === active ? ' class="active"' : "") + ' data-nav="' + l[1] + '">' + esc(t(l[2])) + "</a>";
     }).join("");
     return '' +
     '<header class="mep-topbar"><div class="mep-wrap">' +
       '<img class="mep-logo" src="../brand-logo.png" alt="">' +
       '<div class="mep-brand"><h1>' + esc(t(T.siteName)) + '</h1>' +
       '<span class="en">Middle East Educational Platform</span></div>' +
-      '<a class="mep-acct" id="mepAcct" href="account.html"></a>' +
+      '<a class="mep-acct" id="mepAcct" href="' + B + 'account.html"></a>' +
       '<button class="mep-lang-btn" id="mepLangBtn">' + (lang === "ar" ? "English" : "العربية") + "</button>" +
     "</div></header>" +
     '<nav class="mep-nav"><div class="mep-wrap">' + nav + "</div></nav>";
@@ -158,7 +180,7 @@
     return '<footer class="mep-footer"><div class="mep-wrap">' +
       "<h3>" + esc(t(T.footerContact)) + "</h3>" +
       '<div class="mep-social">' + s.join("") + "</div>" +
-      '<p class="mep-foot-links"><a href="about.html">' + esc(t(T.nav.about)) + "</a></p>" +
+      '<p class="mep-foot-links"><a href="' + (window.MEP_NAV_BASE || "") + 'about.html">' + esc(t(T.nav.about)) + "</a></p>" +
       '<div class="copy">' + esc(t(T.rights)) + " — " + esc(t(T.lastUpd)) + ": " + esc(D.updated) + "</div>" +
       "</div></footer>" +
       (c.whatsapp ? '<a class="mep-wa" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener" aria-label="WhatsApp">' +
@@ -175,7 +197,7 @@
       location.reload();
     });
     reveal();
-    if (window.MEPX) window.MEPX.afterMount("");
+    if (window.MEPX) window.MEPX.afterMount(window.MEP_NAV_BASE || "");
   }
 
   function reveal() {
