@@ -355,30 +355,71 @@
       '<div class="mep-feat-foot"><a class="mep-btn" href="' + esc(f.page) + '">' + esc(tx("التفاصيل وطريقة التقديم ←", "Details & how to apply →")) + "</a>" +
       (f.deadline ? "<small>" + esc(tx("آخر موعد: ", "Deadline: ") + M.fmtDate(f.deadline)) + "</small>" : "") + "</div></article>";
   }
+  /* أرقام الدليل الحيّة: تُحسب من جدول catalog_items (نفس مصدر صفحة «استكشف» فتتطابق الأرقام)
+     وتحل محل القيم الاحتياطية في data.js. أي فشل في الاتصال = تبقى القيم الاحتياطية بصمت. */
+  function liveCatalogCounts(done) {
+    var C = window.MEEF_CONFIG || {};
+    if (!C.supabaseUrl || !C.supabaseAnonKey || !window.fetch) return;
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var to = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : null;
+    fetch(C.supabaseUrl + "/rest/v1/catalog_items?select=kind,country&published=eq.true&limit=2000", { headers: { apikey: C.supabaseAnonKey }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (to) clearTimeout(to); return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        if (!rows || !rows.length) return;
+        var n = {}, ctry = {};
+        rows.forEach(function (r) { n[r.kind] = (n[r.kind] || 0) + 1; if (r.kind === "university" && r.country) ctry[r.country] = 1; });
+        done({ universities: n.university || 0, countries: Object.keys(ctry).length, courses: n.course || 0, scholarships: n.scholarship || 0, majors: n.major || 0, tests: n.test || 0 });
+      })
+      .catch(function () { if (to) clearTimeout(to); });
+  }
   function homeExtras() {
     afterMount("opportunities/");
     var fe = $("#mepFeatured"); if (fe) fe.innerHTML = featuredHtml();
     var st = $("#mepStats");
     if (st) {
+      // 12 بطاقة: صفّان من 6 على الشاشات العريضة، و4 صفوف من 3 على التابلت، و6 صفوف من 2 على الجوال — دائمًا متوازنة
+      // كل صف: [المفتاح، الرقم، الوصف، بادئة، لاحقة]
       var nums = [
-        [D.compare.length + (D.stats.guides || 0), tx("منحة وبرنامج ودليل", "scholarships, programs & guides"), "+"],
-        [D.stats.questions, tx("سؤال تدريبي في أكاديمية CSCA", "CSCA practice questions"), "+"],
-        [4, tx("مواد حسب منهج CSCA", "CSCA subjects"), ""],
-        [D.mapCities.length, tx("مدينة جامعية على الخريطة", "university cities on the map"), ""],
-        [D.templates.length, tx("نماذج Word جاهزة", "ready Word templates"), ""],
-        [100, tx("شروحات ومحتوى مجاني", "free lessons & content"), "", "%"]
+        ["universities", D.stats.universities, tx("جامعة في دليل الجامعات", "universities in the directory"), "+"],
+        ["countries", D.stats.countries, tx("دولة دراسية", "study countries"), ""],
+        ["courses", D.stats.courses, tx("دورة مجانية", "free courses"), "+"],
+        ["scholarships", D.stats.scholarships, tx("منحة دراسية في الدليل", "scholarships in the directory"), "+"],
+        ["questions", D.stats.questions, tx("سؤال تدريبي في أكاديمية CSCA", "CSCA practice questions"), "+"],
+        ["subjects", 4, tx("مواد حسب منهج CSCA", "CSCA subjects"), ""],
+        ["cities", D.mapCities.length, tx("مدينة جامعية على الخريطة", "university cities on the map"), ""],
+        ["guides", D.stats.guides, tx("دليل بسؤال وجواب", "Q&A guides"), ""],
+        ["majors", D.stats.majors, tx("تخصصات مشروحة", "majors explained"), ""],
+        ["tests", D.stats.tests, tx("اختبارات مشروحة", "tests explained"), ""],
+        ["templates", D.templates.length, tx("نماذج Word جاهزة", "ready Word templates"), ""],
+        ["free", 100, tx("شروحات ومحتوى مجاني", "free lessons & content"), "", "%"]
       ];
-      // طالب مستفيد: يظهر فقط عند إدخال رقم حقيقي، ويحل محل بطاقة المواد ليبقى الصف متوازنًا (6 بطاقات)
-      if (D.stats.students > 0) nums.splice(2, 1, [D.stats.students, tx("طالب مستفيد", "students helped"), "+"]);
-      st.innerHTML = nums.map(function (n) { return '<div class="mep-stat"><b data-to="' + n[0] + '" data-p="' + n[2] + '" data-s="' + (n[3] || "") + '">' + n[2] + "0" + (n[3] || "") + "</b><span>" + esc(n[1]) + "</span></div>"; }).join("");
-      var run = function () {
-        $$("b[data-to]", st).forEach(function (b) {
-          var to = +b.getAttribute("data-to"), p = b.getAttribute("data-p"), sf = b.getAttribute("data-s") || "", t0 = null;
-          var step = function (ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1400); b.textContent = p + Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US") + sf; if (k < 1) requestAnimationFrame(step); };
-          requestAnimationFrame(step);
-        });
+      // طالب مستفيد: يظهر فقط عند إدخال رقم حقيقي، ويحل محل بطاقة المواد ليبقى العدد 12 والشبكة متوازنة
+      if (D.stats.students > 0) nums.splice(5, 1, ["students", D.stats.students, tx("طالب مستفيد", "students helped"), "+"]);
+      st.innerHTML = nums.map(function (n) { return '<div class="mep-stat"><b data-k="' + n[0] + '" data-to="' + n[1] + '" data-p="' + n[3] + '" data-s="' + (n[4] || "") + '">' + n[3] + "0" + (n[4] || "") + "</b><span>" + esc(n[2]) + "</span></div>"; }).join("");
+      var ran = false;
+      // يعدّ من القيمة المعروضة حاليًا إلى الهدف (data-to)؛ يُستدعى ثانيةً إن وصلت الأرقام الحيّة بعد بدء العدّ
+      var count = function (b, ms) {
+        var to = +b.getAttribute("data-to"), p = b.getAttribute("data-p") || "", sf = b.getAttribute("data-s") || "", from = b._v || 0, t0 = null, id = b._id = (b._id || 0) + 1;
+        var step = function (ts) {
+          if (id !== b._id) return;                       // بدأ عدّ أحدث
+          if (!t0) t0 = ts;
+          var k = Math.min(1, (ts - t0) / ms);
+          b._v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+          b.textContent = p + Math.round(b._v).toLocaleString("en-US") + sf;
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
       };
+      var run = function () { ran = true; $$("b[data-to]", st).forEach(function (b) { count(b, 1400); }); };
       if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { run(); io.disconnect(); } }); io.observe(st); } else run();
+      liveCatalogCounts(function (c) {
+        Object.keys(c).forEach(function (k) {
+          var b = $('b[data-k="' + k + '"]', st);
+          if (!b || !(c[k] > 0)) return;                  // لا نستبدل القيمة الاحتياطية بصفر
+          b.setAttribute("data-to", c[k]);
+          if (ran) count(b, 900);
+        });
+      });
     }
     var fq = $("#mepFaq");
     if (fq) fq.innerHTML = D.faq.map(function (f) { return '<details class="mep-faq-item"><summary>' + esc(t(f.q)) + "</summary><p>" + esc(t(f.a)) + "</p></details>"; }).join("");
