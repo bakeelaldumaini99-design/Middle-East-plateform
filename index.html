@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="opportunities/opp.css?v=20261204b">
   <link rel="stylesheet" href="explore/tiles.css?v=20261209a">
+  <link rel="stylesheet" href="opportunities/rails.css?v=20261211g">
   <style>
     .home-hero { background: var(--mep-grad-head); color: #fff; padding: 44px 0 40px; text-align: center; }
     .home-hero h2 { margin: 0 0 10px; font-size: clamp(1.5rem, 5vw, 2.3rem); }
@@ -36,7 +37,7 @@
     @media (max-width: 600px) { .home-place { flex-wrap: wrap; } .home-place .mep-btn { width: 100%; text-align: center; } }
   </style>
 <link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261204i">
-<script src="opportunities/theme.js?v=20261211a"></script>
+<script src="opportunities/theme.js?v=20261211g"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -62,7 +63,8 @@
       <a href="explore/#/scholarships">المنح الدراسية</a>
       <a href="explore/#/universities">الجامعات</a>
       <a href="explore/#/countries">الدول</a>
-      <a href="explore/#/majors">التخصصات</a>
+      <a href="majors/">دليل التخصصات</a>
+      <a href="stories/">قصص النجاح</a>
       <a href="explore/#/courses">الدورات</a>
       <a href="explore/#/languages">اللغات</a>
       <a href="explore/#/articles">المقالات</a>
@@ -106,7 +108,7 @@
         <a class="ex-tile" href="explore/#/scholarships"><span class="ico">🎓</span><span class="tx"><b>المنح الدراسية</b><small>منح حكومية وإقليمية وجامعية</small></span></a>
         <a class="ex-tile" href="explore/#/universities"><span class="ico">🏛</span><span class="tx"><b>الجامعات</b><small>الصين وتركيا وماليزيا وروسيا ودول أخرى</small></span></a>
         <a class="ex-tile" href="explore/#/countries"><span class="ico">🌏</span><span class="tx"><b>الدول</b><small>الصين وتركيا وماليزيا والمجر وروسيا وغيرها</small></span></a>
-        <a class="ex-tile" href="explore/#/majors"><span class="ico">📚</span><span class="tx"><b>التخصصات</b><small>اختر مجالك الدراسي</small></span></a>
+        <a class="ex-tile" href="majors/"><span class="ico">📚</span><span class="tx"><b>دليل التخصصات</b><small>ماذا تدرس وأين تعمل بعد التخرج</small></span></a>
         <a class="ex-tile" href="explore/#/courses"><span class="ico">▶️</span><span class="tx"><b>الدورات</b><small>دورات مجانية وأكاديمية CSCA</small></span></a>
         <a class="ex-tile" href="explore/#/languages"><span class="ico">🗣</span><span class="tx"><b>اللغات</b><small>الصينية والتركية والإنجليزية</small></span></a>
         <a class="ex-tile" href="explore/#/articles"><span class="ico">📰</span><span class="tx"><b>المقالات</b><small>أدلة ونصائح للتقديم</small></span></a>
@@ -227,6 +229,10 @@
       <p class="mep-note home-note">تنبيه: لا تَعِد المنصة بقبول مضمون في أي منحة. القرار النهائي دائمًا للجهة المانحة الرسمية — تحقق من الشروط والمواعيد من روابط المصدر الرسمي المذكورة في كل صفحة قبل التقديم.</p>
     </section>
 
+    <section class="mep-wrap" id="rails">
+      <div id="mepHomeRails"></div>
+    </section>
+
     <section class="mep-wrap" id="faq">
       <h2 class="home-sec-title">الأسئلة الشائعة</h2>
       <div class="mep-faq" id="mepFaq"></div>
@@ -256,11 +262,15 @@
   </a>
 
   <script src="config.js"></script>
-  <script src="opportunities/data.js?v=20261211f"></script>
-  <script src="opportunities/opp.js?v=20261211f"></script>
-  <script src="opportunities/extras.js?v=20261211f"></script>
+  <script src="opportunities/data.js?v=20261211g"></script>
+  <script src="opportunities/opp.js?v=20261211g"></script>
+  <script src="opportunities/extras.js?v=20261211g"></script>
   <script src="opportunities/advisor.js?v=20261204b"></script>
   <script>MEPX.homeExtras();</script>
+  <script src="opportunities/rails.js?v=20261211g"></script>
+  <script src="majors/data.js?v=20261211g"></script>
+  <script src="stories/data.js?v=20261211g"></script>
+  <script>MEPR.homeRails(document.getElementById("mepHomeRails"), "");</script>
   <script id="mepTouchJs" src="opportunities/touches.js?v=20261204i"></script>
   <script>
     // حركات الظهور البسيطة

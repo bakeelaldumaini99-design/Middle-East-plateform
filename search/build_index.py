@@ -16,7 +16,7 @@ SUFFIX = re.compile(r"\s*[|｜—-]\s*منصة الشرق الأوسط التع�
 GROUPS = {
     "opp": ["الفرص والمنح", "Opportunities"], "guide": ["الدليل الشامل", "Comprehensive guide"], "lib": ["مكتبة المنح", "Scholarship library"],
     "faq": ["أسئلة شائعة", "FAQ"], "tool": ["أدوات المنصة", "Platform tools"], "csca": ["أكاديمية CSCA", "CSCA Academy"],
-    "tmpl": ["نماذج جاهزة", "Templates"], "page": ["صفحات المنصة", "Platform pages"],
+    "tmpl": ["نماذج جاهزة", "Templates"], "page": ["صفحات المنصة", "Platform pages"], "story": ["قصص النجاح", "Success stories"],
 }
 
 def clean(s):
@@ -192,6 +192,29 @@ LAB = [
 ]
 for h, ar, en, xa, xe, kw in LAB:
     add("language", h, ar, en, xa, xe, kw)
+
+# ---- 6c) majors guide + success stories (majors/data.js, stories/data.js) ----
+def load(rel, var):
+    js = "global.window={};require(%s);process.stdout.write(JSON.stringify(window.%s));" % (json.dumps(os.path.join(ROOT, rel)), var)
+    return json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+MJ = load("majors/data.js", "MEP_MAJORS")
+add("major", "majors/", "دليل التخصصات", "Majors guide",
+    "%d تخصصًا جامعيًا: ماذا تدرس، ومدة الدراسة، والمهارات، وأين تعمل بعد التخرج." % len(MJ["list"]),
+    "%d university majors: what you study, duration, skills and careers." % len(MJ["list"]),
+    "دليل التخصصات تخصص تخصصات اختيار التخصص ماذا ادرس مجالات الدراسة majors guide choose a major what to study")
+for c in MJ["cats"] + [MJ["future"]]:
+    add("major", "majors/#/c/" + c["id"], c["ar"], c["en"], c["sub"], c["sube"], "تخصصات مجال")
+for m in MJ["list"]:
+    add("major", "majors/#/m/" + m["id"], m["ar"], m["en"], m["s"], m["se"],
+        " ".join(m["sub"] + m["jb"] + m["sk"]) + " تخصص " + m["y"])
+ST = load("stories/data.js", "MEP_STORIES")
+add("story", "stories/", "قصص النجاح", "Success stories",
+    "قصص حقيقية ملهمة لعلماء ورواد أعمال ونساء ملهمات، مع محطات الرحلة والدروس للطلاب.",
+    "Inspiring true stories of scientists, entrepreneurs and pioneering women, with milestones and lessons.",
+    "قصص نجاح قصة نجاح ملهمة الهام تحفيز success stories inspiration motivation")
+for s_ in ST["list"]:
+    add("story", "stories/#/s/" + s_["id"], s_["ar"] + " — " + s_["role"], s_["en"] + " — " + s_["roleEn"], s_["tz"], s_["tzEn"],
+        "قصة نجاح " + s_["from"] + " " + " ".join(s_["ls"]))
 
 # ---- 7) hidden pages: reachable only through search (not linked from any menu or footer) ----
 add("page", "opportunities/founder.html", "مؤسس المنصة — بكيل شاجع شاجع الدميني", "Platform founder — Bakeel Shajea Shajea Aldumaini",

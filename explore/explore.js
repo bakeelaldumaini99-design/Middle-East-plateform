@@ -784,6 +784,8 @@
   }
   function route() {
     var r = parse(), tok = ++TOKEN, sec = secByR(r.a);
+    /* قائمة التخصصات انتقلت إلى «دليل التخصصات» المستقل؛ صفحات التخصص القديمة (#/majors/<id>) تبقى تعمل */
+    if (r.a === "majors" && !r.b) { location.replace("../majors/"); return; }
     if (!ITEMS) document.getElementById("mepMain").innerHTML = loadingHtml();
     var p;
     if (!r.a) p = vHub(tok, r.qs);

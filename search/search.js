@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   if (window.MEEP_SEARCH) return;
-  var CS = document.currentScript, ROOT, V = "20261211a";
+  var CS = document.currentScript, ROOT, V = "20261211g";
   try { ROOT = new URL("../", CS.src).href; } catch (e) { return; }
 
   /* ---------- لغة واتجاه ---------- */
@@ -124,8 +124,8 @@
     service: { r: "services", ico: "🛎", ar: "الخدمات", en: "Services" },
     job: { r: "jobs", ico: "💼", ar: "الوظائف", en: "Jobs" }
   };
-  var SITEG = { opp: "🎯", tool: "🧮", guide: "📖", lib: "🗂", faq: "❓", tmpl: "📄", csca: "🧠", page: "🏠" };
-  var ORDER = ["scholarship", "university", "country", "test", "ai", "course", "major", "destination", "language", "opp", "tool", "guide", "lib", "faq", "tmpl", "csca", "page", "article", "service", "job"];
+  var SITEG = { opp: "🎯", tool: "🧮", guide: "📖", lib: "🗂", faq: "❓", tmpl: "📄", csca: "🧠", page: "🏠", story: "🌟" };
+  var ORDER = ["scholarship", "university", "country", "test", "ai", "course", "major", "story", "destination", "language", "opp", "tool", "guide", "lib", "faq", "tmpl", "csca", "page", "article", "service", "job"];
   var CTRY = { CN: ["الصين", "China"], TR: ["تركيا", "Turkey"], MY: ["ماليزيا", "Malaysia"], HU: ["المجر", "Hungary"], RU: ["روسيا", "Russia"], KZ: ["كازاخستان", "Kazakhstan"], IN: ["الهند", "India"], EG: ["مصر", "Egypt"], JO: ["الأردن", "Jordan"], SA: ["السعودية", "Saudi Arabia"], AE: ["الإمارات", "United Arab Emirates"], QA: ["قطر", "Qatar"], OM: ["عُمان", "Oman"], KW: ["الكويت", "Kuwait"], BH: ["البحرين", "Bahrain"], LB: ["لبنان", "Lebanon"], YE: ["اليمن", "Yemen"], DE: ["ألمانيا", "Germany"], GB: ["المملكة المتحدة", "United Kingdom"], FR: ["فرنسا", "France"], IT: ["إيطاليا", "Italy"], PL: ["بولندا", "Poland"], CZ: ["التشيك", "Czechia"], US: ["الولايات المتحدة", "United States"], CA: ["كندا", "Canada"], AU: ["أستراليا", "Australia"], JP: ["اليابان", "Japan"], KR: ["كوريا الجنوبية", "South Korea"] };
   var FLAG = { CN: "🇨🇳", TR: "🇹🇷", MY: "🇲🇾", HU: "🇭🇺", RU: "🇷🇺", KZ: "🇰🇿", IN: "🇮🇳", EG: "🇪🇬", JO: "🇯🇴", SA: "🇸🇦", AE: "🇦🇪", QA: "🇶🇦", OM: "🇴🇲", KW: "🇰🇼", BH: "🇧🇭", LB: "🇱🇧", YE: "🇾🇪", DE: "🇩🇪", GB: "🇬🇧", FR: "🇫🇷", IT: "🇮🇹", PL: "🇵🇱", CZ: "🇨🇿", US: "🇺🇸", CA: "🇨🇦", AU: "🇦🇺", JP: "🇯🇵", KR: "🇰🇷" };
   var SITE_G = {};   // يُملأ من site-index.js
