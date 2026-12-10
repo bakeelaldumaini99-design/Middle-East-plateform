@@ -34,14 +34,13 @@ jobs:
       - name: Install SDK platform
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Setup Gradle
+      - name: Setup Gradle 8.13 (AGP 8.x does not run on Gradle 9.6+)
         uses: gradle/actions/setup-gradle@v4
-
-      - name: Generate Gradle wrapper
-        run: gradle wrapper --gradle-version 8.13
+        with:
+          gradle-version: '8.13'
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
@@ -53,7 +52,7 @@ jobs:
       # Without signing secrets: build an unsigned release bundle (signed afterwards with jarsigner)
       - name: Build unsigned release AAB
         if: env.HAS_KEY != 'true'
-        run: ./gradlew bundleRelease --no-daemon
+        run: gradle bundleRelease --no-daemon
 
       - name: Upload unsigned release AAB
         if: env.HAS_KEY != 'true'
@@ -77,7 +76,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --no-daemon
+        run: gradle assembleRelease --no-daemon
 
       - name: Build release AAB (for Google Play)
         if: env.HAS_KEY == 'true'
@@ -86,7 +85,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew bundleRelease --no-daemon
+        run: gradle bundleRelease --no-daemon
 
       - name: Upload release APK
         if: env.HAS_KEY == 'true'
