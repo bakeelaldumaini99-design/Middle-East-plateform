@@ -401,7 +401,7 @@
         ["courses", D.stats.courses, tx("دورة مجانية", "free courses"), "+"],
         ["scholarships", D.stats.scholarships, tx("منحة دراسية في الدليل", "scholarships in the directory"), "+"],
         ["questions", D.stats.questions, tx("سؤال تدريبي في أكاديمية CSCA", "CSCA practice questions"), "+"],
-        ["subjects", 4, tx("مواد حسب منهج CSCA", "CSCA subjects"), ""],
+        ["exchange", D.stats.exchange, tx("سؤال في امتحان التبادل الثقافي", "Cultural Exchange exam questions"), "+"],
         ["cities", D.mapCities.length, tx("مدينة جامعية على الخريطة", "university cities on the map"), ""],
         ["guides", D.stats.guides, tx("دليل بسؤال وجواب", "Q&A guides"), ""],
         ["majors", D.stats.majors, tx("تخصصات مشروحة", "majors explained"), ""],
