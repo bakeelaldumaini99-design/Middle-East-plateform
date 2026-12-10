@@ -437,7 +437,7 @@
       "</section>";
     if (key === "exchange") {
       html += '<section class="mep-section mep-fade" style="border:2px solid var(--mep-gold)"><h3>📝 ' + esc(t({ ar: "منصة التدريب على امتحان المفاضلة", en: "Exchange exam practice platform" })) + "</h3>" +
-        "<p>" + esc(t({ ar: "تدرّب على امتحان المفاضلة لمنح التبادل الثقافي في الكيمياء والإنجليزية والرياضيات: النماذج الرسمية السابقة محلولة من الكتاب المدرسي، و1594 سؤال تدريبي، واختبارات محاكاة بتوقيت.", en: "Practise the cultural-exchange selection exam in chemistry, English and math: solved official past papers, 1594 practice questions and timed mock exams." })) + "</p>" +
+        "<p>" + esc(t({ ar: "تدرّب على امتحان المفاضلة لمنح التبادل الثقافي في الكيمياء والإنجليزية والرياضيات: النماذج الرسمية السابقة محلولة من الكتاب المدرسي، و1942 سؤال تدريبي، واختبارات محاكاة بتوقيت.", en: "Practise the cultural-exchange selection exam in chemistry, English and math: solved official past papers, 1942 practice questions and timed mock exams." })) + "</p>" +
         '<p style="margin-top:12px"><a class="mep-btn" href="../exchange-exam/">' + esc(t({ ar: "ابدأ التدريب الآن", en: "Start practising" })) + " ←</a></p></section>";
     }
 
