@@ -60,6 +60,9 @@
     { r: "tools", special: true, ico: "🧮", name: { ar: "الأدوات", en: "Tools" },
       tile: { ar: "حاسبات وأدوات التقديم", en: "Calculators and application tools" },
       sub: { ar: "حاسبة المعدل وميزانية الدراسة، وروابط أدوات المنصة.", en: "GPA and budget calculators, plus the platform's application tools." } },
+    { r: "ai", kind: "ai", ico: "🤖", name: { ar: "أدوات الذكاء الاصطناعي", en: "AI tools" },
+      tile: { ar: "حاسبات وقوالب أوامر وأدلة أدوات", en: "Calculators, prompt builders and a tool directory" },
+      sub: { ar: "أدوات تسهّل على الطالب الحساب والتخطيط والكتابة والمذاكرة: أدوات مدمجة تعمل على جهازك، وقوالب أوامر جاهزة لأي مساعد ذكاء اصطناعي، ودليل لأدوات خارجية مفيدة.", en: "Tools that make calculating, planning, writing and studying easier: built-in tools that run on your device, ready-made prompts for any AI assistant, and a directory of useful external tools." } },
     { r: "cities", kind: "destination", hidden: true, ico: "📍", name: { ar: "المدن والوجهات", en: "Cities & destinations" },
       sub: { ar: "المدن والوجهات الدراسية.", en: "Study cities and destinations." } }
   ];
@@ -114,7 +117,15 @@
     "برمجة": "Programming", "ذكاء اصطناعي": "Artificial intelligence", "علم البيانات": "Data science", "قواعد البيانات": "Databases",
     "تطوير الويب": "Web development", "تطوير الألعاب": "Game development", "أعمال وتسويق": "Business & marketing",
     "سحابة وشبكات": "Cloud & networking", "اللغة الإنجليزية": "English language", "رياضيات وعلوم": "Maths & science",
-    "مهارات مهنية": "Professional skills", "دورات عربية": "Arabic-language courses"
+    "مهارات مهنية": "Professional skills", "دورات عربية": "Arabic-language courses",
+    "قبول جامعي": "University admission", "لغات أخرى": "Other languages", "شهادات وطنية": "National certificates", "ترخيص مهني": "Professional licensing",
+    "ألماني": "German", "فرنسي": "French", "إسباني": "Spanish", "إيطالي": "Italian", "ياباني": "Japanese", "كوري": "Korean", "روسي": "Russian",
+    "قانون": "Law", "إدارة أعمال": "Business",
+    "أداة مدمجة": "Built-in tool", "قالب أوامر": "Prompt builder", "أداة خارجية": "External tool",
+    "حسابات الدراسة": "Study calculations", "التكاليف والمنح": "Costs and funding", "التخطيط والمتابعة": "Planning and tracking",
+    "كتابة وتحرير": "Writing and editing", "دراسة وتعلّم": "Study and learning", "إرشاد وتوجيه": "Guidance", "بحث علمي": "Research",
+    "مساعدات ذكاء عام": "General assistants", "تعلّم اللغات": "Language learning", "كتابة وترجمة": "Writing and translation",
+    "عروض وتصميم": "Slides and design", "إنتاجية وصوت": "Productivity and audio", "برمجة وبيانات": "Code and data", "مسار مهني": "Career"
   };
   function tagLabel(t) { return lang === "en" && TAGS_EN[t] ? TAGS_EN[t] : t; }
 
@@ -128,6 +139,15 @@
   var CERT_TAGS = ["شهادة مجانية", "شارة رقمية", "الشهادة تختلف", "بدون شهادة"];
   function certOf(it) { var c = it.meta && it.meta.cert; return c && CERT.hasOwnProperty(c) ? CERT[c] : null; }
   function certLine(it) { var c = certOf(it); return c ? c.ico + " " + pick(c.name) : ""; }
+
+  /* قسم أدوات الذكاء الاصطناعي: النوع في meta.type (tool | prompt | ext) والتصنيف في meta.cat */
+  var AITYPE = {
+    tool: { ico: "🧮", name: { ar: "أداة مدمجة", en: "Built-in tool" }, note: { ar: "حسابات تقريبية تعمل على جهازك ولا تُرسل بياناتك إلى أي جهة. الجامعات والمنح تعتمد قواعدها الخاصة، فاستخدم النتيجة للتقدير فقط.", en: "Approximate calculations that run on your device and send your data nowhere. Universities and scholarships use their own rules, so use the result as an estimate only." } },
+    prompt: { ico: "✍️", name: { ar: "قالب أوامر", en: "Prompt builder" }, note: { ar: "قالب يجهّز لك نص أمر فقط؛ لا ترسل المنصة شيئًا إلى أي خدمة. راجع إجابة المساعد فقد تخطئ، ولا تنسخها كما هي في طلباتك: اكتب بنفسك والتزم بسياسة جهتك في استخدام الذكاء الاصطناعي.", en: "This template only prepares prompt text; the platform sends nothing to any service. Check the assistant's answer, which can be wrong, and do not paste it unchanged into applications: write it yourself and follow your institution's AI policy." } },
+    ext: { ico: "🔗", name: { ar: "أداة خارجية", en: "External tool" }, note: { ar: "هذه جهة مستقلة عن المنصة. الأسعار والحدود المجانية وشروط الاستخدام تتغيّر، فتحقّق منها في موقع الأداة. لا تُدخل بيانات شخصية حساسة، والتزم بسياسة جامعتك في استخدام الذكاء الاصطناعي.", en: "This is a service independent of the platform. Prices, free limits and terms change, so check them on the tool's site. Do not enter sensitive personal data, and follow your university's AI policy." } }
+  };
+  var PRICE = { free: { ar: "مجاني", en: "Free" }, freemium: { ar: "مجاني مع خطط مدفوعة", en: "Free tier with paid plans" } };
+  function aiType(it) { return it.kind === "ai" && it.meta && AITYPE[it.meta.type] ? AITYPE[it.meta.type] : null; }
 
   /* ملاحظات الرسوم العامة فوق القوائم */
   var NOTES = {
@@ -252,6 +272,16 @@
     else if (m.stipend) r.push([X("المخصص الشهري", "Monthly stipend"), "💰 " + clip(pick(m.stipend), 80)]);
     else if (m.coverage) r.push([X("التغطية", "Coverage"), clip(pick(m.coverage), 80)]);
     if (m.deadline) r.push([X("الموعد", "Deadline"), "📅 " + clip(pick(m.deadline), 60)]);
+    if (it.kind === "test") {
+      if (m.org) r.push([X("الجهة", "Organiser"), pick(m.org)]);
+      if (m.score) r.push([X("الدرجات", "Scores"), clip(pick(m.score), 60)]);
+    }
+    if (it.kind === "ai") {
+      var at = aiType(it);
+      if (at) r.push([X("النوع", "Type"), at.ico + " " + pick(at.name)]);
+      if (m.cat) r.push([X("التصنيف", "Category"), tagLabel(m.cat)]);
+      if (m.price && PRICE[m.price]) r.push([X("السعر", "Price"), pick(PRICE[m.price])]);
+    }
     if (it.kind === "course") {
       if (m.provider) r.push([X("الجهة", "Provider"), pick(m.provider)]);
       if (certOf(it)) r.push([X("الشهادة", "Certificate"), certLine(it)]);
@@ -372,6 +402,12 @@
       ["📘", { ar: "امتحان التبادل الثقافي", en: "Cultural exchange exam" }, "../exchange-exam/", { ar: "أسئلة سابقة محلولة وامتحانات تجريبية", en: "Solved past papers and practice exams" }]
     ]) + '<h2 class="ex-h">' + X("الاختبارات الدولية", "International tests") + "</h2>";
     if (kind === "course") return '<div id="exown"></div>';
+    if (kind === "ai") return '<div class="ai-types">' + ["tool", "prompt", "ext"].map(function (k) {
+      var t = AITYPE[k], d = { tool: X("حاسبات ومخطِّطات تعمل على جهازك: المعدل، الرسوم، المواعيد، المذاكرة وغيرها.", "Calculators and planners that run on your device: GPA, fees, deadlines, studying and more."),
+        prompt: X("تملأ حقولًا بسيطة فيخرج لك أمر جاهز تنسخه إلى أي مساعد ذكاء اصطناعي.", "Fill in a few fields and get a ready prompt to paste into any AI assistant."),
+        ext: X("دليل لأدوات ذكاء اصطناعي مستقلة مفيدة للطالب، مع رابط كل أداة.", "A directory of independent AI tools useful to students, with a link to each.") }[k];
+      return "<div><b>" + t.ico + " " + esc(pick(t.name)) + "</b>" + esc(d) + "</div>";
+    }).join("") + "</div>";
     return "";
   }
 
@@ -436,7 +472,7 @@
       if (st.c && countries.indexOf(st.c) < 0) st.c = "";
       var inC = all.filter(function (i) { return !st.c || i.country === st.c; });
       var freq = {}; inC.forEach(function (i) { (i.tags || []).forEach(function (t) { freq[t] = (freq[t] || 0) + 1; }); });
-      var tags = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; }).slice(0, 12);
+      var tags = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; }).slice(0, kind === "ai" ? 20 : 12);
       if (st.tag && tags.indexOf(st.tag) < 0) st.tag = "";
       var cities = uniq(inC.map(function (i) { return i.city; }).filter(Boolean));
       var cityLbl = {}; inC.forEach(function (i) { if (i.city && !cityLbl[i.city]) cityLbl[i.city] = cityLabel(i); });
@@ -484,11 +520,19 @@
   }
 
   /* ---------- صفحة عنصر ---------- */
-  var FACTS = [["tuition", X("الرسوم", "Tuition")], ["coverage", X("ما تغطيه", "Coverage")], ["stipend", X("المخصص الشهري", "Monthly stipend")], ["scholarships", X("المنح المتاحة", "Scholarships")], ["deadline", X("موعد التقديم", "Deadline")],
+  var FACTS = [["org", X("الجهة المنظِّمة", "Organiser")], ["score", X("الدرجات", "Scores")], ["tuition", X("الرسوم", "Tuition")], ["coverage", X("ما تغطيه", "Coverage")], ["stipend", X("المخصص الشهري", "Monthly stipend")], ["scholarships", X("المنح المتاحة", "Scholarships")], ["deadline", X("موعد التقديم", "Deadline")],
     ["provider", X("الجهة المقدّمة", "Provider")], ["certificate", X("الشهادة", "Certificate")], ["language", X("لغة الدورة", "Course language")]];
   function factsHtml(it) {
     var m = it.meta || {};
-    var rows = FACTS.filter(function (f) { return m[f[0]]; }).map(function (f) {
+    var aiRows = "";
+    if (it.kind === "ai") {
+      var at = aiType(it);
+      aiRows = (at ? "<div><dt>" + esc(X("النوع", "Type")) + "</dt><dd>" + at.ico + " " + esc(pick(at.name)) + "</dd></div>" : "") +
+        (m.cat ? "<div><dt>" + esc(X("التصنيف", "Category")) + "</dt><dd>" + esc(tagLabel(m.cat)) + "</dd></div>" : "") +
+        (m.price && PRICE[m.price] ? "<div><dt>" + esc(X("السعر", "Price")) + "</dt><dd>" + esc(pick(PRICE[m.price])) + " · " + esc(X("قد يتغيّر", "may change")) + "</dd></div>" : "");
+    }
+    var caution = m.caution || (it.kind === "ai" && aiType(it) ? aiType(it).note : null);
+    var rows = aiRows + FACTS.filter(function (f) { return m[f[0]]; }).map(function (f) {
       var v = pick(m[f[0]]), cf = f[0] === "certificate" ? certOf(it) : null;
       if (cf) v = v === pick(cf.name) ? certLine(it) : certLine(it) + " — " + v;
       return "<div><dt>" + esc(f[1]) + "</dt><dd>" + esc(v) + "</dd></div>";
@@ -498,8 +542,8 @@
     }).join(" · ");
     var noFee = it.kind === "university" && !m.tuition ? '<p class="mep-note" style="margin:0 0 4px">ℹ ' + esc(X("لا تتوفر لدينا رسوم موثقة لهذه الجامعة بعد. راجع صفحة القبول الدولي في موقعها الرسمي.", "We do not have documented fees for this university yet. Check the international admissions page on its official site.")) + "</p>" : "";
     if (!rows) return noFee ? '<section class="mep-section">' + noFee + "</section>" : "";
-    return '<section class="mep-section"><h3>' + (it.kind === "course" ? X("تفاصيل الدورة", "Course details") : X("الرسوم والتفاصيل", "Fees and details")) + '</h3><dl class="ex-facts">' + rows + "</dl>" +
-      (m.caution ? '<p class="mep-note">⚠ ' + esc(pick(m.caution)) + "</p>" : "") + noFee +
+    return '<section class="mep-section"><h3>' + (it.kind === "course" ? X("تفاصيل الدورة", "Course details") : it.kind === "test" ? X("تفاصيل الاختبار", "Test details") : it.kind === "ai" ? X("التفاصيل", "Details") : X("الرسوم والتفاصيل", "Fees and details")) + '</h3><dl class="ex-facts">' + rows + "</dl>" +
+      (caution ? '<p class="mep-note">⚠ ' + esc(pick(caution)) + "</p>" : "") + noFee +
       (src ? '<p class="ex-src">' + X("المصادر", "Sources") + (m.asof ? " — " + esc(m.asof) : "") + ": " + src + "</p>" : "") + "</section>";
   }
   function srcOnly(it) {
@@ -547,14 +591,17 @@
       function topics(x) { return (x.tags || []).filter(function (t) { return CERT_TAGS.indexOf(t) < 0; }); }
       var tp = topics(it);
       var related = live(items).filter(function (i) {
-        return i.kind === it.kind && i.slug !== it.slug && (it.kind === "course" ? topics(i).some(function (t) { return tp.indexOf(t) > -1; }) : i.country === it.country);
+        if (i.kind !== it.kind || i.slug === it.slug) return false;
+        if (it.kind === "ai") return !!(it.meta && i.meta && it.meta.cat === i.meta.cat);
+        if (it.kind === "course" || it.kind === "test") return topics(i).some(function (t) { return tp.indexOf(t) > -1; });
+        return i.country === it.country;
       }).slice(0, 3);
       var l = linkOf(it);
       var needForm = it.kind === "service" && (it.url === "wa" || !it.url);
       var html = banner(pick(sec.name), "") + '<div class="mep-wrap ex-wrap">' + crumbs(secLink(sec), esc(clip(pick(it.title), 60))) +
-        '<section class="mep-hero-card"><span class="badge2">' + sec.ico + " " + esc(pick(sec.name)) + (it.city ? " · " + esc(cityLabel(it)) : "") + (c ? " · " + c.flag + " " + esc(cName(it.country)) : "") + (it.kind === "course" && certOf(it) ? " · " + esc(certLine(it)) : "") + "</span>" +
+        '<section class="mep-hero-card"><span class="badge2">' + sec.ico + " " + esc(pick(sec.name)) + (it.city ? " · " + esc(cityLabel(it)) : "") + (c ? " · " + c.flag + " " + esc(cName(it.country)) : "") + (it.kind === "course" && certOf(it) ? " · " + esc(certLine(it)) : "") + (aiType(it) ? " · " + aiType(it).ico + " " + esc(pick(aiType(it).name)) : "") + "</span>" +
         "<h2>" + esc(pick(it.title)) + "</h2>" + (sub ? '<p class="ex-hero-sub">' + esc(sub) + "</p>" : "") + "<p>" + esc(pick(it.summary)) + "</p></section>" +
-        '<div class="ex-detail">' + factsHtml(it) + (it.kind === "course" ? '<section class="mep-section">' + platformCerts() + "</section>" : "") +
+        '<div class="ex-detail">' + (it.kind === "ai" && it.meta && (it.meta.type === "tool" || it.meta.type === "prompt") ? '<section class="mep-section ai-box"><h3>' + X("استخدم الأداة", "Use the tool") + '</h3><div id="aibox"></div></section>' : "") + factsHtml(it) + (it.kind === "course" ? '<section class="mep-section">' + platformCerts() + "</section>" : "") +
         (it.body ? '<section class="mep-section ex-body">' + bodyHtml(pick(it.body)) + srcOnly(it) + "</section>" : "") +
         (it.tags && it.tags.length ? '<div>' + tagsHtml(it) + "</div>" : "") +
         '<div class="ex-actions">' + (l ? linkBtn(it, "") : "") +
@@ -568,6 +615,7 @@
         $("#exfav", root).addEventListener("click", function () { toggleFav(fkey(it)); vItem(TOKEN, sec, slug); });
         wireFavs(root);
         wireRequest(root, it);
+        var ab = $("#aibox", root); if (ab && window.MEEP_AI) window.MEEP_AI.mount(it, ab);
       } });
     });
   }

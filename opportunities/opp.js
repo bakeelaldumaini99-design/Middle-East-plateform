@@ -41,7 +41,8 @@
       exServices:     { ar: "الخدمات", en: "Services" },
       exTests:        { ar: "الاختبارات", en: "Tests" },
       exJobs:         { ar: "الوظائف", en: "Jobs" },
-      exTools:        { ar: "الأدوات", en: "Tools" }
+      exTools:        { ar: "الأدوات", en: "Tools" },
+      exAi:           { ar: "أدوات الذكاء الاصطناعي", en: "AI tools" }
     },
     status: {
       open:    { ar: "متاح التقديم", en: "Open" },
@@ -138,6 +139,7 @@
       ["../explore/#/tests",        "ex-tests",        n.exTests],
       ["../explore/#/jobs",         "ex-jobs",         n.exJobs],
       ["../explore/#/tools",        "ex-tools",        n.exTools],
+      ["../explore/#/ai",           "ex-ai",           n.exAi],
       ["china-language.html",  "lang",     n.lang],
       ["bachelor.html",        "bachelor", n.bachelor],
       ["graduate.html",        "graduate", n.graduate],
