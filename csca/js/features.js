@@ -298,6 +298,14 @@
   const F = { ar: '"IBM Plex Sans Arabic", sans-serif', arD: 'Amiri, "IBM Plex Sans Arabic", serif', en: 'Manrope, sans-serif', enD: '"Playfair Display", Georgia, serif', zh: '"Noto Sans SC", sans-serif', zhD: '"Noto Serif SC", "Noto Sans SC", serif', sig: '"Great Vibes", "Playfair Display", cursive' };
   const NAVY = '#14204a', WINE = '#7a0d1e', GOLD = '#c39a3c', GOLD2 = '#e8cf8a', INK = '#4a4458';
 
+  const VERIFY_BASE = 'https://middleeast.stream/csca/verify.html?id=';
+  let qrReady = null;
+  function loadQr() {
+    if (window.MEEP_QR) return Promise.resolve();
+    if (qrReady) return qrReady;
+    qrReady = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'js/qr.js?v=20261211a'; s.onload = () => res(); s.onerror = () => { qrReady = null; rej(new Error('qr')); }; document.head.appendChild(s); });
+    return qrReady;
+  }
   async function renderCert(kind, P, preview) {
     await loadCertFonts();
     const p = profile(), st = certStats(kind, P), id = certId(kind);
@@ -420,9 +428,9 @@
     // bottom row
     const bY = 1182;
     const d = new Date(), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    text(iso, 360, bY, F.en, 30, NAVY, { w: 800 });
-    c.strokeStyle = NAVY; c.lineWidth = 1.5; c.beginPath(); c.moveTo(220, bY + 18); c.lineTo(500, bY + 18); c.stroke();
-    c.save(); c.font = '600 17px ' + F.en + ', ' + F.zh + ', ' + F.ar; c.fillStyle = INK; c.textAlign = 'center'; c.fillText('Date of issue · 颁发日期 · تاريخ الإصدار', 360, bY + 46); c.restore();
+    text(iso, 650, bY, F.en, 30, NAVY, { w: 800 });
+    c.strokeStyle = NAVY; c.lineWidth = 1.5; c.beginPath(); c.moveTo(510, bY + 18); c.lineTo(790, bY + 18); c.stroke();
+    c.save(); c.font = '600 17px ' + F.en + ', ' + F.zh + ', ' + F.ar; c.fillStyle = INK; c.textAlign = 'center'; c.fillText('Date of issue · 颁发日期 · تاريخ الإصدار', 650, bY + 46); c.restore();
 
     text('Middle East Educational Platform', W - 360, bY - 4, F.sig, fit('Middle East Educational Platform', F.sig, 46, 400, 330), NAVY, { w: 400 });
     c.strokeStyle = NAVY; c.lineWidth = 1.5; c.beginPath(); c.moveTo(W - 520, bY + 18); c.lineTo(W - 200, bY + 18); c.stroke();
@@ -430,7 +438,20 @@
 
     text(id, W / 2, bY + 6, F.en, 28, WINE, { w: 800, ls: 2 });
     c.save(); c.font = '600 16px ' + F.en + ', ' + F.zh + ', ' + F.ar; c.fillStyle = INK; c.textAlign = 'center'; c.fillText('Certificate No. · 证书编号 · رقم الشهادة', W / 2, bY + 32); c.restore();
-    text('Verify · 核验 · تحقق:  middleeast.stream/csca/verify.html?id=' + id, W / 2, bY + 60, F.en, 15, '#6b6478', { w: 600 });
+    text('Verify · 核验 · تحقق:  middleeast.stream/csca/verify.html?id=' + id, W / 2, bY + 84, F.en, 15, '#6b6478', { w: 600 });
+
+    // QR code: scanning it opens the verification page with this certificate number
+    try {
+      await loadQr();
+      const qm = window.MEEP_QR.matrix(VERIFY_BASE + encodeURIComponent(id)), qn = qm.length, qs = Math.floor(190 / (qn + 2)), qw = qs * (qn + 2);
+      const qx = 330 - Math.round(qw / 2), qy = 1040;
+      c.fillStyle = '#fff'; c.fillRect(qx - 12, qy - 12, qw + 24, qw + 24);
+      c.strokeStyle = GOLD; c.lineWidth = 3; c.strokeRect(qx - 12, qy - 12, qw + 24, qw + 24);
+      c.fillStyle = NAVY;
+      for (let r = 0; r < qn; r++) for (let q = 0; q < qn; q++) if (qm[r][q]) c.fillRect(qx + (q + 1) * qs, qy + (r + 1) * qs, qs, qs);
+      c.save(); c.font = '700 16px ' + F.ar + ', ' + F.en + ', ' + F.zh; c.fillStyle = NAVY; c.textAlign = 'center';
+      c.fillText('امسح للتحقق · Scan to verify · 扫码核验', 330, qy + qw + 40); c.restore();
+    } catch (e) { /* QR is an extra: the printed number and URL still verify the certificate */ }
 
     c.save(); c.font = '500 15px ' + F.en + ', ' + F.zh + ', ' + F.ar; c.fillStyle = '#8a8496'; c.textAlign = 'center';
     c.fillText('An educational certificate of the platform, not an official CSCA score · 本证书为平台学习证明，非CSCA官方成绩 · شهادة تعليمية من المنصة وليست نتيجة رسمية لاختبار CSCA', W / 2, H - 112);
