@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'android/**'
+      - '.github/workflows/build-android.yml'
   workflow_dispatch:   # allow manual trigger
 
 jobs:
