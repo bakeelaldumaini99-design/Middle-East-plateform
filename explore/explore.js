@@ -216,7 +216,7 @@
   /* النسخة الاحتياطية الكبيرة (الجامعات الإضافية) لا تُحمَّل إلا عند تعذّر الوصول لقاعدة البيانات */
   function fromSeed() {
     return new Promise(function (res) {
-      var s = document.createElement("script"); s.src = "seed-7.js?v=20261210c"; s.onload = s.onerror = function () { res(); };
+      var s = document.createElement("script"); s.src = "seed-7.js?v=20261211i"; s.onload = s.onerror = function () { res(); };
       document.head.appendChild(s);
     }).then(function () { if (SRC !== "db") { ITEMS = seedItems(); SRC = "seed"; } return ITEMS; });
   }
