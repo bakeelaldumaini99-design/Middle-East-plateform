@@ -1,9 +1,9 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261210a";
+var VERSION = "mep-20261210c";
 var CORE = [
   "./", "index.html", "guide.html", "brand-logo.png", "icon-192.png", "manifest.webmanifest",
-  "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/data.js?v=20261209c", "opportunities/opp.js?v=20261210a",
-  "opportunities/extras.js?v=20261209c", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261210a", "search/search.js?v=20261210a", "search/search.css?v=20261210a", "search/site-index.js?v=20261210a", "opportunities/touches.js?v=20261204i", "opportunities/touches.css?v=20261204i",
+  "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/data.js?v=20261210c", "opportunities/opp.js?v=20261210a",
+  "opportunities/extras.js?v=20261210c", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261210c", "search/search.js?v=20261210c", "search/search.css?v=20261210c", "search/site-index.js?v=20261210c", "opportunities/touches.js?v=20261204i", "opportunities/touches.css?v=20261204i",
   "opportunities/china-language.html", "opportunities/hungary.html", "opportunities/kazakhstan.html", "opportunities/exchange.html",
   "opportunities/file-prep.html", "opportunities/calendar.html", "opportunities/compare.html", "opportunities/about.html",
   "offline.html"

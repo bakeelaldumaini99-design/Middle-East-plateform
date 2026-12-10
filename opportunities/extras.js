@@ -357,20 +357,36 @@
   }
   /* أرقام الدليل الحيّة: تُحسب من جدول catalog_items (نفس مصدر صفحة «استكشف» فتتطابق الأرقام)
      وتحل محل القيم الاحتياطية في data.js. أي فشل في الاتصال = تبقى القيم الاحتياطية بصمت. */
+  /* يجلب كل الصفوف على دفعات (الخادم يحدّ الرد الواحد): الدفعة الأولى تعطي العدد الكلي ثم تُجلب الباقي بالتوازي */
+  function getAll(url, hdr, ms) {
+    var ctl = ("AbortController" in window) ? new AbortController() : null, to = ctl ? setTimeout(function () { ctl.abort(); }, ms || 12000) : null;
+    function one(off, cnt) {
+      var h = {}; for (var k in hdr) h[k] = hdr[k]; if (cnt) h.Prefer = "count=exact";
+      return fetch(url + "&limit=1000&offset=" + off, { headers: h, signal: ctl ? ctl.signal : undefined }).then(function (r) {
+        if (!r.ok) throw new Error("http"); var m = /\/(\d+)$/.exec(r.headers.get("content-range") || "");
+        return r.json().then(function (a) { return { a: a, total: m ? +m[1] : null }; });
+      });
+    }
+    function seq(rows, off, step) { return one(off, false).then(function (p) { rows = rows.concat(p.a); return p.a.length >= step ? seq(rows, off + step, step) : rows; }); }
+    return one(0, true).then(function (f) {
+      var step = f.a.length, total = f.total;
+      if (!step || (total != null && step >= total)) return f.a;
+      if (total == null) return step < 1000 ? f.a : seq(f.a, step, step);
+      var ps = []; for (var o = step; o < total; o += step) ps.push(one(o, false));
+      return Promise.all(ps).then(function (rs) { return rs.reduce(function (acc, x) { return acc.concat(x.a); }, f.a); });
+    }).then(function (rows) { if (to) clearTimeout(to); return rows; }, function (e) { if (to) clearTimeout(to); throw e; });
+  }
   function liveCatalogCounts(done) {
     var C = window.MEEF_CONFIG || {};
     if (!C.supabaseUrl || !C.supabaseAnonKey || !window.fetch) return;
-    var ctl = ("AbortController" in window) ? new AbortController() : null;
-    var to = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : null;
-    fetch(C.supabaseUrl + "/rest/v1/catalog_items?select=kind,country&published=eq.true&limit=2000", { headers: { apikey: C.supabaseAnonKey }, signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { if (to) clearTimeout(to); return r.ok ? r.json() : null; })
+    getAll(C.supabaseUrl + "/rest/v1/catalog_items?select=kind,country&published=eq.true&order=kind.asc,slug.asc", { apikey: C.supabaseAnonKey }, 12000)
       .then(function (rows) {
         if (!rows || !rows.length) return;
         var n = {}, ctry = {};
         rows.forEach(function (r) { n[r.kind] = (n[r.kind] || 0) + 1; if (r.kind === "university" && r.country) ctry[r.country] = 1; });
         done({ universities: n.university || 0, countries: Object.keys(ctry).length, courses: n.course || 0, scholarships: n.scholarship || 0, majors: n.major || 0, tests: n.test || 0 });
       })
-      .catch(function () { if (to) clearTimeout(to); });
+      .catch(function () {});
   }
   function homeExtras() {
     afterMount("opportunities/");
@@ -465,6 +481,7 @@
       '<section class="mep-section mep-fade"><h3>💬 ' + esc(tx("تواصل معنا", "Contact us")) + "</h3><p>" +
       esc(tx("عندك سؤال، أو وجدت معلومة تحتاج تصحيحًا، أو تريد مشاركة قصة قبولك؟ يسعدنا تواصلك.", "Have a question, found something to correct, or want to share your admission story? We'd love to hear from you.")) + "</p>" +
       '<div class="mep-card-foot"><a class="mep-btn" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener">🟢 ' + esc(tx("راسلنا على واتساب", "Message us on WhatsApp")) + "</a>" +
+      (c.telegram ? '<a class="mep-btn ghost" href="' + esc(c.telegram) + '" target="_blank" rel="noopener noreferrer">✈️ ' + esc(tx("قناتنا على تلجرام", "Our Telegram channel")) + "</a>" : "") +
       (phone ? '<a class="mep-btn ghost" href="tel:' + esc(phone) + '">📞 ' + esc(c.phone) + "</a>" : "") + "</div></section>" +
       "</div>";
     M.mount("about", html);

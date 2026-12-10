@@ -101,6 +101,17 @@
     KR: { flag: "🇰🇷", name: { ar: "كوريا الجنوبية", en: "South Korea" }, blurb: { ar: "جامعات حكومية وخاصة رائدة، ومن المنح المعروفة منحة GKS الحكومية.", en: "Leading public and private universities; the GKS government scholarship is well known." } }
   };
   var CORDER = ["CN", "TR", "MY", "HU", "RU", "KZ", "IN", "EG", "JO", "SA", "AE", "QA", "OM", "KW", "BH", "LB", "YE", "DE", "GB", "FR", "IT", "PL", "CZ", "US", "CA", "AU", "JP", "KR"];
+  /* دول إضافية (من ملف countries.js): بطاقة عامة لكل دولة ليس لها نص مكتوب بخط اليد */
+  (function () {
+    var M = window.MEEP_COUNTRIES || {};
+    function flagOf(c) { return c.length === 2 ? String.fromCharCode(0xD83C, 0xDDE6 + c.charCodeAt(0) - 65, 0xD83C, 0xDDE6 + c.charCodeAt(1) - 65) : "🌐"; }
+    Object.keys(M).forEach(function (c) {
+      if (COUNTRIES[c]) return;
+      COUNTRIES[c] = { flag: flagOf(c), name: { ar: M[c][0], en: M[c][1] },
+        blurb: { ar: "جامعات ومؤسسات تعليم عالٍ في " + M[c][0] + ": بطاقات تعريفية بأسمائها ومواقعها الرسمية.", en: "Universities and higher-education institutions in " + M[c][1] + ": introductory cards with their names and official websites." } };
+      CORDER.push(c);
+    });
+  })();
   function cName(c) { return COUNTRIES[c] ? pick(COUNTRIES[c].name) : (c || ""); }
 
   /* الوسوم مخزّنة بالعربية؛ هذا القاموس لعرضها بالإنجليزية */
@@ -199,16 +210,41 @@
   }
   function haveDb() { return !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.fetch); }
   function byPos(a, b) { return (a.position || 0) - (b.position || 0); }
+  function seedItems() { return (window.MEEP_CATALOG_SEED || []).map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.id = r.kind + ":" + r.slug; if (o.published == null) o.published = true; return o; }).sort(byPos); }
+  /* النسخة الاحتياطية الكبيرة (الجامعات الإضافية) لا تُحمَّل إلا عند تعذّر الوصول لقاعدة البيانات */
+  function fromSeed() {
+    return new Promise(function (res) {
+      var s = document.createElement("script"); s.src = "seed-7.js?v=20261210c"; s.onload = s.onerror = function () { res(); };
+      document.head.appendChild(s);
+    }).then(function () { ITEMS = seedItems(); SRC = "seed"; return ITEMS; });
+  }
+  /* يجلب كل الصفوف على دفعات: الخادم يحدّ الرد الواحد (1000 صف) والكتالوج أكبر من ذلك */
+  function getAll(path) {
+    var ctl = ("AbortController" in window) ? new AbortController() : null, to = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
+    function one(off, cnt) {
+      var h = { apikey: CFG.supabaseAnonKey }; if (cnt) h.Prefer = "count=exact";
+      return fetch(CFG.supabaseUrl + "/rest/v1/" + path + "&limit=1000&offset=" + off, { headers: h, signal: ctl ? ctl.signal : undefined }).then(function (r) {
+        if (!r.ok) throw new Error("http"); var m = /\/(\d+)$/.exec(r.headers.get("content-range") || "");
+        return r.json().then(function (a) { return { a: a, total: m ? +m[1] : null }; });
+      });
+    }
+    function seq(rows, off, step) { return one(off, false).then(function (p) { rows = rows.concat(p.a); return p.a.length >= step ? seq(rows, off + step, step) : rows; }); }
+    return one(0, true).then(function (f) {
+      var step = f.a.length, total = f.total;
+      if (!step || (total != null && step >= total)) return f.a;
+      if (total == null) return step < 1000 ? f.a : seq(f.a, step, step);
+      var ps = []; for (var o = step; o < total; o += step) ps.push(one(o, false));
+      return Promise.all(ps).then(function (rs) { return rs.reduce(function (acc, x) { return acc.concat(x.a); }, f.a); });
+    }).then(function (rows) { if (to) clearTimeout(to); return rows; }, function (e) { if (to) clearTimeout(to); throw e; });
+  }
   function load() {
     if (loading) return loading;
     loading = new Promise(function (resolve) {
-      var seed = (window.MEEP_CATALOG_SEED || []).map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.id = r.kind + ":" + r.slug; if (o.published == null) o.published = true; return o; });
-      ITEMS = seed.sort(byPos); SRC = "seed";
-      if (!haveDb()) return resolve(ITEMS);
-      api("catalog_items?select=*&published=eq.true&order=position.asc&limit=2000")
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (rows) { if (rows && rows.length) { ITEMS = rows.sort(byPos); SRC = "db"; } resolve(ITEMS); })
-        .catch(function () { resolve(ITEMS); });
+      ITEMS = seedItems(); SRC = "seed";
+      if (!haveDb()) return fromSeed().then(function () { resolve(ITEMS); });
+      getAll("catalog_items?select=*&published=eq.true&order=kind.asc,slug.asc")
+        .then(function (rows) { if (rows && rows.length) { ITEMS = rows.sort(byPos); SRC = "db"; resolve(ITEMS); } else return fromSeed().then(function () { resolve(ITEMS); }); })
+        .catch(function () { return fromSeed().then(function () { resolve(ITEMS); }); });
     });
     return loading;
   }
@@ -228,7 +264,8 @@
     if (!SUBKINDS[it.kind]) return "";
     var t = it.title || {}, out = [];
     if (lang === "en") { if (t.zh) out.push(t.zh); if (t.ar) out.push(t.ar); } else { if (t.en) out.push(t.en); if (t.zh) out.push(t.zh); }
-    return out.join(" · ");
+    var main = pick(it.title);
+    return out.filter(function (x) { return x !== main; }).join(" · ");
   }
   function bodyHtml(txt) {
     var lines = String(txt || "").split("\n"), out = "", ul = false;
@@ -625,8 +662,9 @@
     return load().then(function (items) {
       if (tok !== TOKEN) return;
       var lv = live(items);
-      function n(c, k) { return lv.filter(function (i) { return i.country === c && i.kind === k; }).length; }
-      var cards = CORDER.filter(function (c) { return lv.some(function (i) { return i.country === c; }); }).map(function (c) {
+      var cn = {}; lv.forEach(function (i) { if (i.country) cn[i.country + "|" + i.kind] = (cn[i.country + "|" + i.kind] || 0) + 1; });
+      function n(c, k) { return cn[c + "|" + k] || 0; }
+      var cards = CORDER.filter(function (c) { return SECTIONS.some(function (s) { return s.kind && n(c, s.kind); }); }).map(function (c) {
         var links = SECTIONS.filter(function (s) { return s.kind && n(c, s.kind); }).map(function (s) {
           return '<a href="#/' + s.r + "?c=" + c + '">' + s.ico + " " + esc(pick(s.name)) + " (" + num(n(c, s.kind)) + ")</a>";
         }).join("");

@@ -17,7 +17,7 @@ window.MEP_DATA = {
   contact: {
     whatsapp:  "967716621214",
     phone:     "+967 716 621 214",
-    telegram:  "",   // أضف الرابط هنا لاحقًا مثل https://t.me/xxxx
+    telegram:  "https://t.me/mideast99",
     facebook:  "",
     instagram: "",
     email:     ""
@@ -249,7 +249,7 @@ window.MEP_DATA = {
     students: 0,
     guides: 11,          // عدد الأدلة في مكتبة الأدلة
     questions: 4300,
-    universities: 412, countries: 28, courses: 40, scholarships: 17, majors: 8, tests: 6
+    universities: 3200, countries: 201, courses: 40, scholarships: 17, majors: 8, tests: 85
   },
 
   /* ---------- تجارب الطلاب ----------

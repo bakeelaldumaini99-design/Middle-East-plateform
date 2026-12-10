@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   if (window.MEEP_SEARCH) return;
-  var CS = document.currentScript, ROOT, V = "20261210a";
+  var CS = document.currentScript, ROOT, V = "20261210c";
   try { ROOT = new URL("../", CS.src).href; } catch (e) { return; }
 
   /* ---------- لغة واتجاه ---------- */
@@ -173,7 +173,36 @@
       document.head.appendChild(s);
     });
   }
+  /* يجلب كل الصفوف على دفعات (الخادم يحدّ الرد الواحد): الدفعة الأولى تعطي العدد الكلي ثم تُجلب الباقي بالتوازي */
+  function getAll(url, hdr, ms) {
+    var ctl = ("AbortController" in window) ? new AbortController() : null, to = ctl ? setTimeout(function () { ctl.abort(); }, ms || 12000) : null;
+    function one(off, cnt) {
+      var h = {}; for (var k in hdr) h[k] = hdr[k]; if (cnt) h.Prefer = "count=exact";
+      return fetch(url + "&limit=1000&offset=" + off, { headers: h, signal: ctl ? ctl.signal : undefined }).then(function (r) {
+        if (!r.ok) throw new Error("http"); var m = /\/(\d+)$/.exec(r.headers.get("content-range") || "");
+        return r.json().then(function (a) { return { a: a, total: m ? +m[1] : null }; });
+      });
+    }
+    function seq(rows, off, step) { return one(off, false).then(function (p) { rows = rows.concat(p.a); return p.a.length >= step ? seq(rows, off + step, step) : rows; }); }
+    return one(0, true).then(function (f) {
+      var step = f.a.length, total = f.total;
+      if (!step || (total != null && step >= total)) return f.a;
+      if (total == null) return step < 1000 ? f.a : seq(f.a, step, step);
+      var ps = []; for (var o = step; o < total; o += step) ps.push(one(o, false));
+      return Promise.all(ps).then(function (rs) { return rs.reduce(function (acc, x) { return acc.concat(x.a); }, f.a); });
+    }).then(function (rows) { if (to) clearTimeout(to); return rows; }, function (e) { if (to) clearTimeout(to); throw e; });
+  }
   var siteP = null, catP = null;
+  /* جدول الدول الموسّع (ملف مشترك مع صفحة استكشف) */
+  function flagOf(c) { return c.length === 2 ? String.fromCharCode(0xD83C, 0xDDE6 + c.charCodeAt(0) - 65, 0xD83C, 0xDDE6 + c.charCodeAt(1) - 65) : ""; }
+  function mergeCountries() {
+    var M = window.MEEP_COUNTRIES || {};
+    Object.keys(M).forEach(function (c) { if (!CTRY[c]) { CTRY[c] = M[c]; FLAG[c] = flagOf(c); } });
+    buildCountries(); rebuild();
+  }
+  function loadCountries() {
+    return (window.MEEP_COUNTRIES ? Promise.resolve(true) : loadScript(ROOT + "explore/countries.js?v=" + V)).then(mergeCountries);
+  }
   function loadSite() {
     if (siteP) return siteP;
     siteP = (window.MEEP_SITE_INDEX ? Promise.resolve(true) : loadScript(ROOT + "search/site-index.js?v=" + V)).then(function () {
@@ -188,10 +217,9 @@
   }
   function seedRows() { return window.MEEP_CATALOG_SEED || []; }
   function loadSeeds() {
-    if (seedRows().length > 50) return Promise.resolve();
     var p = Promise.resolve();
-    [1, 2, 3, 4, 5, 6].forEach(function (n) { p = p.then(function () { return loadScript(ROOT + "explore/seed-" + n + ".js?v=" + V); }); });
-    return p;
+    if (seedRows().length <= 50) [1, 2, 3, 4, 5, 6].forEach(function (n) { p = p.then(function () { return loadScript(ROOT + "explore/seed-" + n + ".js?v=" + V); }); });
+    return p.then(function () { return loadScript(ROOT + "explore/seed-7.js?v=" + V); });   /* الجامعات الإضافية: تُحمَّل عند غياب قاعدة البيانات فقط */
   }
   function loadCatalog() {
     if (catP) return catP;
@@ -199,13 +227,12 @@
     catP = (window.MEEF_CONFIG ? Promise.resolve() : loadScript(ROOT + "config.js")).then(function () {
       var C = window.MEEF_CONFIG || {};
       if (!(C.supabaseUrl && C.supabaseAnonKey && window.fetch)) return null;
-      var ctl = ("AbortController" in window) ? new AbortController() : null, to = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : null;
-      var q = "catalog_items?select=kind,slug,title,summary,country,city,tags,cityAr:meta->>cityAr,cat:meta->>cat&published=eq.true&limit=2000";
-      return fetch(C.supabaseUrl + "/rest/v1/" + q, { headers: { apikey: C.supabaseAnonKey }, signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { if (to) clearTimeout(to); return r.ok ? r.json() : null; }, function () { if (to) clearTimeout(to); return null; });
+      var q = "catalog_items?select=kind,slug,title,summary,country,city,tags,cityAr:meta->>cityAr,cat:meta->>cat&published=eq.true&order=kind.asc,slug.asc";
+      return getAll(C.supabaseUrl + "/rest/v1/" + q, { apikey: C.supabaseAnonKey }, 12000).catch(function () { return null; });
+    }).then(function (rows) {
+      return loadCountries().then(function () { return rows; });
     }).then(function (rows) {
       if (rows && rows.length) { setCatalog(rows); return; }
-      if (READY.cat) return;
       return loadSeeds().then(function () { setCatalog(seedRows()); });
     }).catch(function () {}).then(function () { READY.cat = true; render(); });
     return catP;

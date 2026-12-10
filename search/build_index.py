@@ -171,6 +171,12 @@ CS = [
 for h, ar, en, xa, xe, kw in CS:
     add("csca", "csca/" + h, ar, en, xa, xe, kw)
 
+# ---- 7) hidden pages: reachable only through search (not linked from any menu or footer) ----
+add("page", "opportunities/founder.html", "مؤسس المنصة — بكيل شجاع شجاع الدميني", "Platform founder — Bakeel Shajea Shajea Aldumaini",
+    "نبذة عن مؤسس منصة الشرق الأوسط التعليمية: التعليم والإنجازات واللغات والدورات والمهارات والعمل التطوعي.",
+    "About the founder of the Middle East Educational Platform: education, achievements, languages, courses, skills and volunteering.",
+    "المؤسس مؤسس المنصة صاحب المنصة من أسس المنصة منشئ بكيل بكيل شجاع الدميني شجاع الدميني سيرة ذاتية السيرة نبذة عن المؤسس من هو مؤسس المنصة المطور مدير المنصة founder platform founder creator owner who made this platform bakeel baqeel bakil shajea aldumaini al-dumaini dumaini cv about the founder")
+
 # ---- write ----
 out = {"v": "2026-12", "g": GROUPS, "d": D}
 with open(OUT, "w", encoding="utf-8") as f:
