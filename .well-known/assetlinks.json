@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "stream.middleeast.app",
+    "sha256_cert_fingerprints": [
+      "34:90:E5:DB:C8:F8:41:87:12:01:F9:E0:FA:9C:64:EE:16:5D:76:AD:23:67:F8:E2:99:1C:11:84:F3:A2:B3:07"
+    ]
+  }
+}]

@@ -8,6 +8,7 @@
         <item name="android:colorAccent">#c8a84e</item>
         <item name="android:statusBarColor">#7a0d1e</item>
         <item name="android:navigationBarColor">#1a1a2e</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowBackground">#f6f4fa</item>
     </style>
 
@@ -16,6 +17,7 @@
         <item name="android:windowBackground">@drawable/splash_background</item>
         <item name="android:statusBarColor">#7a0d1e</item>
         <item name="android:navigationBarColor">#1a1a2e</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
 </resources>

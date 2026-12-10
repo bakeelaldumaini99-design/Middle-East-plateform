@@ -1,0 +1,2 @@
+# GitHub Pages (Jekyll) skips dot-folders unless listed here; .well-known holds Android App Links verification
+include: [".well-known"]

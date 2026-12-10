@@ -4,19 +4,19 @@ plugins {
 
 android {
     namespace 'stream.middleeast.app'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId "stream.middleeast.app"
         minSdk 24          // Android 7.0+
-        targetSdk 34
-        versionCode 1
-        versionName "1.0.0"
+        targetSdk 36       // required by Google Play for new apps
+        // Each CI run gets a higher versionCode, so every build can be uploaded as an update
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer)
+        versionName "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
     }
 
     signingConfigs {
         release {
-            // CI uses environment variables; local builds fall back to debug key
             if (System.getenv("KEYSTORE_FILE") != null) {
                 storeFile file(System.getenv("KEYSTORE_FILE"))
                 storePassword System.getenv("KEYSTORE_PASSWORD")
@@ -42,15 +42,11 @@ android {
     }
 
     bundle {
-        language { enableSplit = false }   // keep all languages in one APK
+        language { enableSplit = false }
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-}
-
-dependencies {
-    implementation 'androidx.webkit:webkit:1.12.1'
 }
