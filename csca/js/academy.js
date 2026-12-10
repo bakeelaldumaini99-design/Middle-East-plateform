@@ -19,6 +19,8 @@
   const loadLib = () => new Promise((res, rej) => {
     if (window.supabase) return res();
     const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+    /* شبكة بطيئة أو CDN محجوب: لا نترك الأكاديمية معلّقة، نكمل بالوضع المحلي بعد 6 ثوانٍ */
+    setTimeout(() => { if (!window.supabase) rej(new Error('supabase-js timeout')); }, 6000);
   });
   const READY = (async () => {
     if (CFG.supabaseUrl && CFG.supabaseAnonKey) {

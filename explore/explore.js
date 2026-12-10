@@ -218,7 +218,7 @@
     return new Promise(function (res) {
       var s = document.createElement("script"); s.src = "seed-7.js?v=20261210c"; s.onload = s.onerror = function () { res(); };
       document.head.appendChild(s);
-    }).then(function () { ITEMS = seedItems(); SRC = "seed"; return ITEMS; });
+    }).then(function () { if (SRC !== "db") { ITEMS = seedItems(); SRC = "seed"; } return ITEMS; });
   }
   /* يجلب كل الصفوف على دفعات: الخادم يحدّ الرد الواحد (1000 صف) والكتالوج أكبر من ذلك */
   function getAll(path) {
@@ -239,14 +239,25 @@
       return Promise.all(ps).then(function (rs) { return rs.reduce(function (acc, x) { return acc.concat(x.a); }, f.a); });
     }).then(function (rows) { if (to) clearTimeout(to); return rows; }, function (e) { if (to) clearTimeout(to); throw e; });
   }
+  /* إن لم تردّ قاعدة البيانات خلال 3.5 ثانية (شبكة بطيئة أو محجوبة) نعرض البيانات المضمّنة فورًا،
+     ويستمر التحميل في الخلفية؛ إذا وصلت البيانات لاحقًا تُستخدم في الصفحة التالية. */
+  var DB_WAIT = 3500;
   function load() {
     if (loading) return loading;
     loading = new Promise(function (resolve) {
       ITEMS = seedItems(); SRC = "seed";
       if (!haveDb()) return fromSeed().then(function () { resolve(ITEMS); });
+      var done = false;
+      function fin() { if (!done) { done = true; resolve(ITEMS); } }
+      var wait = setTimeout(function () { fromSeed().then(fin); }, DB_WAIT);
       getAll("catalog_items?select=*&published=eq.true&order=kind.asc,slug.asc")
-        .then(function (rows) { if (rows && rows.length) { ITEMS = rows.sort(byPos); SRC = "db"; resolve(ITEMS); } else return fromSeed().then(function () { resolve(ITEMS); }); })
-        .catch(function () { return fromSeed().then(function () { resolve(ITEMS); }); });
+        .then(function (rows) {
+          if (rows && rows.length) {
+            ITEMS = rows.sort(byPos); SRC = "db";
+            if (done) loading = Promise.resolve(ITEMS); else { clearTimeout(wait); fin(); }
+          } else { clearTimeout(wait); return fromSeed().then(fin); }
+        })
+        .catch(function () { clearTimeout(wait); return fromSeed().then(fin); });
     });
     return loading;
   }

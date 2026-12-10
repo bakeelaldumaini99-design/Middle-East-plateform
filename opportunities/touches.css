@@ -1,5 +1,5 @@
 /* لمسات الهوية والحركة — منصة الشرق الأوسط التعليمية */
-@import url("https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@600&family=Cairo:wght@800&display=swap");
+/* خطوط اللمسات تُحمَّل من theme.js بدون حجب عرض الصفحة (كان @import هنا يجعل الصفحة بيضاء إذا تأخر Google Fonts) */
 
 /* انتقال الصفحات: البطاقة تتمدد إلى رأس الصفحة الجديدة (المتصفحات الداعمة) */
 @view-transition { navigation: auto; }
