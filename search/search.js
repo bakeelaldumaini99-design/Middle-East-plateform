@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   if (window.MEEP_SEARCH) return;
-  var CS = document.currentScript, ROOT, V = "20261210c";
+  var CS = document.currentScript, ROOT, V = "20261210d";
   try { ROOT = new URL("../", CS.src).href; } catch (e) { return; }
 
   /* ---------- لغة واتجاه ---------- */

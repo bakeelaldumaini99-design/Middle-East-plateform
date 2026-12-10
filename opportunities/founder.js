@@ -45,10 +45,10 @@
     (contact.whatsapp ? '<a class="mep-btn" href="https://wa.me/' + esc(contact.whatsapp) + '" target="_blank" rel="noopener noreferrer">🟢 ' + esc(tx("واتساب المنصة", "Platform WhatsApp")) + "</a>" : "") +
     (contact.telegram ? '<a class="mep-btn ghost" href="' + esc(contact.telegram) + '" target="_blank" rel="noopener noreferrer">✈️ ' + esc(tx("قناة تلجرام", "Telegram channel")) + "</a>" : "") + "</div>";
 
-  var html = M.banner({ ar: "مؤسس المنصة", en: "Platform founder" }, { ar: "بكيل شجاع شجاع الدميني", en: "Bakeel Shajea Shajea Aldumaini" }) +
+  var html = M.banner({ ar: "مؤسس المنصة", en: "Platform founder" }, { ar: "بكيل شاجع شاجع الدميني", en: "Bakeel Shajea Shajea Aldumaini" }) +
     '<div class="mep-wrap mep-about">' +
     sec("👤", "من هو؟", "About", "<p>" + esc(tx(
-      "بكيل شجاع شجاع الدميني، يمني من مدينة إب، مؤسس منصة الشرق الأوسط التعليمية. أسّس المنصة لتجمع للطالب العربي المنح والجامعات والاختبارات والأدوات في مكان واحد ومجانًا.",
+      "بكيل شاجع شاجع الدميني، يمني من مدينة إب، مؤسس منصة الشرق الأوسط التعليمية. أسّس المنصة لتجمع للطالب العربي المنح والجامعات والاختبارات والأدوات في مكان واحد ومجانًا.",
       "Bakeel Shajea Shajea Aldumaini is a Yemeni from the city of Ibb and the founder of the Middle East Educational Platform. He built the platform to give Arab students scholarships, universities, tests and tools in one free place.")) + "</p>") +
     sec("🎓", "التعليم", "Education", list(edu)) +
     sec("🏆", "الإنجازات", "Achievements", list(ach)) +
