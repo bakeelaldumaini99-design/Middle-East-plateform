@@ -1,0 +1,10 @@
+# Android build outputs
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+gradle/wrapper/gradle-wrapper.jar
