@@ -1,5 +1,5 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261211h";
+var VERSION = "mep-20261211i";
 var CORE = [
   "./", "index.html", "guide.html", "brand-logo.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/data.js?v=20261211g", "opportunities/opp.js?v=20261211g",
@@ -27,11 +27,19 @@ self.addEventListener("fetch", function (e) {
   if (url.origin !== location.origin) return;            // الخطوط والخرائط والخدمات الخارجية: بدون تخزين
   if (req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") !== -1) {
     // الصفحات: الشبكة أولًا (لتظهر التحديثات فورًا)، والنسخة المحفوظة عند انقطاع الإنترنت
-    e.respondWith(fetch(req, { cache: "no-cache" }).then(function (res) {
+    // على شبكة بطيئة: إن لم تصل الصفحة خلال 4 ثوانٍ نعرض النسخة المحفوظة (إن وُجدت) ونحدّثها في الخلفية
+    var net = fetch(req, { cache: "no-cache" }).then(function (res) {
       if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
       return res;
-    }).catch(function () {
-      return caches.match(req, { ignoreSearch: true }).then(function (r) { return r || caches.match("offline.html"); });
+    });
+    var saved = function () { return caches.match(req, { ignoreSearch: true }); };
+    e.respondWith(new Promise(function (resolve) {
+      var done = false, finish = function (r) { if (!done && r) { done = true; resolve(r); } };
+      var t = setTimeout(function () { saved().then(finish); }, 4000);
+      net.then(function (r) { clearTimeout(t); finish(r); }, function () {
+        clearTimeout(t);
+        saved().then(function (r) { if (r) finish(r); else caches.match("offline.html").then(function (o) { finish(o || Response.error()); }); });
+      });
     }));
     return;
   }
