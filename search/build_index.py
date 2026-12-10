@@ -171,6 +171,28 @@ CS = [
 for h, ar, en, xa, xe, kw in CS:
     add("csca", "csca/" + h, ar, en, xa, xe, kw)
 
+# ---- 6b) language lab (interactive lessons with sound; own original lessons) ----
+LAB = [
+    ("explore/#/learn", "مختبر اللغات التفاعلي", "Interactive language lab",
+     "دروس بالصوت: التركية والصينية والإنجليزية — حروف ونطق ومفردات وحوارات وقواعد واختبارات وبطاقات.",
+     "Lessons with sound: Turkish, Chinese and English — letters, pronunciation, vocabulary, dialogues, grammar, quizzes and flashcards.",
+     "تعلم لغة تعلم اللغات دروس لغة تفاعلي بالصوت نطق استماع إملاء بطاقات اختبار language lab learn languages lessons audio pronunciation listening dictation flashcards"),
+    ("explore/#/learn/tr", "تعلّم التركية: دروس تفاعلية بالصوت (A1)", "Learn Turkish: interactive lessons with sound (A1)",
+     "الحروف التركية والأرقام والتحيات والكلمات اليومية وحوار وقواعد التصريف المنسجم والجمع والمكان.",
+     "Turkish letters, numbers, greetings, daily words, a dialogue and grammar: vowel harmony, plurals, locative.",
+     "تعلم اللغة التركية تركي تركية حروف تركية ابجدية نطق ارقام تحيات مفردات قواعد اللغة التركية ايستنبول تومر turkish alphabet pronunciation numbers greetings vocabulary grammar vowel harmony a1 turkce"),
+    ("explore/#/learn/zh", "تعلّم الصينية: بينيين ونغمات وأحرف (HSK 1)", "Learn Chinese: pinyin, tones and characters (HSK 1)",
+     "الأصوات الأولى والأخيرة والنغمات الأربع والتحيات والأرقام وكلمات HSK 1 وكتابة الأحرف على الشاشة.",
+     "Initials, finals, the four tones, greetings, numbers, HSK 1 words and character writing on screen.",
+     "تعلم اللغة الصينية صيني صينية بينيين نغمات حروف صينية كتابة الاحرف هي اس كي hsk hsk1 hsk 1 pinyin tones characters mandarin chinese strokes vocabulary numbers greetings"),
+    ("explore/#/learn/en", "تعلّم الإنجليزية: أصوات ومفردات وقواعد وتوفل", "Learn English: sounds, vocabulary, grammar and TOEFL tips",
+     "الحروف والأصوات الصعبة على العرب، كلمات أساسية وأكاديمية، حوارات القبول، القواعد، وإملاء واستراتيجيات التوفل.",
+     "Letters and tricky sounds, core and academic words, admissions dialogues, grammar, dictation and TOEFL strategies.",
+     "تعلم اللغة الانجليزية انجليزي الانجليزية نطق حروف مفردات قواعد اللغة الانجليزية توفل toefl ielts english pronunciation alphabet vocabulary grammar dictation listening academic words"),
+]
+for h, ar, en, xa, xe, kw in LAB:
+    add("language", h, ar, en, xa, xe, kw)
+
 # ---- 7) hidden pages: reachable only through search (not linked from any menu or footer) ----
 add("page", "opportunities/founder.html", "مؤسس المنصة — بكيل شاجع شاجع الدميني", "Platform founder — Bakeel Shajea Shajea Aldumaini",
     "نبذة عن مؤسس منصة الشرق الأوسط التعليمية: التعليم والإنجازات واللغات والدورات والمهارات والعمل التطوعي.",

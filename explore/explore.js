@@ -63,12 +63,14 @@
     { r: "ai", kind: "ai", ico: "🤖", name: { ar: "أدوات الذكاء الاصطناعي", en: "AI tools" },
       tile: { ar: "حاسبات وقوالب أوامر وأدلة أدوات", en: "Calculators, prompt builders and a tool directory" },
       sub: { ar: "أدوات تسهّل على الطالب الحساب والتخطيط والكتابة والمذاكرة: أدوات مدمجة تعمل على جهازك، وقوالب أوامر جاهزة لأي مساعد ذكاء اصطناعي، ودليل لأدوات خارجية مفيدة.", en: "Tools that make calculating, planning, writing and studying easier: built-in tools that run on your device, ready-made prompts for any AI assistant, and a directory of useful external tools." } },
+    { r: "learn", special: true, hidden: true, ico: "🎧", name: { ar: "مختبر اللغات", en: "Language lab" },
+      sub: { ar: "دروس تفاعلية بالصوت: الحروف والنطق والمفردات والمحادثة والقواعد، مع اختبارات وبطاقات وتقدّم محفوظ على جهازك.", en: "Interactive lessons with sound: letters, pronunciation, vocabulary, dialogues and grammar, with quizzes, flashcards and progress saved on your device." } },
     { r: "cities", kind: "destination", hidden: true, ico: "📍", name: { ar: "المدن والوجهات", en: "Cities & destinations" },
       sub: { ar: "المدن والوجهات الدراسية.", en: "Study cities and destinations." } }
   ];
   function secByR(r) { return SECTIONS.filter(function (s) { return s.r === r; })[0]; }
   function secByKind(k) { return SECTIONS.filter(function (s) { return s.kind === k; })[0]; }
-  function navKey(sec) { return sec.hidden ? "ex-countries" : "ex-" + sec.r; }
+  function navKey(sec) { return sec.r === "learn" ? "ex-languages" : sec.hidden ? "ex-countries" : "ex-" + sec.r; }
 
   var COUNTRIES = {
     CN: { flag: "🇨🇳", name: { ar: "الصين", en: "China" }, blurb: { ar: "مئات الجامعات، ومنح حكومية وإقليمية وجامعية، واختبارا CSCA وHSK.", en: "Hundreds of universities, national, provincial and university scholarships, and the CSCA and HSK tests." } },
@@ -433,6 +435,7 @@
     return "";
   }
   function extraTop(kind) {
+    if (kind === "language") return '<h2 class="ex-h">' + X("مختبر اللغات التفاعلي", "Interactive language lab") + '</h2><p class="ex-sub">' + esc(X("دروس بالصوت وتمارين استماع وإملاء وبطاقات، مجانًا وبدون تسجيل.", "Lessons with sound, listening and dictation drills and flashcards — free, no sign-up.")) + '</p><div id="labhub"></div><h2 class="ex-h">' + X("عن اللغات", "About the languages") + "</h2>";
     if (kind === "test") return '<h2 class="ex-h">' + X("تدرّب الآن", "Practise now") + "</h2>" + infoLinks([
       ["⏱", { ar: "اختبارات المحاكاة CSCA", en: "CSCA mock exams" }, "../csca/#/mocks", { ar: "اختبارات بزمن حقيقي مع تصحيح فوري", en: "Timed exams with instant marking" }],
       ["🧠", { ar: "بنك أسئلة CSCA", en: "CSCA question bank" }, "../csca/#/bank", { ar: "رياضيات وفيزياء وكيمياء ولغة صينية", en: "Maths, physics, chemistry and Chinese" }],
@@ -532,6 +535,7 @@
         '<p class="ex-count" id="excount"></p><div id="exlist" class="ex-grid"></div><div class="ex-more"><button type="button" class="mep-btn ghost" id="exmore" hidden></button></div>' +
         (kind === "course" ? courseBottom() : (extraBottom(kind) ? '<h2 class="ex-h">' + X("روابط مفيدة", "Useful links") + "</h2>" + extraBottom(kind) : "")) + "</div>";
       paint(tok, { nav: navKey(sec), title: pick(sec.name), html: html, wire: function (root) {
+        var lh = $("#labhub", root); if (lh && window.MEEP_LAB) window.MEEP_LAB.hub(lh);
         function draw() {
           var q = norm(st.q.trim());
           var rows = inC.filter(function (i) { return (!st.tag || (i.tags || []).indexOf(st.tag) > -1) && (!st.city || i.city === st.city) && (!q || searchText(i).indexOf(q) > -1); });
@@ -700,6 +704,23 @@
     });
   }
 
+  /* ---------- مختبر اللغات (دروس تفاعلية بالصوت، المحتوى والمنطق في lang.js) ---------- */
+  function vLearn(tok, code) {
+    var sec = secByR("learn"), lab = window.MEEP_LAB, meta = lab && lab.META[code];
+    var name = meta ? pick(meta.name) : pick(sec.name);
+    var html = banner(meta ? meta.flag + " " + name : pick(sec.name), meta ? "" : pick(sec.sub)) + '<div class="mep-wrap ex-wrap">' +
+      (meta ? crumbs('<a href="#/languages">' + X("اللغات", "Languages") + "</a>", '<a href="#/learn">' + esc(pick(sec.name)) + "</a>", esc(name))
+        : crumbs('<a href="#/languages">' + X("اللغات", "Languages") + "</a>", esc(pick(sec.name)))) +
+      '<div id="labbox" style="margin-top:14px"></div>' +
+      '<p class="mep-note" style="margin-top:18px">' + esc(X("الدروس من تأليف المنصة بصياغتها الخاصة. النطق بأصوات جهازك المدمجة (قد تحتاج لتثبيت صوت اللغة من إعدادات الجهاز)، والتقدّم يُحفظ على جهازك فقط.", "The lessons are written by the platform in its own words. Pronunciation uses your device's built-in voices (you may need to install the language voice in your device settings); progress is saved on your device only.")) + "</p></div>";
+    paint(tok, { nav: "ex-languages", title: name, html: html, wire: function (root) {
+      var box = $("#labbox", root);
+      if (!lab) { box.innerHTML = '<p class="mep-note">' + esc(X("تعذّر تحميل مختبر اللغات.", "The language lab could not be loaded.")) + "</p>"; return; }
+      if (meta) lab.open(code, box); else lab.hub(box);
+    } });
+    return Promise.resolve();
+  }
+
   /* ---------- الأدوات ---------- */
   function vTools(tok) {
     var sec = secByR("tools");
@@ -771,6 +792,7 @@
     else if (!sec) p = notFoundToHub(tok);
     else if (sec.r === "countries") p = vCountries(tok);
     else if (sec.r === "tools") p = vTools(tok);
+    else if (sec.r === "learn") p = vLearn(tok, r.b);
     else if (r.b) p = vItem(tok, sec, r.b);
     else p = vList(tok, sec, r.qs);
     return p;
