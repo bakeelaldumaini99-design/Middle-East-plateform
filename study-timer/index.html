@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a0710">
+  <meta name="description" content="مؤقت المذاكرة: الساعة والوقت والتايمر وتشجيع يساعدك تركّز. منصة الشرق الأوسط التعليمية.">
+  <title>مؤقت المذاكرة | منصة الشرق الأوسط التعليمية</title>
+  <link rel="icon" href="../brand-logo.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+  <style>
+    :root { --wine:#7a0d1e; --gold:#d97b1f; --gold2:#f2b463; --ink:#fff; --muted:rgba(255,255,255,.72); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "Tajawal", "Cairo", system-ui, sans-serif; color: var(--ink);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(217,123,31,.28), transparent 60%),
+        radial-gradient(800px 500px at 110% 110%, rgba(122,13,30,.55), transparent 60%),
+        linear-gradient(160deg, #1b0309, #2a0710 45%, #120207);
+      display: flex; flex-direction: column; align-items: center; padding: 18px 16px 28px; min-height: 100vh;
+    }
+    .top { width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .top a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: .95rem; border: 1px solid rgba(255,255,255,.18); padding: 7px 12px; border-radius: 999px; }
+    .top a:hover { color: #fff; border-color: var(--gold2); }
+    .brand { font: 800 1.05rem "Cairo", sans-serif; color: var(--gold2); }
+
+    .clock { margin-top: 18px; text-align: center; }
+    .clock .now { font: 800 clamp(2.6rem, 11vw, 3.8rem) "Cairo", sans-serif; letter-spacing: 1px; font-variant-numeric: tabular-nums; direction: ltr; }
+    .clock .date { color: var(--muted); font-size: 1rem; margin-top: 2px; }
+
+    .ringWrap { position: relative; width: min(74vw, 300px); aspect-ratio: 1; margin: 22px 0 6px; }
+    .ringWrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ringWrap .track { stroke: rgba(255,255,255,.12); }
+    .ringWrap .bar { stroke: url(#g); transition: stroke-dashoffset .6s linear; }
+    .ringWrap .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+    .ringWrap .left { font: 800 clamp(2.8rem, 12vw, 4rem) "Cairo", sans-serif; font-variant-numeric: tabular-nums; direction: ltr; line-height: 1; }
+    .ringWrap .lbl { color: var(--muted); font-size: .95rem; margin-top: 6px; }
+
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    .chip { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; border-radius: 999px; padding: 8px 14px; font: 700 .95rem "Tajawal", sans-serif; cursor: pointer; }
+    .chip.on { background: linear-gradient(120deg, var(--gold), var(--wine)); border-color: transparent; }
+    .custom { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .9rem; }
+    .custom input { width: 70px; padding: 7px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(0,0,0,.25); color: #fff; font: 700 1rem "Tajawal", sans-serif; text-align: center; }
+
+    .controls { display: flex; gap: 10px; margin-top: 18px; }
+    .btn { min-width: 120px; border: 0; border-radius: 14px; padding: 13px 22px; font: 800 1.05rem "Cairo", sans-serif; color: #fff; cursor: pointer; background: linear-gradient(120deg, var(--gold), var(--wine)); box-shadow: 0 10px 24px rgba(217,123,31,.25); }
+    .btn.alt { background: rgba(255,255,255,.1); box-shadow: none; border: 1px solid rgba(255,255,255,.2); }
+    .btn:active { transform: scale(.98); }
+
+    .cheer { margin-top: 22px; width: 100%; max-width: 560px; min-height: 84px; display: grid; place-items: center; text-align: center; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+    .cheer b { font: 800 clamp(1.15rem, 4.6vw, 1.45rem) "Cairo", sans-serif; color: var(--gold2); line-height: 1.7; transition: opacity .4s; }
+
+    .music { margin-top: 16px; width: 100%; max-width: 560px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 14px 16px; border-radius: 16px; background: rgba(0,0,0,.22); border: 1px dashed rgba(242,180,99,.45); }
+    .music .tx { color: var(--muted); font-size: .95rem; line-height: 1.7; flex: 1; min-width: 200px; }
+    .music .tx b { color: #fff; }
+    .music a { background: #ff0033; color: #fff; text-decoration: none; font-weight: 800; padding: 10px 16px; border-radius: 12px; white-space: nowrap; }
+
+    .done { position: fixed; inset: 0; background: rgba(10,1,4,.82); display: none; place-items: center; padding: 20px; z-index: 9; }
+    .done.on { display: grid; }
+    .done .box { background: linear-gradient(160deg, #3a0b16, #1d0509); border: 1px solid rgba(242,180,99,.4); border-radius: 22px; padding: 26px 22px; text-align: center; max-width: 380px; width: 100%; }
+    .done .box h2 { font: 800 1.6rem "Cairo", sans-serif; margin: 0 0 8px; color: var(--gold2); }
+    .done .box p { color: var(--muted); margin: 0 0 16px; line-height: 1.8; }
+    .done .box .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    .foot { margin-top: 22px; color: rgba(255,255,255,.5); font-size: .85rem; text-align: center; }
+    .foot a { color: var(--gold2); }
+    @media (max-width: 380px) { .btn { min-width: 100px; padding: 12px 16px; } }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a href="../">← المنصة</a>
+    <div class="brand">⏱ مؤقت المذاكرة</div>
+  </div>
+
+  <section class="clock" aria-label="الساعة">
+    <div class="now" id="now">--:--:--</div>
+    <div class="date" id="date"></div>
+  </section>
+
+  <section aria-label="المؤقت" style="display:flex;flex-direction:column;align-items:center;width:100%">
+    <div class="ringWrap">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2b463"/>
+            <stop offset="1" stop-color="#d97b1f"/>
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="110" cy="110" r="98" fill="none" stroke-width="12"/>
+        <circle class="bar" id="bar" cx="110" cy="110" r="98" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="615.75" stroke-dashoffset="0"/>
+      </svg>
+      <div class="center">
+        <div>
+          <div class="left" id="left">25:00</div>
+          <div class="lbl" id="lbl">جاهز؟ ابدأ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="presets" id="presets">
+      <button class="chip on" data-m="25">25 د</button>
+      <button class="chip" data-m="45">45 د</button>
+      <button class="chip" data-m="60">60 د</button>
+      <label class="custom">مخصص:
+        <input id="custom" type="number" min="1" max="240" value="30" aria-label="عدد الدقائق"> د
+      </label>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="go">ابدأ</button>
+      <button class="btn alt" id="reset">إعادة</button>
+    </div>
+  </section>
+
+  <section class="cheer" aria-live="polite"><b id="cheer">أنت قادر تحقق اللي تبغاه… خطوة وحدة الحين.</b></section>
+
+  <section class="music" aria-label="موسيقى التركيز">
+    <div class="tx"><b>موسيقى تساعدك تركّز؟</b><br>افتح اليوتيوب في تبويب جديد، واختر موسيقى هادية. ارجع لهذي الصفحة، التايمر يكمل عادي.</div>
+    <a href="https://www.youtube.com/results?search_query=study+music+lofi" target="_blank" rel="noopener">▶ افتح اليوتيوب</a>
+  </section>
+
+  <div class="foot">لا تفتح الجوال إلا بعد ما يخلص التايمر 💪</div>
+
+  <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneT">
+    <div class="box">
+      <h2 id="doneT">🎉 أحسنت!</h2>
+      <p id="doneP">خلصت جلسة المذاكرة. خذ استراحة قصيرة، واشرب ماء، ثم ارجع لجلسة جديدة.</p>
+      <div class="row">
+        <button class="btn" id="again">جلسة جديدة</button>
+        <button class="btn alt" id="close">تمام</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var KEY = "mep-study-timer";
+    var CHEER = [
+      "أنت قادر تحقق اللي تبغاه… خطوة وحدة الحين.",
+      "كل دقيقة تذاكرها اليوم تقرّبك من حلمك.",
+      "الصعب الحين، والسهل بعدين. استمر! 💪",
+      "ما تحتاج تكون مثالي، تحتاج تكمل.",
+      "مستقبلك يشكرك على هذي اللحظة.",
+      "ركّز على سطر واحد، ثم سطر ثاني.",
+      "الانضباط اليوم، نجاح بكرة.",
+      "أنت أقوى من الملل والتسويف 🔥",
+      "تعب الحين، فخر بعدين.",
+      "خذ نفس عميق… وارجع للكتاب."
+    ];
+    var $ = function (id) { return document.getElementById(id); };
+    var state = load(); // {total: دقائق، end: ms أو null، left: ms عند الإيقاف}
+    var cheerI = 0, lastCheer = 0, cheerTimer = null, doneShown = false;
+
+    function load() {
+      try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.total) return s; } catch (e) {}
+      return { total: 25, end: null, left: 25 * 60000 };
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function fmt(ms) {
+      var s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+      return h ? h + ":" + pad(m) + ":" + pad(x) : pad(m) + ":" + pad(x);
+    }
+    function remaining() { return state.end ? Math.max(0, state.end - Date.now()) : state.left; }
+    function running() { return !!state.end; }
+
+    function clock() {
+      var d = new Date();
+      $("now").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      $("date").textContent = d.toLocaleDateString("ar", { weekday: "long", day: "numeric", month: "long" });
+    }
+
+    function render() {
+      var ms = remaining(), total = state.total * 60000;
+      var frac = total ? ms / total : 0;
+      $("left").textContent = fmt(ms);
+      $("bar").style.strokeDashoffset = String(615.75 * (1 - frac));
+      $("go").textContent = running() ? "إيقاف مؤقت" : (ms < total && ms > 0 ? "استمر" : "ابدأ");
+      $("lbl").textContent = running() ? "ركّز… أنت تقدر" : (ms <= 0 ? "خلصت 🎉" : (ms < total ? "متوقف مؤقتًا" : "جاهز؟ ابدأ"));
+      document.title = (running() ? fmt(ms) + " — " : "") + "مؤقت المذاكرة | منصة الشرق الأوسط التعليمية";
+      document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", +c.getAttribute("data-m") === state.total && !running() && ms === total); });
+    }
+
+    function setTotal(m) {
+      m = Math.min(240, Math.max(1, Math.round(+m) || 25));
+      state.total = m; state.end = null; state.left = m * 60000; save(); render();
+      document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", +c.getAttribute("data-m") === m); });
+    }
+
+    function beep() {
+      try {
+        var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+        var ctx = new A(), t = ctx.currentTime;
+        [0, .25, .5].forEach(function (off) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "sine"; o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+          g.gain.setValueAtTime(0.0001, t + off); g.gain.exponentialRampToValueAtTime(0.3, t + off + .03); g.gain.exponentialRampToValueAtTime(0.0001, t + off + .2);
+          o.start(t + off); o.stop(t + off + .22);
+        });
+      } catch (e) {}
+    }
+
+    function finish() {
+      state.end = null; state.left = 0; save(); render();
+      if (!doneShown) { doneShown = true; beep(); $("done").classList.add("on"); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
+    }
+
+    function tick() {
+      if (running() && remaining() <= 0) finish();
+      else render();
+    }
+
+    $("go").addEventListener("click", function () {
+      if (running()) { state.left = remaining(); state.end = null; }
+      else {
+        if (remaining() <= 0) state.left = state.total * 60000;
+        state.end = Date.now() + state.left; doneShown = false;
+      }
+      save(); tick();
+    });
+    $("reset").addEventListener("click", function () { setTotal(state.total); doneShown = false; });
+    $("again").addEventListener("click", function () { $("done").classList.remove("on"); setTotal(state.total); });
+    $("close").addEventListener("click", function () { $("done").classList.remove("on"); });
+    document.querySelectorAll(".chip").forEach(function (c) { c.addEventListener("click", function () { setTotal(c.getAttribute("data-m")); }); });
+    $("custom").addEventListener("change", function () { setTotal(this.value); });
+
+    function cheer() {
+      var el = $("cheer");
+      el.style.opacity = 0;
+      setTimeout(function () { el.textContent = CHEER[cheerI = (cheerI + 1) % CHEER.length]; el.style.opacity = 1; }, 400);
+    }
+
+    clock(); setInterval(clock, 1000);
+    setInterval(tick, 500);
+    setInterval(cheer, 60000);
+    if (running() && remaining() <= 0) finish();
+    if (state.total) $("custom").value = state.total;
+    render();
+  })();
+  </script>
+</body>
+</html>
