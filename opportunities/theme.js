@@ -14,7 +14,7 @@
   function isEn() { return (root.getAttribute("lang") || "").indexOf("en") === 0; }
   function paint(b) {
     var dark = root.getAttribute("data-theme") === "dark";
-    b.textContent = dark ? "☀️" : "🌙";
+    if (window.MEPICON) b.innerHTML = window.MEPICON.svg(dark ? "sun" : "moon"); else b.textContent = dark ? "☀️" : "🌙";
     var l = dark ? (isEn() ? "Light mode" : "الوضع النهاري") : (isEn() ? "Dark mode" : "الوضع الليلي");
     b.title = l; b.setAttribute("aria-label", l);
   }
@@ -51,7 +51,7 @@
   (function () {
     var s = document.currentScript && document.currentScript.src, base;
     try { base = new URL("./", s).href; } catch (e) { return; }
-    var v = "?v=20261211k";
+    var v = "?v=20261211m";
     /* خطوط Google تُحمَّل في الخلفية: إن كانت بطيئة أو محجوبة تظهر الصفحة فورًا بخط النظام */
     if (!document.getElementById("mepTouchFonts")) { var fl = document.createElement("link"); fl.id = "mepTouchFonts"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@600&family=Cairo:wght@800&display=swap"; document.head.appendChild(fl); }
     if (!document.getElementById("mepTouchCss")) { var l = document.createElement("link"); l.id = "mepTouchCss"; l.rel = "stylesheet"; l.href = base + "touches.css" + v; document.head.appendChild(l); }
@@ -121,13 +121,18 @@
   }
 })();
 
-/* القائمة الرئيسية المجمّعة (6 أقسام بقوائم منسدلة) + الشريط السفلي على الجوال */
+/* القائمة الرئيسية المجمّعة (6 أقسام) + القائمة الجانبية والشريط السفلي على الجوال
+   الأيقونات: Lucide (رخصة ISC) — https://lucide.dev */
 (function () {
   var ROOT = (function () {
     var s = document.currentScript && document.currentScript.src;
     try { return s ? new URL("../", s).href : "/"; } catch (e) { return "/"; }
   })();
   var root = document.documentElement;
+  var ICONS = {"house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>", "grad": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "menu": "<path d=\"M4 6h16\"/><path d=\"M4 12h16\"/><path d=\"M4 18h16\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "landmark": "<path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/><path d=\"M10 18v-7\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M12 2 20 7H4z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "book": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/>", "flask": "<path d=\"M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2\"/><path d=\"M8.5 2h7\"/><path d=\"M7 16h10\"/>", "play": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m10 8 6 4-6 4z\"/>", "languages": "<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>", "clip": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>", "news": "<path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2\"/><path d=\"M18 14h-8\"/><path d=\"M15 18h-5\"/><path d=\"M10 6h8v4h-8z\"/>", "library": "<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z\"/>", "star": "<path d=\"M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26z\"/>", "folder": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/><path d=\"m9 13 2 2 4-4\"/>", "calendar": "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>", "file": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "timer": "<path d=\"M10 2h4\"/><path d=\"m12 14 3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>", "calc": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M8 6h8\"/><path d=\"M16 14v4\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>", "bot": "<path d=\"M12 8V4H8\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/><path d=\"M2 14h2\"/><path d=\"M20 14h2\"/><path d=\"M15 13v2\"/><path d=\"M9 13v2\"/>", "buoy": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>", "brief": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/>", "scale": "<path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"M7 21h10\"/><path d=\"M12 3v18\"/><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><path d=\"M4 22v-7\"/>", "grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>", "chev": "<path d=\"m6 9 6 6 6-6\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>"};
+  function svg(n, cls) { return '<svg class="' + (cls || "ic") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || "") + "</svg>"; }
+  window.MEPICON = { svg: svg, has: function (n) { return !!ICONS[n]; } };
+
   function lang() {
     var l = root.getAttribute("lang") || "";
     if (l) return l.indexOf("en") === 0 ? "en" : "ar";
@@ -137,99 +142,166 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function I(key, path, ico, ar, en) { return { k: key, p: path, i: ico, t: { ar: ar, en: en } }; }
 
-  var HOME = I("home", "", "🏠", "الرئيسية", "Home");
+  var HOME = I("home", "", "house", "الرئيسية", "Home");
   var GROUPS = [
-    { g: "opps", t: { ar: "الفرص والمنح", en: "Opportunities" }, s: { ar: "المنح", en: "Scholarships" }, items: [
-      I("hub", "opportunities/", "✨", "كل الفرص والمنح", "All opportunities"),
-      I("ex-scholarships", "explore/#/scholarships", "🎓", "المنح الدراسية", "Scholarships"),
-      I("lang", "opportunities/china-language.html", "🏮", "برامج اللغة الصينية", "Chinese language"),
-      I("bachelor", "opportunities/bachelor.html", "🎓", "البكالوريوس", "Bachelor"),
-      I("graduate", "opportunities/graduate.html", "📜", "الدراسات العليا", "Graduate"),
-      I("hungary", "opportunities/hungary.html", "🇭🇺", "المنحة المجرية", "Hungary"),
-      I("kazakh", "opportunities/kazakhstan.html", "🇰🇿", "المنحة الكازاخستانية", "Kazakhstan"),
-      I("exchange", "opportunities/exchange.html", "🤝", "التبادل الثقافي", "Cultural exchange"),
-      I("compare", "opportunities/compare.html", "⚖️", "مقارنة المنح", "Compare")
+    { g: "opps", i: "grad", t: { ar: "الفرص والمنح", en: "Opportunities" }, s: { ar: "المنح", en: "Scholarships" }, items: [
+      I("hub", "opportunities/", "sparkles", "كل الفرص والمنح", "All opportunities"),
+      I("ex-scholarships", "explore/#/scholarships", "grad", "المنح الدراسية", "Scholarships"),
+      I("lang", "opportunities/china-language.html", "languages", "برامج اللغة الصينية", "Chinese language"),
+      I("bachelor", "opportunities/bachelor.html", "grad", "البكالوريوس", "Bachelor"),
+      I("graduate", "opportunities/graduate.html", "award", "الدراسات العليا", "Graduate"),
+      I("hungary", "opportunities/hungary.html", "flag", "المنحة المجرية", "Hungary"),
+      I("kazakh", "opportunities/kazakhstan.html", "flag", "المنحة الكازاخستانية", "Kazakhstan"),
+      I("exchange", "opportunities/exchange.html", "users", "التبادل الثقافي", "Cultural exchange"),
+      I("compare", "opportunities/compare.html", "scale", "مقارنة المنح", "Compare")
     ] },
-    { g: "unis", t: { ar: "الجامعات والتخصصات", en: "Universities" }, s: { ar: "الجامعات", en: "Universities" }, items: [
-      I("ex-universities", "explore/#/universities", "🏛", "الجامعات", "Universities"),
-      I("ex-countries", "explore/#/countries", "🌏", "الدول", "Countries"),
-      I("majors", "majors/", "📚", "دليل التخصصات", "Majors guide"),
-      I("map", "opportunities/map.html", "🗺", "خريطة الجامعات", "Universities map")
+    { g: "unis", i: "landmark", t: { ar: "الجامعات والتخصصات", en: "Universities" }, s: { ar: "الجامعات", en: "Universities" }, items: [
+      I("ex-universities", "explore/#/universities", "landmark", "الجامعات", "Universities"),
+      I("ex-countries", "explore/#/countries", "globe", "الدول", "Countries"),
+      I("majors", "majors/", "book", "دليل التخصصات", "Majors guide"),
+      I("map", "opportunities/map.html", "map", "خريطة الجامعات", "Universities map")
     ] },
-    { g: "learn", t: { ar: "التعلّم", en: "Learn" }, items: [
-      I("csca", "csca/", "🧪", "أكاديمية CSCA", "CSCA Academy"),
-      I("ex-courses", "explore/#/courses", "▶️", "الدورات", "Courses"),
-      I("ex-languages", "explore/#/languages", "🗣", "اللغات", "Languages"),
-      I("ex-tests", "explore/#/tests", "📝", "الاختبارات", "Tests"),
-      I("ex-articles", "explore/#/articles", "📰", "المقالات", "Articles"),
-      I("guides", "scholarships/", "📖", "مكتبة الأدلة", "Guides library"),
-      I("guide", "guide.html", "🧭", "الدليل الشامل", "Complete guide"),
-      I("stories", "stories/", "🌟", "قصص النجاح", "Success stories")
+    { g: "learn", i: "book", t: { ar: "التعلّم", en: "Learn" }, items: [
+      I("csca", "csca/", "flask", "أكاديمية CSCA", "CSCA Academy"),
+      I("ex-courses", "explore/#/courses", "play", "الدورات", "Courses"),
+      I("ex-languages", "explore/#/languages", "languages", "اللغات", "Languages"),
+      I("ex-tests", "explore/#/tests", "clip", "الاختبارات", "Tests"),
+      I("ex-articles", "explore/#/articles", "news", "المقالات", "Articles"),
+      I("guides", "scholarships/", "library", "مكتبة الأدلة", "Guides library"),
+      I("guide", "guide.html", "compass", "الدليل الشامل", "Complete guide"),
+      I("stories", "stories/", "star", "قصص النجاح", "Success stories")
     ] },
-    { g: "tools", t: { ar: "الأدوات", en: "Tools" }, items: [
-      I("fileprep", "opportunities/file-prep.html", "🗂", "ملف المنحة", "Scholarship file"),
-      I("calendar", "opportunities/calendar.html", "📅", "الرزنامة الأكاديمية", "Academic calendar"),
-      I("templates", "opportunities/templates.html", "📄", "نماذج جاهزة", "Templates"),
-      I("timer", "study-timer/", "⏱", "مؤقت المذاكرة", "Study timer"),
-      I("ex-tools", "explore/#/tools", "🧮", "كل الأدوات", "All tools"),
-      I("ex-ai", "explore/#/ai", "🤖", "أدوات الذكاء الاصطناعي", "AI tools")
+    { g: "tools", i: "calc", t: { ar: "الأدوات", en: "Tools" }, items: [
+      I("fileprep", "opportunities/file-prep.html", "folder", "ملف المنحة", "Scholarship file"),
+      I("calendar", "opportunities/calendar.html", "calendar", "الرزنامة الأكاديمية", "Academic calendar"),
+      I("templates", "opportunities/templates.html", "file", "نماذج جاهزة", "Templates"),
+      I("timer", "study-timer/", "timer", "مؤقت المذاكرة", "Study timer"),
+      I("ex-tools", "explore/#/tools", "calc", "كل الأدوات", "All tools"),
+      I("ex-ai", "explore/#/ai", "bot", "أدوات الذكاء الاصطناعي", "AI tools")
     ] },
-    { g: "more", t: { ar: "المزيد", en: "More" }, items: [
-      I("ex-services", "explore/#/services", "🛎", "الخدمات", "Services"),
-      I("ex-jobs", "explore/#/jobs", "💼", "الوظائف", "Jobs"),
-      I("account", "opportunities/account.html", "👤", "حسابي", "My account"),
-      I("about", "opportunities/about.html", "ℹ️", "من نحن", "About us")
+    { g: "more", i: "grid", t: { ar: "المزيد", en: "More" }, items: [
+      I("ex-services", "explore/#/services", "buoy", "الخدمات", "Services"),
+      I("ex-jobs", "explore/#/jobs", "brief", "الوظائف", "Jobs"),
+      I("account", "opportunities/account.html", "user", "حسابي", "My account"),
+      I("about", "opportunities/about.html", "info", "من نحن", "About us")
     ] }
   ];
   function href(p) { return ROOT + p; }
+  var CUR = "";
 
+  var C = "#8B0E1D", G = "#DDAE36", W = "#FAF8F4";
   function css() {
     if (document.getElementById("mepNavCss")) return;
     var st = document.createElement("style"); st.id = "mepNavCss";
     st.textContent =
+      ":root{--mep-c:" + C + ";--mep-g:" + G + ";--mep-w:" + W + ";--mep-hdr:" + W + ";--mep-hdr-ink:" + C + "}" +
+      "html[data-theme=dark]{--mep-hdr:#17151f;--mep-hdr-ink:#f2d38a}" +
       ".mep-nav .mep-wrap.mep-navg{gap:2px;align-items:stretch}" +
-      ".mep-navg .mep-nt{white-space:nowrap;text-decoration:none;color:var(--mep-ink);font:700 .92rem 'Tajawal',sans-serif;padding:12px 14px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .15s}" +
-      ".mep-navg .mep-nt:hover,.mep-navg .mep-dd.open>.mep-nt{color:var(--mep-wine)}" +
-      ".mep-navg .mep-nt.active{color:var(--mep-wine)}" +
-      ".mep-navg .mep-nt .cv{font-size:.7rem;opacity:.7;transition:transform .2s;font-style:normal}" +
+      ".mep-navg .mep-nt{white-space:nowrap;text-decoration:none;color:var(--mep-ink);font:800 .92rem 'Tajawal',sans-serif;padding:12px 14px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .15s}" +
+      ".mep-navg .mep-nt:hover,.mep-navg .mep-dd.open>.mep-nt,.mep-navg .mep-nt.active{color:var(--mep-wine)}" +
+      ".mep-navg .mep-nt .cv{width:14px;height:14px;opacity:.7;transition:transform .2s}" +
       ".mep-navg .mep-dd.open>.mep-nt .cv{transform:rotate(180deg)}" +
       ".mep-navg .mep-nt .sh{display:none}" +
-      ".mep-menu{display:none;position:fixed;z-index:80;min-width:240px;max-width:calc(100vw - 20px);background:var(--mep-card);border:1px solid var(--mep-line);border-top:3px solid var(--mep-gold,#e19a2c);border-radius:0 0 16px 16px;box-shadow:0 18px 40px rgba(22,20,60,.18);padding:8px;animation:mepMenuIn .16s ease}" +
+      ".mep-menu{display:none;position:fixed;z-index:80;min-width:250px;max-width:calc(100vw - 20px);background:var(--mep-card);border:1px solid var(--mep-line);border-top:3px solid var(--mep-g);border-radius:0 0 16px 16px;box-shadow:0 18px 40px rgba(22,20,60,.18);padding:8px;animation:mepMenuIn .16s ease}" +
       ".mep-dd.open .mep-menu{display:grid;gap:2px}" +
-      ".mep-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--mep-ink);text-decoration:none;font:700 .92rem 'Tajawal',sans-serif;white-space:nowrap;border:0}" +
-      ".mep-menu a .i{width:24px;text-align:center;flex:none}" +
-      ".mep-menu a:hover,.mep-menu a:focus-visible{background:rgba(122,13,30,.07);color:var(--mep-wine);outline:none}" +
-      ".mep-menu a.active{background:rgba(122,13,30,.09);color:var(--mep-wine)}" +
+      ".mep-menu a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;color:var(--mep-ink);text-decoration:none;font:700 .92rem 'Tajawal',sans-serif;white-space:nowrap;border:0}" +
+      /* مربع الأيقونة الموحّد */
+      ".mep-sq{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(139,14,29,.08);color:var(--mep-c)}" +
+      ".mep-sq .ic{width:18px;height:18px}" +
+      "html[data-theme=dark] .mep-sq{background:rgba(242,211,138,.10);color:#f2d38a}" +
+      "html[data-theme=dark] .mep-bbar .mep-sq,html[data-theme=dark] .mep-drw-a .mep-sq,html[data-theme=dark] .mep-drw-gb .mep-sq,html[data-theme=dark] .mep-menu a.active .mep-sq,html[data-theme=dark] .mep-drw-l a.active .mep-sq{background:var(--mep-c);color:var(--mep-w)}" +
+      "html[data-theme=dark] .mep-bbar a.active .mep-sq{color:var(--mep-g)}" +
+      ".mep-menu a:hover,.mep-menu a:focus-visible,.mep-menu a.active{background:rgba(139,14,29,.06);color:var(--mep-wine);outline:none}" +
+      ".mep-menu a:hover .mep-sq,.mep-menu a.active .mep-sq{background:var(--mep-c);color:var(--mep-w)}" +
       "@keyframes mepMenuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}" +
-      "@media (max-width:760px){.mep-nav .mep-wrap.mep-navg{justify-content:space-between}.mep-navg .mep-nt{padding:11px 8px;font-size:.88rem;gap:4px}.mep-navg .mep-nt:has(.sh) .lg{display:none}.mep-navg .mep-nt .sh{display:inline}body.has-bbar .mep-navg>.mep-nt[data-nav=home]{display:none}.mep-menu{left:10px!important;right:10px!important;min-width:0;grid-template-columns:1fr 1fr}.mep-menu a{white-space:normal;padding:10px 8px;font-size:.88rem}}" +
+      /* أزرار الرأس المربعة (سطح المكتب والجوال) */
+      ".mep-topbar .mep-theme-btn,.mep-topbar .mep-acct,.mep-ib{border-radius:12px}" +
+      ".mep-theme-btn .ic{width:19px;height:19px;color:#fff}" +
+      ".mep-acct .ic{width:18px;height:18px;flex:none}" +
+      ".mep-ib{display:none;flex:none;width:42px;height:42px;padding:0;place-items:center;cursor:pointer;background:var(--mep-c);color:var(--mep-w);border:1.5px solid rgba(221,174,54,.6)}" +
+      ".mep-ib .ic{width:20px;height:20px}" +
+      /* ---------- الجوال ---------- */
+      "@media (max-width:760px){" +
+        ".mep-topbar{background:var(--mep-hdr);color:var(--mep-hdr-ink);padding:10px 0 12px;border-bottom:1px solid var(--mep-line)}" +
+        ".mep-topbar::after{display:none}" +
+        ".mep-topbar .mep-wrap{flex-wrap:wrap;gap:10px 8px}" +
+        ".mep-topbar .mep-logo{width:50px;height:50px;box-shadow:0 2px 8px rgba(139,14,29,.18)}" +
+        ".mep-topbar .mep-brand{flex:1 1 0;min-width:0}" +
+        ".mep-topbar .mep-brand h1{color:var(--mep-hdr-ink);font-size:1rem;line-height:1.35;white-space:normal}" +
+        ".mep-topbar .mep-brand .en{color:var(--mep-muted);font-size:.6rem;letter-spacing:.2px;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+        ".mep-topbar .mep-lang-btn{display:none}" +
+        "html[lang^=en] .mep-topbar .mep-brand .en{display:none}" +
+        ".mep-topbar .mep-theme-btn,.mep-topbar .mep-acct,.mep-ib{display:grid;width:42px;height:42px;max-width:none;padding:0;place-items:center;background:var(--mep-c);color:var(--mep-w);border:1.5px solid rgba(221,174,54,.6);box-shadow:0 3px 10px rgba(139,14,29,.18);transform:none}" +
+        ".mep-topbar .mep-acct b,.mep-topbar .mep-acct span{display:none}" +
+        ".mep-topbar .mep-acct img{width:26px;height:26px}" +
+        ".mep-topbar .mep-theme-btn .ic{color:var(--mep-w)}" +
+        /* حقل البحث */
+        ".mep-topbar .sr-trigger{order:10;flex:1 1 100%;height:48px;border-radius:14px;padding:0 14px;padding-inline-end:5px;background:var(--mep-card);border:1.5px solid var(--mep-line);color:var(--mep-muted);font-size:.92rem;box-shadow:0 2px 8px rgba(22,20,60,.05)}" +
+        ".mep-topbar .sr-trigger .sr-ti{display:none}" +
+        ".mep-topbar .sr-trigger::after{content:'بحث';display:flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:11px;background:var(--mep-c);color:var(--mep-w);font:800 .9rem 'Tajawal',sans-serif;border:1.5px solid rgba(221,174,54,.6)}" +
+        "html[lang^=en] .mep-topbar .sr-trigger::after{content:'Search'}" +
+        "body.has-drw .mep-nav{display:none}" +
+        "body.has-drw .mep-nav-line{display:none}" +
+      "}" +
+      /* القائمة الجانبية */
+      ".mep-drw{position:fixed;inset:0;z-index:120}" +
+      ".mep-drw[hidden]{display:none}" +
+      ".mep-drw-bg{position:absolute;inset:0;background:rgba(20,10,14,.45);animation:mepFade .2s ease}" +
+      ".mep-drw-p{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(340px,88vw);background:var(--mep-bg,#fff);color:var(--mep-ink);box-shadow:0 0 40px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow-y:auto;animation:mepSlide .24s cubic-bezier(.2,.8,.2,1);font-family:'Tajawal',sans-serif}" +
+      "html[dir=ltr] .mep-drw-p{animation-name:mepSlideL}" +
+      ".mep-drw-h{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;background:var(--mep-hdr);border-bottom:1px solid var(--mep-line);position:sticky;top:0;z-index:1}" +
+      ".mep-drw-h img{width:42px;height:42px;border-radius:50%;background:#fff}" +
+      ".mep-drw-h b{flex:1;font:800 .98rem 'Cairo','Tajawal',sans-serif;color:var(--mep-hdr-ink);line-height:1.3}" +
+      ".mep-drw-h .mep-ib{display:grid;width:38px;height:38px}" +
+      ".mep-drw-b{padding:10px 10px 18px;display:grid;gap:6px}" +
+      ".mep-drw-a,.mep-drw-gb{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:14px;border:1px solid var(--mep-line);background:var(--mep-card);color:var(--mep-ink);font:800 .98rem 'Tajawal',sans-serif;text-decoration:none;cursor:pointer;text-align:start}" +
+      ".mep-drw-gb .lb,.mep-drw-a .lb{flex:1}" +
+      ".mep-drw-gb .cv{width:18px;height:18px;opacity:.6;transition:transform .2s}" +
+      ".mep-drw-g.open .mep-drw-gb .cv{transform:rotate(180deg)}" +
+      ".mep-drw-a .mep-sq,.mep-drw-gb .mep-sq{width:38px;height:38px;border-radius:12px;background:var(--mep-c);color:var(--mep-w)}" +
+      ".mep-drw-a.active,.mep-drw-g.cur>.mep-drw-gb{border-color:rgba(221,174,54,.8);color:var(--mep-wine)}" +
+      ".mep-drw-l{display:none;padding:6px 6px 4px;gap:2px}" +
+      ".mep-drw-g.open .mep-drw-l{display:grid}" +
+      ".mep-drw-l a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;color:var(--mep-ink);text-decoration:none;font:700 .93rem 'Tajawal',sans-serif}" +
+      ".mep-drw-l a.active{background:rgba(139,14,29,.07);color:var(--mep-wine)}" +
+      ".mep-drw-l a.active .mep-sq{background:var(--mep-c);color:var(--mep-w)}" +
+      ".mep-drw-f{margin-top:6px}" +
+      "@keyframes mepFade{from{opacity:0}to{opacity:1}}" +
+      "@keyframes mepSlide{from{transform:translateX(100%)}to{transform:none}}" +
+      "@keyframes mepSlideL{from{transform:translateX(-100%)}to{transform:none}}" +
+      "body.mep-lock{overflow:hidden}" +
       /* الشريط السفلي */
       ".mep-bbar{display:none}" +
       "@media (max-width:760px){" +
-        "body.has-bbar{padding-bottom:calc(64px + env(safe-area-inset-bottom))}" +
-        ".mep-bbar{display:flex;position:fixed;z-index:70;left:0;right:0;bottom:0;background:var(--mep-card);border-top:1px solid var(--mep-line);box-shadow:0 -6px 20px rgba(22,20,60,.10);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}" +
-        ".mep-bbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;text-decoration:none;color:var(--mep-muted);font:700 .7rem 'Tajawal',sans-serif;border-radius:12px;position:relative}" +
-        ".mep-bbar a .i{font-size:1.25rem;line-height:1.2;filter:grayscale(.35);transition:transform .2s}" +
-        ".mep-bbar a.active{color:var(--mep-wine)}" +
-        ".mep-bbar a.active .i{filter:none;transform:translateY(-1px)}" +
-        ".mep-bbar a.active::before{content:'';position:absolute;top:-4px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#e19a2c,#ffd37a,#e19a2c)}" +
-        "body.has-bbar .mep-wa{bottom:calc(76px + env(safe-area-inset-bottom))}" +
-        "body.has-bbar .adv-fab{bottom:calc(124px + env(safe-area-inset-bottom))}" +
-        "body.has-bbar .mep-inst,body.has-bbar .rl-toast{bottom:calc(78px + env(safe-area-inset-bottom))}" +
-        "body.has-bbar .mep-theme-btn.floating{bottom:calc(78px + env(safe-area-inset-bottom))}" +
+        "body.has-bbar{padding-bottom:calc(74px + env(safe-area-inset-bottom))}" +
+        ".mep-bbar{display:flex;position:fixed;z-index:70;left:0;right:0;bottom:0;background:var(--mep-card);border-top:1px solid var(--mep-line);box-shadow:0 -6px 20px rgba(22,20,60,.08);padding:7px 4px calc(6px + env(safe-area-inset-bottom))}" +
+        ".mep-bbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--mep-muted);font:700 .74rem 'Tajawal',sans-serif;position:relative}" +
+        ".mep-bbar .mep-sq{width:42px;height:38px;border-radius:12px;background:var(--mep-c);color:var(--mep-w);border:1.5px solid transparent;transition:transform .2s}" +
+        ".mep-bbar .mep-sq .ic{width:20px;height:20px}" +
+        ".mep-bbar a.active{color:var(--mep-wine);font-weight:800}" +
+        ".mep-bbar a.active .mep-sq{color:var(--mep-g);border-color:var(--mep-g);box-shadow:0 4px 12px rgba(139,14,29,.3);transform:translateY(-1px)}" +
+        ".mep-bbar a.active::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--mep-g);margin-top:-1px}" +
+        "body.has-bbar .mep-wa{bottom:calc(86px + env(safe-area-inset-bottom))}" +
+        "body.has-bbar .adv-fab{bottom:calc(134px + env(safe-area-inset-bottom))}" +
+        "body.has-bbar .mep-inst,body.has-bbar .rl-toast{bottom:calc(86px + env(safe-area-inset-bottom))}" +
+        "body.has-bbar .mep-theme-btn.floating{bottom:calc(86px + env(safe-area-inset-bottom))}" +
+        ".mep-navg .mep-nt{padding:11px 8px;font-size:.88rem;gap:4px}.mep-navg .mep-nt:has(.sh) .lg{display:none}.mep-navg .mep-nt .sh{display:inline}" +
+        ".mep-menu{left:10px!important;right:10px!important;min-width:0;grid-template-columns:1fr 1fr}.mep-menu a{white-space:normal}" +
       "}";
     document.head.appendChild(st);
   }
 
+  function itemLink(it, cls) {
+    return '<a role="menuitem" href="' + href(it.p) + '" data-nav="' + it.k + '"' + (it.k === CUR ? ' class="active"' : "") + '><span class="mep-sq">' + svg(it.i) + "</span>" + esc(L(it.t)) + "</a>";
+  }
   function html(active) {
-    css();
+    css(); CUR = active || "";
     var out = '<a class="mep-nt' + (active === "home" ? " active" : "") + '" href="' + href(HOME.p) + '" data-nav="home">' + esc(L(HOME.t)) + "</a>";
     GROUPS.forEach(function (G) {
       var has = G.items.some(function (it) { return it.k === active; });
       out += '<div class="mep-dd" data-g="' + G.g + '"><button type="button" class="mep-nt' + (has ? " active" : "") + '" aria-haspopup="true" aria-expanded="false">' +
-        '<span class="lg">' + esc(L(G.t)) + '</span>' + (G.s ? '<span class="sh">' + esc(L(G.s)) + "</span>" : "") + '<i class="cv" aria-hidden="true">▾</i></button><div class="mep-menu" role="menu">' +
-        G.items.map(function (it) {
-          return '<a role="menuitem" href="' + href(it.p) + '" data-nav="' + it.k + '"' + (it.k === active ? ' class="active"' : "") + '><span class="i" aria-hidden="true">' + it.i + "</span>" + esc(L(it.t)) + "</a>";
-        }).join("") + "</div></div>";
+        '<span class="lg">' + esc(L(G.t)) + "</span>" + (G.s ? '<span class="sh">' + esc(L(G.s)) + "</span>" : "") + svg("chev", "ic cv") +
+        '</button><div class="mep-menu" role="menu">' + G.items.map(function (it) { return itemLink(it); }).join("") + "</div></div>";
     });
     return out;
   }
@@ -240,7 +312,7 @@
     var r = btn.getBoundingClientRect(), nb = nav ? nav.getBoundingClientRect().bottom : r.bottom;
     menu.style.top = Math.round(nb) + "px";
     if (window.innerWidth <= 760) { menu.style.left = menu.style.right = ""; return; }
-    var w = menu.offsetWidth || 240, vw = document.documentElement.clientWidth;
+    var w = menu.offsetWidth || 250, vw = document.documentElement.clientWidth;
     var rtl = getComputedStyle(nav || document.body).direction === "rtl";
     var x = rtl ? r.right - w : r.left;
     x = Math.max(10, Math.min(x, vw - w - 10));
@@ -280,7 +352,11 @@
     wrap.addEventListener("scroll", function () { if (Date.now() - openedAt > 600) close(); else if (OPEN) place(OPEN); }, { passive: true });
   }
   document.addEventListener("click", function (e) { if (OPEN && !OPEN.contains(e.target)) close(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && OPEN) { var b = OPEN.querySelector(".mep-nt"); close(); b.focus(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (OPEN) { var b = OPEN.querySelector(".mep-nt"); close(); b.focus(); }
+    else if (DRW && !DRW.hidden) drwClose();
+  });
   window.addEventListener("resize", function () { if (OPEN) place(OPEN); });
 
   /* يحوّل أي قائمة .mep-nav ثابتة (مثل الرئيسية والدليل الشامل) إلى القائمة المجمّعة */
@@ -289,22 +365,76 @@
     wrap.classList.add("mep-navg"); wrap.innerHTML = html(active); wire(wrap);
   }
   function setActive(key) {
-    var wrap = document.querySelector(".mep-nav .mep-navg"); if (!wrap) return;
-    wrap.querySelectorAll("a[data-nav]").forEach(function (a) { a.classList.toggle("active", !!key && a.getAttribute("data-nav") === key); });
-    var home = wrap.querySelector('.mep-nt[data-nav="home"]'); if (home) home.classList.toggle("active", key === "home");
-    wrap.querySelectorAll(".mep-dd").forEach(function (dd) {
+    CUR = key || "";
+    document.querySelectorAll(".mep-navg a[data-nav], .mep-drw a[data-nav]").forEach(function (a) { a.classList.toggle("active", !!key && a.getAttribute("data-nav") === key); });
+    var home = document.querySelector('.mep-navg .mep-nt[data-nav="home"]'); if (home) home.classList.toggle("active", key === "home");
+    document.querySelectorAll(".mep-navg .mep-dd").forEach(function (dd) {
       dd.querySelector(".mep-nt").classList.toggle("active", !!dd.querySelector(".mep-menu a.active"));
     });
+    document.querySelectorAll(".mep-drw-g").forEach(function (g) { g.classList.toggle("cur", !!g.querySelector("a.active")); });
     bbarActive();
   }
 
-  /* الشريط السفلي: الرئيسية، الفرص، الأكاديمية، المحفوظات، حسابي */
+  /* ---------- القائمة الجانبية (الجوال) ---------- */
+  var DRW = null, DRW_OPENER = null;
+  function drwBuild() {
+    if (DRW) return DRW;
+    var en = lang() === "en";
+    var d = document.createElement("div"); d.className = "mep-drw"; d.id = "mepDrw"; d.hidden = true;
+    var lb = document.getElementById("mepLangBtn");
+    d.innerHTML = '<div class="mep-drw-bg" data-x></div><aside class="mep-drw-p" role="dialog" aria-modal="true" aria-label="' + (en ? "Menu" : "القائمة") + '">' +
+      '<div class="mep-drw-h"><img src="' + ROOT + 'brand-logo.png" alt=""><b>' + (en ? "Middle East Educational Platform" : "منصة الشرق الأوسط التعليمية") + '</b><button type="button" class="mep-ib" data-x aria-label="' + (en ? "Close" : "إغلاق") + '">' + svg("x") + "</button></div>" +
+      '<div class="mep-drw-b"><a class="mep-drw-a' + (CUR === "home" ? " active" : "") + '" href="' + href("") + '" data-nav="home"><span class="mep-sq">' + svg("house") + '</span><span class="lb">' + esc(L(HOME.t)) + "</span></a>" +
+      GROUPS.map(function (G) {
+        var has = G.items.some(function (it) { return it.k === CUR; });
+        return '<div class="mep-drw-g' + (has ? " open cur" : "") + '"><button type="button" class="mep-drw-gb" aria-expanded="' + has + '"><span class="mep-sq">' + svg(G.i) + '</span><span class="lb">' + esc(L(G.t)) + "</span>" + svg("chev", "ic cv") + "</button>" +
+          '<div class="mep-drw-l">' + G.items.map(function (it) { return itemLink(it); }).join("") + "</div></div>";
+      }).join("") +
+      (lb ? '<div class="mep-drw-f"><button type="button" class="mep-drw-a" data-lang><span class="mep-sq">' + svg("globe") + '</span><span class="lb">' + (en ? "العربية" : "English") + "</span></button></div>" : "") +
+      "</div></aside>";
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-x], .mep-drw-gb, [data-lang], a");
+      if (!t) return;
+      if (t.hasAttribute("data-x")) return drwClose();
+      if (t.hasAttribute("data-lang")) { var b = document.getElementById("mepLangBtn"); if (b) b.click(); return; }
+      if (t.classList.contains("mep-drw-gb")) {
+        var g = t.parentNode, on = !g.classList.contains("open");
+        g.classList.toggle("open", on); t.setAttribute("aria-expanded", on ? "true" : "false"); return;
+      }
+      setTimeout(drwClose, 0);
+    });
+    DRW = d; return d;
+  }
+  function drwOpen() {
+    var d = drwBuild(); DRW_OPENER = document.activeElement;
+    d.hidden = false; document.body.classList.add("mep-lock");
+    var b = document.getElementById("mepMenuBtn"); if (b) b.setAttribute("aria-expanded", "true");
+    var f = d.querySelector(".mep-drw-h .mep-ib"); if (f) f.focus();
+  }
+  function drwClose() {
+    if (!DRW || DRW.hidden) return;
+    DRW.hidden = true; document.body.classList.remove("mep-lock");
+    var b = document.getElementById("mepMenuBtn"); if (b) b.setAttribute("aria-expanded", "false");
+    try { if (DRW_OPENER && DRW_OPENER.focus) DRW_OPENER.focus(); } catch (e) {}
+  }
+  function menuBtn() {
+    var host = document.querySelector(".mep-topbar .mep-wrap");
+    if (!host || document.getElementById("mepMenuBtn") || !document.querySelector(".mep-navg")) return;
+    var b = document.createElement("button"); b.type = "button"; b.id = "mepMenuBtn"; b.className = "mep-ib";
+    b.setAttribute("aria-label", lang() === "en" ? "Menu" : "القائمة"); b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
+    b.innerHTML = svg("menu");
+    host.appendChild(b); document.body.classList.add("has-drw");
+    b.addEventListener("click", drwOpen);
+  }
+
+  /* ---------- الشريط السفلي: الرئيسية، الفرص، الأكاديمية، المحفوظات، حسابي ---------- */
   var BBAR = [
-    I("home", "", "🏠", "الرئيسية", "Home"),
-    I("opps", "opportunities/", "🎓", "الفرص", "Opportunities"),
-    I("csca", "csca/", "🧪", "الأكاديمية", "Academy"),
-    I("favs", "explore/#/favs", "⭐", "المحفوظات", "Saved"),
-    I("account", "opportunities/account.html", "👤", "حسابي", "Account")
+    I("home", "", "house", "الرئيسية", "Home"),
+    I("opps", "opportunities/", "grad", "الفرص", "Opportunities"),
+    I("csca", "csca/", "flask", "الأكاديمية", "Academy"),
+    I("favs", "explore/#/favs", "heart", "المحفوظات", "Saved"),
+    I("account", "opportunities/account.html", "user", "حسابي", "Account")
   ];
   function bbarKey() {
     var p = location.pathname, r; try { r = new URL(ROOT).pathname; } catch (e) { r = "/"; }
@@ -322,18 +452,19 @@
     bar.querySelectorAll("a").forEach(function (a) { var on = a.getAttribute("data-k") === k; a.classList.toggle("active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   }
   function bbar() {
-    if (document.getElementById("mepBbar") || document.body.hasAttribute("data-no-bbar")) return;
+    if (!document.body || document.body.hasAttribute("data-no-bbar")) return;
     if (!document.querySelector(".mep-topbar, .guide-nav")) return;
-    css();
+    css(); menuBtn();
+    if (document.getElementById("mepBbar")) return;
     var n = document.createElement("nav"); n.id = "mepBbar"; n.className = "mep-bbar";
     n.setAttribute("aria-label", lang() === "en" ? "Quick navigation" : "تنقّل سريع");
     n.innerHTML = BBAR.map(function (it) {
-      return '<a href="' + href(it.p) + '" data-k="' + it.k + '"><span class="i" aria-hidden="true">' + it.i + "</span>" + esc(L(it.t)) + "</a>";
+      return '<a href="' + href(it.p) + '" data-k="' + it.k + '"><span class="mep-sq">' + svg(it.i) + "</span>" + esc(L(it.t)) + "</a>";
     }).join("");
     document.body.appendChild(n); document.body.classList.add("has-bbar");
     bbarActive();
-    window.addEventListener("hashchange", bbarActive);
   }
+  window.addEventListener("hashchange", bbarActive);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bbar); else bbar();
   /* الصفحات التي تبني محتواها بالكامل (mount) تستبدل body؛ نعيد الشريط إن اختفى */
   window.addEventListener("load", bbar);

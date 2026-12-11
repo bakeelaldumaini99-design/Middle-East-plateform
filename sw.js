@@ -1,9 +1,9 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261211k";
+var VERSION = "mep-20261211m";
 var CORE = [
   "./", "index.html", "guide.html", "brand-logo.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/data.js?v=20261211i", "opportunities/opp.js?v=20261211k",
-  "opportunities/extras.js?v=20261211g", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261211k", "search/search.js?v=20261211i", "search/search.css?v=20261211i", "search/site-index.js?v=20261211i", "opportunities/touches.js?v=20261211k", "opportunities/touches.css?v=20261211k",
+  "opportunities/extras.js?v=20261211m", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261211m", "search/search.js?v=20261211i", "search/search.css?v=20261211i", "search/site-index.js?v=20261211i", "opportunities/touches.js?v=20261211m", "opportunities/touches.css?v=20261211m",
   "opportunities/china-language.html", "opportunities/hungary.html", "opportunities/kazakhstan.html", "opportunities/exchange.html",
   "opportunities/file-prep.html", "opportunities/calendar.html", "opportunities/compare.html", "opportunities/about.html",
   "opportunities/rails.css?v=20261211g", "opportunities/rails.js?v=20261211g", "majors/", "majors/data.js?v=20261211g", "majors/majors.js?v=20261211g",

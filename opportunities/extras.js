@@ -17,10 +17,12 @@
   function afterMount(prefix) {
     var a = document.getElementById("mepAcct"); if (!a) return;
     var u = M.sessUser();
+    var ic = window.MEPICON ? window.MEPICON.svg("user") : "<span>👤</span>";
     a.href = (prefix || "") + "account.html";
     a.innerHTML = u
-      ? (u.picture ? '<img src="' + esc(u.picture) + '" alt="" referrerpolicy="no-referrer">' : "<span>👤</span>") + "<b>" + esc(firstName(u.name)) + "</b>"
-      : "<span>👤</span><b>" + esc(tx("تسجيل الدخول", "Sign in")) + "</b>";
+      ? (u.picture ? '<img src="' + esc(u.picture) + '" alt="" referrerpolicy="no-referrer">' : ic) + "<b>" + esc(firstName(u.name)) + "</b>"
+      : ic + "<b>" + esc(tx("تسجيل الدخول", "Sign in")) + "</b>";
+    a.setAttribute("aria-label", u ? tx("حسابي", "My account") : tx("تسجيل الدخول", "Sign in"));
   }
   function firstName(n) { return String(n || "").split(" ")[0] || n; }
 

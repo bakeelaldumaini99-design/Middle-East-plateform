@@ -47,10 +47,39 @@
     .hi-card small { color: var(--mep-muted); font-size: .86rem; line-height: 1.5; flex: 1; }
     .hi-card .go { margin-top: 8px; font-weight: 800; font-size: .85rem; color: var(--mep-navy-2); }
     @media (max-width: 860px) { .hi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+    .hc-box { margin: 28px 0 0; padding: 18px 16px 20px; border-radius: 22px; background: var(--mep-card); border: 1px solid var(--mep-line); box-shadow: var(--mep-shadow); }
+    .hc-t { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font: 800 1.3rem "Cairo", sans-serif; color: var(--mep-ink); }
+    .hc-t::before { content: ""; width: 5px; height: 26px; border-radius: 4px; background: linear-gradient(#8B0E1D, #DDAE36); }
+    .hc-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .hc-it { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 6px 14px; border-radius: 18px; border: 1.5px solid var(--mep-line); background: var(--mep-bg, #faf8f4);
+      text-decoration: none; color: var(--mep-ink); text-align: center; transition: transform .18s, border-color .18s, box-shadow .18s; }
+    .hc-it:hover { transform: translateY(-3px); border-color: #DDAE36; box-shadow: 0 10px 24px rgba(139,14,29,.12); }
+    .hc-ic { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #8B0E1D; color: #FAF8F4; box-shadow: 0 0 0 3px rgba(221,174,54,.35); }
+    .hc-ic .ic { width: 24px; height: 24px; }
+    .hc-it b { font: 800 .95rem "Tajawal", sans-serif; line-height: 1.3; }
+    @media (max-width: 860px) { .hc-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; } }
+    @media (max-width: 420px) { .hc-box { padding: 14px 10px 16px; } .hc-grid { gap: 7px; } .hc-it { padding: 12px 2px 10px; gap: 8px; border-radius: 14px; } .hc-ic { width: 46px; height: 46px; } .hc-ic .ic { width: 21px; height: 21px; } .hc-it b { font-size: .8rem; } }
+    .hi-card .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #8B0E1D; color: #FAF8F4; border: 1.5px solid rgba(221,174,54,.6); margin-bottom: 4px; }
+    .hi-card .ico .ic { width: 24px; height: 24px; }
+    .mep-acct .ic { width: 18px; height: 18px; }
+    @media (max-width: 760px) {
+      html body .home-hero.mep-sky { margin: 12px 12px 0; border-radius: 22px; padding: 26px 0 84px !important; box-shadow: 0 10px 26px rgba(22,20,60,.18); }
+      html body .home-hero .mep-wordmark { display: none; }
+      html body .home-hero h2 { font-size: 1.4rem; margin-bottom: 8px; }
+      html body .home-hero p { font-size: .9rem; margin-bottom: 12px; }
+      .home-intent { margin-top: -58px; }
+      html body .home-hero.mep-sky { padding-top: 54px !important; }
+      html body .home-hero .mep-skyline .sun { width: 30px !important; height: 30px !important; top: 14px !important; left: 16px !important; }
+      html body .home-hero .mep-sound { width: 32px; height: 32px; top: 12px; font-size: .85rem; }
+      .hi-card { padding: 14px 12px 12px; }
+      .hi-card .ico { width: 40px; height: 40px; border-radius: 12px; }
+      .hi-card .ico .ic { width: 20px; height: 20px; }
+      .hi-card .go { margin-top: 4px; }
+    }
     @media (max-width: 420px) { .hi-card { padding: 14px 12px; } .hi-card b { font-size: .98rem; } .hi-card small { font-size: .8rem; } }
   </style>
-<link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261211k">
-<script src="opportunities/theme.js?v=20261211k"></script>
+<link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261211m">
+<script src="opportunities/theme.js?v=20261211m"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -65,7 +94,7 @@
         <h1>منصة الشرق الأوسط التعليمية</h1>
         <span class="en">Middle East Educational Platform</span>
       </div>
-      <a class="mep-acct" id="mepAcct" href="opportunities/account.html"><span>👤</span><b>تسجيل الدخول</b></a>
+      <a class="mep-acct" id="mepAcct" href="opportunities/account.html" aria-label="تسجيل الدخول"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><b>تسجيل الدخول</b></a>
     </div>
   </header>
 
@@ -113,30 +142,31 @@
 
     <section class="mep-wrap home-intent" aria-labelledby="homeIntentT">
       <div class="hi-grid">
-        <a class="hi-card" href="opportunities/"><span class="ico">🎓</span><b>أبحث عن منحة</b><small>منح موثقة مع مواعيد التقديم</small><span class="go">ابدأ ←</span></a>
-        <a class="hi-card" href="majors/"><span class="ico">🧭</span><b>أختار تخصصي</b><small>ماذا تدرس وأين تعمل بعد التخرج</small><span class="go">ابدأ ←</span></a>
-        <a class="hi-card" href="csca/"><span class="ico">📝</span><b>أستعد لاختبار CSCA</b><small>دروس وأكثر من 4300 سؤال</small><span class="go">ابدأ ←</span></a>
-        <a class="hi-card" href="opportunities/file-prep.html"><span class="ico">🗂</span><b>أجهّز ملف المنحة</b><small>قائمة الوثائق ونماذج جاهزة</small><span class="go">ابدأ ←</span></a>
+        <a class="hi-card" href="opportunities/"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><b>أبحث عن منحة</b><small>منح موثقة مع مواعيد التقديم</small><span class="go">ابدأ ←</span></a>
+        <a class="hi-card" href="majors/"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span><b>أختار تخصصي</b><small>ماذا تدرس وأين تعمل بعد التخرج</small><span class="go">ابدأ ←</span></a>
+        <a class="hi-card" href="csca/"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><b>أستعد لاختبار CSCA</b><small>دروس وأكثر من 4300 سؤال</small><span class="go">ابدأ ←</span></a>
+        <a class="hi-card" href="opportunities/file-prep.html"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="m9 13 2 2 4-4"/></svg></span><b>أجهّز ملف المنحة</b><small>قائمة الوثائق ونماذج جاهزة</small><span class="go">ابدأ ←</span></a>
       </div>
     </section>
     <div class="mep-stats" id="mepStats" aria-label="أرقام المنصة"></div>
 
     <section class="mep-wrap" id="explore">
-      <h2 class="home-sec-title">استكشف حسب القسم</h2>
-      <p class="home-sec-sub">جامعات ومنح ودول وتخصصات ودورات واختبارات — كل ما تحتاجه في مكان واحد</p>
-      <div class="ex-tiles">
-        <a class="ex-tile" href="explore/#/scholarships"><span class="ico">🎓</span><span class="tx"><b>المنح الدراسية</b><small>منح حكومية وإقليمية وجامعية</small></span></a>
-        <a class="ex-tile" href="explore/#/universities"><span class="ico">🏛</span><span class="tx"><b>الجامعات</b><small>الصين وتركيا وماليزيا وروسيا ودول أخرى</small></span></a>
-        <a class="ex-tile" href="explore/#/countries"><span class="ico">🌏</span><span class="tx"><b>الدول</b><small>الصين وتركيا وماليزيا والمجر وروسيا وغيرها</small></span></a>
-        <a class="ex-tile" href="majors/"><span class="ico">📚</span><span class="tx"><b>دليل التخصصات</b><small>ماذا تدرس وأين تعمل بعد التخرج</small></span></a>
-        <a class="ex-tile" href="explore/#/courses"><span class="ico">▶️</span><span class="tx"><b>الدورات</b><small>دورات مجانية وأكاديمية CSCA</small></span></a>
-        <a class="ex-tile" href="explore/#/languages"><span class="ico">🗣</span><span class="tx"><b>اللغات</b><small>الصينية والتركية والإنجليزية</small></span></a>
-        <a class="ex-tile" href="explore/#/articles"><span class="ico">📰</span><span class="tx"><b>المقالات</b><small>أدلة ونصائح للتقديم</small></span></a>
-        <a class="ex-tile" href="explore/#/services"><span class="ico">🛎</span><span class="tx"><b>الخدمات</b><small>استشارة ودعم من الفريق</small></span></a>
-        <a class="ex-tile" href="explore/#/tests"><span class="ico">📝</span><span class="tx"><b>الاختبارات</b><small>CSCA وHSK وIELTS وغيرها</small></span></a>
-        <a class="ex-tile" href="explore/#/jobs"><span class="ico">💼</span><span class="tx"><b>الوظائف</b><small>فرص العمل والتدريب</small></span></a>
-        <a class="ex-tile" href="explore/#/tools"><span class="ico">🧮</span><span class="tx"><b>الأدوات</b><small>حاسبات وأدوات التقديم</small></span></a>
-        <a class="ex-tile" href="explore/#/ai"><span class="ico">🤖</span><span class="tx"><b>أدوات الذكاء الاصطناعي</b><small>حاسبات وقوالب أوامر وأدلة أدوات</small></span></a>
+      <div class="hc-box">
+      <h2 class="hc-t">تصفح حسب القسم</h2>
+      <div class="hc-grid">
+        <a class="hc-it" href="explore/#/scholarships"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><b>المنح</b></a>
+        <a class="hc-it" href="explore/#/universities"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg></span><b>الجامعات</b></a>
+        <a class="hc-it" href="explore/#/countries"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><b>الدول</b></a>
+        <a class="hc-it" href="majors/"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><b>التخصصات</b></a>
+        <a class="hc-it" href="explore/#/courses"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg></span><b>الدورات</b></a>
+        <a class="hc-it" href="explore/#/languages"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><b>اللغات</b></a>
+        <a class="hc-it" href="explore/#/tests"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><b>الاختبارات</b></a>
+        <a class="hc-it" href="explore/#/articles"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg></span><b>المقالات</b></a>
+        <a class="hc-it" href="explore/#/services"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span><b>الخدمات</b></a>
+        <a class="hc-it" href="explore/#/jobs"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><b>الوظائف</b></a>
+        <a class="hc-it" href="explore/#/tools"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span><b>الأدوات</b></a>
+        <a class="hc-it" href="explore/#/ai"><span class="hc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span><b>الذكاء الاصطناعي</b></a>
+      </div>
       </div>
     </section>
 
@@ -290,14 +320,14 @@
   <script src="config.js"></script>
   <script src="opportunities/data.js?v=20261211i"></script>
   <script src="opportunities/opp.js?v=20261211k"></script>
-  <script src="opportunities/extras.js?v=20261211g"></script>
+  <script src="opportunities/extras.js?v=20261211m"></script>
   <script src="opportunities/advisor.js?v=20261204b"></script>
   <script>MEPX.homeExtras();</script>
   <script src="opportunities/rails.js?v=20261211g"></script>
   <script src="majors/data.js?v=20261211g"></script>
   <script src="stories/data.js?v=20261211g"></script>
   <script>MEPR.homeRails(document.getElementById("mepHomeRails"), "");</script>
-  <script id="mepTouchJs" src="opportunities/touches.js?v=20261211k"></script>
+  <script id="mepTouchJs" src="opportunities/touches.js?v=20261211m"></script>
   <script>
     // حركات الظهور البسيطة
     (function () {
