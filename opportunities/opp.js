@@ -167,7 +167,8 @@
       '<a class="mep-acct" id="mepAcct" href="' + B + 'account.html"></a>' +
       '<button class="mep-lang-btn" id="mepLangBtn">' + (lang === "ar" ? "English" : "العربية") + "</button>" +
     "</div></header>" +
-    '<nav class="mep-nav"><div class="mep-wrap">' + nav + "</div></nav>";
+    (window.MEPNAV ? '<nav class="mep-nav"><div class="mep-wrap mep-navg">' + window.MEPNAV.html(active) + "</div></nav>"
+                   : '<nav class="mep-nav"><div class="mep-wrap">' + nav + "</div></nav>");
   }
 
   function banner(title, sub) {
@@ -201,6 +202,7 @@
       LS.set("mep-lang", lang === "ar" ? "en" : "ar");
       location.reload();
     });
+    if (window.MEPNAV) { window.MEPNAV.wire(document.querySelector(".mep-nav .mep-navg")); window.MEPNAV.bbar(); }
     reveal();
     if (window.MEPX) window.MEPX.afterMount(window.MEP_NAV_BASE || "");
   }

@@ -35,9 +35,22 @@
     .home-journey i { width: 26px; height: 2px; background: var(--mep-line); }
     @media (max-width: 600px) { .home-journey { gap: 4px; font-size: .78rem; flex-wrap: nowrap; } .home-journey i { width: 10px; } .home-journey b { width: 20px; height: 20px; font-size: .7rem; } }
     @media (max-width: 600px) { .home-place { flex-wrap: wrap; } .home-place .mep-btn { width: 100%; text-align: center; } }
+    .hi-q { margin: 4px 0 0; font: 800 clamp(1.05rem, 3.6vw, 1.3rem) "Cairo", sans-serif; color: #ffd37a; }
+    .home-intent { position: relative; z-index: 2; margin-top: -40px; }
+    .home-intent + .mep-stats { margin-top: 22px; }
+    .hi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 0 6px; }
+    .hi-card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 18px 16px 16px; border-radius: var(--mep-radius); background: var(--mep-card);
+      border: 1px solid var(--mep-line); border-top: 3px solid var(--mep-gold); box-shadow: var(--mep-shadow); text-decoration: none; color: var(--mep-ink); transition: transform .18s, box-shadow .18s; }
+    .hi-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(122,13,30,.14); }
+    .hi-card .ico { font-size: 1.9rem; line-height: 1.2; }
+    .hi-card b { font: 800 1.08rem "Cairo", sans-serif; color: var(--mep-wine); }
+    .hi-card small { color: var(--mep-muted); font-size: .86rem; line-height: 1.5; flex: 1; }
+    .hi-card .go { margin-top: 8px; font-weight: 800; font-size: .85rem; color: var(--mep-navy-2); }
+    @media (max-width: 860px) { .hi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+    @media (max-width: 420px) { .hi-card { padding: 14px 12px; } .hi-card b { font-size: .98rem; } .hi-card small { font-size: .8rem; } }
   </style>
-<link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261211h">
-<script src="opportunities/theme.js?v=20261211i"></script>
+<link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261211k">
+<script src="opportunities/theme.js?v=20261211k"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -87,16 +100,23 @@
       <a href="opportunities/about.html">من نحن</a>
     </div>
   </nav>
+  <script>window.MEPNAV && MEPNAV.fill("home");</script>
 
   <main>
     <section class="home-hero">
       <div class="mep-wrap">
         <h2>طريقك إلى الدراسة الجامعية يبدأ من هنا</h2>
-        <p>منصة عربية مجانية تجمع فرص المنح الدراسية الموثقة من مصادرها الرسمية — برامج اللغة الصينية والبكالوريوس والدراسات العليا والمنح الحكومية والتبادل الثقافي — مع أكاديمية CSCA للتحضير في الرياضيات والفيزياء والكيمياء واللغة الصينية (أكثر من 4300 سؤال ودروس تفاعلية بثلاث لغات)، ومكتبة أدلة بصيغة سؤال وجواب.</p>
-        <div class="actions">
-          <a class="mep-btn" href="opportunities/">استكشف الفرص والمنح ←</a>
-          <a class="mep-btn ghost" href="csca/">ادخل أكاديمية CSCA</a>
-        </div>
+        <p>منصة عربية مجانية: منح دراسية موثقة من مصادرها الرسمية، وأكاديمية CSCA للتحضير، وأدلة تأخذك خطوة بخطوة حتى القبول.</p>
+        <h3 class="hi-q" id="homeIntentT">ماذا تريد أن تحقق اليوم؟</h3>
+      </div>
+    </section>
+
+    <section class="mep-wrap home-intent" aria-labelledby="homeIntentT">
+      <div class="hi-grid">
+        <a class="hi-card" href="opportunities/"><span class="ico">🎓</span><b>أبحث عن منحة</b><small>منح موثقة مع مواعيد التقديم</small><span class="go">ابدأ ←</span></a>
+        <a class="hi-card" href="majors/"><span class="ico">🧭</span><b>أختار تخصصي</b><small>ماذا تدرس وأين تعمل بعد التخرج</small><span class="go">ابدأ ←</span></a>
+        <a class="hi-card" href="csca/"><span class="ico">📝</span><b>أستعد لاختبار CSCA</b><small>دروس وأكثر من 4300 سؤال</small><span class="go">ابدأ ←</span></a>
+        <a class="hi-card" href="opportunities/file-prep.html"><span class="ico">🗂</span><b>أجهّز ملف المنحة</b><small>قائمة الوثائق ونماذج جاهزة</small><span class="go">ابدأ ←</span></a>
       </div>
     </section>
     <div class="mep-stats" id="mepStats" aria-label="أرقام المنصة"></div>
@@ -269,7 +289,7 @@
 
   <script src="config.js"></script>
   <script src="opportunities/data.js?v=20261211i"></script>
-  <script src="opportunities/opp.js?v=20261211g"></script>
+  <script src="opportunities/opp.js?v=20261211k"></script>
   <script src="opportunities/extras.js?v=20261211g"></script>
   <script src="opportunities/advisor.js?v=20261204b"></script>
   <script>MEPX.homeExtras();</script>
@@ -277,7 +297,7 @@
   <script src="majors/data.js?v=20261211g"></script>
   <script src="stories/data.js?v=20261211g"></script>
   <script>MEPR.homeRails(document.getElementById("mepHomeRails"), "");</script>
-  <script id="mepTouchJs" src="opportunities/touches.js?v=20261211h"></script>
+  <script id="mepTouchJs" src="opportunities/touches.js?v=20261211k"></script>
   <script>
     // حركات الظهور البسيطة
     (function () {

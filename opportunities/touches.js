@@ -159,14 +159,15 @@
   function navLine() {
     var nav = $(".mep-nav .mep-wrap"); if (!nav) return;
     var line = document.createElement("span"); line.className = "mep-nav-line"; nav.appendChild(line);
-    var act = $("a.active", nav);
+    var tops = $$(".mep-nt", nav); if (!tops.length) tops = $$("a", nav);
+    var act = tops.filter(function (a) { return a.classList.contains("active"); })[0] || null;
     function pos(a) { return { l: a.offsetLeft, w: a.offsetWidth }; }
     function put(p, instant) { if (instant) line.style.transition = "none"; line.style.left = p.l + "px"; line.style.width = p.w + "px"; line.style.opacity = p.w ? 1 : 0; if (instant) { line.offsetWidth; line.style.transition = ""; } }
     var prev = null; try { prev = JSON.parse(ss("mep-navline") || "null"); } catch (e) {}
     if (act) {
       if (prev && !RM) { put(prev, true); requestAnimationFrame(function () { requestAnimationFrame(function () { put(pos(act)); }); }); } else put(pos(act), true);
     } else put({ l: 0, w: 0 }, true);
-    $$("a", nav).forEach(function (a) {
+    tops.forEach(function (a) {
       a.addEventListener("mouseenter", function () { put(pos(a)); });
       a.addEventListener("click", function () { ss("mep-navline", JSON.stringify(pos(a))); });
     });

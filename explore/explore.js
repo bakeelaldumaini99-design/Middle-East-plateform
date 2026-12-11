@@ -364,6 +364,7 @@
   /* ---------- العرض داخل الصفحة + التنقل ---------- */
   var TOKEN = 0, TOP = false;
   function setActive(key) {
+    if (window.MEPNAV && document.querySelector(".mep-nav .mep-navg")) { window.MEPNAV.setActive(key); return; }
     $$(".mep-nav a").forEach(function (a) { a.classList.toggle("active", !!key && a.getAttribute("data-nav") === key); });
     var act = $(".mep-nav a.active");
     if (act && act.scrollIntoView) { try { act.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {} }
