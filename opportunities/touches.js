@@ -43,7 +43,7 @@
   }
 
   function hero() {
-    var h = $(".home-hero"); if (!h || h.classList.contains("mep-sky")) return;
+    var h = $(".home-hero"); if (!h || h.classList.contains("mep-sky") || h.classList.contains("meep-hero")) return;
     var ph = phase(); h.classList.add("mep-sky", "t-" + ph);
     var bg = document.createElement("div"); bg.className = "mep-skyline";
     var stars = ""; var r = rnd(5);

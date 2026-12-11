@@ -51,9 +51,9 @@
   (function () {
     var s = document.currentScript && document.currentScript.src, base;
     try { base = new URL("./", s).href; } catch (e) { return; }
-    var v = "?v=20261211m";
+    var v = "?v=20261211n";
     /* خطوط Google تُحمَّل في الخلفية: إن كانت بطيئة أو محجوبة تظهر الصفحة فورًا بخط النظام */
-    if (!document.getElementById("mepTouchFonts")) { var fl = document.createElement("link"); fl.id = "mepTouchFonts"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@600&family=Cairo:wght@800&display=swap"; document.head.appendChild(fl); }
+    if (!document.getElementById("mepTouchFonts")) { var fl = document.createElement("link"); fl.id = "mepTouchFonts"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@600&display=swap"; document.head.appendChild(fl); }
     if (!document.getElementById("mepTouchCss")) { var l = document.createElement("link"); l.id = "mepTouchCss"; l.rel = "stylesheet"; l.href = base + "touches.css" + v; document.head.appendChild(l); }
     if (!document.getElementById("mepTouchJs")) { var j = document.createElement("script"); j.id = "mepTouchJs"; j.src = base + "touches.js" + v; j.defer = true; document.head.appendChild(j); }
     // بوابة البحث العامة (زر في رأس الصفحة + نافذة بحث) — لا تُحمَّل داخل أكاديمية CSCA لأنها لا تستدعي theme.js
@@ -194,8 +194,7 @@
     if (document.getElementById("mepNavCss")) return;
     var st = document.createElement("style"); st.id = "mepNavCss";
     st.textContent =
-      ":root{--mep-c:" + C + ";--mep-g:" + G + ";--mep-w:" + W + ";--mep-hdr:" + W + ";--mep-hdr-ink:" + C + "}" +
-      "html[data-theme=dark]{--mep-hdr:#17151f;--mep-hdr-ink:#f2d38a}" +
+      ":root{--mep-c:" + C + ";--mep-g:" + G + ";--mep-w:" + W + "}" +
       ".mep-nav .mep-wrap.mep-navg{gap:2px;align-items:stretch}" +
       ".mep-navg .mep-nt{white-space:nowrap;text-decoration:none;color:var(--mep-ink);font:800 .92rem 'Tajawal',sans-serif;padding:12px 14px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .15s}" +
       ".mep-navg .mep-nt:hover,.mep-navg .mep-dd.open>.mep-nt,.mep-navg .mep-nt.active{color:var(--mep-wine)}" +
@@ -215,31 +214,13 @@
       ".mep-menu a:hover .mep-sq,.mep-menu a.active .mep-sq{background:var(--mep-c);color:var(--mep-w)}" +
       "@keyframes mepMenuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}" +
       /* أزرار الرأس المربعة (سطح المكتب والجوال) */
-      ".mep-topbar .mep-theme-btn,.mep-topbar .mep-acct,.mep-ib{border-radius:12px}" +
-      ".mep-theme-btn .ic{width:19px;height:19px;color:#fff}" +
+      ".mep-theme-btn .ic{width:19px;height:19px}" +
       ".mep-acct .ic{width:18px;height:18px;flex:none}" +
       ".mep-ib{display:none;flex:none;width:42px;height:42px;padding:0;place-items:center;cursor:pointer;background:var(--mep-c);color:var(--mep-w);border:1.5px solid rgba(221,174,54,.6)}" +
       ".mep-ib .ic{width:20px;height:20px}" +
       /* ---------- الجوال ---------- */
       "@media (max-width:760px){" +
-        ".mep-topbar{background:var(--mep-hdr);color:var(--mep-hdr-ink);padding:10px 0 12px;border-bottom:1px solid var(--mep-line)}" +
-        ".mep-topbar::after{display:none}" +
-        ".mep-topbar .mep-wrap{flex-wrap:wrap;gap:10px 8px}" +
-        ".mep-topbar .mep-logo{width:50px;height:50px;box-shadow:0 2px 8px rgba(139,14,29,.18)}" +
-        ".mep-topbar .mep-brand{flex:1 1 0;min-width:0}" +
-        ".mep-topbar .mep-brand h1{color:var(--mep-hdr-ink);font-size:1rem;line-height:1.35;white-space:normal}" +
-        ".mep-topbar .mep-brand .en{color:var(--mep-muted);font-size:.6rem;letter-spacing:.2px;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
-        ".mep-topbar .mep-lang-btn{display:none}" +
-        "html[lang^=en] .mep-topbar .mep-brand .en{display:none}" +
-        ".mep-topbar .mep-theme-btn,.mep-topbar .mep-acct,.mep-ib{display:grid;width:42px;height:42px;max-width:none;padding:0;place-items:center;background:var(--mep-c);color:var(--mep-w);border:1.5px solid rgba(221,174,54,.6);box-shadow:0 3px 10px rgba(139,14,29,.18);transform:none}" +
-        ".mep-topbar .mep-acct b,.mep-topbar .mep-acct span{display:none}" +
-        ".mep-topbar .mep-acct img{width:26px;height:26px}" +
-        ".mep-topbar .mep-theme-btn .ic{color:var(--mep-w)}" +
-        /* حقل البحث */
-        ".mep-topbar .sr-trigger{order:10;flex:1 1 100%;height:48px;border-radius:14px;padding:0 14px;padding-inline-end:5px;background:var(--mep-card);border:1.5px solid var(--mep-line);color:var(--mep-muted);font-size:.92rem;box-shadow:0 2px 8px rgba(22,20,60,.05)}" +
-        ".mep-topbar .sr-trigger .sr-ti{display:none}" +
-        ".mep-topbar .sr-trigger::after{content:'بحث';display:flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:11px;background:var(--mep-c);color:var(--mep-w);font:800 .9rem 'Tajawal',sans-serif;border:1.5px solid rgba(221,174,54,.6)}" +
-        "html[lang^=en] .mep-topbar .sr-trigger::after{content:'Search'}" +
+        ".mep-ib{display:grid}" +
         "body.has-drw .mep-nav{display:none}" +
         "body.has-drw .mep-nav-line{display:none}" +
       "}" +
@@ -250,7 +231,7 @@
       ".mep-drw-p{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(340px,88vw);background:var(--mep-bg,#fff);color:var(--mep-ink);box-shadow:0 0 40px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow-y:auto;animation:mepSlide .24s cubic-bezier(.2,.8,.2,1);font-family:'Tajawal',sans-serif}" +
       "html[dir=ltr] .mep-drw-p{animation-name:mepSlideL}" +
       ".mep-drw-h{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;background:var(--mep-hdr);border-bottom:1px solid var(--mep-line);position:sticky;top:0;z-index:1}" +
-      ".mep-drw-h img{width:42px;height:42px;border-radius:50%;background:#fff}" +
+      ".mep-drw-h img{height:40px;width:auto}" +
       ".mep-drw-h b{flex:1;font:800 .98rem 'Cairo','Tajawal',sans-serif;color:var(--mep-hdr-ink);line-height:1.3}" +
       ".mep-drw-h .mep-ib{display:grid;width:38px;height:38px}" +
       ".mep-drw-b{padding:10px 10px 18px;display:grid;gap:6px}" +
@@ -383,7 +364,7 @@
     var d = document.createElement("div"); d.className = "mep-drw"; d.id = "mepDrw"; d.hidden = true;
     var lb = document.getElementById("mepLangBtn");
     d.innerHTML = '<div class="mep-drw-bg" data-x></div><aside class="mep-drw-p" role="dialog" aria-modal="true" aria-label="' + (en ? "Menu" : "القائمة") + '">' +
-      '<div class="mep-drw-h"><img src="' + ROOT + 'brand-logo.png" alt=""><b>' + (en ? "Middle East Educational Platform" : "منصة الشرق الأوسط التعليمية") + '</b><button type="button" class="mep-ib" data-x aria-label="' + (en ? "Close" : "إغلاق") + '">' + svg("x") + "</button></div>" +
+      '<div class="mep-drw-h"><img src="' + ROOT + 'meep-emblem-sm.png" alt=""><b>' + (en ? "Middle East Educational Platform" : "منصة الشرق الأوسط التعليمية") + '</b><button type="button" class="mep-ib" data-x aria-label="' + (en ? "Close" : "إغلاق") + '">' + svg("x") + "</button></div>" +
       '<div class="mep-drw-b"><a class="mep-drw-a' + (CUR === "home" ? " active" : "") + '" href="' + href("") + '" data-nav="home"><span class="mep-sq">' + svg("house") + '</span><span class="lb">' + esc(L(HOME.t)) + "</span></a>" +
       GROUPS.map(function (G) {
         var has = G.items.some(function (it) { return it.k === CUR; });

@@ -9,20 +9,15 @@
   <link rel="icon" href="brand-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261211m">
   <link rel="stylesheet" href="opportunities/opp.css?v=20261204b">
+  <link rel="stylesheet" href="opportunities/brand.css?v=20261211m">
   <link rel="stylesheet" href="explore/tiles.css?v=20261209a">
   <link rel="stylesheet" href="opportunities/rails.css?v=20261211g">
   <style>
-    .home-hero { background: var(--mep-grad-head); color: #fff; padding: 44px 0 40px; text-align: center; }
-    .home-hero h2 { margin: 0 0 10px; font-size: clamp(1.5rem, 5vw, 2.3rem); }
-    .home-hero p { margin: 0 auto 22px; max-width: 720px; opacity: .93; }
-    .home-hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .home-hero .mep-btn.ghost { background: transparent; color: #fff !important; border-color: rgba(255,255,255,.7); }
     .home-sec-title { text-align: center; margin: 36px 0 4px; color: var(--mep-wine); font-size: 1.5rem; }
     .home-sec-sub { text-align: center; color: var(--mep-muted); margin: 0 0 6px; font-size: .92rem; }
     .home-note { margin: 20px 0; }
-    .home-hero { padding-bottom: 62px; }
     .home-place { display: flex; align-items: center; gap: 16px; margin: 26px 0 0; padding: 18px 20px; border-radius: var(--mep-radius);
       background: linear-gradient(120deg, #fff7ec, #fff); border: 2px solid var(--mep-gold); box-shadow: var(--mep-shadow); text-decoration: none; color: var(--mep-ink); }
     .home-place .ico { font-size: 2.2rem; }
@@ -35,8 +30,7 @@
     .home-journey i { width: 26px; height: 2px; background: var(--mep-line); }
     @media (max-width: 600px) { .home-journey { gap: 4px; font-size: .78rem; flex-wrap: nowrap; } .home-journey i { width: 10px; } .home-journey b { width: 20px; height: 20px; font-size: .7rem; } }
     @media (max-width: 600px) { .home-place { flex-wrap: wrap; } .home-place .mep-btn { width: 100%; text-align: center; } }
-    .hi-q { margin: 4px 0 0; font: 800 clamp(1.05rem, 3.6vw, 1.3rem) "Cairo", sans-serif; color: #ffd37a; }
-    .home-intent { position: relative; z-index: 2; margin-top: -40px; }
+    .home-intent { position: relative; z-index: 2; }
     .home-intent + .mep-stats { margin-top: 22px; }
     .hi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 0 6px; }
     .hi-card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 18px 16px 16px; border-radius: var(--mep-radius); background: var(--mep-card);
@@ -63,14 +57,6 @@
     .hi-card .ico .ic { width: 24px; height: 24px; }
     .mep-acct .ic { width: 18px; height: 18px; }
     @media (max-width: 760px) {
-      html body .home-hero.mep-sky { margin: 12px 12px 0; border-radius: 22px; padding: 26px 0 84px !important; box-shadow: 0 10px 26px rgba(22,20,60,.18); }
-      html body .home-hero .mep-wordmark { display: none; }
-      html body .home-hero h2 { font-size: 1.4rem; margin-bottom: 8px; }
-      html body .home-hero p { font-size: .9rem; margin-bottom: 12px; }
-      .home-intent { margin-top: -58px; }
-      html body .home-hero.mep-sky { padding-top: 54px !important; }
-      html body .home-hero .mep-skyline .sun { width: 30px !important; height: 30px !important; top: 14px !important; left: 16px !important; }
-      html body .home-hero .mep-sound { width: 32px; height: 32px; top: 12px; font-size: .85rem; }
       .hi-card { padding: 14px 12px 12px; }
       .hi-card .ico { width: 40px; height: 40px; border-radius: 12px; }
       .hi-card .ico .ic { width: 20px; height: 20px; }
@@ -78,8 +64,8 @@
     }
     @media (max-width: 420px) { .hi-card { padding: 14px 12px; } .hi-card b { font-size: .98rem; } .hi-card small { font-size: .8rem; } }
   </style>
-<link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261211m">
-<script src="opportunities/theme.js?v=20261211m"></script>
+<link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261211n">
+<script src="opportunities/theme.js?v=20261211n"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -89,10 +75,10 @@
 
   <header class="mep-topbar">
     <div class="mep-wrap">
-      <img class="mep-logo" src="brand-logo.png" alt="شعار منصة الشرق الأوسط التعليمية">
+      <img class="mep-logo" src="meep-emblem-sm.png" alt="شعار منصة الشرق الأوسط التعليمية MEEP" width="70" height="56">
       <div class="mep-brand">
         <h1>منصة الشرق الأوسط التعليمية</h1>
-        <span class="en">Middle East Educational Platform</span>
+        <span class="en"><b>MEEP</b> · Middle East Educational Platform</span>
       </div>
       <a class="mep-acct" id="mepAcct" href="opportunities/account.html" aria-label="تسجيل الدخول"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><b>تسجيل الدخول</b></a>
     </div>
@@ -132,15 +118,50 @@
   <script>window.MEPNAV && MEPNAV.fill("home");</script>
 
   <main>
-    <section class="home-hero">
+    <section class="home-hero meep-hero">
+      <div class="mh-pat" aria-hidden="true"></div>
+      <svg class="mh-arch" viewBox="0 0 300 420" aria-hidden="true">
+        <defs><linearGradient id="mhSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4e8"/><stop offset="1" stop-color="#efdfc4"/></linearGradient></defs>
+        <path d="M14 420V178C14 92 150 22 150 22s136 70 136 156v242z" fill="none" stroke="#e6d2ad" stroke-width="10"/>
+        <path d="M30 420V182C30 108 150 44 150 44s120 64 120 138v238z" fill="url(#mhSky)"/>
+        <g fill="#e3cfab">
+          <path d="M112 336q0-62 50-84 50 22 50 84z"/><rect x="104" y="334" width="116" height="86"/>
+          <path d="M162 252v-16"/><rect x="160" y="226" width="4" height="26"/><circle cx="162" cy="224" r="4"/>
+          <rect x="70" y="250" width="16" height="170"/><path d="M66 252l12-30 12 30z"/><rect x="66" y="300" width="24" height="6"/>
+          <rect x="238" y="276" width="14" height="144"/><path d="M234 278l11-26 11 26z"/><rect x="234" y="322" width="22" height="6"/>
+          <path d="M60 420v-50q0-26 28-30 28 4 28 30v50z" opacity=".8"/>
+        </g>
+        <g fill="none" stroke="#d9c299" stroke-width="5" stroke-linecap="round">
+          <path d="M264 420c-2-40 0-70 6-96"/><path d="M270 324c-14-14-34-16-46-10"/><path d="M270 324c-4-18-18-30-34-32"/><path d="M270 324c10-16 26-22 40-18"/><path d="M270 324c16-6 28 0 34 10"/>
+        </g>
+      </svg>
       <div class="mep-wrap">
-        <h2>طريقك إلى الدراسة الجامعية يبدأ من هنا</h2>
-        <p>منصة عربية مجانية: منح دراسية موثقة من مصادرها الرسمية، وأكاديمية CSCA للتحضير، وأدلة تأخذك خطوة بخطوة حتى القبول.</p>
-        <h3 class="hi-q" id="homeIntentT">ماذا تريد أن تحقق اليوم؟</h3>
+        <img class="mh-emb" src="meep-emblem.png" width="190" height="153" alt="شعار MEEP — منصة الشرق الأوسط التعليمية">
+        <div class="mh-word" lang="en">MEEP</div>
+        <div class="mh-en" lang="en"><i></i>Middle East Educational Platform<i></i></div>
+        <h2 class="mh-ar">منصة الشرق الأوسط التعليمية</h2>
+        <p class="mh-tag">طريقك إلى الدراسة الجامعية يبدأ من هنا: منح دراسية موثقة من مصادرها الرسمية، وأكاديمية CSCA للتحضير، وأدلة تأخذك خطوة بخطوة حتى القبول.</p>
+        <div class="actions">
+          <a class="mep-btn" href="opportunities/">استكشف الفرص ←</a>
+          <a class="mep-btn ghost" href="opportunities/about.html">تعرّف علينا</a>
+        </div>
       </div>
+      <svg class="mh-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 22C300 30 560 78 720 118 560 100 300 82 0 86z" fill="#8B0E1D"/>
+        <path d="M0 2C300 10 560 58 706 108 560 72 300 28 0 15z" fill="#DDAE36"/>
+        <path d="M1440 22C1140 30 880 78 720 118 880 100 1140 82 1440 86z" fill="#8B0E1D"/>
+        <path d="M1440 2C1140 10 880 58 734 108 880 72 1140 28 1440 15z" fill="#DDAE36"/>
+      </svg>
+    </section>
+
+    <section class="mep-wrap mh-feats" aria-label="مزايا المنصة">
+      <div class="mh-feat"><span class="mep-sq"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><div><b>مصادر رسمية موثقة</b><small>كل منحة مع رابط جهتها الرسمية</small></div></div>
+      <div class="mh-feat"><span class="mep-sq"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><div><b>لطلاب الشرق الأوسط</b><small>منح وأدلة ودروس بالعربية</small></div></div>
+      <div class="mh-feat"><span class="mep-sq"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>مجانية ومتاحة دائمًا</b><small>على الجوال والكمبيوتر، وحتى دون إنترنت</small></div></div>
     </section>
 
     <section class="mep-wrap home-intent" aria-labelledby="homeIntentT">
+      <h2 class="home-sec-title" id="homeIntentT">ماذا تريد أن تحقق اليوم؟</h2>
       <div class="hi-grid">
         <a class="hi-card" href="opportunities/"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><b>أبحث عن منحة</b><small>منح موثقة مع مواعيد التقديم</small><span class="go">ابدأ ←</span></a>
         <a class="hi-card" href="majors/"><span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span><b>أختار تخصصي</b><small>ماذا تدرس وأين تعمل بعد التخرج</small><span class="go">ابدأ ←</span></a>
@@ -319,15 +340,15 @@
 
   <script src="config.js"></script>
   <script src="opportunities/data.js?v=20261211i"></script>
-  <script src="opportunities/opp.js?v=20261211k"></script>
-  <script src="opportunities/extras.js?v=20261211m"></script>
+  <script src="opportunities/opp.js?v=20261211n"></script>
+  <script src="opportunities/extras.js?v=20261211n"></script>
   <script src="opportunities/advisor.js?v=20261204b"></script>
   <script>MEPX.homeExtras();</script>
   <script src="opportunities/rails.js?v=20261211g"></script>
   <script src="majors/data.js?v=20261211g"></script>
   <script src="stories/data.js?v=20261211g"></script>
   <script>MEPR.homeRails(document.getElementById("mepHomeRails"), "");</script>
-  <script id="mepTouchJs" src="opportunities/touches.js?v=20261211m"></script>
+  <script id="mepTouchJs" src="opportunities/touches.js?v=20261211n"></script>
   <script>
     // حركات الظهور البسيطة
     (function () {

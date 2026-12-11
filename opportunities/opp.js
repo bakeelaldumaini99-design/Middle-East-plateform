@@ -161,9 +161,9 @@
     }).join("");
     return '' +
     '<header class="mep-topbar"><div class="mep-wrap">' +
-      '<img class="mep-logo" src="../brand-logo.png" alt="">' +
+      '<img class="mep-logo" src="../meep-emblem-sm.png" alt="MEEP" width="70" height="56">' +
       '<div class="mep-brand"><h1>' + esc(t(T.siteName)) + '</h1>' +
-      '<span class="en">Middle East Educational Platform</span></div>' +
+      '<span class="en"><b>MEEP</b> · Middle East Educational Platform</span></div>' +
       '<a class="mep-acct" id="mepAcct" href="' + B + 'account.html"></a>' +
       '<button class="mep-lang-btn" id="mepLangBtn">' + (lang === "ar" ? "English" : "العربية") + "</button>" +
     "</div></header>" +

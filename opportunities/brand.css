@@ -1,0 +1,133 @@
+/* ============================================================
+   هوية MEEP — منصة الشرق الأوسط التعليمية
+   العنابي #8B0E1D — الذهبي #DDAE36 — الأبيض الدافئ #FAF8F4
+   يُحمَّل بعد opp.css في كل الصفحات
+   ============================================================ */
+:root {
+  --mep-c: #8B0E1D; --mep-g: #DDAE36; --mep-w: #FAF8F4;
+  --mep-wine: #8B0E1D; --mep-wine-2: #a3162a;
+  --mep-gold: #b8892a;
+  --mep-bg: #FAF8F4; --mep-line: #ece4d8;
+  --mep-hdr: #ffffff; --mep-hdr-ink: #8B0E1D; --mep-beige: #f5ede0;
+  --mep-grad-head: linear-gradient(120deg, #5e0812 0%, #8B0E1D 55%, #a3162a 100%);
+  --mep-grad-btn: linear-gradient(90deg, #8B0E1D 0%, #a3162a 100%);
+  --mep-shadow: 0 10px 28px rgba(80, 30, 20, .09);
+}
+html[data-theme="dark"] {
+  --mep-hdr: #17151f; --mep-hdr-ink: #f2d38a; --mep-beige: #26222e; --mep-line: #2f2c3d;
+}
+body { font-family: "MEP Sans", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif; }
+h1, h2, h3, .mep-display { font-family: "MEP Kufi", "Cairo", sans-serif; }
+
+/* ---------- الترويسة ---------- */
+.mep-topbar { background: var(--mep-hdr); color: var(--mep-hdr-ink); padding: 12px 0; border-bottom: 1px solid var(--mep-line); }
+.mep-topbar::after { display: none; }
+.mep-topbar .mep-logo { width: auto; height: 56px; border: 0; border-radius: 0; background: none; box-shadow: none; object-fit: contain; }
+.mep-brand h1 { color: var(--mep-hdr-ink); font-size: clamp(1.05rem, 2.1vw, 1.3rem); font-weight: 800; white-space: nowrap; letter-spacing: 0; }
+.mep-brand .en { color: var(--mep-muted); opacity: 1; font: 700 .72rem "MEP Sans", "Tajawal", sans-serif; letter-spacing: .6px; }
+.mep-brand .en b { font-family: "MEP Latin", "MEP Sans", sans-serif; color: var(--mep-c); letter-spacing: 1px; font-weight: 800; }
+html[data-theme="dark"] .mep-brand .en b { color: #f2d38a; }
+
+.mep-topbar .sr-trigger { background: var(--mep-beige); border: 1.5px solid var(--mep-line); color: var(--mep-muted); }
+.mep-topbar .sr-trigger:hover { background: var(--mep-card); border-color: rgba(221, 174, 54, .7); }
+.mep-topbar .sr-trigger kbd { border-color: var(--mep-line); }
+.mep-topbar .mep-theme-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--mep-beige); border: 1.5px solid var(--mep-line); }
+.mep-topbar .mep-theme-btn .ic { color: var(--mep-c); }
+html[data-theme="dark"] .mep-topbar .mep-theme-btn .ic { color: #f2d38a; }
+.mep-topbar .mep-theme-btn:hover { background: var(--mep-card); }
+.mep-topbar .mep-acct { background: var(--mep-c); color: #fff; border: 0; border-radius: 999px; padding: 8px 18px 8px 14px; box-shadow: 0 4px 12px rgba(139, 14, 29, .22); }
+.mep-topbar .mep-acct:hover { background: #a3162a; }
+.mep-topbar .mep-lang-btn { color: var(--mep-c); border: 1.5px solid var(--mep-c); background: transparent; }
+.mep-topbar .mep-lang-btn:hover { background: rgba(139, 14, 29, .06); }
+html[data-theme="dark"] .mep-topbar .mep-lang-btn { color: #f2d38a; border-color: #f2d38a; }
+
+/* شريط التنقل */
+.mep-nav { background: var(--mep-hdr); }
+
+/* الأزرار */
+.mep-btn { background: var(--mep-c); border-radius: 999px; font-family: "MEP Sans", "Tajawal", sans-serif; box-shadow: 0 6px 16px rgba(139, 14, 29, .2); }
+.mep-btn:hover { background: #a3162a; filter: none; }
+.mep-btn.ghost { background: transparent; color: var(--mep-c) !important; border: 1.5px solid var(--mep-g); box-shadow: none; }
+.mep-btn.ghost:hover { background: rgba(221, 174, 54, .1); }
+html[data-theme="dark"] .mep-btn.ghost { color: #f2d38a !important; }
+
+/* شريط عنوان الصفحات الداخلية */
+.mep-banner { position: relative; overflow: hidden; border-bottom: 3px solid var(--mep-g); }
+.mep-banner::before { content: ""; position: absolute; inset: 0; opacity: .12; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23DDAE36' stroke-width='1.2'%3E%3Cpath d='M28 4l6.5 17.5L52 28l-17.5 6.5L28 52l-6.5-17.5L4 28l17.5-6.5z'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E"); }
+.mep-banner > * { position: relative; }
+
+/* ---------- الجوال ---------- */
+@media (max-width: 760px) {
+  .mep-topbar { padding: 10px 0 12px; }
+  .mep-topbar .mep-wrap { flex-wrap: wrap; gap: 10px 8px; }
+  .mep-topbar .mep-logo { height: 46px; }
+  .mep-topbar .mep-brand { flex: 1 1 0; min-width: 0; }
+  .mep-topbar .mep-brand h1 { font-size: .98rem; line-height: 1.45; white-space: normal; }
+  .mep-topbar .mep-brand .en { font-size: 0; letter-spacing: 0; }
+  .mep-topbar .mep-brand .en b { font-size: .74rem; letter-spacing: 1.5px; }
+  .mep-topbar .mep-lang-btn { display: none; }
+  .mep-topbar .mep-theme-btn, .mep-topbar .mep-acct, .mep-ib { display: grid; width: 42px; height: 42px; max-width: none; padding: 0; place-items: center; border-radius: 12px;
+    background: var(--mep-c); color: var(--mep-w); border: 1.5px solid rgba(221, 174, 54, .6); box-shadow: 0 3px 10px rgba(139, 14, 29, .18); transform: none; }
+  .mep-topbar .mep-theme-btn .ic, html[data-theme="dark"] .mep-topbar .mep-theme-btn .ic { color: var(--mep-w); }
+  .mep-topbar .mep-acct b, .mep-topbar .mep-acct span { display: none; }
+  .mep-topbar .mep-acct img { width: 26px; height: 26px; }
+  .mep-topbar .sr-trigger { order: 10; flex: 1 1 100%; height: 48px; border-radius: 14px; padding: 0 14px; padding-inline-end: 5px; background: var(--mep-card);
+    color: var(--mep-muted); font-size: .92rem; box-shadow: 0 2px 8px rgba(22, 20, 60, .05); }
+  .mep-topbar .sr-trigger .sr-ti { display: none; }
+  .mep-topbar .sr-trigger::after { content: "بحث"; display: flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 11px; background: var(--mep-c); color: var(--mep-w);
+    font: 800 .9rem "MEP Sans", "Tajawal", sans-serif; border: 1.5px solid rgba(221, 174, 54, .6); }
+  html[lang^="en"] .mep-topbar .sr-trigger::after { content: "Search"; }
+  html[lang^="en"] .mep-topbar .mep-brand .en { display: none; }
+}
+
+/* ---------- واجهة الرئيسية ---------- */
+.meep-hero { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding: 34px 0 120px;
+  background: radial-gradient(ellipse at 50% 30%, #fffdf9 0%, #f8f1e6 60%, #f3e8d6 100%); color: var(--mep-ink); }
+.meep-hero .mh-pat { position: absolute; inset: 0 auto 0 0; width: 34%; z-index: -1; opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D9B46A' stroke-width='1'%3E%3Cpath d='M32 4l7.5 20.5L60 32l-20.5 7.5L32 60l-7.5-20.5L4 32l20.5-7.5z'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(to right, #000 10%, transparent); mask-image: linear-gradient(to right, #000 10%, transparent); }
+.meep-hero .mh-arch { position: absolute; right: 3%; bottom: 40px; width: min(26vw, 300px); z-index: -1; opacity: .9; }
+.meep-hero .mh-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 110px; z-index: -1; }
+.meep-hero .mh-emb { display: block; width: 190px; height: auto; margin: 0 auto 6px; filter: drop-shadow(0 8px 18px rgba(139, 14, 29, .15)); }
+.meep-hero .mh-word { font: 800 clamp(2.6rem, 7vw, 4.4rem) / 1 "MEP Latin", "MEP Kufi", sans-serif; color: var(--mep-c); letter-spacing: 3px; margin: 4px 0 8px; direction: ltr; }
+.meep-hero .mh-en { display: flex; align-items: center; justify-content: center; gap: 12px; font: 700 clamp(.8rem, 1.8vw, 1.05rem) "MEP Sans", sans-serif; color: #4a3f48; direction: ltr; }
+.meep-hero .mh-en i { width: 46px; height: 2px; background: var(--mep-g); border-radius: 2px; }
+.meep-hero h2.mh-ar { margin: 6px 0 10px; font: 800 clamp(1.35rem, 3.6vw, 2rem) "MEP Kufi", "Cairo", sans-serif; color: var(--mep-c); }
+.meep-hero .mh-tag { margin: 0 auto 20px; max-width: 620px; color: #5d5260; font-size: .98rem; line-height: 1.9; }
+.meep-hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.meep-hero .actions .mep-btn { padding: 12px 30px; font-size: .98rem; }
+html[data-theme="dark"] .meep-hero { background: radial-gradient(ellipse at 50% 30%, #241e2a 0%, #1a1720 70%, #141219 100%); }
+html[data-theme="dark"] .meep-hero .mh-pat { opacity: .25; }
+html[data-theme="dark"] .meep-hero .mh-arch { opacity: .3; }
+html[data-theme="dark"] .meep-hero .mh-word { color: #f2d38a; }
+html[data-theme="dark"] .meep-hero h2.mh-ar { color: #fff; }
+html[data-theme="dark"] .meep-hero .mh-en, html[data-theme="dark"] .meep-hero .mh-tag { color: #cfc6d6; }
+
+/* مزايا المنصة تحت الواجهة */
+.mh-feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 18px auto 0; padding: 6px 0; }
+.mh-feat { display: flex; align-items: center; gap: 14px; padding: 10px 22px; }
+.mh-feat + .mh-feat { border-inline-start: 1px solid var(--mep-line); }
+.mh-feat .mep-sq { width: 54px; height: 54px; border-radius: 14px; background: var(--mep-beige); color: var(--mep-c); flex: none; display: grid; place-items: center; }
+.mh-feat .mep-sq .ic { width: 26px; height: 26px; }
+.mh-feat b { display: block; font: 800 1.02rem "MEP Kufi", "Cairo", sans-serif; color: var(--mep-ink); }
+.mh-feat small { color: var(--mep-muted); font-size: .86rem; }
+html[data-theme="dark"] .mh-feat .mep-sq { color: #f2d38a; }
+
+@media (max-width: 760px) {
+  .meep-hero { padding: 22px 0 78px; }
+  .meep-hero .mh-pat { width: 60%; opacity: .35; }
+  .meep-hero .mh-arch { display: none; }
+  .meep-hero .mh-wave { height: 60px; }
+  .meep-hero .mh-emb { width: 118px; }
+  .meep-hero .mh-word { letter-spacing: 2px; }
+  .meep-hero .mh-en i { width: 22px; }
+  .meep-hero .mh-tag { font-size: .9rem; margin-bottom: 16px; }
+  .meep-hero .actions .mep-btn { padding: 10px 20px; font-size: .9rem; }
+  .mh-feats { grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 10px; padding: 0; }
+  .mh-feat { flex-direction: column; gap: 6px; padding: 8px 4px; text-align: center; }
+  .mh-feat .mep-sq { width: 44px; height: 44px; border-radius: 12px; }
+  .mh-feat .mep-sq .ic { width: 22px; height: 22px; }
+  .mh-feat b { font-size: .8rem; line-height: 1.4; }
+  .mh-feat small { display: none; }
+}
