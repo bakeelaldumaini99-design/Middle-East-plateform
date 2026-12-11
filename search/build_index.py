@@ -193,6 +193,11 @@ LAB = [
 for h, ar, en, xa, xe, kw in LAB:
     add("language", h, ar, en, xa, xe, kw)
 
+add("tool", "study-timer/", "مؤقت المذاكرة", "Study timer",
+    "ساعة وتايمر للمذاكرة مع تشجيع، وموسيقى التركيز من اليوتيوب.",
+    "A study timer with a clock, encouragement and focus music from YouTube.",
+    "مؤقت تايمر مذاكرة ساعة تركيز بومودورو pomodoro timer study focus")
+
 # ---- 6c) majors guide + success stories (majors/data.js, stories/data.js) ----
 def load(rel, var):
     js = "global.window={};require(%s);process.stdout.write(JSON.stringify(window.%s));" % (json.dumps(os.path.join(ROOT, rel)), var)

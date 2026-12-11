@@ -753,6 +753,7 @@
         ["📋", { ar: "ملف المنحة", en: "Scholarship file" }, "../opportunities/file-prep.html", { ar: "قائمة تفاعلية لتجهيز وثائقك", en: "An interactive checklist for your documents" }],
         ["⚖️", { ar: "مقارنة المنح", en: "Compare scholarships" }, "../opportunities/compare.html", { ar: "الراتب والسكن واللغة وموعد الإغلاق", en: "Stipend, housing, language and deadline" }],
         ["⏰", { ar: "الرزنامة الأكاديمية", en: "Academic calendar" }, "../opportunities/calendar.html", { ar: "كل المواعيد مع تذكير على جوالك", en: "All deadlines with a phone reminder" }],
+        ["⏱", { ar: "مؤقت المذاكرة", en: "Study timer" }, "../study-timer/", { ar: "ساعة وتايمر وتشجيع وأنت تذاكر", en: "Clock, timer and encouragement while you study" }],
         ["🗺️", { ar: "خريطة الجامعات", en: "Universities map" }, "../opportunities/map.html", { ar: "الصين والشرق الأوسط ودول أخرى", en: "China, the Middle East and more" }],
         ["📝", { ar: "نماذج جاهزة", en: "Ready templates" }, "../opportunities/templates.html", { ar: "سيرة ذاتية وخطاب دافع وتوصية", en: "CV, motivation and recommendation letters" }],
         ["📖", { ar: "الدليل الشامل", en: "Comprehensive guide" }, "../guide.html", { ar: "16 فصلًا من الحلم إلى القبول", en: "16 chapters from dream to admission" }],
