@@ -162,6 +162,7 @@
       I("map", "opportunities/map.html", "map", "خريطة الجامعات", "Universities map")
     ] },
     { g: "learn", i: "book", t: { ar: "التعلّم", en: "Learn" }, items: [
+      I("academy", "academy/", "grad", "أكاديمية الشرق الأوسط", "Middle East Academy"),
       I("csca", "csca/", "flask", "أكاديمية CSCA", "CSCA Academy"),
       I("ex-courses", "explore/#/courses", "play", "الدورات", "Courses"),
       I("ex-languages", "explore/#/languages", "languages", "اللغات", "Languages"),

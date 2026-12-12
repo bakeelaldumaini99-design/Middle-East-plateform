@@ -17,9 +17,9 @@
   function when(iso) { try { return new Date(iso).toLocaleString(EN ? "en-GB" : "ar-EG", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return ""; } }
 
   var sb = null, user = null, profile = null, ready = false, busy = false, msg = null, mode = "login";
-  var cache = { ntf: null, reqs: null, msgs: null, enr: null, admin: null, exTitles: {} };
+  var cache = { ntf: null, reqs: null, msgs: null, enr: null, admin: null, exTitles: {}, acad: null, certs: null };
   var TABS = [
-    ["summary", "dash", "ملخصي", "Summary"], ["learn", "book", "تعلّمي", "Learning"], ["saved", "bookmark", "محفوظاتي", "Saved"],
+    ["summary", "dash", "ملخصي", "Summary"], ["learn", "book", "تعلّمي", "Learning"], ["certs", "award", "شهاداتي", "Certificates"], ["saved", "bookmark", "محفوظاتي", "Saved"],
     ["messages", "msg", "مراسلاتي", "Messages"], ["services", "clip", "خدماتي", "Services"], ["journey", "route", "رحلتي الدراسية", "My journey"],
     ["notifs", "bell", "إشعاراتي", "Notifications"], ["settings", "sliders", "إعداداتي", "Settings"]
   ];
@@ -51,6 +51,7 @@
     var u = sess(), o = { prefs: LS.get("mep-prefs", {}), ntRead: LS.get("mep-nt-read", []), journey: LS.get(key("mep-journey"), {}) };
     for (var k in SYNC) o[k] = LS.get(key(SYNC[k]), k === "favs" ? [] : {});
     if (u) { var a = LS.get("meep:u:" + u.sub, null); if (a && JSON.stringify(a).length < 120000) o.acad = a; }
+    o.rlfav = LS.get("mep-rl-fav", []);
     return o;
   }
   function mergeIn(r) {
@@ -66,6 +67,7 @@
     var p = LS.get("mep-prefs", {}); for (var q in (r.prefs || {})) if (!(q in p)) p[q] = r.prefs[q]; LS.set("mep-prefs", p);
     var j = LS.get(key("mep-journey"), {}); for (var s in (r.journey || {})) if (!(s in j)) j[s] = r.journey[s]; LS.set(key("mep-journey"), j);
     var u = sess(); if (u && r.acad && !LS.get("meep:u:" + u.sub, null)) LS.set("meep:u:" + u.sub, r.acad);
+    if (Array.isArray(r.rlfav)) { var rl = LS.get("mep-rl-fav", []); rl = Array.isArray(rl) ? rl : []; r.rlfav.forEach(function (x) { if (rl.indexOf(x) < 0) rl.push(x); }); LS.set("mep-rl-fav", rl.slice(0, 300)); }
   }
   var pushT = null;
   function push() {
@@ -124,6 +126,16 @@
   function loadReqs() { return sb.from("student_requests").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).then(function (r) { cache.reqs = r.data || []; return cache.reqs; }); }
   function loadMsgs() { return sb.from("student_messages").select("*").eq("user_id", user.id).order("created_at").limit(300).then(function (r) { cache.msgs = r.data || []; return cache.msgs; }); }
   function loadEnr() { return sb.from("enrollments").select("course_id,courses(title)").eq("user_id", user.id).then(function (r) { cache.enr = r.error ? [] : r.data || []; return cache.enr; }, function () { cache.enr = []; }); }
+  function loadAcad() {   // دورات أكاديمية الشرق الأوسط وشهاداتها (RLS: صفوف الطالب فقط)
+    return Promise.all([sb.from("academy_enrollments").select("course_id,last_lesson,academy_courses(slug,title)").eq("user_id", user.id),
+      sb.from("academy_progress").select("course_id").eq("user_id", user.id).eq("passed", true),
+      sb.from("academy_lessons").select("course_id"),
+      sb.from("academy_certificates").select("serial,course_title,score,hours,issued_at,revoked,course_id,academy_courses(slug)").eq("user_id", user.id).order("issued_at", { ascending: false })]).then(function (r) {
+      var cnt = function (rows) { var m = {}; (rows || []).forEach(function (x) { m[x.course_id] = (m[x.course_id] || 0) + 1; }); return m; }, done = cnt(r[1].data), tot = cnt(r[2].data);
+      cache.acad = (r[0].data || []).map(function (e) { return { slug: e.academy_courses && e.academy_courses.slug, title: e.academy_courses && e.academy_courses.title, last: e.last_lesson, done: done[e.course_id] || 0, total: tot[e.course_id] || 0 }; }).filter(function (e) { return e.slug; });
+      cache.certs = r[3].error ? [] : r[3].data || [];
+    }, function () { cache.acad = []; cache.certs = []; });
+  }
   function isAdmin() { return profile && profile.role === "admin"; }
 
   /* ---------- اختيار الدورات ---------- */
@@ -178,22 +190,58 @@
       return '<li class="stu-row"><div><strong>' + esc(courseName(r.details)) + '</strong><small>' + esc(when(r.created_at)) + "</small></div>" + statusPill(r.status) +
         (r.status === "approved" ? '<a class="mep-btn sm" href="' + startUrl(r.details) + '">' + tx("ابدأ", "Start") + "</a>" : "") + "</li>";
     }).join("") + (cache.enr || []).map(function (e) { return '<li class="stu-row"><div><strong>' + esc(e.courses ? e.courses.title : "") + "</strong><small>" + tx("دورة مفعّلة في الأكاديمية", "Active academy course") + "</small></div>" + statusPill("approved") + '<a class="mep-btn sm" href="../csca/#/course/' + esc(e.course_id) + '">' + tx("ادخل", "Open") + "</a></li>"; }).join("");
-    return '<section class="mep-section"><h3>' + ic("book") + tx("دوراتي", "My courses") + "</h3>" + (mine ? '<ul class="stu-list">' + mine + "</ul>" : "<p class='mep-src'>" + tx("لم تسجّل في أي دورة بعد. اختر دورتك من الخطوات التالية.", "No courses yet — pick one below.") + "</p>") + "</section>" +
+    var ac = (cache.acad || []).map(function (c) { var pc = c.total ? Math.round(c.done / c.total * 100) : 0;
+      return '<li class="stu-row col"><div><strong>' + esc(L(c.title)) + "</strong><small>" + c.done + "/" + c.total + tx(" دروس مجتازة · ", " lessons passed · ") + pc + '%</small></div><div class="mep-progress"><i style="width:' + pc + '%"></i></div><a class="mep-btn sm" href="../academy/#/' + (c.last ? "l/" + esc(c.slug) + "/" + esc(c.last) : "c/" + esc(c.slug)) + '">' + tx("أكمل", "Continue") + "</a></li>"; }).join("");
+    return '<section class="mep-section"><h3>' + ic("grad") + tx("أكاديمية الشرق الأوسط", "Middle East Academy") + "</h3>" + (ac ? '<ul class="stu-list">' + ac + "</ul>" : "<p class='mep-src'>" + tx("لم تبدأ أي دورة بعد.", "No course started yet.") + "</p>") + '<div class="stu-acts"><a class="mep-btn sm ghost" href="../academy/">' + tx("تصفّح الدورات", "Browse courses") + "</a></div></section>" +
+      '<section class="mep-section"><h3>' + ic("book") + tx("دوراتي", "My courses") + "</h3>" + (mine ? '<ul class="stu-list">' + mine + "</ul>" : "<p class='mep-src'>" + tx("لم تسجّل في أي دورة بعد. اختر دورتك من الخطوات التالية.", "No courses yet — pick one below.") + "</p>") + "</section>" +
       pickerHtml() +
       '<section class="mep-section"><h3>' + ic("flask") + tx("تقدّمي في أكاديمية CSCA والاختبارات", "CSCA academy & tests progress") + '</h3><p class="stu-big">' + Object.keys(acad.ans || {}).length + " / " + D.stats.questions + "</p><p class='mep-src'>" + tx("سؤالًا حللته · ", "questions solved · ") + (acad.xp || 0) + ' XP</p><div class="stu-acts"><a class="mep-btn sm" href="../csca/">' + tx("تابع المذاكرة", "Continue studying") + '</a><a class="mep-btn sm ghost" href="../csca/#/mocks">' + tx("الاختبارات التجريبية", "Mock exams") + '</a><a class="mep-btn sm ghost" href="../explore/#/tests">' + tx("دليل الاختبارات", "Tests guide") + '</a><a class="mep-btn sm ghost" href="../csca/#/certs">' + tx("شهاداتي", "My certificates") + "</a></div></section>";
   }
-  function vSaved() {
-    var favs = LS.get(key("mep-favs"), []), ex = LS.get(key("mep-ex-favs"), {}), names = {};
+  /* المحفوظات مصنّفة: منح · جامعات · تخصصات · دورات · أدلة (من مفضلة المنح، ومفضلة الدليل، وبطاقات الأشرطة) */
+  var SAVED_CATS = [["sch", "award", "منح", "Scholarships"], ["uni", "landmark", "جامعات", "Universities"], ["maj", "grad", "تخصصات", "Majors"], ["crs", "book", "دورات", "Courses"], ["gui", "news", "أدلة", "Guides"]];
+  function savedItems() {
+    var favs = LS.get(key("mep-favs"), []), ex = LS.get(key("mep-ex-favs"), {}), rl = LS.get("mep-rl-fav", []), names = {}, out = [];
     D.opportunities.forEach(function (o) { names[o.id] = { n: o.name, p: "china-language.html#" + o.id }; });
     D.compare.forEach(function (c) { names[c.id] = { n: c.name, p: c.page }; });
-    var a = favs.map(function (id) { var n = names[id]; return n ? '<li class="stu-row"><a href="' + esc(n.p) + '">' + esc(L(n.n)) + '</a><button type="button" class="mep-btn sm ghost" data-unfav="' + esc(id) + '">' + tx("إزالة", "Remove") + "</button></li>" : ""; }).join("");
-    var b = Object.keys(ex).map(function (k) {
-      var p = k.split(":"), sec = { scholarship: "scholarships", university: "universities", course: "courses", major: "majors", test: "tests", job: "jobs", service: "services", language: "languages", article: "articles", ai: "ai", destination: "cities" }[p[0]] || "universities";
-      var ttl = cache.exTitles[k];
-      return '<li class="stu-row"><a href="../explore/#/' + sec + "/" + encodeURIComponent(p.slice(1).join(":")) + '">' + esc(ttl ? L(ttl) : p.slice(1).join(":")) + '</a><button type="button" class="mep-btn sm ghost" data-unexfav="' + esc(k) + '">' + tx("إزالة", "Remove") + "</button></li>";
-    }).join("");
-    return '<section class="mep-section"><h3>' + ic("heart") + tx("المنح والفرص المحفوظة", "Saved scholarships & opportunities") + "</h3>" + (a ? '<ul class="stu-list">' + a + "</ul>" : "<p class='mep-src'>" + tx("لا شيء محفوظ بعد — اضغط ♡ على أي منحة.", "Nothing saved yet — tap ♡ on any scholarship.") + ' <a href="index.html">' + tx("تصفّح الفرص", "Browse opportunities") + "</a></p>") + "</section>" +
-      '<section class="mep-section"><h3>' + ic("bookmark") + tx("محتويات محفوظة من الدليل", "Saved from the directory") + "</h3>" + (b ? '<ul class="stu-list">' + b + "</ul>" : "<p class='mep-src'>" + tx("احفظ الجامعات والدورات والمنح من صفحة «استكشف».", "Save universities, courses and scholarships from Explore.") + ' <a href="../explore/">' + tx("استكشف", "Explore") + "</a></p>") + "</section>";
+    favs.forEach(function (id) { var n = names[id]; if (n) out.push({ c: "sch", t: L(n.n), h: n.p, del: "unfav", k: id }); });
+    Object.keys(ex).forEach(function (k) {
+      var p = k.split(":"), kind = p[0], slug = p.slice(1).join(":"), ttl = cache.exTitles[k];
+      var c = { scholarship: "sch", university: "uni", destination: "uni", major: "maj", course: "crs", academy: "crs", language: "crs", test: "crs" }[kind] || "gui";
+      var sec = { scholarship: "scholarships", university: "universities", course: "courses", major: "majors", test: "tests", job: "jobs", service: "services", language: "languages", article: "articles", ai: "ai", destination: "cities" }[kind] || "articles";
+      var h = kind === "academy" ? "../academy/#/c/" + encodeURIComponent(slug) : kind === "course" ? "../academy/#/x/" + encodeURIComponent(slug) : "../explore/#/" + sec + "/" + encodeURIComponent(slug);
+      out.push({ c: c, t: ttl ? L(ttl) : slug.replace(/-/g, " "), h: h, del: "unexfav", k: k });
+    });
+    (Array.isArray(rl) ? rl : []).forEach(function (k) {
+      var p = k.split(":"), kind = p[0], id = p.slice(1).join(":"), f = kind === "featured" && (D.featured && D.featured.items || []).filter(function (x) { return String(x.id) === id; })[0];
+      if (kind === "featured") out.push({ c: "sch", t: f ? L(f.name) : id, h: f ? "../" + f.page : "index.html", del: "unrl", k: k });
+      else out.push({ c: kind === "major" ? "maj" : "gui", t: id.replace(/-/g, " "), h: kind === "major" ? "../majors/" : "../index.html", del: "unrl", k: k });
+    });
+    return out;
+  }
+  function savedCount() { return savedItems().length; }
+  function vSaved() {
+    var all = savedItems(), cat = LS.get("mep-saved-cat", "all"), by = {};
+    all.forEach(function (x) { by[x.c] = (by[x.c] || 0) + 1; });
+    if (cat !== "all" && !by[cat]) cat = "all";
+    var list = all.filter(function (x) { return cat === "all" || x.c === cat; });
+    var chips = '<nav class="stu-chips" aria-label="' + tx("التصنيفات", "Categories") + '"><button type="button" data-savedcat="all" class="' + (cat === "all" ? "on" : "") + '">' + tx("الكل", "All") + " <em>" + all.length + "</em></button>" +
+      SAVED_CATS.map(function (c) { return '<button type="button" data-savedcat="' + c[0] + '" class="' + (cat === c[0] ? "on" : "") + '">' + ic(c[1]) + esc(tx(c[2], c[3])) + " <em>" + (by[c[0]] || 0) + "</em></button>"; }).join("") + "</nav>";
+    if (!all.length) return '<section class="mep-section stu-empty">' + ic("heart") + "<h3>" + tx("لا توجد محفوظات بعد", "Nothing saved yet") + "</h3><p>" + tx("اضغط ♡ على أي منحة أو جامعة أو تخصص أو دورة لتجدها هنا، حتى بدون تسجيل الدخول. عند دخولك تُنقل إلى حسابك تلقائيًا.", "Tap ♡ on any scholarship, university, major or course to keep it here — even without signing in. It moves to your account when you sign in.") +
+      '</p><div class="stu-acts"><a class="mep-btn" href="index.html">' + tx("تصفّح المنح", "Browse scholarships") + '</a><a class="mep-btn ghost" href="../academy/">' + tx("تصفّح الدورات", "Browse courses") + "</a></div></section>";
+    return chips + '<section class="mep-section"><ul class="stu-list">' + list.map(function (x) {
+      var c = SAVED_CATS.filter(function (y) { return y[0] === x.c; })[0];
+      return '<li class="stu-row"><a href="' + esc(x.h) + '">' + ic(c[1]) + " " + esc(x.t) + '</a><button type="button" class="mep-btn sm ghost" data-' + x.del + '="' + esc(x.k) + '" aria-label="' + tx("حذف من المحفوظات", "Remove") + '">' + tx("حذف", "Remove") + "</button></li>";
+    }).join("") + "</ul></section>";
+  }
+  function vCerts() {
+    var cs = cache.certs;
+    if (cs == null) return '<section class="mep-section"><p class="mep-src">' + tx("جارٍ التحميل...", "Loading...") + "</p></section>";
+    if (!cs.length) return '<section class="mep-section stu-empty">' + ic("award") + "<h3>" + tx("لا شهادات بعد", "No certificates yet") + "</h3><p>" + tx("أكمل دورة في أكاديمية الشرق الأوسط، واجتز الاختبار النهائي بنسبة 80% على الأقل، وسلّم المشروع التطبيقي، لتحصل على شهادة إتمام قابلة للتحقق.", "Complete an academy course, score 80%+ in the final exam and submit the project to earn a verifiable completion certificate.") + '</p><a class="mep-btn" href="../academy/">' + tx("ابدأ دورة", "Start a course") + "</a></section>";
+    return '<section class="mep-section"><ul class="stu-list">' + cs.map(function (c) {
+      var slug = c.academy_courses && c.academy_courses.slug;
+      return '<li class="stu-row col"><div><strong>' + esc(L(c.course_title)) + "</strong><small dir=\"ltr\">" + esc(c.serial) + "</small><small>" + esc(when(c.issued_at)) + " · " + c.score + "% · " + c.hours + tx(" ساعات", " hours") + (c.revoked ? " · " + tx("ملغاة", "revoked") : "") + '</small></div><div class="stu-acts">' +
+        (slug && !c.revoked ? '<a class="mep-btn sm" href="../academy/#/cert/' + esc(slug) + '">' + tx("عرض وتحميل PDF", "View & download PDF") + "</a>" : "") + '<a class="mep-btn sm ghost" href="../academy/verify.html?id=' + esc(c.serial) + '" target="_blank" rel="noopener">' + tx("رابط التحقق", "Verification link") + "</a></div></li>";
+    }).join("") + '</ul><p class="mep-src">' + tx("شهادات إتمام صادرة عن المنصة، وليست اعتمادًا من جهة خارجية.", "Platform completion certificates, not external accreditation.") + "</p></section>";
   }
   function statusPill(s) { var m = { pending: ["قيد المراجعة", "Pending"], approved: ["مقبول", "Approved"], rejected: ["مرفوض", "Declined"], cancelled: ["ملغى", "Cancelled"] }[s] || [s, s]; return '<span class="stu-pill s-' + esc(s) + '">' + esc(tx(m[0], m[1])) + "</span>"; }
   function vMessages() {
@@ -264,7 +312,8 @@
     var A = cache.admin; if (!A) return '<section class="mep-section"><p class="mep-src">' + tx("جارٍ التحميل...", "Loading...") + "</p></section>";
     var who = function (id) { var p = A.people[id]; return p ? (p.full_name || p.email) : id.slice(0, 8); };
     var threads = {}; A.msgs.forEach(function (m) { threads[m.user_id] = m; });
-    return '<section class="mep-section"><h3>' + ic("clip") + tx("طلبات قيد المراجعة", "Pending requests") + " (" + A.reqs.length + ")</h3>" +
+    return '<p class="stu-acts"><a class="mep-btn" href="../academy/admin.html">' + ic("library") + tx("إدارة الأكاديمية: الدورات والأسئلة والشهادات", "Academy admin: courses, questions, certificates") + "</a></p>" +
+      '<section class="mep-section"><h3>' + ic("clip") + tx("طلبات قيد المراجعة", "Pending requests") + " (" + A.reqs.length + ")</h3>" +
       (A.reqs.length ? '<ul class="stu-list">' + A.reqs.map(function (r) { var d = r.details || {}; return '<li class="stu-row col"><div><strong>' + esc(who(r.user_id)) + " — " + esc(r.kind === "course" ? courseName(d) : d.name || d.service || "") + "</strong><small>" + esc(when(r.created_at)) + (d.note ? " · " + esc(d.note) : "") + '</small></div><input data-note="' + r.id + '" maxlength="300" placeholder="' + tx("ملاحظة للطالب (اختياري)", "Note to student (optional)") + '"><div class="stu-acts"><button type="button" class="mep-btn sm" data-decide="' + r.id + '" data-s="approved">' + tx("قبول", "Approve") + '</button><button type="button" class="mep-btn sm ghost" data-decide="' + r.id + '" data-s="rejected">' + tx("رفض", "Decline") + "</button></div></li>"; }).join("") + "</ul>" : "<p class='mep-src'>" + tx("لا طلبات معلّقة.", "Nothing pending.") + "</p>") + "</section>" +
       '<section class="mep-section"><h3>' + ic("msg") + tx("مراسلات الطلاب", "Student messages") + "</h3>" +
       (Object.keys(threads).length ? '<ul class="stu-list">' + Object.keys(threads).sort(function (a, b) { return threads[a].created_at < threads[b].created_at ? 1 : -1; }).map(function (id) { var m = threads[id]; return '<li class="stu-row col"><div><strong>' + esc(who(id)) + (m.from_admin ? "" : ' <span class="stu-pill s-pending">' + tx("بانتظار الرد", "Awaiting reply") + "</span>") + "</strong><small>" + esc(m.body.slice(0, 140)) + '</small></div><form class="stu-send" data-reply="' + id + '"><textarea name="body" rows="1" maxlength="2000" required></textarea><button class="mep-btn sm">' + tx("رد", "Reply") + "</button></form></li>"; }).join("") + "</ul>" : "<p class='mep-src'>" + tx("لا مراسلات.", "No messages.") + "</p>") + "</section>" +
@@ -279,15 +328,24 @@
   }
 
   /* ---------- الدخول ---------- */
+  function pwInput(n, ac, ph) { return '<span class="stu-pw"><input name="' + n + '" type="password" minlength="8" autocomplete="' + ac + '" required' + (ph ? ' placeholder="' + ph + '"' : "") + '><button type="button" data-pwtoggle aria-label="' + tx("إظهار كلمة المرور", "Show password") + '">' + tx("إظهار", "Show") + "</button></span>"; }
+  /* رمز OTP للتسجيل: مهلة إعادة الإرسال 60 ث، وقفل 15 دقيقة بعد 5 محاولات خاطئة (والحدود الفعلية للإرسال والصلاحية تُفرض في إعدادات Supabase Auth) */
+  function otp() { return LS.get("mep-otp", {}) || {}; }
+  function otpSet(o) { LS.set("mep-otp", Object.assign(otp(), o)); }
+  var otpTick = null;
+  function otpTimer() { clearInterval(otpTick); if (mode !== "verify") return; otpTick = setInterval(function () { var b = $("[data-otpresend]"); if (mode !== "verify" || !b) return clearInterval(otpTick); var cd = Math.max(0, Math.ceil((otp().sent + 60000 - Date.now()) / 1000)); b.disabled = cd > 0; b.textContent = cd ? tx("إعادة الإرسال بعد " + cd + " ث", "Resend in " + cd + "s") : tx("إعادة إرسال الرمز", "Resend code"); if (!cd) clearInterval(otpTick); }, 1000); }
   function authHtml() {
-    var reset = mode === "reset", f = mode === "forgot", reg = mode === "register";
-    return '<section class="mep-section stu-auth"><h3>' + ic("user") + (reset ? tx("تعيين كلمة مرور جديدة", "Set a new password") : f ? tx("استعادة كلمة المرور", "Reset your password") : reg ? tx("إنشاء حساب طالب", "Create a student account") : tx("تسجيل دخول الطلاب", "Student sign-in")) + "</h3>" +
-      (reset || f ? "" : '<div class="stu-tabs2"><button type="button" data-mode="login" class="' + (reg ? "" : "on") + '">' + tx("دخول", "Sign in") + '</button><button type="button" data-mode="register" class="' + (reg ? "on" : "") + '">' + tx("حساب جديد", "Register") + "</button></div>") +
-      (reset || f ? "" : '<div id="gbtn" class="stu-g"></div><div class="stu-or"><span>' + tx("أو بالبريد الإلكتروني", "or with email") + "</span></div>") +
+    var reset = mode === "reset", f = mode === "forgot", reg = mode === "register", ver = mode === "verify", cd = ver ? Math.max(0, Math.ceil((otp().sent + 60000 - Date.now()) / 1000)) : 0;
+    return '<section class="mep-section stu-auth"><h3>' + ic("user") + (ver ? tx("تأكيد البريد الإلكتروني", "Verify your email") : reset ? tx("تعيين كلمة مرور جديدة", "Set a new password") : f ? tx("استعادة كلمة المرور", "Reset your password") : reg ? tx("إنشاء حساب طالب", "Create a student account") : tx("تسجيل دخول الطلاب", "Student sign-in")) + "</h3>" +
+      (reset || f || ver ? "" : '<div class="stu-tabs2"><button type="button" data-mode="login" class="' + (reg ? "" : "on") + '">' + tx("دخول", "Sign in") + '</button><button type="button" data-mode="register" class="' + (reg ? "on" : "") + '">' + tx("حساب جديد", "Register") + "</button></div>") +
+      (reset || f || ver ? "" : '<div id="gbtn" class="stu-g"></div><div class="stu-or"><span>' + tx("أو بالبريد الإلكتروني", "or with email") + "</span></div>") +
       '<form id="authForm" class="stu-form">' + (reg ? '<label>' + tx("الاسم الكامل", "Full name") + '<input name="full_name" maxlength="120" autocomplete="name" required></label>' : "") +
-      (reset ? "" : '<label>' + tx("البريد الإلكتروني", "Email") + '<input name="email" type="email" dir="ltr" autocomplete="email" required></label>') +
-      (f ? "" : '<label>' + tx("كلمة المرور", "Password") + '<input name="password" type="password" minlength="8" autocomplete="' + (reg || reset ? "new-password" : "current-password") + '" required placeholder="' + tx("٨ أحرف على الأقل", "At least 8 characters") + '"></label>') +
-      '<button class="mep-btn"' + (busy || !sb ? " disabled" : "") + ">" + (busy ? tx("جارٍ التنفيذ...", "Please wait...") : reset ? tx("حفظ كلمة المرور", "Save password") : f ? tx("إرسال رابط الاستعادة", "Send reset link") : reg ? tx("إنشاء الحساب", "Create account") : tx("دخول", "Sign in")) + "</button>" +
+      (reset || ver ? "" : '<label>' + tx("البريد الإلكتروني", "Email") + '<input name="email" type="email" dir="ltr" autocomplete="email" required></label>') +
+      (f || ver ? "" : '<label>' + tx("كلمة المرور", "Password") + pwInput("password", reg || reset ? "new-password" : "current-password", tx("٨ أحرف على الأقل", "At least 8 characters")) + "</label>") +
+      (reg || reset ? '<label>' + tx("تأكيد كلمة المرور", "Confirm password") + pwInput("password2", "new-password", "") + "</label>" : "") +
+      (ver ? '<p class="mep-src">' + tx("أرسلنا رمزًا من 6 أرقام إلى ", "We sent a 6-digit code to ") + '<b dir="ltr">' + esc(otp().email || "") + "</b>. " + tx("اكتبه هنا لتفعيل حسابك.", "Enter it to activate your account.") + '</p><label class="stu-otp">' + tx("رمز التحقق", "Verification code") + '<input name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>' : "") +
+      '<button class="mep-btn"' + (busy || !sb ? " disabled" : "") + ">" + (busy ? tx("جارٍ التنفيذ...", "Please wait...") : ver ? tx("تأكيد", "Verify") : reset ? tx("حفظ كلمة المرور", "Save password") : f ? tx("إرسال رابط الاستعادة", "Send reset link") : reg ? tx("إنشاء الحساب", "Create account") : tx("دخول", "Sign in")) + "</button>" +
+      (ver ? '<button type="button" class="stu-link" data-otpresend' + (cd ? " disabled" : "") + ">" + (cd ? tx("إعادة الإرسال بعد " + cd + " ث", "Resend in " + cd + "s") : tx("إعادة إرسال الرمز", "Resend code")) + '</button><button type="button" class="stu-link" data-mode="register">' + tx("تغيير البريد", "Use another email") + "</button>" : "") +
       (mode === "login" ? '<button type="button" class="stu-link" data-mode="forgot">' + tx("نسيت كلمة المرور؟", "Forgot password?") + "</button>" : f ? '<button type="button" class="stu-link" data-mode="login">' + tx("العودة لتسجيل الدخول", "Back to sign in") + "</button>" : "") +
       "</form>" + (msg ? '<p class="stu-msg ' + msg[0] + '" role="status">' + esc(msg[1]) + "</p>" : "") +
       "<p class='mep-src'>" + tx("حساب واحد يعمل في المنصة وأكاديمية CSCA، ويحفظ محفوظاتك وتقدّمك وتفضيلاتك.", "One account for the platform and the CSCA academy; it keeps your saved items, progress and preferences.") + "</p></section>";
@@ -307,6 +365,17 @@
   }
   function onAuthSubmit(f) {
     var fd = new FormData(f), email = String(fd.get("email") || "").trim().toLowerCase(), pw = String(fd.get("password") || ""), back = location.origin + location.pathname;
+    if ((mode === "register" || mode === "reset") && pw !== String(fd.get("password2") || "")) { msg = ["err", tx("كلمتا المرور غير متطابقتين.", "Passwords do not match.")]; return draw(); }
+    if (mode === "verify") {
+      var o = otp(); if (o.lock > Date.now()) { msg = ["err", tx("محاولات كثيرة. حاول بعد ", "Too many attempts. Try again in ") + Math.ceil((o.lock - Date.now()) / 60000) + tx(" دقيقة.", " min.")]; return draw(); }
+      busy = true; msg = null; draw();
+      return sb.auth.verifyOtp({ email: o.email, token: String(fd.get("token") || "").trim(), type: "signup" }).then(function (r) {
+        busy = false;
+        if (r.error) { var n = (o.fails || 0) + 1; otpSet(n >= 5 ? { fails: 0, lock: Date.now() + 15 * 60000 } : { fails: n }); msg = ["err", n >= 5 ? tx("أدخلت رمزًا خاطئًا 5 مرات. انتظر 15 دقيقة ثم اطلب رمزًا جديدًا.", "5 wrong codes. Wait 15 minutes, then request a new code.") : tx("الرمز غير صحيح أو انتهت صلاحيته.", "The code is wrong or expired.") + " (" + (5 - n) + tx(" محاولات متبقية)", " attempts left)")]; }
+        else { try { localStorage.removeItem("mep-otp"); } catch (x) {} mode = "login"; msg = ["ok", tx("تم تأكيد بريدك ✓", "Email verified ✓")]; }
+        draw();
+      });
+    }
     busy = true; msg = null; draw();
     var p = mode === "reset" ? sb.auth.updateUser({ password: pw })
       : mode === "forgot" ? sb.auth.resetPasswordForEmail(email, { redirectTo: back })
@@ -314,9 +383,10 @@
       : sb.auth.signInWithPassword({ email: email, password: pw });
     p.then(function (r) {
       busy = false;
-      if (r.error) msg = ["err", r.error.message];
+      if (r.error && mode === "login" && /confirm/i.test(r.error.message)) { otpSet({ email: email, sent: 0, fails: 0 }); mode = "verify"; msg = ["err", tx("بريدك غير مؤكَّد بعد. اطلب رمزًا جديدًا ثم أدخله.", "Your email is not verified yet. Request a code and enter it.")]; }
+      else if (r.error) msg = ["err", r.error.message];
       else if (mode === "forgot") { msg = ["ok", tx("إذا كان البريد مسجّلًا ستصلك رسالة لاستعادة كلمة المرور.", "If that email is registered, a reset link is on its way.")]; mode = "login"; }
-      else if (mode === "register" && !r.data.session) { msg = ["ok", tx("أرسلنا رابط تأكيد إلى بريدك. افتحه ثم سجّل الدخول.", "We sent a confirmation link to your email. Open it, then sign in.")]; mode = "login"; }
+      else if (mode === "register" && !r.data.session) { LS.set("mep-otp", { email: email, sent: Date.now(), fails: 0 }); msg = ["ok", tx("أرسلنا رمز التحقق إلى بريدك.", "We emailed you a verification code.")]; mode = "verify"; }
       else if (mode === "reset") { msg = ["ok", tx("تم تغيير كلمة المرور.", "Password updated.")]; mode = "login"; history.replaceState(null, "", "#summary"); }
       draw();
     });
@@ -324,7 +394,7 @@
 
   /* ---------- العرض ---------- */
   function tab() { var h = (location.hash || "").slice(1); return TABS.some(function (x) { return x[0] === h; }) || (h === "admin" && isAdmin()) ? h : "summary"; }
-  function view(k) { return { summary: vSummary, learn: vLearn, saved: vSaved, messages: vMessages, services: vServices, journey: vJourney, notifs: vNotifs, settings: vSettings, admin: vAdmin }[k](); }
+  function view(k) { return { summary: vSummary, learn: vLearn, certs: vCerts, saved: vSaved, messages: vMessages, services: vServices, journey: vJourney, notifs: vNotifs, settings: vSettings, admin: vAdmin }[k](); }
   function draw() {
     var main = $("#stuMain"); if (!main) return;
     if (!ready) { main.innerHTML = '<p class="mep-src stu-wait">' + tx("جارٍ التحقق من حسابك...", "Checking your account...") + "</p>"; return; }
@@ -332,7 +402,7 @@
     if (!user || mode === "reset") {
       var pub = PUBLIC_TABS[k] && mode !== "reset";
       main.innerHTML = authHtml() + (pub ? view(k) : "");
-      googleBtn(); return;
+      googleBtn(); otpTimer(); return;
     }
     var tabs = TABS.concat(isAdmin() ? [["admin", "users", "الإدارة", "Admin"]] : []);
     main.innerHTML = '<section class="stu-head"><div class="stu-av">' + (u && u.picture ? '<img src="' + esc(u.picture) + '" alt="" referrerpolicy="no-referrer">' : esc(String((u && u.name) || user.email || "?").charAt(0).toUpperCase())) + "</div><div><h2>" + tx("أهلًا، ", "Hi, ") + esc(u ? u.name : user.email) + '</h2><small dir="ltr">' + esc(user.email || "") + "</small></div></section>" +
@@ -345,7 +415,7 @@
   }
   function refreshUser() {
     var jobs = [loadNotifs()];
-    if (user) jobs.push(loadReqs(), loadMsgs(), loadEnr());
+    if (user) jobs.push(loadReqs(), loadMsgs(), loadEnr(), loadAcad());
     if (isAdmin() && tab() === "admin") jobs.push(loadAdmin());
     return Promise.all(jobs.map(function (p) { return p.catch(function (e) { console.warn(e); }); })).then(draw);
   }
@@ -364,6 +434,12 @@
       var b = e.target.closest("button, a"); if (!b) return;
       var d = b.dataset;
       if (d.mode) { mode = d.mode; msg = null; draw(); }
+      else if (b.hasAttribute("data-pwtoggle")) { var inp = b.previousElementSibling, show = inp.type === "password"; inp.type = show ? "text" : "password"; b.textContent = show ? tx("إخفاء", "Hide") : tx("إظهار", "Show"); b.setAttribute("aria-label", show ? tx("إخفاء كلمة المرور", "Hide password") : tx("إظهار كلمة المرور", "Show password")); }
+      else if (b.hasAttribute("data-otpresend")) {
+        var o = otp(); if (!o.email || o.sent + 60000 > Date.now()) return;
+        b.disabled = true;
+        sb.auth.resend({ type: "signup", email: o.email }).then(function (r) { if (r.error) { b.disabled = false; return toast(r.error.message, true); } otpSet({ sent: Date.now(), fails: 0 }); toast(tx("أُرسل رمز جديد.", "A new code was sent.")); otpTimer(); });
+      }
       else if (d.read) { markRead([d.read]); draw(); }
       else if (d.open) markRead([d.open]);
       else if (b.id === "readAll") { markRead((cache.ntf || []).map(function (n) { return n.id; })); draw(); }
@@ -381,6 +457,8 @@
       }
       else if (d.unfav) { var f = LS.get(key("mep-favs"), []).filter(function (x) { return x !== d.unfav; }); LS.set(key("mep-favs"), f); push(); draw(); }
       else if (d.unexfav) { var o = LS.get(key("mep-ex-favs"), {}); delete o[d.unexfav]; LS.set(key("mep-ex-favs"), o); push(); draw(); }
+      else if (d.unrl) { LS.set("mep-rl-fav", LS.get("mep-rl-fav", []).filter(function (x) { return x !== d.unrl; })); push(); draw(); }
+      else if (d.savedcat) { LS.set("mep-saved-cat", d.savedcat); draw(); }
       else if (d.cancel) sb.rpc("cancel_my_request", { rid: +d.cancel }).then(function (r) { if (r.error) toast(r.error.message, true); loadReqs().then(draw); });
       else if (d.decide) {
         var note = ($('[data-note="' + d.decide + '"]') || {}).value || null;

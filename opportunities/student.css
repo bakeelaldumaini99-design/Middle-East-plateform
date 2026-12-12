@@ -108,3 +108,16 @@ html[data-theme=dark] .stu-pill.s-approved, html[data-theme=dark] .stu-msg.ok { 
 html[data-theme=dark] .stu-pill.s-rejected, html[data-theme=dark] .stu-msg.err { background: #3d1a20; color: #f3a7b1; }
 html[data-theme=dark] .stu-pill.s-pending, html[data-theme=dark] .stu-tag.k-deadline { background: #3a3018; color: #f2d38a; }
 html[data-theme=dark] .stu-bub:not(.adm) .ic, html[data-theme=dark] .stu-cd { color: var(--mep-g); }
+.stu-chips em { font-style: normal; opacity: .75; margin-inline-start: 2px; }
+.stu-chips svg { width: 14px; height: 14px; vertical-align: -2px; margin-inline-end: 4px; }
+.stu-chips + .mep-section { margin-top: 12px; }
+.stu-empty { text-align: center; }
+.stu-empty > svg { width: 44px; height: 44px; color: var(--mep-c, #8B0E1D); opacity: .75; }
+.stu-empty h3 { justify-content: center; }
+.stu-empty .stu-acts { justify-content: center; }
+.stu-row a svg { width: 16px; height: 16px; vertical-align: -3px; }
+.stu-row.col .mep-progress { width: 100%; }
+.stu-pw { position: relative; display: block; }
+.stu-pw input { width: 100%; padding-inline-end: 64px; box-sizing: border-box; }
+.stu-pw button { position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--mep-c, #8B0E1D); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; padding: 6px; }
+.stu-otp input { letter-spacing: .5em; text-align: center; font-size: 1.4rem; direction: ltr; }

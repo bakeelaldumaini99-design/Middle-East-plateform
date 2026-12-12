@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7a0d1e">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="التحقق من صحة شهادات إتمام أكاديمية الشرق الأوسط عبر الرقم التسلسلي. أكاديمية الشرق الأوسط: دورات كتابية قصيرة لا تتجاوز أربع ساعات، بدروس متعمقة وتمارين واختبار نهائي ومشروع تطبيقي وشهادة إتمام قابلة للتحقق، إلى جانب دليل دورات المنصات العالمية.">
+  <title>التحقق من شهادة | أكاديمية الشرق الأوسط</title>
+  <link rel="icon" href="../brand-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../fonts/fonts.css?v=20261211m">
+  <link rel="stylesheet" href="../opportunities/opp.css?v=20261204b">
+  <link rel="stylesheet" href="../opportunities/brand.css?v=20261211m">
+  <link rel="stylesheet" href="../opportunities/rails.css?v=20261211g">
+  <link rel="stylesheet" href="../opportunities/student.css?v=20261212b">
+  <link rel="stylesheet" href="academy.css?v=20261212b">
+<script src="../opportunities/theme.js?v=20261212b"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منصة الشرق الأوسط">
+</head>
+<body>
+  <noscript><p style="padding:24px;text-align:center">يلزم تفعيل JavaScript لعرض هذا القسم.</p></noscript>
+  <script src="../config.js"></script>
+  <script src="../csca/js/config.js"></script>
+  <script src="../opportunities/data.js?v=20261211i"></script>
+  <script>window.MEP_NAV_BASE = "../opportunities/";</script>
+  <script src="../opportunities/opp.js?v=20261211n"></script>
+  <script src="../opportunities/extras.js?v=20261211n"></script>
+  <script src="../opportunities/rails.js?v=20261211g"></script>
+  <script>
+(function () {
+  var M = window.MEP, esc = M.esc, EN = M.lang === "en";
+  var C = window.MEEP_CONFIG || {}, C2 = window.MEEF_CONFIG || {}, U = C.supabaseUrl || C2.supabaseUrl, K = C.supabaseAnonKey || C2.supabaseAnonKey;
+  function tx(a, e) { return EN ? e : a; }
+  var id = (new URLSearchParams(location.search).get("id") || "").trim().toUpperCase();
+  M.mount("academy", M.banner({ ar: "التحقق من شهادة", en: "Verify a certificate" }, { ar: "أدخل الرقم التسلسلي المطبوع على الشهادة أو امسح رمز QR.", en: "Enter the serial printed on the certificate or scan its QR code." }) +
+    '<div class="mep-wrap"><form class="mep-section stu-form" id="vf"><label>' + tx("الرقم التسلسلي", "Serial number") + '<input name="id" dir="ltr" required pattern="[A-Za-z]{3}-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}" placeholder="MEA-XXXX-XXXX" value="' + esc(id) + '"></label><button class="mep-btn">' + tx("تحقّق", "Verify") + '</button></form><div id="vr"></div>' +
+    '<p class="mep-src mea-note">' + tx("شهادات الأكاديمية شهادات إتمام صادرة عن منصة الشرق الأوسط التعليمية، تُثبت إكمال الدورة واجتياز اختبارها النهائي ومشروعها، ولا تمثّل اعتمادًا أكاديميًا أو مهنيًا من أي جهة خارجية.", "Academy certificates are completion certificates issued by the Middle East Educational Platform. They confirm the course, final exam and project were completed, and are not academic or professional accreditation from any external body.") + "</p></div>");
+  var out = document.getElementById("vr");
+  function show(d) {
+    if (!d) { out.innerHTML = '<div class="mea-result fail">' + tx("لا توجد شهادة بهذا الرقم. تأكد من كتابته كما هو على الشهادة.", "No certificate matches this serial. Check it is typed exactly as printed.") + "</div>"; return; }
+    var rows = [[tx("الاسم", "Name"), d.name], [tx("الدورة", "Course"), (d.course || {})[EN ? "en" : "ar"] || (d.course || {}).ar], [tx("المدة", "Duration"), d.hours + tx(" ساعات", " hours")], [tx("النتيجة النهائية", "Final score"), d.score + "%"], [tx("تاريخ الإصدار", "Issued"), M.fmtDate(String(d.issued_at).slice(0, 10))], [tx("الرقم التسلسلي", "Serial"), d.serial]];
+    out.innerHTML = '<div class="mea-result ' + (d.revoked ? "fail" : "pass") + '">' + (d.revoked ? tx("⚠️ هذه الشهادة ملغاة", "⚠️ This certificate has been revoked") + (d.revoked_reason ? ": " + esc(d.revoked_reason) : "") : tx("✓ شهادة صحيحة صادرة عن أكاديمية الشرق الأوسط", "✓ Valid certificate issued by the Middle East Academy")) + '</div><dl class="mea-facts">' + rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>";
+  }
+  function check(s) {
+    if (!s) return; out.innerHTML = '<p class="mep-src mea-wait">' + tx("جارٍ التحقق...", "Checking...") + "</p>";
+    if (!U) { out.innerHTML = '<div class="mea-result fail">' + tx("خدمة التحقق غير متاحة الآن.", "Verification is unavailable now.") + "</div>"; return; }
+    fetch(U + "/rest/v1/rpc/academy_verify", { method: "POST", headers: { apikey: K, "Content-Type": "application/json" }, body: JSON.stringify({ p_serial: s }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { show(d); })
+      .catch(function () { out.innerHTML = '<div class="mea-result fail">' + tx("تعذّر الاتصال بخدمة التحقق. حاول مرة أخرى.", "Could not reach the verification service. Try again.") + "</div>"; });
+  }
+  document.getElementById("vf").addEventListener("submit", function (e) { e.preventDefault(); var s = this.id.value.trim().toUpperCase(); history.replaceState(null, "", "?id=" + encodeURIComponent(s)); check(s); });
+  check(id);
+})();
+  </script>
+</body>
+</html>
