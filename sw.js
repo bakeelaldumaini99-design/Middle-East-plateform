@@ -1,13 +1,15 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261211n";
+var VERSION = "mep-20261212b";
 var CORE = [
   "./", "index.html", "guide.html", "brand-logo.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/brand.css?v=20261211m", "fonts/fonts.css?v=20261211m", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261211i", "opportunities/opp.js?v=20261211n",
-  "opportunities/extras.js?v=20261211n", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261211n", "search/search.js?v=20261211i", "search/search.css?v=20261211i", "search/site-index.js?v=20261211i", "opportunities/touches.js?v=20261211n", "opportunities/touches.css?v=20261211n",
+  "opportunities/extras.js?v=20261211n", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261212b", "search/search.js?v=20261211i", "search/search.css?v=20261211i", "search/site-index.js?v=20261211i", "opportunities/touches.js?v=20261211n", "opportunities/touches.css?v=20261211n",
   "opportunities/china-language.html", "opportunities/hungary.html", "opportunities/kazakhstan.html", "opportunities/exchange.html",
   "opportunities/file-prep.html", "opportunities/calendar.html", "opportunities/compare.html", "opportunities/about.html",
   "opportunities/rails.css?v=20261211g", "opportunities/rails.js?v=20261211g", "majors/", "majors/data.js?v=20261211g", "majors/majors.js?v=20261211g",
   "stories/", "stories/data.js?v=20261211g", "stories/stories.js?v=20261211g",
+  "opportunities/account.html", "opportunities/channels.html", "opportunities/student.js?v=20261212b", "opportunities/student.css?v=20261212b",
+  "academy/", "academy/academy.css?v=20261212b", "academy/academy.js?v=20261212b", "academy/content/index.json", "csca/js/qr.js",
   "offline.html"
 ];
 self.addEventListener("install", function (e) {
@@ -50,5 +52,15 @@ self.addEventListener("fetch", function (e) {
       return res;
     }).catch(function () { return cached; });
     return cached || net;
+  }));
+});
+
+/* الضغط على تنبيه الجهاز يفتح الصفحة المرتبطة به */
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  var url = (e.notification.data && e.notification.data.url) || "./";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) if (list[i].url === url && "focus" in list[i]) return list[i].focus();
+    return self.clients.openWindow(url);
   }));
 });
