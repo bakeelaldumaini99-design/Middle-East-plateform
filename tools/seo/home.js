@@ -246,7 +246,7 @@ function run(write) {
   };
   put('a', blockA('ar', n, ''));
   put('b', blockB('ar', n) + '\n' + COUNTER);
-  put('intro', `<p class="mh-intro">${esc(H.intro(n).ar)}</p>`);
+  put('intro', `<section class="mep-wrap hs" aria-label="عن المنصة"><p class="mh-intro hs-intro">${esc(H.intro(n).ar)}</p></section>`);
   put('faqld', `<script type="application/ld+json">${JSON.stringify(Object.assign({ '@context': 'https://schema.org' }, faqLd('ar', n))).replace(/</g, '\\u003c')}</script>`);
   out.push(['index.html', h]);
   out.push(['en/index.html', foreignPage('en', n)]);

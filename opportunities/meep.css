@@ -200,3 +200,4 @@ html[data-theme="dark"] .meep-hero h1.mh-ar{color:#fff}
 .hs-chl{display:block;padding:14px 16px;border-radius:12px;background:#0B1F3A;color:#fff!important;text-decoration:none}.hs-chl b{display:block}.hs-chl span{font-size:.85rem;opacity:.8}
 html[data-theme="dark"] .hs-ic{background:rgba(139,14,29,.25);color:#f3c1c7}
 @media (prefers-reduced-motion:reduce){.hs-card{transition:none}.hs-card:hover{transform:none}}
+.hs-intro{max-width:860px;margin:0 auto;font-size:.98rem;line-height:1.9;color:var(--mep-ink-2,#334155);text-align:center}
