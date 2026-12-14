@@ -1,8 +1,8 @@
 {
   "source": "csca/js/bank + QGEN.build() — the same questions the CSCA Academy loads",
   "total": 4340,
-  "curated": 2271,
-  "generated": 2069,
+  "curated": 2415,
+  "generated": 1925,
   "explained": 4340,
   "bySubject": {
     "chinese": 560,
@@ -12,18 +12,18 @@
   },
   "byKind": {
     "official": 127,
-    "recalled": 525,
+    "recalled": 669,
     "mock": 48,
     "book": 860,
-    "trial": 2780
+    "trial": 2636
   },
   "byDifficulty": {
-    "1": 2776,
-    "2": 1440,
-    "3": 124
+    "1": 2781,
+    "2": 1428,
+    "3": 131
   },
-  "papers": 15,
-  "paperQuestions": 700,
+  "papers": 18,
+  "paperQuestions": 844,
   "units": 22,
   "lessons": 57,
   "simulations": 75,
@@ -33,7 +33,7 @@
     "en",
     "zh"
   ],
-  "dataUpdated": "2026-12-10",
+  "dataUpdated": "2026-12-14",
   "subjects": {
     "math": {
       "units": 6,
