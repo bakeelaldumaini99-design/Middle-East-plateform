@@ -9,6 +9,7 @@ Allow: /
 Disallow: /csca/admin.html
 Disallow: /academy/admin.html
 Disallow: /opportunities/account.html
+Disallow: /opportunities/visibility.html
 Disallow: /offline.html
 
 # AI search / answer engines (allowed)
@@ -28,6 +29,7 @@ Allow: /
 Disallow: /csca/admin.html
 Disallow: /academy/admin.html
 Disallow: /opportunities/account.html
+Disallow: /opportunities/visibility.html
 
 # Model-training crawlers (not allowed)
 User-agent: GPTBot
