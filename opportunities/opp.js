@@ -177,7 +177,7 @@
 
   function footer() {
     var c = D.contact, s = [];
-    if (c.whatsapp)  s.push('<a href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener">🟢 ' + esc(t(T.whatsapp)) + "</a>");
+    if (c.whatsapp)  s.push('<a href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener">💬 ' + esc(t(T.whatsapp)) + "</a>");
     if (c.phone)     s.push('<a href="tel:' + esc(c.phone.replace(/\s/g, "")) + '">📞 ' + esc(t(T.phone)) + " " + esc(c.phone) + "</a>");
     if (c.telegram)  s.push('<a href="' + esc(c.telegram) + '" target="_blank" rel="noopener">✈️ ' + esc(t(T.telegram)) + "</a>");
     if (c.facebook)  s.push('<a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">📘 ' + esc(t(T.facebook)) + "</a>");
@@ -269,7 +269,7 @@
     return '' +
     '<article class="mep-card mep-fade" data-id="' + esc(o.id) + '" data-status="' + esc(o.status) + '" data-text="' + esc((t(o.name) + " " + t(o.city) + " " + t(o.program)).toLowerCase()) + '">' +
       '<div class="mep-card-head"><div><h3>' + esc(t(o.name)) + '<span class="en">' + esc(t({ ar: o.name.en || "", en: o.name.ar || "" })) + "</span></h3></div>" +
-        '<span class="mep-badge ' + esc(o.status) + '">' + (o.status === "open" ? "🟢 " : o.status === "closed" ? "🔴 " : "🟡 ") + esc(t(T.status[o.status])) + "</span></div>" +
+        '<span class="mep-badge ' + esc(o.status) + '">' + '<span class="mep-sdot" aria-hidden="true"></span>' + esc(t(T.status[o.status])) + "</span></div>" +
       '<div class="mep-card-body">' + verifiedHtml(o.sourceDate, !!o.sourceUrl) + '<ul class="mep-rows">' +
         "<li><span class='k'>" + esc(t(T.city)) + '</span><span class="v">📍 ' + esc(t(o.city)) + "</span></li>" +
         "<li><span class='k'>" + esc(t(T.degree)) + '</span><span class="v">' + esc(t(o.program)) + "</span></li>" +

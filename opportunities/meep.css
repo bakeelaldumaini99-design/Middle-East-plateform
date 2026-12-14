@@ -158,3 +158,9 @@ html[data-theme="dark"] .meep-skel::after { background: linear-gradient(90deg, t
 .mep-np .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [data-theme="dark"] .mep-np-x, [data-theme="dark"] .mep-np-f { color: var(--meep-gold); }
 @media (max-width: 760px) { body.has-bbar .mep-bell { display: none; } }
+
+/* أيقونات بدل الإيموجي داخل النصوص */
+.ic-emo { display: inline-flex; vertical-align: -.16em; margin-inline-end: .3em; line-height: 1; }
+.ic-emo .ic { width: 1.1em; height: 1.1em; }
+.mep-empty .big .ic-emo .ic, .big > .ic-emo .ic { width: 1em; height: 1em; }
+.mep-badge .mep-sdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-inline-end: 6px; vertical-align: .1em; }

@@ -120,3 +120,21 @@ begin
 end $$;
 revoke all on function public.my_gamification() from public, anon;
 grant execute on function public.my_gamification() to authenticated;
+
+-- Leaderboard: first name + XP only, students who hid themselves (privacy.show_in_leaderboard = false) are excluded.
+create or replace function public.leaderboard(p_limit int default 20) returns jsonb
+language sql stable security definer set search_path = public as $$
+  with t as (select user_id, sum(points)::int as xp from public.xp_events group by user_id),
+  r as (
+    select t.user_id, t.xp, p.full_name,
+           rank() over (order by t.xp desc) as rk
+    from t join public.profiles p on p.id = t.user_id
+    where coalesce((p.privacy->>'show_in_leaderboard')::boolean, true) or t.user_id = auth.uid()
+  )
+  select case when auth.uid() is null then null else jsonb_build_object(
+    'top', coalesce((select jsonb_agg(jsonb_build_object('rank', rk, 'name', split_part(coalesce(nullif(trim(full_name), ''), '—'), ' ', 1), 'xp', xp, 'me', user_id = auth.uid()) order by rk)
+                     from (select * from r order by rk limit least(greatest(coalesce(p_limit, 20), 1), 50)) x), '[]'::jsonb),
+    'me', (select jsonb_build_object('rank', rk, 'xp', xp) from r where user_id = auth.uid())) end
+$$;
+revoke all on function public.leaderboard(int) from public, anon;
+grant execute on function public.leaderboard(int) to authenticated;

@@ -56,7 +56,10 @@
     var jobs = [c.sb.from("feature_flags").select("key,enabled,roles").then(function (r) {
       st.flags = r.error ? [] : r.data || [];
       /* النقاط تُحسب في الخادم فقط من أحداث تعلّم حقيقية؛ تظهر عند تفعيل مفتاح gamification */
-      if (c.user && flag(c, "gamification")) return c.sb.rpc("my_gamification").then(function (g) { st.gam = g.error ? null : g.data; });
+      if (c.user && flag(c, "gamification")) return Promise.all([
+        c.sb.rpc("my_gamification").then(function (g) { st.gam = g.error ? null : g.data; }),
+        c.sb.rpc("leaderboard", { p_limit: 10 }).then(function (g) { st.lb = g.error ? null : g.data; })
+      ]);
       st.gam = null;
     })];
     if (c.user && c.profile && c.profile.__v1) jobs.push(c.sb.from("user_devices").select("device_id,label,created_at,last_seen,revoked_at").eq("user_id", c.user.id).order("last_seen", { ascending: false }).then(function (r) { st.devices = r.error ? [] : r.data || []; }));
@@ -125,7 +128,15 @@
       '<div class="mep-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '"><i style="width:' + pc + '%"></i></div>' +
       (b.length ? '<ul class="stu-badges">' + b.map(function (k) { var x = BADGES[k]; return '<li>' + c.ic(x[0]) + c.esc(c.tx(x[1], x[2])) + "</li>"; }).join("") + "</ul>"
         : '<p class="mep-src">' + c.tx("اجتز أول درس في الأكاديمية لتحصل على أول نقاطك وشارتك.", "Pass your first academy lesson to earn your first points and badge.") + "</p>") +
-      '<p class="mep-src">' + c.tx("النقاط تُحتسب تلقائيًا من دروسك واختباراتك وشهاداتك الفعلية.", "Points are earned automatically from your real lessons, exams and certificates.") + "</p></section>";
+      '<p class="mep-src">' + c.tx("النقاط تُحتسب تلقائيًا من دروسك واختباراتك وشهاداتك الفعلية.", "Points are earned automatically from your real lessons, exams and certificates.") + "</p></section>" + lbHtml(c);
+  }
+  function lbHtml(c) {
+    var lb = st.lb; if (!lb || !lb.top || !lb.top.length) return "";
+    var mine = lb.me && !lb.top.some(function (x) { return x.me; });
+    return '<section class="mep-section stu-lb"><h3>' + c.ic("award") + c.tx("المتصدرون", "Leaderboard") + '</h3><ol class="stu-lb-l">' +
+      lb.top.map(function (x) { return '<li' + (x.me ? ' class="me"' : "") + '><span class="rk">' + x.rank + "</span><b>" + c.esc(x.me ? c.tx("أنت", "You") : x.name) + "</b><span>" + x.xp + c.tx(" نقطة", " XP") + "</span></li>"; }).join("") +
+      (mine ? '<li class="me"><span class="rk">' + lb.me.rank + "</span><b>" + c.tx("أنت", "You") + "</b><span>" + lb.me.xp + c.tx(" نقطة", " XP") + "</span></li>" : "") + "</ol>" +
+      '<p class="mep-src">' + c.tx("يظهر الاسم الأول فقط. يمكنك إخفاء نفسك من «إعداداتي ← الخصوصية».", "Only first names are shown. You can hide yourself in Settings → Privacy.") + "</p></section>";
   }
   function summaryTop(c) {
     var p = c.profile || {}, out = gamHtml(c);
