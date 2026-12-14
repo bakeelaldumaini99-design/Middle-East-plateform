@@ -353,10 +353,12 @@ html body .meep-hero .mh-globe-ph { background: radial-gradient(circle at 35% 30
   background: radial-gradient(ellipse at 50% 40%, rgba(255, 236, 190, .5) 0%, rgba(212, 175, 103, .22) 38%, rgba(11, 20, 40, 0) 70%);
   box-shadow: 0 0 0 2px rgba(244, 219, 165, .85), 0 0 0 6px rgba(160, 120, 50, .35), 0 0 34px 6px rgba(212, 175, 103, .45), inset 0 -6px 16px rgba(0, 0, 0, .45); }
 .mh-base::after { content: ""; position: absolute; left: -10%; right: -10%; top: 55%; height: 60%; border-radius: 50%; background: radial-gradient(ellipse, rgba(0, 0, 0, .5), transparent 70%); z-index: -1; }
-.mh-obj { position: absolute; z-index: 3; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .45)); animation: mhFloat 7s ease-in-out infinite; pointer-events: none; }
-.mh-cap { width: 22%; top: 2%; inset-inline-start: 0; animation-delay: -1s; }
-.mh-dip { width: 24%; top: 36%; inset-inline-end: -4%; animation-delay: -3s; }
-.mh-book { width: 24%; bottom: 6%; inset-inline-start: -2%; animation-delay: -5s; }
+/* Floating objects: CC0 images edited for the palette (see assets/hero/CREDITS.md) */
+.mh-obj { position: absolute; z-index: 3; height: auto; user-select: none; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, .5)) drop-shadow(0 0 1px rgba(244, 219, 165, .35)); animation: mhFloat 7s ease-in-out infinite; pointer-events: none; }
+.mh-cap { width: 27%; top: 0; inset-inline-start: -3%; animation-delay: -1s; }
+.mh-dip { width: 27%; top: 38%; inset-inline-end: -6%; animation-delay: -3s; }
+.mh-book { width: 26%; bottom: 4%; inset-inline-start: -4%; animation-delay: -5s; }
+@media (max-width: 760px) { .mh-cap { inset-inline-start: 0; } .mh-dip { inset-inline-end: 0; top: 40%; } .mh-book { inset-inline-start: 0; bottom: 6%; } }
 @keyframes mhFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(-2deg); } }
 /* مستكشف المنح داخل المشهد الكحلي */
 html body .meep-hero .mh-gx { text-align: start; }
