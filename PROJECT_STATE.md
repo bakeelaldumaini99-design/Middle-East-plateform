@@ -83,3 +83,6 @@
 - `_redirects` و`_headers` لـ Cloudflare Pages.
 - **الصفحة الرئيسية (2026-12-14):** `tools/seo/home.js` يولّد أقسام الخدمات والمزايا والأرقام والأسئلة الشائعة والقنوات في `index.html` (بين علامات `<!--home:…-->`) والنسختين `en/` و`zh/`. الأرقام من بنك CSCA وبنك التبادل الثقافي ومن دالة `public_platform_stats()` (أعداد المحتوى المنشور فقط) عبر `tools/seo/db-stats.json`، ويحدّثها سير العمل «Stats refresh» يوميًا.
 - **فحص خارجي:** سير العمل «Visibility probe» ولوحة `opportunities/visibility.html`.
+
+## Mobile & Desktop UI (2026-12-14)
+See DESIGN_SYSTEM.md «Responsive & Adaptive shell». Tested at 320/375/390/430/768/1024/1440/1920 on 47 pages: no horizontal overflow, no fixed-element overlap with the bottom bar; SEO validation (92 pages, 412 links), account/CSCA/admin/academy smoke tests and CSCA mock flow pass. Fixed: majors search overflow at 320–375px; tablet nav cut-off at 768px.

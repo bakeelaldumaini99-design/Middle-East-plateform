@@ -356,7 +356,7 @@ function page(slug, lg) {
 <html lang="${HREF[lg]}" dir="${DIR[lg]}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)} | ${esc(L(ORG.name, lg))}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -376,7 +376,7 @@ ${LANGS.filter(l => l !== lg).map(l => `<meta property="og:locale:alternate" con
 <meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="/brand-logo.png" type="image/png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
-<link rel="stylesheet" href="/csca/guide/guide.css?v=${MODIFIED.replace(/-/g, '')}a">
+<link rel="stylesheet" href="/csca/guide/guide.css?v=${MODIFIED.replace(/-/g, '')}b">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
@@ -395,6 +395,7 @@ ${body}
 <div><b>${esc(L(UI.channels, lg))}</b><br><a href="${ORG.sameAs[0]}" rel="noopener">${esc(L(UI.telegram, lg))}</a><br><a href="${ORG.sameAs[1]}" rel="noopener">${esc(L(UI.waChannel, lg))}</a><br><a href="${ORG.group}" rel="noopener">${esc(L(UI.waGroup, lg))}</a></div>
 <div><a href="/csca/">${esc(L(T('أكاديمية CSCA', 'CSCA Academy', 'CSCA学院'), lg))}</a><br><a href="/privacy.html">${esc(L(UI.privacy, lg))}</a><br><a href="/terms.html">${esc(L(UI.terms, lg))}</a></div>
 </div></footer>
+${require('./bbar')(lg, 'tests')}
 </body>
 </html>
 `;

@@ -189,7 +189,7 @@ function foreignPage(lg, n) {
 <html lang="${HREF[lg]}" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(H.title[lg])}</title>
 <meta name="description" content="${esc(H.desc[lg])}">
 <link rel="canonical" href="${url}">
@@ -205,7 +205,7 @@ ${alt}
 <meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="/brand-logo.png" type="image/png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
-<link rel="stylesheet" href="/csca/guide/guide.css?v=20261214c">
+<link rel="stylesheet" href="/csca/guide/guide.css?v=20261214d">
 <link rel="stylesheet" href="/csca/guide/home.css?v=20261214a">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
@@ -227,6 +227,7 @@ ${blockB(lg, n)}
 <div><b>Middle East Educational Platform</b><br>مؤسسة الشرق الأوسط التعليمية · MEEP<br><a href="/opportunities/about.html">About</a> · <a href="/opportunities/founder.html">Founder</a></div>
 <div><a href="/csca/guide/${lg}/">CSCA Guide</a><br><a href="/csca/">CSCA Academy</a><br><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>
 </div></footer>
+${require('./bbar')(lg, 'home')}
 ${COUNTER}
 </body>
 </html>

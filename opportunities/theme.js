@@ -274,7 +274,7 @@
       ".mep-ib{display:none;flex:none;width:42px;height:42px;padding:0;place-items:center;cursor:pointer;background:var(--mep-c);color:var(--mep-w);border:1.5px solid rgba(221,174,54,.6)}" +
       ".mep-ib .ic{width:20px;height:20px}" +
       /* ---------- الجوال ---------- */
-      "@media (max-width:760px){" +
+      "@media (max-width:1023px){" +
         ".mep-ib{display:grid}" +
         "body.has-drw .mep-nav{display:none}" +
         "body.has-drw .mep-nav-line{display:none}" +
@@ -308,10 +308,11 @@
       "body.mep-lock{overflow:hidden}" +
       /* الشريط السفلي */
       ".mep-bbar{display:none}" +
-      "@media (max-width:760px){" +
+      "@media (max-width:1023px){" +
         "body.has-bbar{padding-bottom:calc(74px + env(safe-area-inset-bottom))}" +
         ".mep-bbar{display:flex;position:fixed;z-index:70;left:0;right:0;bottom:0;background:var(--mep-card);border-top:1px solid var(--mep-line);box-shadow:0 -6px 20px rgba(22,20,60,.08);padding:7px 4px calc(6px + env(safe-area-inset-bottom))}" +
-        ".mep-bbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--mep-muted);font:700 .74rem 'Tajawal',sans-serif;position:relative}" +
+        ".mep-bbar a{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--mep-muted);font:700 .74rem 'Tajawal',sans-serif;position:relative;white-space:nowrap;-webkit-tap-highlight-color:transparent}" +
+        ".mep-bbar a:active .mep-sq{transform:scale(.92)}" +
         ".mep-bbar .mep-sq{width:42px;height:38px;border-radius:12px;background:var(--mep-c);color:var(--mep-w);border:1.5px solid transparent;transition:transform .2s}" +
         ".mep-bbar .mep-sq .ic{width:20px;height:20px}" +
         ".mep-bbar a.active{color:var(--mep-wine);font-weight:800}" +
@@ -322,6 +323,14 @@
         "body.has-bbar .adv-fab{bottom:calc(134px + env(safe-area-inset-bottom))}" +
         "body.has-bbar .mep-inst,body.has-bbar .rl-toast{bottom:calc(86px + env(safe-area-inset-bottom))}" +
         "body.has-bbar .mep-theme-btn.floating{bottom:calc(86px + env(safe-area-inset-bottom))}" +
+      "}" +
+      /* التابلت: شريط سفلي عائم بعرض محدود */
+      "@media (min-width:761px) and (max-width:1023px){" +
+        ".mep-bbar{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 32px));border:1px solid var(--mep-line);border-radius:20px;padding:7px 6px 6px;box-shadow:0 10px 30px rgba(22,20,60,.14)}" +
+        "body.has-bbar{padding-bottom:calc(92px + env(safe-area-inset-bottom))}" +
+      "}" +
+      "@media (prefers-reduced-motion:reduce){.mep-bbar .mep-sq,.mep-drw-p,.mep-drw-bg,.mep-menu{transition:none!important;animation:none!important}}" +
+      "@media (max-width:760px){" +
         ".mep-navg .mep-nt{padding:11px 8px;font-size:.88rem;gap:4px}.mep-navg .mep-nt:has(.sh) .lg{display:none}.mep-navg .mep-nt .sh{display:inline}" +
         ".mep-menu{left:10px!important;right:10px!important;min-width:0;grid-template-columns:1fr 1fr}.mep-menu a{white-space:normal}" +
       "}";
@@ -470,18 +479,19 @@
   var BBAR = [
     I("home", "", "house", "الرئيسية", "Home"),
     I("learn", "academy/", "book", "التعلّم", "Learn"),
+    I("tests", "csca/#/mocks", "clip", "الاختبارات", "Tests"),
     I("opps", "opportunities/", "grad", "المنح", "Scholarships"),
-    I("notifs", "opportunities/account.html#notifs", "bell", "الإشعارات", "Alerts"),
     I("me", "opportunities/account.html", "user", "حسابي", "Account")
   ];
   function bbarKey() {
     var p = location.pathname, r; try { r = new URL(ROOT).pathname; } catch (e) { r = "/"; }
     var rel = p.indexOf(r) === 0 ? p.slice(r.length) : p.replace(/^\//, ""), h = location.hash;
     if (rel === "" || rel === "index.html") return "home";
-    if (/^opportunities\/account\.html/.test(rel)) return /^#notifs/.test(h) ? "notifs" : "me";
-    if (/^(academy|csca|majors|study-timer|exchange-exam)\//.test(rel) || rel === "guide.html") return "learn";
+    if (/^opportunities\/account\.html/.test(rel)) return "me";
+    if (/^(csca|exchange-exam)\//.test(rel)) return "tests";
+    if (/^(academy|majors|study-timer)\//.test(rel) || rel === "guide.html") return "learn";
     if (/^scholarships\//.test(rel) || /^opportunities\/((index|bachelor|graduate|china-language|hungary|kazakhstan|exchange|compare|map)\.html)?$/.test(rel)) return "opps";
-    if (/^explore\//.test(rel)) return /^#\/(scholarships|universities|countries|jobs)/.test(h) ? "opps" : /^#\/(courses|languages|tests|articles)/.test(h) ? "learn" : "";
+    if (/^explore\//.test(rel)) return /^#\/(scholarships|universities|countries|jobs)/.test(h) ? "opps" : /^#\/tests/.test(h) ? "tests" : /^#\/(courses|languages|articles)/.test(h) ? "learn" : "";
     return "";
   }
   /* عداد الإشعارات غير المقروءة: إشعارات القاعدة (العامة + الشخصية) ومواعيد الإغلاق التي حسبتها لوحة الطالب */
@@ -494,12 +504,12 @@
     });
     var bl = document.getElementById("mepBell");
     if (bl) { var be = bl.querySelector(".mep-bdg"); if (!n) { if (be) be.remove(); } else { if (!be) { be = document.createElement("em"); be.className = "mep-bdg"; bl.appendChild(be); } be.textContent = n > 99 ? "99+" : n; } bl.setAttribute("aria-label", L({ ar: "الإشعارات", en: "Notifications" }) + (n ? " (" + n + ")" : "")); }
-    var a = document.querySelector('#mepBbar a[data-k="notifs"]'); if (!a) return;
-    var b = a.querySelector(".mep-bdg");
-    if (!n) { if (b) b.remove(); a.setAttribute("aria-label", L({ ar: "الإشعارات", en: "Alerts" })); return; }
+    var a = document.querySelector('#mepBbar a[data-k="me"]'); if (!a) return;
+    var b = a.querySelector(".mep-bdg"), lb = L({ ar: "حسابي", en: "Account" }) + " · " + L({ ar: "إشعارات غير مقروءة", en: "unread notifications" });
+    if (!n) { if (b) b.remove(); a.removeAttribute("aria-label"); return; }
     if (!b) { b = document.createElement("em"); b.className = "mep-bdg"; a.querySelector(".mep-sq").appendChild(b); }
     b.textContent = n > 99 ? "99+" : n;
-    a.setAttribute("aria-label", L({ ar: "الإشعارات", en: "Alerts" }) + " (" + n + ")");
+    a.setAttribute("aria-label", lb + " (" + n + ")");
   }
   var NT_URL = "https://pzpybzjuheksnguysnwp.supabase.co", NT_KEY = "sb_publishable_pbRB3Q1EnQWLq32LFZTCDQ_31Btqxk8";
   function token() {

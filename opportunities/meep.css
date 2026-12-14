@@ -172,7 +172,7 @@ html[data-theme="dark"] .meep-skel::after { background: linear-gradient(90deg, t
 /* التطبيقات التي ترسم محتواها بالسكربت: يبقى التذييل أسفل الشاشة حتى يكتمل الرسم */
 #mepMain, #meaApp { min-height: 100vh; display: flow-root; }
 /* على الجوال تُستبدل القائمة الأفقية بزر القائمة؛ نخفيها من أول رسم (مع JS فقط) بدل إخفائها لاحقًا */
-@media (max-width: 760px) { html.mep-js .mep-topbar ~ .mep-nav, html.mep-js .mep-nav-line { display: none; } }
+@media (max-width: 1023px) { html.mep-js .mep-topbar ~ .mep-nav, html.mep-js .mep-nav-line { display: none; } }
 
 /* ---- Homepage SEO sections (tools/seo/home.js) ---- */
 .mep-brand .mep-h1{margin:0;color:var(--mep-hdr-ink);font-size:clamp(1.05rem,2.1vw,1.3rem);font-weight:800;white-space:nowrap}
@@ -201,3 +201,53 @@ html[data-theme="dark"] .meep-hero h1.mh-ar{color:#fff}
 html[data-theme="dark"] .hs-ic{background:rgba(139,14,29,.25);color:#f3c1c7}
 @media (prefers-reduced-motion:reduce){.hs-card{transition:none}.hs-card:hover{transform:none}}
 .hs-intro{max-width:860px;margin:0 auto;font-size:.98rem;line-height:1.9;color:var(--mep-ink-2,#334155);text-align:center}
+
+/* ================= Responsive & Adaptive shell (mobile-first) =================
+   الجوال ≤760: شريط سفلي ثابت + درج جانبي. التابلت 761–1023: رأس مضغوط + درج + شريط سفلي عائم.
+   الكمبيوتر ≥1024: قائمة علوية بقوائم منسدلة ومحتوى بعرض محدود. */
+html { -webkit-tap-highlight-color: transparent; }
+/* المناطق الآمنة (iPhone/Android) مع viewport-fit=cover */
+.mep-topbar > .mep-wrap, .mep-nav > .mep-wrap, .mep-footer > .mep-wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+.mep-topbar { padding-top: max(12px, env(safe-area-inset-top)); }
+/* التابلت: رأس مضغوط، والقائمة واللغة داخل الدرج */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .mep-topbar .mep-lang-btn { display: none; }
+  .mep-topbar .mep-brand { flex: 0 1 auto; }
+  .mep-topbar .mep-brand h1, .mep-topbar .mep-brand .mep-h1 { font-size: 1rem; }
+  .mep-topbar .sr-trigger { flex: 1 1 120px; min-width: 0; }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  .mep-topbar .mep-brand .en { font-size: 0; letter-spacing: 0; white-space: nowrap; }
+  .mep-topbar .mep-brand .en b { font-size: .74rem; letter-spacing: 1.5px; }
+}
+/* أهداف لمس مريحة على الأجهزة اللمسية */
+@media (pointer: coarse) {
+  .mep-btn, .mep-acct, .mep-theme-btn, .mep-lang-btn, .mep-ib, .sr-trigger { min-height: 44px; }
+}
+/* لا تمرير أفقي: الحقول والجداول والصور تتقيد بعرض الشاشة */
+img, video, iframe { max-width: 100%; }
+input, select, textarea { min-width: 0; max-width: 100%; }
+.rl-search input { min-width: 0; width: 100%; }
+/* الكمبيوتر: تفاعل البطاقات */
+@media (hover: hover) and (pointer: fine) {
+  .hs-card, .mep-card, .rl-card { transition: transform var(--dur-fast, 180ms) ease, box-shadow var(--dur-fast, 180ms) ease, border-color var(--dur-fast, 180ms) ease; }
+  .hs-card:hover, .mep-card:hover, .rl-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(11, 31, 58, .10); }
+}
+/* الشاشات الواسعة: لا يمتد النص بلا حد */
+@media (min-width: 1440px) { .mep-wrap { max-width: 1280px; } }
+/* هياكل التحميل (Skeleton) للحاويات التي تُملأ بالسكربت */
+.mep-skel { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); padding: 8px 0; }
+.mep-skel i { display: block; height: 140px; border-radius: 16px; background: linear-gradient(90deg, rgba(139,14,29,.05) 25%, rgba(139,14,29,.10) 37%, rgba(139,14,29,.05) 63%); background-size: 400% 100%; animation: mepSkel 1.3s ease infinite; }
+html[data-theme="dark"] .mep-skel i { background-image: linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.09) 37%, rgba(255,255,255,.04) 63%); }
+#mepFeatured:empty, #mepHomeRails:empty { min-height: 160px; border-radius: 16px; background: linear-gradient(90deg, rgba(139,14,29,.04) 25%, rgba(139,14,29,.09) 37%, rgba(139,14,29,.04) 63%); background-size: 400% 100%; animation: mepSkel 1.3s ease infinite; }
+@keyframes mepSkel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+/* انتقالات صفحات خفيفة بين صفحات المنصة (المتصفحات الداعمة فقط) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .mep-skel i, #mepFeatured:empty, #mepHomeRails:empty { animation: none; }
+  .hs-card, .mep-card, .rl-card { transition: none; }
+  .hs-card:hover, .mep-card:hover, .rl-card:hover { transform: none; }
+}
+.mep-ib { border-radius: 12px; }

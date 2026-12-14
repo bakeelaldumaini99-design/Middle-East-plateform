@@ -137,3 +137,11 @@ a.exx-card:hover { transform: translateY(-2px); }
 }
 .exx-acc { flex: none; display: inline-flex; align-items: center; gap: 5px; color: #fff; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.6); border-radius: 999px; padding: 5px 12px; font: 700 .82rem 'Tajawal', sans-serif; cursor: pointer; white-space: nowrap; }
 @media (max-width: 560px) { .exx-acc span { display: none; } .exx-acc { padding: 5px 9px; } }
+
+/* Responsive quiz: larger tap targets on touch, sticky prev/next above the bottom bar on phones */
+@media (pointer: coarse) { .exx-opt { min-height: 48px; padding: 11px 12px; align-items: center; } }
+@media (max-width: 760px) {
+  .exx-nav { position: sticky; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 5; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); padding: 8px 0; border-top: 1px solid var(--line); }
+  body:not(.has-bbar) .exx-nav { bottom: env(safe-area-inset-bottom); }
+}
+@media (min-width: 1440px) { .exx-q { padding: 20px 24px; } .exx-qt { font-size: 1.12rem; } }
