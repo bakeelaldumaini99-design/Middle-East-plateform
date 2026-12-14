@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14T13:22:01.382Z",
+ "checkedAt": "2026-12-14T13:25:26.778Z",
  "runner": "GitHub Actions (Linux)",
  "note": "Bot rows use the bot User-Agent from a GitHub IP; they detect UA-based blocking, not IP-verified bot handling.",
  "dns": {
@@ -19,8 +19,8 @@
     "104.21.75.230"
    ],
    "AAAA": [
-    "2606:4700:3031::ac43:b6e8",
-    "2606:4700:3034::6815:4be6"
+    "2606:4700:3034::6815:4be6",
+    "2606:4700:3031::ac43:b6e8"
    ]
   }
  },
@@ -43,83 +43,83 @@
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 161
+    "ms": 146
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 115
+    "ms": 105
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 110
+    "ms": 96
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 103
+    "ms": 123
    }
   },
   "Googlebot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 100
+    "ms": 32
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 31
+    "ms": 21
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 29
+    "ms": 39
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 34
+    "ms": 37
    }
   },
   "Bingbot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 24
+    "ms": 22
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 27
+    "ms": 22
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 117
+    "ms": 20
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 89
+    "ms": 30
    }
   },
   "OAI-SearchBot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 33
+    "ms": 30
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 33
+    "ms": 35
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 31
+    "ms": 19
    },
    "/csca/guide/zh/": {
     "status": 200,
@@ -131,88 +131,88 @@
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 101
+    "ms": 22
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 30
+    "ms": 19
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 17
+    "ms": 19
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 19
+    "ms": 20
    }
   },
   "Claude-SearchBot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 22
+    "ms": 20
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 18
+    "ms": 31
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 18
+    "ms": 20
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 17
+    "ms": 19
    }
   },
   "PerplexityBot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 19
+    "ms": 20
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 18
+    "ms": 20
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 27
+    "ms": 20
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 18
+    "ms": 30
    }
   },
   "Baiduspider": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 21
+    "ms": 20
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 19
+    "ms": 20
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 19
+    "ms": 33
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 18
+    "ms": 30
    }
   }
  },
@@ -247,17 +247,13 @@
    "https://middleeast.stream/opportunities/map",
    "https://middleeast.stream/opportunities/templates",
    "https://middleeast.stream/stories/",
-   "https://middleeast.stream/study-timer/",
-   "https://middleeast.stream/csca/guide/zh/registration/",
-   "https://middleeast.stream/csca/guide/zh/universities/",
-   "https://middleeast.stream/csca/guide/zh/faq/",
-   "https://middleeast.stream/csca/guide/zh/about-platform/"
+   "https://middleeast.stream/study-timer/"
   ]
  },
  "robots": {
   "status": 200,
   "sitemap": true,
-  "blocksAll": true
+  "blocksAll": false
  },
  "speed": {
   "/ mobile": {
