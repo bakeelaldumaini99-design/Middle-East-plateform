@@ -278,10 +278,65 @@ ${srcList(lg, OFFICIAL_SRCS.concat([[SRC.dates, 'cas.moe']]))}`,
   ld: []
 });
 
+BODY['common-mistakes'] = lg => {
+  const secs = CUR.subjects.map(sub => {
+    const items = sub.units.flatMap(u => u.lessons).filter(l => LES[l.id] && (LES[l.id].trap || LES[l.id].tip));
+    if (!items.length) return '';
+    return `<h2>${esc(L(sub.name, lg))}</h2>` + items.map(l => {
+      const x = LES[l.id], c = lessonCtx(l.id);
+      return `<h3><a href="${urlOf(SLUG[sub.id], lg)}#${l.id}">${esc(L(l.title, lg))}</a></h3><ul>${x.trap ? `<li><b>${esc(L(T('الخطأ الشائع', 'Common mistake', '易错点'), lg))}:</b> ${mt(L(x.trap, lg), c)}</li>` : ''}${x.tip ? `<li><b>${esc(L(T('النصيحة', 'Tip', '提示'), lg))}:</b> ${mt(L(x.tip, lg), c)}</li>` : ''}</ul>`;
+    }).join('');
+  }).join('');
+  const gen = [T('اقرأ وحدة الإجابة المطلوبة قبل الحساب، وانتبه للتحويل بين الوحدات.', 'Read the unit the answer asks for before calculating, and watch unit conversions.', '计算前先看清所求单位，注意单位换算。'),
+    T('لا تقضِ أكثر من دقيقتين على سؤال واحد في المحاولة الأولى؛ علّمه وارجع إليه.', 'Do not spend more than two minutes on one question on the first pass; flag it and come back.', '第一遍每题不超过两分钟，标记后再回头做。'),
+    T('أسئلة «أيها صحيح/غير صحيح» تحتاج قراءة كل الخيارات، لا التوقف عند أول خيار مناسب.', '"Which is true / not true" questions need every option checked, not just the first that looks right.', '“下列说法正确/错误的是”需逐项判断，不要选到第一个看似正确的就停。'),
+    T('تدرّب على المصطلحات بالإنجليزية أو الصينية؛ كثير من الأخطاء سببها سوء فهم صياغة السؤال لا الفكرة.', 'Practise the terms in English or Chinese; many mistakes come from misreading the wording, not the concept.', '熟悉中英文术语，很多失分源于读错题意而不是不会。')];
+  return { body: `<p class="lead">${esc(L(T('هذه الأخطاء مأخوذة من ملاحظات «الفخ الشائع» و«النصيحة» في كل درس بأكاديمية CSCA، وهي أكثر ما يُفقد الطلاب الدرجات.', 'These come from the "common trap" and "tip" notes in every CSCA Academy lesson: the places students lose marks most often.', '以下内容来自CSCA学院每节课的“易错点”和“提示”，是考生最常失分的地方。'), lg))}</p>
+<h2>${esc(L(T('أخطاء عامة في إدارة الاختبار', 'General test-taking mistakes', '通用答题失误'), lg))}</h2><ul>${gen.map(g => `<li>${esc(L(g, lg))}</li>`).join('')}</ul>${secs}`, ld: [] };
+};
+
+BODY['free-practice'] = lg => {
+  const all = [];
+  const secs = SUBJECTS.map(s => {
+    const ps = paperList().filter(p => p.s === s), p = ps[Math.min(2, ps.length - 1)];
+    const qs = p ? pick(s, p.exam, 20, 10) : []; all.push(...qs);
+    if (!qs.length) return '';
+    const c0 = q => lessonCtx(q.l);
+    return `<h2>${esc(L(SUBJ[s], lg))} — ${esc(L(EX[p.exam].name, lg))}</h2><ol>${qs.map(q => `<li class="q"${q.s === 'chinese' ? ' lang="zh"' : ''}>${mt(q.s === 'chinese' ? q.q.zh : L(q.q, lg), c0(q))}<ol type="A">${q.o.map(o => `<li>${mt(typeof o === 'string' ? o : L(o, lg), c0(q))}</li>`).join('')}</ol></li>`).join('')}</ol>
+<details><summary>${esc(L(T('مفتاح الإجابات', 'Answer key', '答案'), lg))}</summary><p>${qs.map((q, i) => `${i + 1}-${'ABCDEFG'[q.a]}`).join(' · ')}</p><p><a href="${app('#/practice?s=' + s + '&n=10')}">${esc(L(T('الشرح الكامل لكل سؤال في الأكاديمية', 'Full explanations in the Academy', '在学院查看完整解析'), lg))}</a></p></details>`;
+  }).join('');
+  return { body: `<p class="lead">${esc(L(T('حلّ كل ورقة خلال 12 دقيقة تقريبًا (نفس سرعة الاختبار الحقيقي: 48 سؤالًا في 60 دقيقة)، ثم افتح مفتاح الإجابات. يمكنك طباعة الصفحة.', 'Solve each set in about 12 minutes (the real pace: 48 questions in 60 minutes), then open the answer key. You can print this page.', '每套约12分钟完成（与真实考试节奏一致：60分钟48题），然后查看答案。本页可直接打印。'), lg))}</p>${secs}`,
+    ld: [{ '@type': 'Quiz', name: L(PAGES['free-practice'].h1, lg), inLanguage: HREF[lg], isAccessibleForFree: true, provider: { '@id': SITE + '/#org' }, hasPart: quizLd(all, lg) }] };
+};
+
+BODY['about-platform'] = lg => {
+  const F = [
+    [T('دروس منهجية', 'Syllabus lessons', '大纲课程'), T(`${S.lessons} درسًا في ${S.units} وحدة، لكل درس: فكرة رئيسية، أهم الأفكار، أمثلة محلولة، نصيحة، وخطأ شائع.`, `${S.lessons} lessons in ${S.units} units; each has a summary, key ideas, worked examples, a tip and a common trap.`, `${S.units}个单元${S.lessons}节课，每课含概要、要点、例题、提示和易错点。`)],
+    [T('بنك أسئلة مشروح', 'Explained question bank', '带解析题库'), T(`${fmt(S.total)} سؤالًا، كلها مع الإجابة والشرح، منها ${fmt(S.paperQuestions)} من دورات سابقة ونماذج رسمية.`, `${fmt(S.total)} questions, all with answers and explanations; ${fmt(S.paperQuestions)} from past sessions and official papers.`, `${fmt(S.total)}道题全部附答案与解析，其中${fmt(S.paperQuestions)}道来自历年真题与官方试卷。`)],
+    [T('اختبارات تجريبية بتوقيت حقيقي', 'Timed mock exams', '真实计时模考'), T(`${S.papers} نموذجًا بنفس مدة الاختبار، مع تصحيح فوري وتحليل لنقاط الضعف.`, `${S.papers} papers with real timing, instant marking and weak-topic analysis.`, `${S.papers}套试卷，真实计时、即时评分并分析薄弱点。`)],
+    [T('محاكاة تفاعلية', 'Interactive simulations', '交互实验'), T(`${S.simulations} محاكاة وأداة رسم للفيزياء والرياضيات والكيمياء.`, `${S.simulations} simulations and graphing tools for physics, mathematics and chemistry.`, `${S.simulations}个物理、数学、化学交互实验与作图工具。`)],
+    [T('مساعد دراسة ذكي', 'AI study assistant', 'AI学习助手'), T('مساعد سريع يجيب من محتوى المنصة، ونموذج ذكاء اصطناعي مفتوح (Qwen2.5) اختياري يعمل داخل المتصفح على جهازك، فلا تُرسل أسئلتك إلى أي خادم.', 'A quick assistant that answers from the platform\'s content, plus an optional open AI model (Qwen2.5) that runs inside your browser, so your questions are not sent to any server.', '快速助手基于平台内容作答；另可选用在浏览器本地运行的开源AI模型（Qwen2.5），问题不会发送到任何服务器。')],
+    [T('اختبار تحديد مستوى وشهادات', 'Placement test and certificates', '分级测试与证书'), T('اختبار تحديد مستوى، واختبار شهادة من 15 سؤالًا لكل مادة، وشهادة ثلاثية اللغة قابلة للتحقق برقمها.', 'A placement test, a 15-question certificate test per subject, and a trilingual certificate verifiable by its number.', '分级测试、每科15题的证书测试，以及可凭编号核验的三语证书。')],
+    [T('معجم ومصطلحات', 'Glossary and vocabulary', '术语与词汇'), T(`${S.glossaryTerms} مصطلحًا علميًا بالعربية والإنجليزية والصينية مع النطق.`, `${S.glossaryTerms} science terms in Arabic, English and Chinese with pinyin.`, `${S.glossaryTerms}个三语科学术语，附拼音。`)],
+    [T('مراجعة ليلة الاختبار وقائمة الأخطاء', 'Night-before review and mistake list', '考前复习与错题本'), T('مراجعة مركزة قبل الاختبار، وقائمة بأخطائك لإعادة التدريب عليها.', 'A focused review before the test and a list of your mistakes to practise again.', '考前重点复习，以及可反复练习的错题本。')],
+    [T('ثلاث لغات', 'Three languages', '三种语言'), T('الواجهة والشرح بالعربية والإنجليزية والصينية، مع ترميز رياضي عربي من اليمين لليسار عند الحاجة.', 'Interface and explanations in Arabic, English and Chinese, with right-to-left Arabic maths notation when needed.', '界面与解析支持阿、英、中三语，并可选阿拉伯语从右至左数学记法。')]
+  ];
+  return { body: `<p class="lead">${esc(L(T('كل الأرقام في هذه الصفحة تُحسب تلقائيًا من محتوى المنصة الفعلي عند كل تحديث، ولا تُكتب يدويًا. الاستخدام مجاني.', 'Every number on this page is computed automatically from the platform\'s actual content at each update, not typed by hand. Use is free.', '本页所有数字均在每次更新时根据平台实际内容自动统计，而非手工填写。平台免费使用。'), lg))}</p>
+${table([L(T('الميزة', 'Feature', '功能'), lg), L(T('التفاصيل', 'Details', '说明'), lg)], F.map(f => [`<b>${esc(L(f[0], lg))}</b>`, esc(L(f[1], lg))]))}
+<h2>${esc(L(T('الأسئلة حسب المادة', 'Questions by subject', '各科题量'), lg))}</h2>
+${table([L(UI.subject, lg), L(UI.count, lg)], SUBJECTS.map(s => [esc(L(SUBJ[s], lg)), fmt(S.bySubject[s] || 0)]))}
+<p class="meta">${esc(L(UI.dataUpdated, lg))}: ${dateTxt(DATA_DATE, lg)} · <a href="/csca/guide/stats.json">stats.json</a></p>
+<h2>${esc(L(T('من نحن', 'Who we are', '关于我们'), lg))}</h2>
+<p>${esc(L(T('مؤسسة الشرق الأوسط التعليمية منصة تعليمية مستقلة أسسها بكيل شاجع الدميني لمساعدة الطلاب العرب والدوليين على الدراسة في الصين وغيرها: التحضير لاختبار CSCA، وأدلة المنح، وأدوات التقديم.', 'Middle East Educational Platform is an independent educational platform founded by Bakeel Shajea Al-Dumaini to help Arab and international students study in China and beyond: CSCA preparation, scholarship guides and application tools.', '中东教育平台是由Bakeel Shajea Al-Dumaini创办的独立教育平台，帮助阿拉伯及国际学生赴华等地留学：CSCA备考、奖学金指南与申请工具。'), lg))}</p>
+<p><a href="/opportunities/about.html">${esc(L(UI.about, lg))}</a> · <a href="/opportunities/founder.html">${esc(L(UI.founder, lg))}</a> · <a href="/privacy.html">${esc(L(UI.privacy, lg))}</a> · <a href="/terms.html">${esc(L(UI.terms, lg))}</a></p>`,
+    ld: [{ '@type': 'AboutPage', name: L(PAGES['about-platform'].h1, lg), about: { '@id': SITE + '/#org' } }] };
+};
+
 function vars(k) {
   const sid = Object.keys(SLUG).find(s => SLUG[s] === k);
   const st = sid ? S.subjects[sid] : {};
-  return { total: S.total, papers: S.papers, terms: S.glossaryTerms, units: sid ? st.units : S.units, lessons: sid ? st.lessons : S.lessons, q: sid ? st.questions : S.total };
+  const nTrap = Object.values(LES).filter(x => x.trap).length;
+  return { n: nTrap, sims: S.simulations, total: S.total, papers: S.papers, terms: S.glossaryTerms, units: sid ? st.units : S.units, lessons: sid ? st.lessons : S.lessons, q: sid ? st.questions : S.total };
 }
 
 /* ---------- layout ---------- */

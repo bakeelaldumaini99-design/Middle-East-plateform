@@ -1,0 +1,31 @@
+name: Visibility probe
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [SEO]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+concurrency: visibility-probe
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Probe the live site from GitHub's network
+        run: node tools/seo/probe.js /tmp/status.json
+      - name: Publish report to the seo-status branch
+        run: |
+          git config user.name "visibility-probe"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin seo-status || true
+          if git rev-parse --verify origin/seo-status >/dev/null 2>&1; then git checkout -B seo-status origin/seo-status; else git checkout --orphan seo-status && git rm -rf . -q; fi
+          cp /tmp/status.json status.json
+          git add status.json
+          git commit -m "Visibility probe $(date -u +%FT%TZ)" -q || exit 0
+          git push origin seo-status

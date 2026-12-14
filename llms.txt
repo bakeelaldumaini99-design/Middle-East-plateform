@@ -18,7 +18,10 @@ Live numbers (computed from the platform's question bank, updated 2026-12-10): 4
 - [How to register for the CSCA](https://middleeast.stream/csca/guide/en/registration/): Steps to register for the CSCA on the official site csca.cn: documents, fees, payment methods, dates and results.
 - [Chinese universities and CSCA requirements](https://middleeast.stream/csca/guide/en/universities/): How Chinese universities use CSCA results, which subjects the Chinese Government Scholarship and self-funded routes need, and how to choose a university.
 - [Multilingual science glossary](https://middleeast.stream/csca/guide/en/glossary/): 200 Mathematics, Physics and Chemistry terms in Arabic, English and Chinese with pinyin, for CSCA preparation.
+- [Common mistakes in the CSCA](https://middleeast.stream/csca/guide/en/common-mistakes/): 56 common traps in CSCA Mathematics, Physics, Chemistry and Chinese, with a practical tip for every lesson.
+- [Free CSCA practice sets](https://middleeast.stream/csca/guide/en/free-practice/): Free practice sets built from real CSCA session questions: 10 per subject, answer key at the end, no sign-up needed.
 - [CSCA frequently asked questions](https://middleeast.stream/csca/guide/en/faq/): Sourced answers about the CSCA: subjects, language, fees, dates, results and which subjects each major needs.
+- [What the platform offers for CSCA preparation](https://middleeast.stream/csca/guide/en/about-platform/): Verified, automatically computed numbers: 4,340 explained questions, 15 papers, 57 lessons, 75 simulations, an on-device AI study assistant and three languages.
 
 ## دليل CSCA (العربية)
 - [دليل اختبار CSCA الشامل](https://middleeast.stream/csca/guide/)
@@ -34,7 +37,10 @@ Live numbers (computed from the platform's question bank, updated 2026-12-10): 4
 - [شرح التسجيل في اختبار CSCA](https://middleeast.stream/csca/guide/registration/)
 - [الجامعات الصينية ومتطلبات CSCA](https://middleeast.stream/csca/guide/universities/)
 - [المعجم العلمي متعدد اللغات](https://middleeast.stream/csca/guide/glossary/)
+- [الأخطاء الشائعة في اختبار CSCA](https://middleeast.stream/csca/guide/common-mistakes/)
+- [نماذج تدريب مجانية لاختبار CSCA](https://middleeast.stream/csca/guide/free-practice/)
 - [الأسئلة الشائعة عن CSCA](https://middleeast.stream/csca/guide/faq/)
+- [ما الذي تقدمه المنصة للتحضير لـ CSCA](https://middleeast.stream/csca/guide/about-platform/)
 
 ## CSCA指南（中文）
 - [CSCA考试全面指南](https://middleeast.stream/csca/guide/zh/)
@@ -50,7 +56,10 @@ Live numbers (computed from the platform's question bank, updated 2026-12-10): 4
 - [CSCA报名指南](https://middleeast.stream/csca/guide/zh/registration/)
 - [中国高校的CSCA要求](https://middleeast.stream/csca/guide/zh/universities/)
 - [多语种科学术语表](https://middleeast.stream/csca/guide/zh/glossary/)
+- [CSCA常见错误](https://middleeast.stream/csca/guide/zh/common-mistakes/)
+- [CSCA免费练习卷](https://middleeast.stream/csca/guide/zh/free-practice/)
 - [CSCA常见问题](https://middleeast.stream/csca/guide/zh/faq/)
+- [平台CSCA备考功能一览](https://middleeast.stream/csca/guide/zh/about-platform/)
 
 ## Interactive app
 - [CSCA Academy](https://middleeast.stream/csca/): lessons, question bank practice, timed mock exams, simulations (requires JavaScript)

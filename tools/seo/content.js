@@ -233,16 +233,31 @@ const PAGES = {
     title: T('الجامعات الصينية ومتطلبات اختبار CSCA', 'Chinese Universities and CSCA Requirements', '中国高校与CSCA成绩要求'),
     h1: T('الجامعات الصينية ومتطلبات CSCA', 'Chinese universities and CSCA requirements', '中国高校的CSCA要求'),
     desc: T('كيف تستخدم الجامعات الصينية نتائج CSCA، والمواد المطلوبة لمنحة الحكومة الصينية وللقبول الذاتي، وكيف تختار جامعتك.', 'How Chinese universities use CSCA results, which subjects the Chinese Government Scholarship and self-funded routes need, and how to choose a university.', '中国高校如何使用CSCA成绩、中国政府奖学金与自费申请所需科目，以及如何选择院校。')
+  },
+  'common-mistakes': {
+    title: T('الأخطاء الشائعة في اختبار CSCA وكيف تتجنبها', 'Common CSCA Mistakes and How to Avoid Them', 'CSCA常见错误与避坑指南'),
+    h1: T('الأخطاء الشائعة في اختبار CSCA', 'Common mistakes in the CSCA', 'CSCA常见错误'),
+    desc: T('{n} فخًّا شائعًا في الرياضيات والفيزياء والكيمياء والصينية في CSCA، مع نصيحة عملية لكل درس.', '{n} common traps in CSCA Mathematics, Physics, Chemistry and Chinese, with a practical tip for every lesson.', 'CSCA数学、物理、化学、中文共{n}个常见易错点，每节课附实用提示。')
+  },
+  'free-practice': {
+    title: T('نماذج CSCA مجانية للتدريب مع مفتاح الإجابات', 'Free CSCA Practice Tests with Answer Key', 'CSCA免费练习卷（附答案）'),
+    h1: T('نماذج تدريب مجانية لاختبار CSCA', 'Free CSCA practice sets', 'CSCA免费练习卷'),
+    desc: T('أوراق تدريب مجانية من أسئلة دورات CSCA الحقيقية: 10 أسئلة لكل مادة، ومفتاح الإجابات في النهاية، وبدون تسجيل.', 'Free practice sets built from real CSCA session questions: 10 per subject, answer key at the end, no sign-up needed.', '取自CSCA真实考试的免费练习卷：每科10题，文末附答案，无需注册。')
+  },
+  'about-platform': {
+    title: T('إمكانيات منصة الشرق الأوسط للتحضير لـ CSCA بالأرقام', 'Middle East Educational Platform for CSCA – Features in Numbers', '中东教育平台CSCA备考功能与数据'),
+    h1: T('ما الذي تقدمه المنصة للتحضير لـ CSCA', 'What the platform offers for CSCA preparation', '平台CSCA备考功能一览'),
+    desc: T('أرقام موثقة تُحسب تلقائيًا: {total} سؤالًا مع شرح، {papers} نموذجًا، {lessons} درسًا، {sims} محاكاة، مساعد ذكي يعمل على جهازك، وثلاث لغات.', 'Verified, automatically computed numbers: {total} explained questions, {papers} papers, {lessons} lessons, {sims} simulations, an on-device AI study assistant and three languages.', '自动统计的真实数据：{total}道解析题、{papers}套试卷、{lessons}节课、{sims}个交互实验、端侧AI学习助手，支持三种语言。')
   }
 };
 
-const NAV = ['index', 'mathematics', 'physics', 'chemistry', 'chinese', 'question-bank', 'mock-exams', 'solved-questions', 'syllabus', 'study-plan', 'registration', 'universities', 'glossary', 'faq'];
+const NAV = ['index', 'mathematics', 'physics', 'chemistry', 'chinese', 'question-bank', 'mock-exams', 'solved-questions', 'syllabus', 'study-plan', 'registration', 'universities', 'glossary', 'common-mistakes', 'free-practice', 'faq', 'about-platform'];
 const NAVL = {
   index: T('الدليل', 'Guide', '指南'), mathematics: SUBJ.math, physics: SUBJ.physics, chemistry: SUBJ.chemistry, chinese: T('الصينية', 'Chinese', '中文'),
   'question-bank': T('بنك الأسئلة', 'Question bank', '题库'), 'mock-exams': T('الاختبارات التجريبية', 'Mock exams', '模拟考试'),
   'solved-questions': T('أسئلة محلولة', 'Solved questions', '真题解析'), syllabus: T('المنهج', 'Syllabus', '大纲'),
   'study-plan': T('خطة التحضير', 'Study plan', '备考计划'), registration: T('التسجيل', 'Registration', '报名'),
-  universities: T('الجامعات', 'Universities', '高校'), glossary: T('المعجم', 'Glossary', '术语表'), faq: T('الأسئلة الشائعة', 'FAQ', '常见问题')
+  universities: T('الجامعات', 'Universities', '高校'), glossary: T('المعجم', 'Glossary', '术语表'), 'common-mistakes': T('الأخطاء الشائعة', 'Common mistakes', '常见错误'), 'free-practice': T('نماذج مجانية', 'Free practice', '免费练习卷'), 'about-platform': T('عن المنصة بالأرقام', 'Platform in numbers', '平台数据'), faq: T('الأسئلة الشائعة', 'FAQ', '常见问题')
 };
 
 module.exports = { T, REVIEWED, SRC, ORG, UI, SUBJ, FORMAT, WHAT, WHO, FAQ, REG_STEPS, UNIS, PLAN, PAGES, NAV, NAVL };
