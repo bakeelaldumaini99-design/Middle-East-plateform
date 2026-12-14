@@ -1,0 +1,55 @@
+# MEEP Design System
+
+المصدر الوحيد للرموز: `opportunities/meep.css` (يُحمَّل في كل الصفحات قبل `theme.js`).
+يعيد تعريف متغيرات `--mep-*` القديمة إلى قيم الهوية، فلا حاجة لتعديل ملفات CSS القديمة صفحةً صفحة.
+
+## الألوان
+| Token | قيمة | الاستخدام |
+|---|---|---|
+| `--meep-burgundy` | #8B0E1D | اللون الأساسي: أزرار رئيسية، روابط نشطة |
+| `--meep-burgundy-deep` | #600A15 | hover، رؤوس |
+| `--meep-navy` | #0B1F3A | خلفيات مؤسسية، نصوص قوية |
+| `--meep-gold` | #DDAE36 | الإنجازات والشارات فقط |
+| `--meep-gold-muted` | #B8892A | تفاصيل ذهبية على خلفية فاتحة |
+| `--meep-ivory` / `--meep-white` | #FAF8F4 / #FFFFFF | أسطح |
+| `--meep-text` / `--meep-text-2` | #111827 / #64748B | نص أساسي / ثانوي |
+| `--meep-bg` / `--meep-border` | #F8F9FB / #E2E8F0 | خلفية / حدود |
+| success / warning / error / info | #15803D / #B45309 / #B91C1C / #2563EB | حالات فقط |
+
+قواعد: لا نيون، لا تدرجات ثقيلة، لا مساحات حمراء كبيرة، تباين WCAG AA. للوضع الداكن كتلة `[data-theme="dark"]` في نفس الملف.
+
+## الخطوط
+- العربية + اللاتينية: IBM Plex Sans Arabic (مستضاف ذاتيًا باسم `MEP Sans`، يحتوي subset لاتيني).
+- **قرار:** لم نضف Inter؛ Plex Latin يؤدي الدور ويوفّر تحميل خط إضافي (أداء LCP).
+- العناوين h1–h4: Plex 700. خط Kufi فقط مع `.mep-display`.
+- الصينية: `:lang(zh)` → Noto Sans SC (من خطوط النظام).
+- خطوط التوقيع (Aref Ruqaa/Cinzel) تُحمَّل فقط عند وجود `.mep-sign` أو `.mep-wordmark`.
+- المقاسات: `--fs-xs … --fs-3xl`، أرقام جدولية `tabular-nums`.
+
+## المسافات والزوايا والظلال
+- شبكة 4px: `--sp-1 … --sp-16`.
+- الزوايا: `--r-sm/md/lg/xl/pill`.
+- الظلال: `--sh-1/2/3`. الحلقة: `--ring` (ذهبي، focus-visible).
+
+## الأيقونات
+- Lucide SVG عبر `MEPICON.svg(name)` في `theme.js` (stroke 1.75، `currentColor`).
+- المقاسات: `--ic-16/20/24/32`. الإيموجي يُستبدل تدريجيًا؛ أعلام الدول تبقى لأنها تحمل معنى.
+
+## الحركة
+| Token | مدة |
+|---|---|
+| `--dur-fast` | 120ms (ضغط/لون) |
+| `--dur-std` | 180ms (hover) |
+| `--dur-smooth` | 250ms (لوحات/تبديل السمة) |
+| `--dur-complex` | 320ms (دخول/انتقال الصفحة) |
+- Easing: `--ease-std: cubic-bezier(.2,0,0,1)`، `--ease-in: cubic-bezier(.16,1,.3,1)`.
+- transform/opacity فقط. رفع البطاقة 3px عند hover (أجهزة hover فقط). ضغط الأزرار scale .97.
+- `.meep-enter` و`.meep-stagger` للدخول. `prefers-reduced-motion` يلغي كل ذلك.
+- لا مكتبات حركة ولا حركة مستمرة.
+
+## مكونات الحالة
+- `.meep-status.is-open|closing|closed|submitted|review|done|error`: نقطة + نص دائمًا (لا تعتمد على اللون وحده)، وتعكس حالة حقيقية من البيانات.
+- `.meep-dot-unread`، `.meep-verified`، `.meep-skel` (هيكل تحميل)، `.meep-empty` (حالة فارغة).
+
+## الإصدارات
+عند تعديل `meep.css`/`theme.js`/`touches.*`: ارفع `?v=` في الصفحات وفي `sw.js` (CORE + VERSION).
