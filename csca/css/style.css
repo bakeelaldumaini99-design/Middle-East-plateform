@@ -528,3 +528,26 @@ html[dir=rtl] .opt .zh { text-align: right; }
 .toc a.tsec { font-size: 13px; padding: 4px 10px; }
 .idea-link { display: block; margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--info-soft); color: var(--ink); text-decoration: none; font-size: 14px; border: 1px solid var(--line); }
 .idea-link:hover { border-color: var(--gold); }
+
+/* ---------- Responsive quiz UI (mobile / tablet / desktop) ---------- */
+.top { padding-top: max(12px, env(safe-area-inset-top)); }
+.side { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.palette { position: relative; }
+@media (max-width: 760px) {
+  .qcard { padding: 16px; border-radius: 16px; }
+  .qtext { font-size: 17px; }
+  .opt { min-height: 52px; padding: 12px; font-size: 16px; }
+  .opt .L { width: 34px; height: 34px; }
+  .qnav { position: sticky; bottom: 0; z-index: 15; margin: 14px -16px 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .qnav .btn { flex: 1; justify-content: center; min-height: 48px; }
+  .mock-grid { grid-template-columns: minmax(0, 1fr); }
+  .mock-side { padding: 12px 14px; min-width: 0; }
+  .mock-side .timer { font-size: 24px; }
+  .palette { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 40px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .palette button { min-height: 38px; scroll-snap-align: center; }
+}
+@media (min-width: 761px) and (max-width: 1080px) { .palette { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); } }
+@media (min-width: 1440px) { .view { max-width: 1360px; } .mock-grid { grid-template-columns: minmax(0, 1fr) 320px; } .qtext { font-size: 19px; } }
+@media (hover: hover) and (pointer: fine) { .opt:hover:not(:disabled) { transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) { .opt, .sol, .side, .opt.no { transition: none !important; animation: none !important; } }
+@media (max-width: 760px) { body:has(.qnav) .asst-fab { bottom: calc(84px + env(safe-area-inset-bottom)); } }

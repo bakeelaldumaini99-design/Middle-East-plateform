@@ -58,3 +58,12 @@
 
 ## الإصدارات
 عند تعديل `meep.css`/`theme.js`/`touches.*`: ارفع `?v=` في الصفحات وفي `sw.js` (CORE + VERSION).
+
+## Responsive & Adaptive shell (2026-12-14)
+- Mobile ≤760px: fixed bottom bar (الرئيسية، التعلّم، الاختبارات، المنح، حسابي) from `opportunities/theme.js` BBAR; all other services in the side drawer (☰). Unread-notification badge sits on «حسابي».
+- Tablet 761–1023px: compact header + drawer, floating bottom bar (max 560px).
+- Desktop ≥1024px: top nav with dropdown groups (hover/focus/arrow keys, Esc closes); `.mep-wrap` widens to 1280px from 1440px.
+- Every page uses `viewport-fit=cover`; headers, bottom bars and quiz bars pad with `env(safe-area-inset-*)`.
+- Generated pages (CSCA guide, /en/, /zh/) get a static no-JS bottom bar from `tools/seo/bbar.js` and follow the system dark mode.
+- Quiz UI (`csca/css/style.css`, `exchange-exam/exx.css`): ≥48px options on touch, sticky prev/next bar on phones, scrollable question palette that keeps the current question centred; side panel 320px on ≥1440px.
+- Skeleton shimmer for JS-filled home containers, `@view-transition` page fades; both off under `prefers-reduced-motion`.

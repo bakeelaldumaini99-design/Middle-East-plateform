@@ -912,6 +912,7 @@
       $('#mq').insertAdjacentHTML('beforeend', '<div class="qnav"><button class="btn ghost" id="pv" ' + (cur ? '' : 'disabled') + '>' + t('prev') + '</button><button class="btn" id="nx" ' + (cur < total - 1 ? '' : 'disabled') + '>' + t('next') + '</button></div>');
       $('#pv').onclick = () => { cur--; draw(); }; $('#nx').onclick = () => { cur++; draw(); };
       $$('.palette button', v).forEach(b => b.onclick = () => { cur = +b.dataset.i; draw(); });
+      { const pc = $('.palette .cur', v), pp = pc && pc.parentNode; if (pp && pp.scrollWidth > pp.clientWidth) pp.scrollLeft = pc.offsetLeft - pp.clientWidth / 2 + pc.offsetWidth / 2; }
       $('#fl').onclick = () => { flags[cur] = !flags[cur]; draw(); };
       $('#inst').onchange = e => { instant = e.target.checked; draw(); };
       persist();
