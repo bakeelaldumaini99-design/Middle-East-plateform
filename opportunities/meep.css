@@ -164,3 +164,12 @@ html[data-theme="dark"] .meep-skel::after { background: linear-gradient(90deg, t
 .ic-emo .ic { width: 1.1em; height: 1.1em; }
 .mep-empty .big .ic-emo .ic, .big > .ic-emo .ic { width: 1em; height: 1em; }
 .mep-badge .mep-sdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-inline-end: 6px; vertical-align: .1em; }
+
+/* الأداء: حجز مساحة الشريط العلوي قبل أن تضيف السكربتات المؤجلة زر البحث والأزرار (يمنع إزاحة المحتوى CLS) */
+@media (max-width: 359px) { .mep-topbar > .mep-wrap { min-height: 163px; } }
+@media (min-width: 360px) and (max-width: 599px) { .mep-topbar > .mep-wrap { min-height: 117px; } }
+@media (min-width: 600px) and (max-width: 760px) { .mep-topbar > .mep-wrap { min-height: 104px; } }
+/* التطبيقات التي ترسم محتواها بالسكربت: يبقى التذييل أسفل الشاشة حتى يكتمل الرسم */
+#mepMain, #meaApp { min-height: 100vh; display: flow-root; }
+/* على الجوال تُستبدل القائمة الأفقية بزر القائمة؛ نخفيها من أول رسم (مع JS فقط) بدل إخفائها لاحقًا */
+@media (max-width: 760px) { html.mep-js .mep-topbar ~ .mep-nav, html.mep-js .mep-nav-line { display: none; } }

@@ -186,7 +186,7 @@
     return '<footer class="mep-footer"><div class="mep-wrap">' +
       "<h3>" + esc(t(T.footerContact)) + "</h3>" +
       '<div class="mep-social">' + s.join("") + "</div>" +
-      '<p class="mep-foot-links"><a href="' + (window.MEP_NAV_BASE || "") + 'about.html">' + esc(t(T.nav.about)) + "</a></p>" +
+      '<p class="mep-foot-links"><a href="' + (window.MEP_NAV_BASE || "") + 'about.html">' + esc(t(T.nav.about)) + '</a> · <a href="' + (window.MEP_NAV_BASE || "") + '../privacy.html">' + esc(lang === "ar" ? "سياسة الخصوصية" : "Privacy") + '</a> · <a href="' + (window.MEP_NAV_BASE || "") + '../terms.html">' + esc(lang === "ar" ? "شروط الاستخدام" : "Terms") + "</a></p>" +
       '<div class="copy">' + esc(t(T.rights)) + " — " + esc(t(T.lastUpd)) + ": " + esc(D.updated) + "</div>" +
       "</div></footer>" +
       (c.whatsapp ? '<a class="mep-wa" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener" aria-label="WhatsApp">' +

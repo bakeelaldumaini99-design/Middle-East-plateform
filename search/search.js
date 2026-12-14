@@ -499,7 +499,7 @@
     b.addEventListener("pointerenter", function () { loadSite(); }, { once: true });
     b.addEventListener("focus", function () { loadSite(); }, { once: true });
     TRIG.push(b);
-    if (window.requestIdleCallback) requestIdleCallback(function () { loadSite(); }, { timeout: 4000 }); else setTimeout(loadSite, 2500);
+    /* لا تحميل مسبق في الخمول: الفهرس (~160KB) يُحمَّل عند نية البحث فقط (مرور/تركيز/فتح) لتوفير بيانات الجوال */
   }
   document.addEventListener("keydown", function (e) {
     var tg = e.target, typing = tg && (/^(input|textarea|select)$/i.test(tg.tagName) || tg.isContentEditable);
