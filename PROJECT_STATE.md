@@ -15,7 +15,10 @@
 2. `csca/supabase/schema.sql` — الدورات المدفوعة، `is_admin()`
 3. `supabase_student_portal.sql` — student_state، الإشعارات، المراسلات، الطلبات
 4. `supabase_academy.sql` — دورات الأكاديمية والاختبارات والشهادات
-5. `supabase_phase1_accounts.sql` — **جديد (Phase 1)**
+5. `supabase_phase1_accounts.sql` — Phase 1
+6. `supabase_academy_seed.sql` — محتوى الدورتين وبنك الأسئلة (إدراج فقط)
+
+حالة الإنتاج (2026-12-14): نُفّذت 3 و4 و5. لم يُنفَّذ 6 بعد (الأكاديمية تعرض الدروس من JSON، والاختبارات والشهادات تحتاجه).
 
 ## القرارات الهندسية
 - لا إطار عمل جديد ولا مكتبات ثقيلة؛ نبني على JS الحالي.
@@ -40,7 +43,7 @@
 - واجهة end-to-end (Playwright + PostgREST حقيقي): دخول طالب، حفظ الملف، رفع الصورة، الخصوصية، مطابقة المنح، إلغاء جهاز ثانٍ وخروجه، دخول مدير وتغيير دور ومفتاح ميزة. بلا أخطاء JS.
 
 ## مطلوب من المالك
-- تشغيل `supabase_phase1_accounts.sql` في Supabase SQL Editor.
+- تشغيل `supabase_academy_seed.sql` (كبير ~300KB، لم يُرسل عبر الموصل لتوفير التكلفة).
 - تسجيل الدخول بـ Google: تفعيل مزوّد Google في Supabase Auth بنفس Client ID الموجود في `config.js` وإضافة `https://middleeast.stream` إلى Authorized JavaScript origins.
 
 ## المتبقي (المراحل التالية)
