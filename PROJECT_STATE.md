@@ -81,3 +81,5 @@
 - **حقائق الاختبار:** في `tools/seo/content.js` مع المصادر وتاريخ المراجعة.
 - `robots.txt`: يسمح لمحركات البحث والذكاء الاصطناعي البحثية، ويمنع زواحف التدريب (`ai-train=no`).
 - `_redirects` و`_headers` لـ Cloudflare Pages.
+- **الصفحة الرئيسية (2026-12-14):** `tools/seo/home.js` يولّد أقسام الخدمات والمزايا والأرقام والأسئلة الشائعة والقنوات في `index.html` (بين علامات `<!--home:…-->`) والنسختين `en/` و`zh/`. الأرقام من بنك CSCA وبنك التبادل الثقافي ومن دالة `public_platform_stats()` (أعداد المحتوى المنشور فقط) عبر `tools/seo/db-stats.json`، ويحدّثها سير العمل «Stats refresh» يوميًا.
+- **فحص خارجي:** سير العمل «Visibility probe» ولوحة `opportunities/visibility.html`.

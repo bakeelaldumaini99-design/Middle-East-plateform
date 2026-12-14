@@ -76,3 +76,11 @@ ul.ki li{margin:3px 0}
 .m .m-chem { font-family: var(--font-en); font-style: normal; direction: ltr; unicode-bidi: isolate; }
 .m .m-br { flex-basis: 100%; height: 0; }
 .m-chem sub, .m-chem sup { font-size: .7em; }
+/* en/zh homepages (tools/seo/home.js) reuse the homepage section classes */
+.home-x .hx-hero{background:#fff;border-bottom:1px solid var(--line);padding:28px 0 22px;text-align:center}
+.home-x .hx-hero h1 span{display:block;font-size:.55em;color:#334155;margin-top:6px;font-weight:600}
+.home-x .hx-hero .lead{margin:10px auto}
+.home-x .mep-wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.home-x .home-sec-title{font-size:22px;color:var(--nv);margin:0}.home-x .home-sec-sub{color:var(--mut);font-size:14px}
+.home-x .ic{width:22px;height:22px}
+.home-x .mep-faq-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}.home-x .mep-faq-item summary{cursor:pointer}

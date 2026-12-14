@@ -401,7 +401,7 @@ ${body}
 }
 
 /* ---------- legacy public pages: head block ---------- */
-const EXCLUDE = /^(404|offline)\.html$|(^|\/)(admin|verify)\.html$|^opportunities\/account\.html$|^templates\/|^csca\/guide\//;
+const EXCLUDE = /^(en|zh)\/index\.html$|^(404|offline)\.html$|(^|\/)(admin|verify)\.html$|^opportunities\/account\.html$|^templates\/|^csca\/guide\//;
 function publicPages() {
   const files = cp.execSync("git ls-files '*.html'", { cwd: ROOT }).toString().trim().split('\n');
   return files.filter(f => !EXCLUDE.test(f)).filter(f => {
@@ -419,6 +419,7 @@ function headBlock(f, h) {
     `<meta property="og:title" content="${title}">`, desc && `<meta property="og:description" content="${desc}">`, `<meta property="og:url" content="${url}">`,
     `<meta property="og:image" content="${SITE}/meep-emblem.png">`, `<meta property="og:locale" content="${LOCALE[lang] || 'ar_AR'}">`, '<meta name="twitter:card" content="summary">'].filter(Boolean);
   if (f === 'index.html') {
+    out.push(`<link rel="alternate" hreflang="ar" href="${SITE}/">`, `<link rel="alternate" hreflang="en" href="${SITE}/en/">`, `<link rel="alternate" hreflang="zh-Hans" href="${SITE}/zh/">`, `<link rel="alternate" hreflang="x-default" href="${SITE}/">`);
     out.push(`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [orgLd(),
       { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: ORG.name.en, alternateName: [ORG.name.ar, 'منصة الشرق الأوسط التعليمية'], publisher: { '@id': SITE + '/#org' }, inLanguage: ['ar', 'en', 'zh-Hans'] }] }).replace(/</g, '\\u003c')}</script>`);
   }
@@ -438,7 +439,9 @@ function patchHeads(pages) {
 /* ---------- sitemap / llms ---------- */
 function sitemap(pages) {
   const guide = NAV.flatMap(slug => LANGS.map(lg => `<url><loc>${abs(urlOf(slug, lg))}</loc><lastmod>${MODIFIED}</lastmod>${LANGS.map(l => `<xhtml:link rel="alternate" hreflang="${HREF[l]}" href="${abs(urlOf(slug, l))}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(urlOf(slug, 'ar'))}"/></url>`));
-  const legacy = pages.map(f => `<url><loc>${SITE + pretty(f)}</loc></url>`);
+  const homeAlt = ['/', '/en/', '/zh/'].map((u, i) => `<xhtml:link rel="alternate" hreflang="${['ar', 'en', 'zh-Hans'][i]}" href="${SITE + u}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`;
+  const legacy = pages.map(f => f === 'index.html' ? `<url><loc>${SITE}/</loc>${homeAlt}</url>` : `<url><loc>${SITE + pretty(f)}</loc></url>`)
+    .concat(['/en/', '/zh/'].map(u => `<url><loc>${SITE + u}</loc>${homeAlt}</url>`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${legacy.concat(guide).join('\n')}\n</urlset>\n`;
 }
 function llms() {
@@ -494,6 +497,7 @@ if (CHECK) {
 }
 write(path.join(ROOT, 'csca/guide/stats.json'), statsOut);
 for (const slug of NAV) for (const lg of LANGS) write(path.join(ROOT, urlOf(slug, lg).slice(1), 'index.html'), page(slug, lg));
+require('./home').run(write);
 const pubs = publicPages();
 const nHeads = patchHeads(pubs);
 write(path.join(ROOT, 'sitemap.xml'), sitemap(pubs));
