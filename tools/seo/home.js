@@ -144,7 +144,7 @@ function blockA(lg, n, base) {
   const nums = [[n.totalQ, T('سؤالًا تدريبيًا مع الإجابات', 'practice questions with answers', '道带答案练习题')], [n.csca, T('سؤال CSCA مشروح', 'explained CSCA questions', '道CSCA解析题')],
     [n.exchange, T('سؤال للتبادل الثقافي', 'cultural-exchange questions', '道文化交流考试题')], [n.lessons, T('درسًا', 'lessons', '节课')], [n.tests, T('اختبارًا ونموذجًا سابقًا', 'tests and past papers', '套模考与真题')],
     [n.academyCourses, T('دورات بشهادات', 'certified courses', '门证书课程')], [n.scholarships, T('منحة في الدليل', 'scholarships in the directory', '项奖学金')], [n.universities, T('جامعة في الدليل', 'universities in the directory', '所大学')],
-    [n.sims, T('أداة ومحاكاة تفاعلية', 'interactive tools & simulations', '个交互工具与实验')], [3, T('لغات', 'languages', '种语言')]];
+    [n.sims, T('محاكاة تفاعلية للعلوم', 'interactive science simulations', '个科学交互实验')], [3, T('لغات', 'languages', '种语言')]];
   return `<section class="mep-wrap hs" id="services" aria-labelledby="hsOfferT">
 <h2 class="home-sec-title" id="hsOfferT">${esc(L(H.offerT, lg))}</h2>
 <div class="hs-grid">${SERVICES(n).map(s => `<article class="hs-card"><span class="hs-ic">${svg(s[0])}</span><h3><a href="${esc(hrefFor(s[3], lg, s[4], base))}">${esc(L(s[1], lg))}</a></h3><p>${esc(L(s[2], lg))}</p></article>`).join('')}</div>

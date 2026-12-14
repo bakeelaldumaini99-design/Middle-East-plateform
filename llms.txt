@@ -2,7 +2,7 @@
 
 > Free trilingual (Arabic, English, Chinese) preparation for the CSCA (China Scholastic Competency Assessment, 来华留学本科入学学业水平测试) — the admission test for international undergraduate applicants to Chinese universities — plus guides to scholarships and study abroad. Independent platform; not affiliated with the CSCA organizer (China Scholarship Council).
 
-Live numbers (computed from the platform's question bank, updated 2026-12-14): 4340 questions with explanations (Mathematics 2200, Physics 900, Chemistry 680, Professional Chinese 560), 15 past-session and official mock papers, 57 syllabus lessons in 22 units, 75 interactive simulations, 200 trilingual science terms. Machine-readable: https://middleeast.stream/csca/guide/stats.json
+Live numbers (computed from the platform's question bank, updated 2026-12-10): 4340 questions with explanations (Mathematics 2200, Physics 900, Chemistry 680, Professional Chinese 560), 15 past-session and official mock papers, 57 syllabus lessons in 22 units, 75 interactive simulations, 200 trilingual science terms. Machine-readable: https://middleeast.stream/csca/guide/stats.json
 
 ## CSCA guide (English)
 - [The complete CSCA exam guide](https://middleeast.stream/csca/guide/en/): Everything about the CSCA (China Scholastic Competency Assessment): subjects, format, registration, plus a free bank of 4,340 solved questions and mock exams in English, Arabic and Chinese.
