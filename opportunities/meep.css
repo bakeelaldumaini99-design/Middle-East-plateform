@@ -500,3 +500,11 @@ html body .mep-topbar .mep-theme-btn, html body .mep-topbar .mep-acct, html body
 }
 .mh-below .mh-si { order: -1; }
 @media (max-width: 760px) { .mh-below .mh-stat span { font-size: .72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mh-below .mh-stat > div, .mh-below .mh-stat > span:not(.mh-si) { min-width: 0; } }
+/* Hero globe: a still image as in the reference (no interaction) */
+html body .meep-hero .mh-gwrap { padding-bottom: 0; }
+.mh-gimg { display: block; width: 100%; height: auto; margin: 0 auto; pointer-events: none; user-select: none; }
+html body .meep-hero .mh-gcol { max-width: 600px; }
+@media (max-width: 760px) { html body .meep-hero .mh-gcol { max-width: 400px; } html body .meep-hero .mh-gimg { margin-top: 2px; } }
+/* Country panel below the list (ivory area) */
+.mh-below .mh-gp { position: static; max-height: none; margin-top: 10px; }
+@media (max-width: 760px) { .mh-below .mh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mh-below .mh-stat { min-width: 0; } }

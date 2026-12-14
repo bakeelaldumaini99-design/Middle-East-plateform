@@ -243,11 +243,11 @@
   }
 
   /* ---------- الواجهة النصية: مرشحات المرحلة، أزرار الدول، لوحة التفاصيل ---------- */
-  function explorer(box, wrap) {
+  function explorer(box, wrap, listOnly) {
     var G = null;
     var L = {
       title: { ar: "الدول المانحة على المنصة", en: "Scholarship countries on the platform" },
-      hint: { ar: "اضغط دولة على الكرة أو من القائمة لترى منحها", en: "Tap a country on the globe or in the list to see its scholarships" },
+      hint: listOnly ? { ar: "اضغط دولة لترى منحها", en: "Tap a country to see its scholarships" } : { ar: "اضغط دولة على الكرة أو من القائمة لترى منحها", en: "Tap a country on the globe or in the list to see its scholarships" },
       all: { ar: "الكل", en: "All" }, ex: { ar: "التبادل الثقافي", en: "Cultural exchange" },
       sch: { ar: "منحة في الدليل", en: "scholarships in the directory" }, unis: { ar: "جامعة", en: "universities" },
       pages: { ar: "أدلة وصفحات المنصة", en: "Platform guides and pages" }, allSch: { ar: "كل منح الدولة", en: "All scholarships here" },
@@ -259,7 +259,7 @@
     var filt = "";
     var panel = document.createElement("div"); panel.className = "mh-gp"; panel.id = "mhGp"; panel.hidden = true; panel.setAttribute("role", "region"); panel.setAttribute("aria-live", "polite");
     wrap.appendChild(panel);
-    var zb = document.createElement("div"); zb.className = "mh-gz"; wrap.appendChild(zb);
+    var zb = document.createElement("div"); zb.className = "mh-gz"; if (!listOnly) wrap.appendChild(zb);
     function zoomBtns() {
       zb.innerHTML = '<button type="button" data-z="1.35" aria-label="' + esc(tx(L.zin)) + '">+</button><button type="button" data-z="0.74" aria-label="' + esc(tx(L.zout)) + '">−</button><button type="button" data-z="0" aria-label="' + esc(tx(L.zreset)) + '">⟲</button>';
     }
@@ -308,9 +308,25 @@
     return { bind: function (g) { G = g; render(); }, render: render, show: show, zoomed: function () {} };
   }
 
+  /* قائمة الدول وحدها (دون كرة تفاعلية): نفس الواجهة والبيانات */
+  function listApi(ui) {
+    var M = model(window.MEP_SCHOLARSHIPS), sel = null, filt = "";
+    function on(c) { return !filt || (filt === "ex" ? c.ex : !!c.lv[filt]); }
+    function select(code) { sel = null; M.forEach(function (c) { if (c.c === code) sel = c; }); ui.show(sel); }
+    return { countries: function () { return M; }, select: select, selected: function () { return sel; },
+      filter: function (f) { filt = f || ""; if (sel && !on(sel)) select(null); }, isOn: on, zoom: function () {}, zoomLevel: function () { return 1; },
+      update: function (rows) { var code = sel && sel.c; M = model(rows); sel = null; if (code) M.forEach(function (c) { if (c.c === code) sel = c; }); ui.render(); } };
+  }
   function boot() {
-    var h = document.getElementById("mhGlobe"); if (!h) return;
-    var box = document.getElementById("mhGx"), wrap = h.parentNode;
+    var h = document.getElementById("mhGlobe"), box = document.getElementById("mhGx");
+    if (!h) {
+      if (!box) return;
+      var lu = explorer(box, box.parentNode, true), lg = listApi(lu); lu.bind(lg);
+      new MutationObserver(function () { lu.render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      liveRows(function (rows) { lg.update(rows); });
+      return;
+    }
+    var wrap = h.parentNode;
     var ui = box ? explorer(box, wrap) : null;
     var g = mount(h, ui); if (!g) return;
     if (ui) ui.bind(g);
