@@ -679,6 +679,63 @@
     });
   }
 
+  /* ---------- صفحة الاختبار: قالب موحّد لكل الاختبارات (SAT وIELTS وCSCA...) ---------- */
+  function tIc(n) { return window.MEPICON && MEPICON.has(n) ? MEPICON.svg(n) : ""; }
+  function testShort(it) {
+    var sp = (window.MEP_TEST_SPECS || {})[it.slug];
+    if (sp && sp.short) return sp.short;
+    var en = (it.title && it.title.en) || it.slug.toUpperCase(), ab = en.match(/\(([A-Z0-9ÖÜ\- ]{2,8})\)/);
+    if (ab) return ab[1].trim();
+    var b = en.replace(/\s*\(.*\)\s*/g, "").trim(), w = b.split(/\s+/);
+    return b.length <= 10 ? b : (w.slice(0, 2).join(" ").length <= 12 ? w.slice(0, 2).join(" ") : w[0]);
+  }
+  function testPage(it, sec, on, related) {
+    var sp = (window.MEP_TEST_SPECS || {})[it.slug] || {}, m = it.meta || {}, short = testShort(it), l = linkOf(it);
+    var ttl = pick(it.title);
+    function card(ic, h, body, cls) { return '<section class="tp-card' + (cls ? " " + cls : "") + '"><h2><span class="tp-ic">' + tIc(ic) + "</span>" + esc(h) + "</h2>" + body + "</section>"; }
+    var facts = sp.facts ? sp.facts.map(function (f) { return [f[0], pick(f[1]), pick(f[2])]; }) : [];
+    if (!facts.length) {
+      if (m.org) facts.push(["landmark", X("الجهة المنظِّمة", "Organiser"), pick(m.org)]);
+      if (m.score) facts.push(["award", X("الدرجات", "Scores"), pick(m.score)]);
+      if (COUNTRIES[it.country]) facts.push(["globe", X("البلد", "Country"), cName(it.country)]);
+    }
+    var res = sp.res ? sp.res.map(function (r) { return [r[0], pick(r[1]), r[2], true]; }) : [];
+    if (!res.length) {
+      if (l) res.push(["book", X("الموقع الرسمي للاختبار", "Official test website"), it.url, true]);
+      res.push(["play", X("دورات مجانية", "Free courses"), "#/courses", false]);
+      res.push(["timer", X("مؤقت ومخطط المذاكرة", "Study timer and planner"), "../study-timer/", false]);
+      res.push(["sparkles", X("أدوات الذكاء الاصطناعي للطالب", "AI tools for students"), "#/ai", false]);
+    }
+    var srcs = (sp.sources || m.sources || []).filter(function (u) { return /^https?:\/\//i.test(u); });
+    var cta = sp.cta || (l ? it.url : "");
+    var html = '<div class="tp">' +
+      '<header class="tp-hero"><div class="mep-wrap tp-hwrap">' +
+        '<a class="tp-back" href="#/' + sec.r + '" aria-label="' + esc(X("رجوع إلى الاختبارات", "Back to tests")) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>' +
+        '<div class="tp-ht' + (ttl.length > 14 ? " tp-long" : "") + '"><h1>' + esc(ttl) + "</h1><p>" + esc(X("السمات والمعايير والتحضير", "Format, scoring and preparation")) + "</p></div>" +
+        '<div class="tp-art" aria-hidden="true"><img src="../assets/tests/books.webp" width="416" height="228" alt="" decoding="async"><span class="tp-spine" style="font-size:' + Math.min(10.5, 40 / Math.max(1, short.length)).toFixed(2) + 'cqw">' + esc(short) + "</span></div>" +
+      '</div><svg class="tp-wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C120 2 260 40 400 8V40z"/></svg></header>' +
+      '<div class="mep-wrap tp-body">' +
+      card("book", X("نظرة عامة على ", "About the ") + (lang === "en" ? short : ttl), '<div class="tp-ov"><img src="../assets/tests/checklist.webp" width="180" height="186" alt="" decoding="async" loading="lazy"><p>' + esc(sp.overview ? pick(sp.overview) : pick(it.summary)) + "</p></div>", "tp-first") +
+      (facts.length ? card("info", X("معلومات سريعة", "Quick facts"), '<div class="tp-facts" style="grid-template-columns:repeat(' + Math.min(4, facts.length) + ',minmax(0,1fr))">' + facts.map(function (f) { return '<div class="tp-fact"><span>' + tIc(f[0]) + "</span><small>" + esc(f[1]) + "</small><b>" + esc(f[2]) + "</b></div>"; }).join("") + "</div>") : "") +
+      (sp.sections ? card("dash", X("أقسام الاختبار والدرجات", "Sections and scores"), '<div class="tp-tw"><table class="tp-tbl"><thead><tr><th>' + esc(X("المقياس", "Section")) + "</th><th>" + esc(X("الحد الأدنى", "Min")) + "</th><th>" + esc(X("الحد الأقصى", "Max")) + "</th></tr></thead><tbody>" +
+        sp.sections.map(function (r) { return "<tr><td>" + esc(pick(r[0])) + (r[3] ? "<small>" + esc(pick(r[3])) + "</small>" : "") + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") +
+        (sp.total ? '<tr class="tot"><td>' + esc(X("الدرجة الكلية", "Total score")) + "</td><td>" + sp.total[0] + "</td><td>" + sp.total[1] + "</td></tr>" : "") + "</tbody></table></div>") : "") +
+      (sp.range ? card("award", X("نطاق الدرجة", "Score range"), "<p>" + esc(pick(sp.range)) + "</p>") : "") +
+      card("brief", X("موارد التحضير", "Preparation resources"), '<div class="tp-res">' + res.map(function (r) {
+        var ext = /^https?:/.test(r[2]);
+        return '<a class="tp-r" href="' + esc(r[2]) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : "") + "><span>" + tIc(r[0]) + "</span><b>" + esc(r[1]) + "</b></a>";
+      }).join("") + "</div>") +
+      (cta ? '<a class="tp-cta" href="' + esc(cta) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(X("ابدأ التحضير لـ", "Start preparing for the ") + (lang === "en" ? short : ttl)) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></a>' : "") +
+      (m.caution ? '<p class="mep-note">⚠ ' + esc(pick(m.caution)) + "</p>" : "") +
+      (srcs.length ? '<p class="ex-src">' + X("المصادر", "Sources") + ((sp.asof || m.asof) ? " — " + esc(sp.asof || m.asof) : "") + ": " + srcs.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + " ↗</a>"; }).join(" · ") + "</p>" : "") +
+      '<div class="ex-actions"><button type="button" class="mep-btn ghost" id="exfav">' + (on ? "❤ " + X("محفوظ", "Saved") : "♡ " + X("احفظ", "Save")) + "</button>" +
+      '<a class="mep-btn ghost" href="#/' + sec.r + '">← ' + esc(pick(sec.name)) + "</a></div>" +
+      (related.length ? '<h2 class="ex-h">' + X("اختبارات مشابهة", "Similar tests") + '</h2><div class="ex-grid">' + related.map(function (i) { return cardHtml(i); }).join("") + "</div>" : "") +
+      "</div></div>";
+    return html;
+  }
+
+  addEventListener("hashchange", function () { if (!/^#\/tests\/./.test(location.hash)) document.body.classList.remove("tp-on"); });
   function vItem(tok, sec, slug) {
     return load().then(function (items) {
       if (tok !== TOKEN) return;
@@ -695,7 +752,7 @@
       }).slice(0, 3);
       var l = linkOf(it);
       var needForm = it.kind === "service" && (it.url === "wa" || !it.url);
-      var html = banner(pick(sec.name), "") + '<div class="mep-wrap ex-wrap">' + crumbs(secLink(sec), esc(clip(pick(it.title), 60))) +
+      var html = it.kind === "test" ? testPage(it, sec, on, related) : banner(pick(sec.name), "") + '<div class="mep-wrap ex-wrap">' + crumbs(secLink(sec), esc(clip(pick(it.title), 60))) +
         '<section class="mep-hero-card"><span class="badge2">' + sec.ico + " " + esc(pick(sec.name)) + (it.city ? " · " + esc(cityLabel(it)) : "") + (c ? " · " + c.flag + " " + esc(cName(it.country)) : "") + (it.kind === "course" && certOf(it) ? " · " + esc(certLine(it)) : "") + (aiType(it) ? " · " + aiType(it).ico + " " + esc(pick(aiType(it).name)) : "") + "</span>" +
         "<h2>" + esc(pick(it.title)) + "</h2>" + (sub ? '<p class="ex-hero-sub">' + esc(sub) + "</p>" : "") + "<p>" + esc(pick(it.summary)) + "</p></section>" +
         '<div class="ex-detail">' + (it.kind === "ai" && it.meta && (it.meta.type === "tool" || it.meta.type === "prompt") ? '<section class="mep-section ai-box"><h3>' + X("استخدم الأداة", "Use the tool") + '</h3><div id="aibox"></div></section>' : "") + factsHtml(it) + (it.kind === "course" ? '<section class="mep-section">' + platformCerts() + "</section>" : "") +
@@ -713,6 +770,7 @@
         wireFavs(root);
         wireRequest(root, it);
         var ab = $("#aibox", root); if (ab && window.MEEP_AI) window.MEEP_AI.mount(it, ab);
+        document.body.classList.toggle("tp-on", it.kind === "test");
       } });
     });
   }
