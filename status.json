@@ -1,12 +1,12 @@
 {
- "checkedAt": "2026-12-14T13:55:28.105Z",
+ "checkedAt": "2026-12-14T14:20:25.885Z",
  "runner": "GitHub Actions (Linux)",
  "note": "Bot rows use the bot User-Agent from a GitHub IP; they detect UA-based blocking, not IP-verified bot handling.",
  "dns": {
   "middleeast.stream": {
    "A": [
-    "172.67.182.232",
-    "104.21.75.230"
+    "104.21.75.230",
+    "172.67.182.232"
    ],
    "AAAA": [
     "2606:4700:3034::6815:4be6",
@@ -15,12 +15,12 @@
   },
   "www.middleeast.stream": {
    "A": [
-    "104.21.75.230",
-    "172.67.182.232"
+    "172.67.182.232",
+    "104.21.75.230"
    ],
    "AAAA": [
-    "2606:4700:3034::6815:4be6",
-    "2606:4700:3031::ac43:b6e8"
+    "2606:4700:3031::ac43:b6e8",
+    "2606:4700:3034::6815:4be6"
    ]
   }
  },
@@ -43,122 +43,56 @@
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 194
+    "ms": 176
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 95
+    "ms": 107
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 88
+    "ms": 125
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 78
+    "ms": 90
    }
   },
   "Googlebot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 51
+    "ms": 69
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 63
+    "ms": 59
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 49
+    "ms": 40
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 49
+    "ms": 47
    }
   },
   "Bingbot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 62
-   },
-   "/csca/guide/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 50
-   },
-   "/csca/guide/en/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 58
-   },
-   "/csca/guide/zh/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 65
-   }
-  },
-  "OAI-SearchBot": {
-   "/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 67
-   },
-   "/csca/guide/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 73
-   },
-   "/csca/guide/en/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 47
-   },
-   "/csca/guide/zh/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 53
-   }
-  },
-  "ChatGPT-User": {
-   "/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 71
-   },
-   "/csca/guide/": {
-    "status": 200,
-    "challenge": false,
     "ms": 49
    },
-   "/csca/guide/en/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 48
-   },
-   "/csca/guide/zh/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 47
-   }
-  },
-  "Claude-SearchBot": {
-   "/": {
-    "status": 200,
-    "challenge": false,
-    "ms": 53
-   },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 48
+    "ms": 39
    },
    "/csca/guide/en/": {
     "status": 200,
@@ -168,51 +102,117 @@
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 72
+    "ms": 53
+   }
+  },
+  "OAI-SearchBot": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 39
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 37
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 38
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 50
+   }
+  },
+  "ChatGPT-User": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 41
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 38
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 36
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 39
+   }
+  },
+  "Claude-SearchBot": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 42
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 37
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 38
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 37
    }
   },
   "PerplexityBot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 50
+    "ms": 41
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 47
+    "ms": 38
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 58
+    "ms": 36
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 46
+    "ms": 37
    }
   },
   "Baiduspider": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 49
+    "ms": 44
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 60
+    "ms": 37
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 45
+    "ms": 35
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 47
+    "ms": 36
    }
   }
  },
