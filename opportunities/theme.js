@@ -8,9 +8,13 @@
   }
   function apply(v) {
     if (v === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v === "dark" ? "#0f1638" : "#7a0d1e");
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v === "dark" ? "#060D1C" : "#7a0d1e");
   }
-  apply(get());
+  /* بلا اختيار محفوظ: نتبع إعداد الجهاز (فاتح/داكن) ونتغير معه؛ اختيار المستخدم يُحفظ ويتقدم دائمًا */
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function pref() { var g = get(); return g === "dark" || g === "light" ? g : (mq && mq.matches ? "dark" : "light"); }
+  apply(pref());
+  if (mq) { var onOs = function () { if (!get()) { apply(pref()); var b = document.getElementById("mepTheme"); if (b) paint(b); } }; if (mq.addEventListener) mq.addEventListener("change", onOs); else if (mq.addListener) mq.addListener(onOs); }
   function isEn() { return (root.getAttribute("lang") || "").indexOf("en") === 0; }
   function paint(b) {
     var dark = root.getAttribute("data-theme") === "dark";
@@ -51,7 +55,7 @@
   (function () {
     var s = document.currentScript && document.currentScript.src, base;
     try { base = new URL("./", s).href; } catch (e) { return; }
-    var v = "?v=20261211n";
+    var v = "?v=20261214a";
     /* خطوط Google تُحمَّل في الخلفية: إن كانت بطيئة أو محجوبة تظهر الصفحة فورًا بخط النظام */
     if (!document.getElementById("mepTouchFonts")) { var fl = document.createElement("link"); fl.id = "mepTouchFonts"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@600&display=swap"; document.head.appendChild(fl); }
     if (!document.getElementById("mepTouchCss")) { var l = document.createElement("link"); l.id = "mepTouchCss"; l.rel = "stylesheet"; l.href = base + "touches.css" + v; document.head.appendChild(l); }

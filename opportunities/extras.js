@@ -414,6 +414,10 @@
       // طالب مستفيد: يظهر فقط عند إدخال رقم حقيقي، ويحل محل بطاقة المواد ليبقى العدد 12 والشبكة متوازنة
       if (D.stats.students > 0) nums.splice(5, 1, ["students", D.stats.students, tx("طالب مستفيد", "students helped"), "+"]);
       st.innerHTML = nums.map(function (n) { return '<div class="mep-stat"><b data-k="' + n[0] + '" data-to="' + n[1] + '" data-p="' + n[3] + '" data-s="' + (n[4] || "") + '">' + n[3] + "0" + (n[4] || "") + "</b><span>" + esc(n[2]) + "</span></div>"; }).join("");
+      // أرقام الواجهة: أربعة من نفس المصدر (تتحدّث معًا من قاعدة البيانات)
+      var hs = $("#mhStats");
+      if (hs) hs.innerHTML = nums.filter(function (n) { return ["universities", "countries", "scholarships", "questions"].indexOf(n[0]) > -1; })
+        .map(function (n) { return '<div class="mh-stat"><b data-k="' + n[0] + '" data-to="' + n[1] + '" data-p="' + n[3] + '" data-s="">' + n[3] + "0</b><span>" + esc(n[2]) + "</span></div>"; }).join("");
       var ran = false;
       // يعدّ من القيمة المعروضة حاليًا إلى الهدف (data-to)؛ يُستدعى ثانيةً إن وصلت الأرقام الحيّة بعد بدء العدّ
       var count = function (b, ms) {
@@ -428,14 +432,16 @@
         };
         requestAnimationFrame(step);
       };
+      var heroB = function () { return hs ? $$("b[data-to]", hs) : []; };
+      heroB().forEach(function (b) { count(b, 1600); });
       var run = function () { ran = true; $$("b[data-to]", st).forEach(function (b) { count(b, 1400); }); };
       if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { run(); io.disconnect(); } }); io.observe(st); } else run();
       liveCatalogCounts(function (c) {
         Object.keys(c).forEach(function (k) {
+          if (!(c[k] > 0)) return;                        // لا نستبدل القيمة الاحتياطية بصفر
           var b = $('b[data-k="' + k + '"]', st);
-          if (!b || !(c[k] > 0)) return;                  // لا نستبدل القيمة الاحتياطية بصفر
-          b.setAttribute("data-to", c[k]);
-          if (ran) count(b, 900);
+          if (b) { b.setAttribute("data-to", c[k]); if (ran) count(b, 900); }
+          heroB().forEach(function (h) { if (h.getAttribute("data-k") === k) { h.setAttribute("data-to", c[k]); count(h, 900); } });
         });
       });
     }

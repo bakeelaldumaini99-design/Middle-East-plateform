@@ -321,16 +321,107 @@
     "graduate": { grad: "g-grad", ico: "🛡", title: { ar: "منح الدراسات العليا", en: "Graduate Scholarships" }, sub: { ar: "ماجستير ودكتوراه: من سنتين إلى 4 سنوات — الجامعات والتخصصات وشروط التقديم.", en: "Master's & PhD: 2 to 4 years — universities, majors and requirements." } }
   };
 
+  /* منح البكالوريوس والدراسات العليا: من كتالوج «استكشف» (scholarships-index.js) ثم تحديث حيّ من قاعدة البيانات */
+  var SCH_LEVEL = { bachelor: ["بكالوريوس"], graduate: ["ماجستير", "دكتوراه"] };
+  var SCH_TXT = {
+    head:    { ar: "المنح المتاحة لهذه المرحلة", en: "Scholarships for this level" },
+    count:   { ar: "{n} منحة من مصادر رسمية", en: "{n} scholarships from official sources" },
+    allC:    { ar: "كل الدول", en: "All countries" },
+    allL:    { ar: "كل المراحل", en: "All levels" },
+    search:  { ar: "ابحث باسم منحة أو دولة…", en: "Search a scholarship or country…" },
+    coverage:{ ar: "التغطية", en: "Coverage" },
+    stipend: { ar: "المخصص", en: "Stipend" },
+    deadline:{ ar: "الموعد", en: "Deadline" },
+    details: { ar: "التفاصيل", en: "Details" },
+    site:    { ar: "الموقع الرسمي", en: "Official site" },
+    asof:    { ar: "آخر مراجعة", en: "Last reviewed" },
+    none:    { ar: "لا نتائج مطابقة.", en: "No matching results." },
+    lv: { "بكالوريوس": { ar: "بكالوريوس", en: "Bachelor" }, "ماجستير": { ar: "ماجستير", en: "Master's" }, "دكتوراه": { ar: "دكتوراه", en: "PhD" } }
+  };
+  function flagOf(cc) {
+    return /^[A-Z]{2}$/.test(cc || "") ? String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65) : "🌍";
+  }
+  function schFor(cat, rows) {
+    var want = SCH_LEVEL[cat] || [];
+    return (rows || []).filter(function (r) { return (r.tags || []).some(function (x) { return want.indexOf(x) > -1; }); })
+      .sort(function (a, b) { return (a.position || 0) - (b.position || 0); });
+  }
+  function schCard(r, cat) {
+    var m = r.meta || {}, cn = r.cn || [r.country, r.country], cname = lang === "en" ? cn[1] : cn[0];
+    var lv = (r.tags || []).filter(function (x) { return SCH_TXT.lv[x]; });
+    function row(k, v) { return v && (v.ar || v.en) ? "<li><span class='k'>" + esc(t(SCH_TXT[k])) + '</span><span class="v">' + esc(t(v)) + "</span></li>" : ""; }
+    var rows = row("coverage", m.coverage) + row("stipend", m.stipend) + row("deadline", m.deadline);
+    var id = "sch:" + r.slug, url = /^https?:\/\//.test(r.url || "") ? r.url : "";
+    return '<article class="mep-card mep-sch mep-fade" data-id="' + esc(id) + '" data-c="' + esc(r.country) + '" data-lv="' + esc(lv.join(" ")) + '" data-text="' + esc((t(r.title) + " " + (r.title ? r.title.en : "") + " " + cn[0] + " " + cn[1]).toLowerCase()) + '">' +
+      '<div class="mep-card-head"><div><h3>' + esc(t(r.title)) + '<span class="en">' + flagOf(r.country) + " " + esc(cname) + "</span></h3></div>" +
+      '<span class="sch-lv">' + lv.map(function (x) { return "<i>" + esc(t(SCH_TXT.lv[x])) + "</i>"; }).join("") + "</span></div>" +
+      '<div class="mep-card-body"><p class="sch-sum">' + esc(t(r.summary)) + "</p>" + (rows ? '<ul class="mep-rows sch-rows">' + rows + "</ul>" : "") +
+      '<div class="mep-card-foot"><a class="mep-btn" href="../explore/#/scholarships/' + encodeURIComponent(r.slug) + '">' + esc(t(SCH_TXT.details)) + " ←</a>" +
+      (url ? '<a class="mep-btn ghost" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t(SCH_TXT.site)) + " ↗</a>" : "") +
+      '<button class="mep-fav' + (isFav(id) ? " on" : "") + '" data-fav="' + esc(id) + '" aria-label="favorite">' + (isFav(id) ? "❤" : "♡") + "</button>" +
+      (m.asof ? '<span class="mep-src">' + esc(t(SCH_TXT.asof)) + ": " + esc(m.asof) + "</span>" : "") +
+      "</div></div></article>";
+  }
+  function schSection(cat, rows) {
+    var list = schFor(cat, rows);
+    if (!list.length) return "";
+    var cs = {}; list.forEach(function (r) { cs[r.country] = r.cn || [r.country, r.country]; });
+    var copts = Object.keys(cs).map(function (c) { return '<option value="' + c + '">' + flagOf(c) + " " + esc(lang === "en" ? cs[c][1] : cs[c][0]) + "</option>"; }).join("");
+    var lopts = cat === "graduate" ? '<select id="schL" aria-label="level"><option value="">' + esc(t(SCH_TXT.allL)) + "</option>" +
+      SCH_LEVEL.graduate.map(function (x) { return '<option value="' + x + '">' + esc(t(SCH_TXT.lv[x])) + "</option>"; }).join("") + "</select>" : "";
+    return '<section class="mep-sch-sec" id="schSec"><div class="sch-hd"><h2>' + esc(t(SCH_TXT.head)) + '</h2><span id="schN">' + esc(t(SCH_TXT.count).replace("{n}", list.length)) + "</span></div>" +
+      '<div class="mep-tools"><input type="search" id="schQ" placeholder="' + esc(t(SCH_TXT.search)) + '">' +
+      '<select id="schC" aria-label="country"><option value="">' + esc(t(SCH_TXT.allC)) + "</option>" + copts + "</select>" + lopts + "</div>" +
+      '<div class="mep-list" id="schList">' + list.map(function (r) { return schCard(r, cat); }).join("") + "</div>" +
+      '<p class="mep-empty-sm" id="schNone" hidden>' + esc(t(SCH_TXT.none)) + "</p></section>";
+  }
+  function bindSch() {
+    var q = document.getElementById("schQ"), c = document.getElementById("schC"), l = document.getElementById("schL");
+    if (!q) return;
+    function apply() {
+      var v = (q.value || "").trim().toLowerCase(), cv = c.value, lv = l ? l.value : "", n = 0;
+      document.querySelectorAll("#schList .mep-sch").forEach(function (el) {
+        var ok = (!v || el.getAttribute("data-text").indexOf(v) > -1) && (!cv || el.getAttribute("data-c") === cv) && (!lv || el.getAttribute("data-lv").indexOf(lv) > -1);
+        el.style.display = ok ? "" : "none"; if (ok) n++;
+      });
+      document.getElementById("schNone").hidden = n > 0;
+    }
+    q.addEventListener("input", apply); c.addEventListener("change", apply); if (l) l.addEventListener("change", apply);
+    bindCards(document.getElementById("schList"));
+  }
+  /* تحديث حيّ: إن اختلفت قاعدة البيانات عن الملف المولَّد تُعاد رسم القائمة بصمت */
+  function liveSch(cat) {
+    var C = window.MEEF_CONFIG || {};
+    if (!C.supabaseUrl || !C.supabaseAnonKey || !window.fetch) return;
+    var ctl = ("AbortController" in window) ? new AbortController() : null, to = ctl ? setTimeout(function () { ctl.abort(); }, 10000) : null;
+    fetch(C.supabaseUrl + "/rest/v1/catalog_items?select=slug,country,url,tags,title,summary,meta,position&kind=eq.scholarship&published=eq.true&order=position.asc",
+      { headers: { apikey: C.supabaseAnonKey }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+      .then(function (rows) {
+        if (to) clearTimeout(to);
+        if (!rows || !rows.length) return;
+        var names = {}; (window.MEP_SCHOLARSHIPS || []).forEach(function (s) { names[s.country] = s.cn; });
+        var fresh = rows.map(function (r) { var m = r.meta || {}; return { slug: r.slug, country: r.country, cn: names[r.country] || [r.country, r.country], url: r.url, tags: r.tags, position: r.position, title: r.title, summary: r.summary, meta: { coverage: m.coverage, stipend: m.stipend, deadline: m.deadline, asof: m.asof } }; });
+        var sig = function (a) { return schFor(cat, a).map(function (x) { return x.slug + "|" + JSON.stringify(x.title) + "|" + JSON.stringify(x.meta) + "|" + x.url; }).join(","); };
+        if (sig(fresh) === sig(window.MEP_SCHOLARSHIPS)) return;
+        var sec = document.getElementById("schSec"), html = schSection(cat, fresh);
+        if (sec && html) { var d = document.createElement("div"); d.innerHTML = html; sec.parentNode.replaceChild(d.firstChild, sec); bindSch(); }
+      })
+      .catch(function () { if (to) clearTimeout(to); });
+  }
+
   function renderCategory(cat) {
     var c = CATS[cat];
     var list = D.opportunities.filter(function (o) { return o.category === cat; });
+    var sch = SCH_LEVEL[cat] ? schSection(cat, window.MEP_SCHOLARSHIPS) : "";
     var cards = list.length
       ? list.map(function (o) { return cardHtml(o, cat === "china-language" ? "china-language.html#" + o.id : ""); }).join("")
-      : '<div class="mep-empty mep-fade"><div class="big">🗂️</div><p>' + esc(t(T.empty)) + '</p><a class="mep-btn ghost" href="../scholarships/">' + esc(t(T.browseGuides)) + " ←</a></div>";
+      : (sch ? "" : '<div class="mep-empty mep-fade"><div class="big">🗂️</div><p>' + esc(t(T.empty)) + '</p><a class="mep-btn ghost" href="../scholarships/">' + esc(t(T.browseGuides)) + " ←</a></div>");
     mount(cat === "china-language" ? "lang" : cat, banner(c.title, c.sub) +
-      '<div class="mep-wrap">' + toolsHtml() + '<div class="mep-list">' + cards + "</div></div>" +
+      '<div class="mep-wrap">' + (list.length ? toolsHtml() + '<div class="mep-list">' + cards + "</div>" : cards) + sch + "</div>" +
       detailBlocksFor(cat));
-    bindCards(document.body); bindTools();
+    bindCards(document.body); if (list.length) bindTools();
+    if (sch) { bindSch(); liveSch(cat); }
     if (window.MEPX) window.MEPX.bindDetail();
   }
 

@@ -253,6 +253,46 @@
     io.observe(d);
   }
 
-  function init() { hero(); shine(); navLine(); progress(); ribbons(); morph(); stamp(); signature(); }
+  /* ---------- 14. عمق ثلاثي الأبعاد موحّد للبطاقات ----------
+     تفويض واحد على المستند يغطي كل البطاقات (حتى المرسومة لاحقًا): ميلان خفيف يتبع المؤشر + لمعة وظل متحرك،
+     وعلى اللمس ضغطة قصيرة بدل الميلان. يتوقف كليًا مع «تقليل الحركة». */
+  var DEPTH = ".mep-card, .ex-card, .hi-card, .hc-it, .rl-card, .mep-cat, .mep-feat, .mep-stat, .mh-stat, .mep-about-card, .mh-feat";
+  function depth() {
+    if (RM) return;
+    var cur = null, raf = 0, ev = null;
+    function glare(el) {
+      if (el._gl) return el._gl;
+      if (getComputedStyle(el).position === "static") el.style.position = "relative";
+      var g = document.createElement("i"); g.className = "mep-glare"; g.setAttribute("aria-hidden", "true"); el.appendChild(g); el._gl = g; return g;
+    }
+    function reset(el) { if (!el) return; el.classList.remove("mep-tilt"); el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); }
+    function paint() {
+      raf = 0; if (!cur || !ev) return;
+      var r = cur.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      var max = r.width > 520 ? 1.6 : r.width > 300 ? 3.5 : 6;
+      cur.style.setProperty("--rx", ((0.5 - y) * max * 2).toFixed(2) + "deg");
+      cur.style.setProperty("--ry", ((x - 0.5) * max * 2).toFixed(2) + "deg");
+      cur.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); cur.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    }
+    document.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var el = e.target.closest ? e.target.closest(DEPTH) : null;
+      if (el && el.closest(".mep-menu, .mep-drw, .sr-ov")) el = null;
+      if (el !== cur) { reset(cur); cur = el; if (cur) { glare(cur); cur.classList.add("mep-tilt"); } }
+      ev = e; if (cur && !raf) raf = requestAnimationFrame(paint);
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { reset(cur); cur = null; }, true);
+    document.addEventListener("scroll", function () { if (cur) { reset(cur); cur = null; } }, { passive: true });
+    /* اللمس: ضغطة عمق قصيرة */
+    document.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse") return;
+      var el = e.target.closest ? e.target.closest(DEPTH) : null; if (!el) return;
+      el.classList.add("mep-press");
+      var up = function () { el.classList.remove("mep-press"); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up); };
+      document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+    }, { passive: true });
+  }
+
+  function init() { hero(); shine(); navLine(); progress(); ribbons(); morph(); stamp(); signature(); depth(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

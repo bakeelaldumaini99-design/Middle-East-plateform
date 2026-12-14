@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css?v=20261211m">
   <link rel="stylesheet" href="opportunities/opp.css?v=20261204b">
-  <link rel="stylesheet" href="opportunities/brand.css?v=20261211m">
+  <link rel="stylesheet" href="opportunities/brand.css?v=20261214a">
   <link rel="stylesheet" href="explore/tiles.css?v=20261209a">
   <link rel="stylesheet" href="opportunities/rails.css?v=20261211g">
   <style>
@@ -64,8 +64,8 @@
     }
     @media (max-width: 420px) { .hi-card { padding: 14px 12px; } .hi-card b { font-size: .98rem; } .hi-card small { font-size: .8rem; } }
   </style>
-<link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261211n">
-<script src="opportunities/theme.js?v=20261211n"></script>
+<link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261214a">
+<script src="opportunities/theme.js?v=20261214a"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -135,16 +135,26 @@
           <path d="M264 420c-2-40 0-70 6-96"/><path d="M270 324c-14-14-34-16-46-10"/><path d="M270 324c-4-18-18-30-34-32"/><path d="M270 324c10-16 26-22 40-18"/><path d="M270 324c16-6 28 0 34 10"/>
         </g>
       </svg>
-      <div class="mep-wrap">
-        <img class="mh-emb" src="meep-emblem.png" width="190" height="153" alt="شعار MEEP — منصة الشرق الأوسط التعليمية">
-        <div class="mh-word" lang="en">MEEP</div>
-        <div class="mh-en" lang="en"><i></i>Middle East Educational Platform<i></i></div>
-        <h2 class="mh-ar">منصة الشرق الأوسط التعليمية</h2>
-        <p class="mh-tag">طريقك إلى الدراسة الجامعية يبدأ من هنا: منح دراسية موثقة من مصادرها الرسمية، وأكاديمية CSCA للتحضير، وأدلة تأخذك خطوة بخطوة حتى القبول.</p>
-        <div class="actions">
-          <a class="mep-btn" href="opportunities/">استكشف الفرص ←</a>
-          <a class="mep-btn ghost" href="opportunities/about.html">تعرّف علينا</a>
+      <div class="mep-wrap mh-grid">
+        <div class="mh-main">
+          <img class="mh-emb" src="meep-emblem.png" width="190" height="153" alt="شعار MEEP — منصة الشرق الأوسط التعليمية" fetchpriority="high">
+          <div class="mh-word" lang="en">MEEP</div>
+          <div class="mh-en" lang="en"><i></i>Middle East Educational Platform<i></i></div>
+          <h2 class="mh-ar">منصة الشرق الأوسط التعليمية</h2>
+          <p class="mh-tag">طريقك إلى الدراسة الجامعية يبدأ من هنا: منح دراسية موثقة من مصادرها الرسمية، وأكاديمية CSCA للتحضير، وأدلة تأخذك خطوة بخطوة حتى القبول.</p>
+          <form class="mh-search" role="search" action="explore/" onsubmit="if(window.MEEP_SEARCH){MEEP_SEARCH.open(this.q.value);return false}">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+            <input name="q" type="search" placeholder="ابحث عن منحة، جامعة، تخصص أو دولة…" aria-label="ابحث في المنصة" autocomplete="off">
+            <button type="submit">بحث</button>
+          </form>
+          <div class="mh-quick">
+            <a class="mh-q" href="explore/#/scholarships"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>المنح الدراسية</span></a>
+            <a class="mh-q" href="csca/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg><span>أكاديمية CSCA</span></a>
+            <a class="mh-q" href="opportunities/exchange.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>التبادل الثقافي</span></a>
+          </div>
+          <div class="mh-stats" id="mhStats" aria-label="أرقام المنصة"></div>
         </div>
+        <div class="mh-globe" id="mhGlobe" aria-hidden="true"><div class="mh-globe-ph"></div></div>
       </div>
       <svg class="mh-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 22C300 30 560 78 720 118 560 100 300 82 0 86z" fill="#8B0E1D"/>
@@ -340,15 +350,16 @@
 
   <script src="config.js"></script>
   <script src="opportunities/data.js?v=20261211i"></script>
-  <script src="opportunities/opp.js?v=20261211n"></script>
-  <script src="opportunities/extras.js?v=20261211n"></script>
+  <script src="opportunities/opp.js?v=20261214a"></script>
+  <script src="opportunities/extras.js?v=20261214a"></script>
   <script src="opportunities/advisor.js?v=20261204b"></script>
   <script>MEPX.homeExtras();</script>
   <script src="opportunities/rails.js?v=20261211g"></script>
   <script src="majors/data.js?v=20261211g"></script>
   <script src="stories/data.js?v=20261211g"></script>
   <script>MEPR.homeRails(document.getElementById("mepHomeRails"), "");</script>
-  <script id="mepTouchJs" src="opportunities/touches.js?v=20261211n"></script>
+  <script id="mepTouchJs" src="opportunities/touches.js?v=20261214a"></script>
+  <script>(function(){function g(){var s=document.createElement("script");s.src="opportunities/globe.js?v=20261214a";s.async=true;document.body.appendChild(s)}if(document.readyState==="complete")setTimeout(g,60);else addEventListener("load",function(){setTimeout(g,60)})})();</script>
   <script>
     // حركات الظهور البسيطة
     (function () {
