@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14T14:20:25.885Z",
+ "checkedAt": "2026-12-14T20:51:48.301Z",
  "runner": "GitHub Actions (Linux)",
  "note": "Bot rows use the bot User-Agent from a GitHub IP; they detect UA-based blocking, not IP-verified bot handling.",
  "dns": {
@@ -9,14 +9,14 @@
     "172.67.182.232"
    ],
    "AAAA": [
-    "2606:4700:3034::6815:4be6",
-    "2606:4700:3031::ac43:b6e8"
+    "2606:4700:3031::ac43:b6e8",
+    "2606:4700:3034::6815:4be6"
    ]
   },
   "www.middleeast.stream": {
    "A": [
-    "172.67.182.232",
-    "104.21.75.230"
+    "104.21.75.230",
+    "172.67.182.232"
    ],
    "AAAA": [
     "2606:4700:3031::ac43:b6e8",
@@ -43,176 +43,176 @@
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 176
+    "ms": 468
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 107
+    "ms": 262
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 125
+    "ms": 279
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 90
+    "ms": 262
    }
   },
   "Googlebot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 69
+    "ms": 154
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 59
+    "ms": 168
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 40
+    "ms": 141
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 47
+    "ms": 125
    }
   },
   "Bingbot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 49
+    "ms": 145
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 39
+    "ms": 136
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 52
+    "ms": 106
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 53
+    "ms": 134
    }
   },
   "OAI-SearchBot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 39
+    "ms": 166
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 37
+    "ms": 150
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 38
+    "ms": 111
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 50
+    "ms": 106
    }
   },
   "ChatGPT-User": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 41
+    "ms": 120
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 38
+    "ms": 136
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 36
+    "ms": 115
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 39
+    "ms": 133
    }
   },
   "Claude-SearchBot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 42
+    "ms": 116
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 37
+    "ms": 111
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 38
+    "ms": 132
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 37
+    "ms": 116
    }
   },
   "PerplexityBot": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 41
+    "ms": 136
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 38
+    "ms": 116
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 36
+    "ms": 105
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 37
+    "ms": 107
    }
   },
   "Baiduspider": {
    "/": {
     "status": 200,
     "challenge": false,
-    "ms": 44
+    "ms": 117
    },
    "/csca/guide/": {
     "status": 200,
     "challenge": false,
-    "ms": 37
+    "ms": 109
    },
    "/csca/guide/en/": {
     "status": 200,
     "challenge": false,
-    "ms": 35
+    "ms": 105
    },
    "/csca/guide/zh/": {
     "status": 200,
     "challenge": false,
-    "ms": 36
+    "ms": 112
    }
   }
  },
