@@ -146,7 +146,26 @@
 
   var HOME = I("home", "", "house", "الرئيسية", "Home");
   var GROUPS = [
-    { g: "opps", i: "grad", t: { ar: "الفرص والمنح", en: "Opportunities" }, s: { ar: "المنح", en: "Scholarships" }, items: [
+    { g: "me", i: "user", t: { ar: "مساحتي الشخصية", en: "My space" }, s: { ar: "مساحتي", en: "Me" }, items: [
+      I("account", "opportunities/account.html", "dash", "لوحتي", "My dashboard"),
+      I("my-learn", "opportunities/account.html#learn", "book", "تعلّمي", "My learning"),
+      I("favs", "opportunities/account.html#saved", "heart", "محفوظاتي", "Saved"),
+      I("journey", "opportunities/account.html#journey", "route", "رحلتي الدراسية", "My journey"),
+      I("notifs", "opportunities/account.html#notifs", "bell", "إشعاراتي", "Notifications"),
+      I("certs", "opportunities/account.html#certs", "award", "شهاداتي", "Certificates")
+    ] },
+    { g: "learn", i: "book", t: { ar: "التعليم والتطوير", en: "Learning" }, s: { ar: "التعلّم", en: "Learn" }, items: [
+      I("academy", "academy/", "grad", "أكاديمية الشرق الأوسط", "Middle East Academy"),
+      I("csca", "csca/", "flask", "أكاديمية CSCA", "CSCA Academy"),
+      I("ex-courses", "explore/#/courses", "play", "الدورات", "Courses"),
+      I("ex-languages", "explore/#/languages", "languages", "اللغات", "Languages"),
+      I("ex-tests", "explore/#/tests", "clip", "الاختبارات", "Tests"),
+      I("majors", "majors/", "book", "دليل التخصصات", "Majors guide"),
+      I("ex-articles", "explore/#/articles", "news", "المقالات", "Articles"),
+      I("guides", "scholarships/", "library", "مكتبة الأدلة", "Guides library"),
+      I("guide", "guide.html", "compass", "الدليل الشامل", "Complete guide")
+    ] },
+    { g: "opps", i: "grad", t: { ar: "المنح والمستقبل", en: "Scholarships & future" }, s: { ar: "المنح", en: "Scholarships" }, items: [
       I("hub", "opportunities/", "sparkles", "كل الفرص والمنح", "All opportunities"),
       I("ex-scholarships", "explore/#/scholarships", "grad", "المنح الدراسية", "Scholarships"),
       I("lang", "opportunities/china-language.html", "languages", "برامج اللغة الصينية", "Chinese language"),
@@ -155,39 +174,29 @@
       I("hungary", "opportunities/hungary.html", "flag", "المنحة المجرية", "Hungary"),
       I("kazakh", "opportunities/kazakhstan.html", "flag", "المنحة الكازاخستانية", "Kazakhstan"),
       I("exchange", "opportunities/exchange.html", "users", "التبادل الثقافي", "Cultural exchange"),
-      I("compare", "opportunities/compare.html", "scale", "مقارنة المنح", "Compare")
-    ] },
-    { g: "unis", i: "landmark", t: { ar: "الجامعات والتخصصات", en: "Universities" }, s: { ar: "الجامعات", en: "Universities" }, items: [
+      I("compare", "opportunities/compare.html", "scale", "مقارنة المنح", "Compare"),
       I("ex-universities", "explore/#/universities", "landmark", "الجامعات", "Universities"),
       I("ex-countries", "explore/#/countries", "globe", "الدول", "Countries"),
-      I("majors", "majors/", "book", "دليل التخصصات", "Majors guide"),
-      I("map", "opportunities/map.html", "map", "خريطة الجامعات", "Universities map")
+      I("map", "opportunities/map.html", "map", "خريطة الجامعات", "Universities map"),
+      I("ex-jobs", "explore/#/jobs", "brief", "الوظائف", "Jobs")
     ] },
-    { g: "learn", i: "book", t: { ar: "التعلّم", en: "Learn" }, items: [
-      I("academy", "academy/", "grad", "أكاديمية الشرق الأوسط", "Middle East Academy"),
-      I("csca", "csca/", "flask", "أكاديمية CSCA", "CSCA Academy"),
-      I("ex-courses", "explore/#/courses", "play", "الدورات", "Courses"),
-      I("ex-languages", "explore/#/languages", "languages", "اللغات", "Languages"),
-      I("ex-tests", "explore/#/tests", "clip", "الاختبارات", "Tests"),
-      I("ex-articles", "explore/#/articles", "news", "المقالات", "Articles"),
-      I("guides", "scholarships/", "library", "مكتبة الأدلة", "Guides library"),
-      I("guide", "guide.html", "compass", "الدليل الشامل", "Complete guide"),
-      I("stories", "stories/", "star", "قصص النجاح", "Success stories")
-    ] },
-    { g: "tools", i: "calc", t: { ar: "الأدوات", en: "Tools" }, items: [
+    { g: "tools", i: "calc", t: { ar: "الأدوات الذكية", en: "Smart tools" }, s: { ar: "الأدوات", en: "Tools" }, items: [
       I("fileprep", "opportunities/file-prep.html", "folder", "ملف المنحة", "Scholarship file"),
       I("calendar", "opportunities/calendar.html", "calendar", "الرزنامة الأكاديمية", "Academic calendar"),
       I("templates", "opportunities/templates.html", "file", "نماذج جاهزة", "Templates"),
       I("timer", "study-timer/", "timer", "مؤقت المذاكرة", "Study timer"),
       I("compress", "opportunities/compress.html", "shrink", "ضغط الملفات", "Compress files"),
-      I("ex-tools", "explore/#/tools", "calc", "كل الأدوات", "All tools"),
-      I("ex-ai", "explore/#/ai", "bot", "أدوات الذكاء الاصطناعي", "AI tools")
+      I("ex-ai", "explore/#/ai", "bot", "أدوات الذكاء الاصطناعي", "AI tools"),
+      I("ex-tools", "explore/#/tools", "calc", "كل الأدوات", "All tools")
     ] },
-    { g: "more", i: "grid", t: { ar: "المزيد", en: "More" }, items: [
-      I("ex-services", "explore/#/services", "buoy", "الخدمات", "Services"),
-      I("ex-jobs", "explore/#/jobs", "brief", "الوظائف", "Jobs"),
-      I("account", "opportunities/account.html", "dash", "لوحتي", "My dashboard"),
+    { g: "community", i: "users", t: { ar: "المجتمع", en: "Community" }, items: [
+      I("stories", "stories/", "star", "قصص النجاح", "Success stories"),
       I("channels", "opportunities/channels.html", "megaphone", "قنواتي", "My channels"),
+      I("ex-services", "explore/#/services", "buoy", "الخدمات", "Services"),
+      I("messages", "opportunities/account.html#messages", "msg", "مراسلاتي", "Messages")
+    ] },
+    { g: "settings", i: "sliders", t: { ar: "الإعدادات", en: "Settings" }, items: [
+      I("settings", "opportunities/account.html#settings", "sliders", "إعدادات الحساب", "Account settings"),
       I("about", "opportunities/about.html", "info", "من نحن", "About us")
     ] }
   ];
@@ -363,7 +372,7 @@
   }
 
   /* ---------- القائمة الجانبية (الجوال) ---------- */
-  var DRW = null, DRW_OPENER = null;
+  var DRW = null, DRW_OPENER = null, DRW_ST = (function () { try { return JSON.parse(localStorage.getItem("mep-drw-st")) || {}; } catch (e) { return {}; } })();
   function drwBuild() {
     if (DRW) return DRW;
     var en = lang() === "en";
@@ -373,8 +382,8 @@
       '<div class="mep-drw-h"><img src="' + ROOT + 'meep-emblem-sm.png" alt=""><b>' + (en ? "Middle East Educational Platform" : "منصة الشرق الأوسط التعليمية") + '</b><button type="button" class="mep-ib" data-x aria-label="' + (en ? "Close" : "إغلاق") + '">' + svg("x") + "</button></div>" +
       '<div class="mep-drw-b"><a class="mep-drw-a' + (CUR === "home" ? " active" : "") + '" href="' + href("") + '" data-nav="home"><span class="mep-sq">' + svg("house") + '</span><span class="lb">' + esc(L(HOME.t)) + "</span></a>" +
       GROUPS.map(function (G) {
-        var has = G.items.some(function (it) { return it.k === CUR; });
-        return '<div class="mep-drw-g' + (has ? " open cur" : "") + '"><button type="button" class="mep-drw-gb" aria-expanded="' + has + '"><span class="mep-sq">' + svg(G.i) + '</span><span class="lb">' + esc(L(G.t)) + "</span>" + svg("chev", "ic cv") + "</button>" +
+        var has = G.items.some(function (it) { return it.k === CUR; }), op = has || DRW_ST[G.g] === 1;
+        return '<div class="mep-drw-g' + (op ? " open" : "") + (has ? " cur" : "") + '" data-g="' + G.g + '"><button type="button" class="mep-drw-gb" aria-expanded="' + op + '"><span class="mep-sq">' + svg(G.i) + '</span><span class="lb">' + esc(L(G.t)) + "</span>" + svg("chev", "ic cv") + "</button>" +
           '<div class="mep-drw-l">' + G.items.map(function (it) { return itemLink(it); }).join("") + "</div></div>";
       }).join("") +
       (lb ? '<div class="mep-drw-f"><button type="button" class="mep-drw-a" data-lang><span class="mep-sq">' + svg("globe") + '</span><span class="lb">' + (en ? "العربية" : "English") + "</span></button></div>" : "") +
@@ -387,11 +396,12 @@
       if (t.hasAttribute("data-lang")) { var b = document.getElementById("mepLangBtn"); if (b) b.click(); return; }
       if (t.classList.contains("mep-drw-gb")) {
         var g = t.parentNode, on = !g.classList.contains("open");
-        g.classList.toggle("open", on); t.setAttribute("aria-expanded", on ? "true" : "false"); return;
+        g.classList.toggle("open", on); t.setAttribute("aria-expanded", on ? "true" : "false");
+        DRW_ST[g.getAttribute("data-g")] = on ? 1 : 0; try { localStorage.setItem("mep-drw-st", JSON.stringify(DRW_ST)); } catch (er) {} return;
       }
       setTimeout(drwClose, 0);
     });
-    DRW = d; return d;
+    DRW = d; badge(LSget("mep-nt-unread", 0)); return d;
   }
   function drwOpen() {
     var d = drwBuild(); DRW_OPENER = document.activeElement;
@@ -415,28 +425,32 @@
     b.addEventListener("click", drwOpen);
   }
 
-  /* ---------- الشريط السفلي: الرئيسية، البحث، المفضلة، قنواتي، الإشعارات ---------- */
+  /* ---------- الشريط السفلي: الرئيسية، التعلّم، المنح، الإشعارات، حسابي ---------- */
   var BBAR = [
     I("home", "", "house", "الرئيسية", "Home"),
-    I("search", "explore/", "search", "البحث", "Search"),
-    I("favs", "opportunities/account.html#saved", "heart", "المفضلة", "Favorites"),
-    I("channels", "opportunities/channels.html", "megaphone", "قنواتي", "Channels"),
-    I("notifs", "opportunities/account.html#notifs", "bell", "الإشعارات", "Alerts")
+    I("learn", "academy/", "book", "التعلّم", "Learn"),
+    I("opps", "opportunities/", "grad", "المنح", "Scholarships"),
+    I("notifs", "opportunities/account.html#notifs", "bell", "الإشعارات", "Alerts"),
+    I("me", "opportunities/account.html", "user", "حسابي", "Account")
   ];
   function bbarKey() {
     var p = location.pathname, r; try { r = new URL(ROOT).pathname; } catch (e) { r = "/"; }
-    var rel = p.indexOf(r) === 0 ? p.slice(r.length) : p.replace(/^\//, "");
+    var rel = p.indexOf(r) === 0 ? p.slice(r.length) : p.replace(/^\//, ""), h = location.hash;
     if (rel === "" || rel === "index.html") return "home";
-    if (/^explore\//.test(rel) && /^#\/favs/.test(location.hash)) return "favs";
-    if (/^opportunities\/account\.html/.test(rel)) return /^#saved/.test(location.hash) ? "favs" : /^#notifs/.test(location.hash) ? "notifs" : "";
-    if (/^opportunities\/channels\.html/.test(rel)) return "channels";
-    if (/^explore\/?$/.test(rel) || /^explore\/index\.html/.test(rel)) return /^#\/search/.test(location.hash) ? "search" : "";
+    if (/^opportunities\/account\.html/.test(rel)) return /^#notifs/.test(h) ? "notifs" : "me";
+    if (/^(academy|csca|majors|study-timer)\//.test(rel) || rel === "guide.html") return "learn";
+    if (/^(scholarships|exchange-exam)\//.test(rel) || /^opportunities\//.test(rel)) return "opps";
+    if (/^explore\//.test(rel)) return /^#\/(scholarships|universities|countries|jobs)/.test(h) ? "opps" : /^#\/(courses|languages|tests|articles)/.test(h) ? "learn" : "";
     return "";
   }
   /* عداد الإشعارات غير المقروءة: إشعارات القاعدة (العامة + الشخصية) ومواعيد الإغلاق التي حسبتها لوحة الطالب */
   function LSget(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function LSset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function badge(n) {
+    document.querySelectorAll('.mep-drw a[data-nav="notifs"], .mep-navg a[data-nav="notifs"]').forEach(function (m) {
+      var e = m.querySelector(".mep-cnt"); if (!n) { if (e) e.remove(); return; }
+      if (!e) { e = document.createElement("em"); e.className = "mep-cnt"; m.appendChild(e); } e.textContent = n > 99 ? "99+" : n;
+    });
     var a = document.querySelector('#mepBbar a[data-k="notifs"]'); if (!a) return;
     var b = a.querySelector(".mep-bdg");
     if (!n) { if (b) b.remove(); a.setAttribute("aria-label", L({ ar: "الإشعارات", en: "Alerts" })); return; }

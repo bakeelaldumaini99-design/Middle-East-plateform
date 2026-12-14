@@ -51,5 +51,10 @@
 - `.meep-status.is-open|closing|closed|submitted|review|done|error`: نقطة + نص دائمًا (لا تعتمد على اللون وحده)، وتعكس حالة حقيقية من البيانات.
 - `.meep-dot-unread`، `.meep-verified`، `.meep-skel` (هيكل تحميل)، `.meep-empty` (حالة فارغة).
 
+## التنقل
+- `GROUPS` في `theme.js` مصدر واحد للقائمة العلوية (سطح المكتب) والجانبية (الجوال).
+- الشريط السفلي `BBAR`: 5 عناصر ثابتة، `bbarKey()` يحدد القسم النشط من المسار.
+- العدادات حقيقية فقط (`.mep-cnt`، `.mep-bdg`) ولا تظهر إن كانت صفرًا.
+
 ## الإصدارات
 عند تعديل `meep.css`/`theme.js`/`touches.*`: ارفع `?v=` في الصفحات وفي `sw.js` (CORE + VERSION).

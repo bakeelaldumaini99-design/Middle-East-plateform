@@ -127,3 +127,6 @@ html[data-theme="dark"] .meep-skel::after { background: linear-gradient(90deg, t
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   .meep-skel::after { display: none; }
 }
+
+/* عداد حقيقي داخل عناصر القائمة (غير المقروء) */
+.mep-cnt { margin-inline-start: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill); background: var(--meep-burgundy); color: #fff; font: 700 .72rem/20px var(--meep-font); font-style: normal; text-align: center; font-variant-numeric: tabular-nums; }
