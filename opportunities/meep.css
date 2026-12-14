@@ -140,3 +140,21 @@ html[data-theme="dark"] .meep-skel::after { background: linear-gradient(90deg, t
 .home-cta .home-cta-act .mep-btn.ghost, [data-theme="dark"] .home-cta .home-cta-act .mep-btn.ghost { background: transparent; color: #fff !important; border: 1px solid rgba(255,255,255,.5); }
 .home-cta-act .mep-btn .ic { width: var(--ic-20); height: var(--ic-20); }
 [data-theme="dark"] .home-cta-box { background: #0f2747; }
+
+/* جرس الإشعارات ولوحته السريعة */
+.mep-bell { position: relative; display: inline-grid; place-items: center; color: var(--meep-burgundy); cursor: pointer; }
+.mep-bell .ic { width: var(--ic-20); height: var(--ic-20); }
+.mep-bell .mep-bdg { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--meep-burgundy); color: #fff; font: 700 .68rem/18px var(--meep-font); font-style: normal; text-align: center; box-shadow: 0 0 0 2px var(--meep-white); }
+[data-theme="dark"] .mep-bell { color: var(--meep-gold); }
+.mep-np { position: fixed; z-index: 1200; background: var(--mep-card, #fff); color: var(--meep-text); border: 1px solid var(--meep-border); border-radius: var(--r-lg); box-shadow: var(--sh-3); overflow: hidden; animation: meepIn var(--dur-std) var(--ease-in); }
+.mep-np-h { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--meep-border); }
+.mep-np-x { background: none; border: 0; color: var(--meep-burgundy); font: 600 var(--fs-sm) var(--meep-font); cursor: pointer; padding: var(--sp-1) var(--sp-2); border-radius: var(--r-sm); }
+.mep-np-l { max-height: 50vh; overflow: auto; }
+.mep-np-it { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); color: var(--meep-text-2); text-decoration: none; border-bottom: 1px solid var(--meep-border); line-height: 1.6; }
+.mep-np-it.un { color: var(--meep-text); font-weight: 600; }
+.mep-np-it:hover { background: var(--meep-bg); }
+.mep-np-e { margin: 0; padding: var(--sp-6) var(--sp-4); text-align: center; color: var(--meep-text-2); }
+.mep-np-f { display: block; padding: var(--sp-3); text-align: center; color: var(--meep-burgundy); font-weight: 700; text-decoration: none; }
+.mep-np .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[data-theme="dark"] .mep-np-x, [data-theme="dark"] .mep-np-f { color: var(--meep-gold); }
+@media (max-width: 760px) { body.has-bbar .mep-bell { display: none; } }

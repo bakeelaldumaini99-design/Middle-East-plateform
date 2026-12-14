@@ -451,6 +451,8 @@
       var e = m.querySelector(".mep-cnt"); if (!n) { if (e) e.remove(); return; }
       if (!e) { e = document.createElement("em"); e.className = "mep-cnt"; m.appendChild(e); } e.textContent = n > 99 ? "99+" : n;
     });
+    var bl = document.getElementById("mepBell");
+    if (bl) { var be = bl.querySelector(".mep-bdg"); if (!n) { if (be) be.remove(); } else { if (!be) { be = document.createElement("em"); be.className = "mep-bdg"; bl.appendChild(be); } be.textContent = n > 99 ? "99+" : n; } bl.setAttribute("aria-label", L({ ar: "الإشعارات", en: "Notifications" }) + (n ? " (" + n + ")" : "")); }
     var a = document.querySelector('#mepBbar a[data-k="notifs"]'); if (!a) return;
     var b = a.querySelector(".mep-bdg");
     if (!n) { if (b) b.remove(); a.setAttribute("aria-label", L({ ar: "الإشعارات", en: "Alerts" })); return; }
@@ -472,6 +474,7 @@
     var h = { apikey: key }, tk = token(); if (tk) h.Authorization = "Bearer " + tk;
     fetch(url + "/rest/v1/student_notifications?select=id,kind,title,url&order=created_at.desc&limit=100", { headers: h }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
       if (!rows) return;
+      LSset("mep-nt-cache", rows.slice(0, 20).map(function (n) { return { id: n.id, kind: n.kind, title: n.title, url: n.url }; }));
       var read = LSget("mep-nt-read", []), prefs = LSget("mep-prefs", {}), mute = prefs.mute || {};
       var fresh = rows.filter(function (n) { return read.indexOf("n" + n.id) < 0; });
       var n = fresh.length + LSget("mep-nt-local", []).filter(function (id) { return read.indexOf(id) < 0; }).length;
@@ -490,6 +493,54 @@
       }
     }).catch(function () {});
   }
+  /* ---------- مركز الإشعارات السريع (جرس الشريط العلوي) ---------- */
+  var NP = null;
+  function ntUrl(x) { return x.url ? (/^https:/.test(x.url) ? x.url : ROOT + x.url) : ROOT + "opportunities/account.html#notifs"; }
+  function npRender() {
+    var rows = LSget("mep-nt-cache", []), read = LSget("mep-nt-read", []), en = lang() === "en";
+    var list = rows.slice(0, 6).map(function (x) {
+      var t = x.title || {}, un = read.indexOf("n" + x.id) < 0;
+      return '<a class="mep-np-it' + (un ? " un" : "") + '" href="' + esc(ntUrl(x)) + '" data-id="n' + esc(x.id) + '">' + (un ? '<span class="meep-dot-unread" aria-hidden="true"></span><span class="sr">' + (en ? "Unread: " : "غير مقروء: ") + "</span>" : "") + esc(L(t) || t.ar || "") + "</a>";
+    }).join("");
+    NP.querySelector(".mep-np-l").innerHTML = list || '<p class="mep-np-e">' + (en ? "No notifications yet." : "لا توجد إشعارات بعد.") + "</p>";
+    var n = LSget("mep-nt-unread", 0); NP.querySelector("[data-all-read]").hidden = !n;
+  }
+  function npToggle(btn) {
+    if (!NP) {
+      var en = lang() === "en";
+      NP = document.createElement("div"); NP.className = "mep-np"; NP.id = "mepNp"; NP.hidden = true; NP.setAttribute("role", "dialog"); NP.setAttribute("aria-label", en ? "Notifications" : "الإشعارات");
+      NP.innerHTML = '<div class="mep-np-h"><b>' + (en ? "Notifications" : "الإشعارات") + '</b><button type="button" class="mep-np-x" data-all-read>' + (en ? "Mark all read" : "تحديد الكل كمقروء") + '</button></div><div class="mep-np-l"></div><a class="mep-np-f" href="' + ROOT + 'opportunities/account.html#notifs">' + (en ? "Open notification center" : "فتح مركز الإشعارات") + "</a>";
+      document.body.appendChild(NP);
+      NP.addEventListener("click", function (e) {
+        var it = e.target.closest(".mep-np-it"), all = e.target.closest("[data-all-read]"), read = LSget("mep-nt-read", []);
+        if (it) { if (read.indexOf(it.getAttribute("data-id")) < 0) read.push(it.getAttribute("data-id")); LSset("mep-nt-read", read.slice(-400)); LSset("mep-nt-unread", Math.max(0, LSget("mep-nt-unread", 0) - 1)); return; }
+        if (all) {
+          LSget("mep-nt-cache", []).forEach(function (x) { if (read.indexOf("n" + x.id) < 0) read.push("n" + x.id); });
+          LSget("mep-nt-local", []).forEach(function (id) { if (read.indexOf(id) < 0) read.push(id); });
+          LSset("mep-nt-read", read.slice(-400)); LSset("mep-nt-unread", 0); badge(0); npRender();
+        }
+      });
+      document.addEventListener("click", function (e) { if (NP && !NP.hidden && !NP.contains(e.target) && !e.target.closest("#mepBell")) npClose(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && NP && !NP.hidden) { npClose(); var b = document.getElementById("mepBell"); if (b) b.focus(); } });
+    }
+    if (!NP.hidden) return npClose();
+    npRender(); NP.hidden = false; btn.setAttribute("aria-expanded", "true");
+    var r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 16);
+    NP.style.width = w + "px"; NP.style.top = (r.bottom + 8) + "px";
+    NP.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+  }
+  function npClose() { if (!NP || NP.hidden) return; NP.hidden = true; var b = document.getElementById("mepBell"); if (b) b.setAttribute("aria-expanded", "false"); }
+  function bell() {
+    var host = document.querySelector(".mep-topbar .mep-wrap, .guide-nav .guide-wrap");
+    if (!host || document.getElementById("mepBell") || /account\.html$/.test(location.pathname)) return;
+    var b = document.createElement("button"); b.type = "button"; b.id = "mepBell"; b.className = "mep-theme-btn mep-bell";
+    b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-label", L({ ar: "الإشعارات", en: "Notifications" }));
+    b.innerHTML = svg("bell");
+    var before = host.querySelector("#mepTheme, #mepAcct, .mep-lang-btn");
+    if (before) host.insertBefore(b, before); else host.appendChild(b);
+    b.addEventListener("click", function (e) { e.stopPropagation(); npToggle(b); });
+  }
   function bbarActive() {
     var bar = document.getElementById("mepBbar"); if (!bar) return;
     var k = bbarKey();
@@ -498,7 +549,7 @@
   function bbar() {
     if (!document.body || document.body.hasAttribute("data-no-bbar")) return;
     if (!document.querySelector(".mep-topbar, .guide-nav")) return;
-    css(); menuBtn();
+    css(); menuBtn(); bell();
     if (document.getElementById("mepBbar")) return;
     var n = document.createElement("nav"); n.id = "mepBbar"; n.className = "mep-bbar";
     n.setAttribute("aria-label", lang() === "en" ? "Quick navigation" : "تنقّل سريع");
