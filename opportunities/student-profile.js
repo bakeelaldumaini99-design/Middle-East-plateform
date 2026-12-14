@@ -53,7 +53,12 @@
     }).catch(function () {});
   }
   function load(c) {
-    var jobs = [c.sb.from("feature_flags").select("key,enabled,roles").then(function (r) { st.flags = r.error ? [] : r.data || []; })];
+    var jobs = [c.sb.from("feature_flags").select("key,enabled,roles").then(function (r) {
+      st.flags = r.error ? [] : r.data || [];
+      /* النقاط تُحسب في الخادم فقط من أحداث تعلّم حقيقية؛ تظهر عند تفعيل مفتاح gamification */
+      if (c.user && flag(c, "gamification")) return c.sb.rpc("my_gamification").then(function (g) { st.gam = g.error ? null : g.data; });
+      st.gam = null;
+    })];
     if (c.user && c.profile && c.profile.__v1) jobs.push(c.sb.from("user_devices").select("device_id,label,created_at,last_seen,revoked_at").eq("user_id", c.user.id).order("last_seen", { ascending: false }).then(function (r) { st.devices = r.error ? [] : r.data || []; }));
     return Promise.all(jobs).catch(function () {});
   }
@@ -103,8 +108,27 @@
     }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 4);
   }
 
+  var BADGES = {
+    first_lesson: ["play", "أول درس", "First lesson"], ten_lessons: ["book", "10 دروس", "10 lessons"], final_pass: ["check", "اجتياز اختبار نهائي", "Final exam passed"],
+    first_certificate: ["award", "أول شهادة", "First certificate"], project_accepted: ["folder", "مشروع مقبول", "Project accepted"],
+    streak_3: ["flag", "3 أيام متتالية", "3-day streak"], streak_7: ["star", "7 أيام متتالية", "7-day streak"]
+  };
+  var LEVELS = [["مبتدئ", "Beginner"], ["مستكشف", "Explorer"], ["مثابر", "Committed"], ["متقدم", "Advanced"], ["متميز", "Distinguished"], ["خبير", "Expert"], ["قائد", "Leader"], ["سفير", "Ambassador"]];
+  function gamHtml(c) {
+    var g = st.gam; if (!g) return "";
+    var lv = LEVELS[(g.level || 1) - 1] || LEVELS[0], pc = g.next ? Math.round((g.xp - g.level_min) / (g.next - g.level_min) * 100) : 100;
+    var b = (g.badges || []).filter(function (k) { return BADGES[k]; });
+    return '<section class="mep-section stu-gam"><h3>' + c.ic("sparkles") + c.tx("تقدّمك", "Your progress") + "</h3>" +
+      '<div class="stu-gam-top"><div><strong>' + c.tx("المستوى ", "Level ") + g.level + " · " + c.esc(c.tx(lv[0], lv[1])) + "</strong><small>" + g.xp + c.tx(" نقطة", " XP") +
+      (g.next ? " · " + c.tx("تبقّى ", "") + (g.next - g.xp) + c.tx(" للمستوى التالي", " XP to next level") : "") + "</small></div>" +
+      '<div class="stu-gam-streak" title="' + c.tx("أيام تعلّم متتالية", "Consecutive learning days") + '">' + c.ic("flag") + "<b>" + g.streak + "</b><small>" + c.tx("يوم متتالٍ", "day streak") + "</small></div></div>" +
+      '<div class="mep-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '"><i style="width:' + pc + '%"></i></div>' +
+      (b.length ? '<ul class="stu-badges">' + b.map(function (k) { var x = BADGES[k]; return '<li>' + c.ic(x[0]) + c.esc(c.tx(x[1], x[2])) + "</li>"; }).join("") + "</ul>"
+        : '<p class="mep-src">' + c.tx("اجتز أول درس في الأكاديمية لتحصل على أول نقاطك وشارتك.", "Pass your first academy lesson to earn your first points and badge.") + "</p>") +
+      '<p class="mep-src">' + c.tx("النقاط تُحتسب تلقائيًا من دروسك واختباراتك وشهاداتك الفعلية.", "Points are earned automatically from your real lessons, exams and certificates.") + "</p></section>";
+  }
   function summaryTop(c) {
-    var p = c.profile || {}, out = "";
+    var p = c.profile || {}, out = gamHtml(c);
     if (p.__v1) {
       var pc = completion(p), miss = missing(p);
       if (pc < 100) out += '<section class="mep-section stu-complete"><h3>' + c.ic("user") + c.tx("أكمل ملفك الشخصي", "Complete your profile") + " · " + pc + '%</h3><div class="mep-progress"><i style="width:' + pc + '%"></i></div><p class="mep-src">' +
