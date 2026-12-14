@@ -8,7 +8,7 @@ var CORE = [
   "opportunities/file-prep.html", "opportunities/calendar.html", "opportunities/compare.html", "opportunities/about.html",
   "opportunities/rails.css?v=20261211g", "opportunities/rails.js?v=20261211g", "majors/", "majors/data.js?v=20261211g", "majors/majors.js?v=20261211g",
   "stories/", "stories/data.js?v=20261211g", "stories/stories.js?v=20261211g",
-  "opportunities/account.html", "opportunities/channels.html", "opportunities/student.js?v=20261212b", "opportunities/student.css?v=20261212b",
+  "opportunities/account.html", "opportunities/channels.html", "opportunities/student.js?v=20261214a", "opportunities/student-profile.js?v=20261214a", "opportunities/student.css?v=20261214a", "explore/countries.js",
   "academy/", "academy/academy.css?v=20261212b", "academy/academy.js?v=20261212b", "academy/content/index.json", "csca/js/qr.js",
   "offline.html"
 ];

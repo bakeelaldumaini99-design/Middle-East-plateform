@@ -121,3 +121,25 @@ html[data-theme=dark] .stu-bub:not(.adm) .ic, html[data-theme=dark] .stu-cd { co
 .stu-pw input { width: 100%; padding-inline-end: 64px; box-sizing: border-box; }
 .stu-pw button { position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--mep-c, #8B0E1D); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; padding: 6px; }
 .stu-otp input { letter-spacing: .5em; text-align: center; font-size: 1.4rem; direction: ltr; }
+
+/* المرحلة الأولى: الملف الشخصي، الخصوصية، الأجهزة، بطاقات الملخص */
+.stu-avrow { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.stu-av.lg { width: 72px; height: 72px; border-radius: 20px; font-size: 1.8rem; }
+.stu-file { cursor: pointer; }
+.stu-form fieldset { border: 1px solid var(--mep-line); border-radius: 12px; padding: 10px 12px; margin: 0; }
+.stu-form legend { padding: 0 6px; font-weight: 700; font-size: .9rem; }
+.stu-form.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.stu-form.row input { flex: 1 1 180px; }
+.stu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.stu-chip { position: relative; cursor: pointer; }
+.stu-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.stu-chip span { display: inline-block; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--mep-line); background: var(--mep-card, #fff); font-size: .85rem; transition: background .15s, color .15s; }
+.stu-chip input:checked + span { background: var(--mep-c); border-color: var(--mep-c); color: var(--mep-w); }
+.stu-chip input:focus-visible + span { outline: 2px solid var(--mep-g); outline-offset: 2px; }
+.stu-tag { font-style: normal; font-size: .72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-inline-start: 6px; vertical-align: middle; }
+.stu-tag.ok { background: rgba(31, 122, 74, .12); color: #1f7a4a; }
+.stu-tag.weak { background: rgba(196, 122, 16, .14); color: #9a5b00; }
+.stu-gap { color: #9a5b00 !important; }
+.stu-complete .mep-progress, .stu-resume .mep-progress { margin: 8px 0; }
+.stu-row select { min-width: 130px; }
+.stu-row.col > div { flex: none; }

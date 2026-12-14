@@ -137,6 +137,12 @@
     }, function () { cache.acad = []; cache.certs = []; });
   }
   function isAdmin() { return profile && profile.role === "admin"; }
+  /* سياق مشترك لوحدة الملف الشخصي (student-profile.js) */
+  function C() {
+    return { sb: sb, user: user, profile: profile, cache: cache, EN: EN, D: D, LS: LS, SB_URL: SB_URL, SB_KEY: SB_KEY, tx: tx, esc: esc, ic: ic, L: L, when: when, sess: sess, key: key,
+      toast: toast, draw: draw, setProfile: function (p) { profile = p; } };
+  }
+  var SP = window.MEPSP || null;
 
   /* ---------- اختيار الدورات ---------- */
   var STEPS = [
@@ -178,7 +184,7 @@
     var checks = LS.get(key("mep-checks"), {}), nChecks = Object.keys(checks).filter(function (k) { return checks[k]; }).length;
     if (!nChecks) todo.push(["folder", tx("ابدأ تجهيز ملف المنحة", "Start preparing your scholarship file"), "file-prep.html"]);
     return '<div class="stu-stats">' + stat(unread(), tx("إشعارات جديدة", "New notifications"), "#notifs") + stat(savedCount(), tx("محفوظات", "Saved"), "#saved") +
-      stat(pend, tx("طلبات قيد المراجعة", "Pending requests"), "#services") + stat(solved, tx("سؤال CSCA محلول", "CSCA questions solved"), "#learn") + "</div>" +
+      stat(pend, tx("طلبات قيد المراجعة", "Pending requests"), "#services") + stat(solved, tx("سؤال CSCA محلول", "CSCA questions solved"), "#learn") + "</div>" + (SP ? SP.summaryTop(C()) : "") +
       (next ? '<section class="mep-section stu-next"><h3>' + ic("timer") + tx("أقرب موعد إغلاق", "Next deadline") + "</h3><p>" + esc(L(next.title)) + "</p>" + countdown(next.deadline) + "</section>" : "") +
       '<section class="mep-section"><h3>' + ic("sparkles") + tx("خطواتك التالية", "Your next steps") + "</h3>" +
       (todo.length ? '<ul class="stu-todo">' + todo.map(function (x) { return '<li><a href="' + x[2] + '">' + ic(x[0]) + "<span>" + esc(x[1]) + "</span></a></li>"; }).join("") + "</ul>" : "<p class='mep-src'>" + tx("أنت على المسار الصحيح، لا مهام معلّقة.", "You are on track — nothing pending.") + "</p>") + "</section>";
@@ -296,7 +302,8 @@
   }
   function vSettings() {
     var u = sess() || {}, p = LS.get("mep-prefs", {}), perm = "Notification" in window ? Notification.permission : "unsupported";
-    return '<section class="mep-section"><h3>' + ic("user") + tx("الحساب", "Account") + '</h3><form id="nameForm" class="stu-form"><label>' + tx("الاسم الكامل", "Full name") + '<input name="full_name" maxlength="120" value="' + esc(u.name || "") + '" required></label><label>' + tx("البريد الإلكتروني", "Email") + '<input value="' + esc(user.email || "") + '" disabled dir="ltr"></label><button class="mep-btn sm">' + tx("حفظ", "Save") + "</button></form>" +
+    var rich = SP && profile && profile.__v1;
+    return (rich ? SP.settingsHtml(C()) : "") + '<section class="mep-section"><h3>' + ic("user") + tx("الحساب", "Account") + "</h3>" + (rich ? "" : '<form id="nameForm" class="stu-form"><label>' + tx("الاسم الكامل", "Full name") + '<input name="full_name" maxlength="120" value="' + esc(u.name || "") + '" required></label><label>' + tx("البريد الإلكتروني", "Email") + '<input value="' + esc(user.email || "") + '" disabled dir="ltr"></label><button class="mep-btn sm">' + tx("حفظ", "Save") + "</button></form>") +
       '<form id="pwForm" class="stu-form"><label>' + tx("كلمة مرور جديدة", "New password") + '<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><button class="mep-btn sm ghost">' + tx("تغيير كلمة المرور", "Change password") + "</button></form></section>" +
       '<section class="mep-section"><h3>' + ic("sliders") + tx("التفضيلات", "Preferences") + '</h3><div class="stu-form">' +
       '<label class="stu-chk"><input type="checkbox" data-theme-t' + (document.documentElement.getAttribute("data-theme") === "dark" ? " checked" : "") + "> " + tx("الوضع الليلي", "Dark mode") + "</label>" +
@@ -312,7 +319,7 @@
     var A = cache.admin; if (!A) return '<section class="mep-section"><p class="mep-src">' + tx("جارٍ التحميل...", "Loading...") + "</p></section>";
     var who = function (id) { var p = A.people[id]; return p ? (p.full_name || p.email) : id.slice(0, 8); };
     var threads = {}; A.msgs.forEach(function (m) { threads[m.user_id] = m; });
-    return '<p class="stu-acts"><a class="mep-btn" href="../academy/admin.html">' + ic("library") + tx("إدارة الأكاديمية: الدورات والأسئلة والشهادات", "Academy admin: courses, questions, certificates") + "</a></p>" +
+    return '<p class="stu-acts"><a class="mep-btn" href="../academy/admin.html">' + ic("library") + tx("إدارة الأكاديمية: الدورات والأسئلة والشهادات", "Academy admin: courses, questions, certificates") + "</a></p>" + (SP ? SP.adminHtml(C()) : "") +
       '<section class="mep-section"><h3>' + ic("clip") + tx("طلبات قيد المراجعة", "Pending requests") + " (" + A.reqs.length + ")</h3>" +
       (A.reqs.length ? '<ul class="stu-list">' + A.reqs.map(function (r) { var d = r.details || {}; return '<li class="stu-row col"><div><strong>' + esc(who(r.user_id)) + " — " + esc(r.kind === "course" ? courseName(d) : d.name || d.service || "") + "</strong><small>" + esc(when(r.created_at)) + (d.note ? " · " + esc(d.note) : "") + '</small></div><input data-note="' + r.id + '" maxlength="300" placeholder="' + tx("ملاحظة للطالب (اختياري)", "Note to student (optional)") + '"><div class="stu-acts"><button type="button" class="mep-btn sm" data-decide="' + r.id + '" data-s="approved">' + tx("قبول", "Approve") + '</button><button type="button" class="mep-btn sm ghost" data-decide="' + r.id + '" data-s="rejected">' + tx("رفض", "Decline") + "</button></div></li>"; }).join("") + "</ul>" : "<p class='mep-src'>" + tx("لا طلبات معلّقة.", "Nothing pending.") + "</p>") + "</section>" +
       '<section class="mep-section"><h3>' + ic("msg") + tx("مراسلات الطلاب", "Student messages") + "</h3>" +
@@ -320,11 +327,11 @@
       '<section class="mep-section"><h3>' + ic("megaphone") + tx("نشر إشعار لكل الطلاب", "Broadcast a notification") + '</h3><form id="ntfForm" class="stu-form"><label>' + tx("النوع", "Type") + '<select name="kind">' + Object.keys(KINDS).filter(function (k) { return k !== "request" && k !== "message"; }).map(function (k) { return '<option value="' + k + '">' + esc(tx(KINDS[k][0], KINDS[k][1])) + "</option>"; }).join("") + '</select></label><label>' + tx("الأهمية", "Priority") + '<select name="priority"><option value="normal">' + tx("عادية", "Normal") + '</option><option value="high">' + tx("مهمة", "High") + '</option><option value="low">' + tx("منخفضة", "Low") + '</option></select></label><label>' + tx("العنوان بالعربية", "Title (Arabic)") + '<input name="ar" required maxlength="160"></label><label>' + tx("العنوان بالإنجليزية", "Title (English)") + '<input name="en" maxlength="160" dir="ltr"></label><label>' + tx("التفاصيل", "Details") + '<textarea name="body" maxlength="600" rows="2"></textarea></label><label>' + tx("الرابط (اختياري)", "Link (optional)") + '<input name="url" dir="ltr" placeholder="https://… / explore/#/scholarships/…"></label><label>' + tx("موعد الإغلاق (اختياري)", "Deadline (optional)") + '<input name="deadline" type="date"></label><button class="mep-btn">' + tx("نشر", "Publish") + "</button></form><p class='mep-src'>" + tx("تُنشأ الإشعارات تلقائيًا أيضًا عند نشر منحة أو دورة أو اختبار جديد في قاعدة البيانات.", "Notifications are also created automatically when a new scholarship, course or test is published.") + "</p></section>";
   }
   function loadAdmin() {
-    return Promise.all([
+    return Promise.all([SP ? SP.adminLoad(C()) : Promise.resolve(),
       sb.from("student_requests").select("*").eq("status", "pending").order("created_at").limit(200),
       sb.from("student_messages").select("*").order("created_at").limit(1000),
       sb.from("profiles").select("id,email,full_name").limit(5000)
-    ]).then(function (r) { var ppl = {}; (r[2].data || []).forEach(function (p) { ppl[p.id] = p; }); cache.admin = { reqs: r[0].data || [], msgs: r[1].data || [], people: ppl }; });
+    ]).then(function (r) { r = r.slice(1); var ppl = {}; (r[2].data || []).forEach(function (p) { ppl[p.id] = p; }); cache.admin = { reqs: r[0].data || [], msgs: r[1].data || [], people: ppl }; });
   }
 
   /* ---------- الدخول ---------- */
@@ -405,7 +412,7 @@
       googleBtn(); otpTimer(); return;
     }
     var tabs = TABS.concat(isAdmin() ? [["admin", "users", "الإدارة", "Admin"]] : []);
-    main.innerHTML = '<section class="stu-head"><div class="stu-av">' + (u && u.picture ? '<img src="' + esc(u.picture) + '" alt="" referrerpolicy="no-referrer">' : esc(String((u && u.name) || user.email || "?").charAt(0).toUpperCase())) + "</div><div><h2>" + tx("أهلًا، ", "Hi, ") + esc(u ? u.name : user.email) + '</h2><small dir="ltr">' + esc(user.email || "") + "</small></div></section>" +
+    main.innerHTML = '<section class="stu-head"><div class="stu-av">' + ((profile && profile.avatar_url) || (u && u.picture) ? '<img src="' + esc((profile && profile.avatar_url) || u.picture) + '" alt="" referrerpolicy="no-referrer">' : esc(String((u && u.name) || user.email || "?").charAt(0).toUpperCase())) + "</div><div><h2>" + tx("أهلًا، ", "Hi, ") + esc((profile && profile.full_name) || (u ? u.name : user.email)) + '</h2><small dir="ltr">' + esc(user.email || "") + "</small></div></section>" +
       '<nav class="stu-tabs" aria-label="' + tx("أقسام لوحتي", "Dashboard sections") + '">' + tabs.map(function (x) {
         var b = x[0] === "notifs" && unread() ? '<em class="stu-badge">' + unread() + "</em>" : "";
         return '<a href="#' + x[0] + '" class="' + (x[0] === k ? "on" : "") + '"' + (x[0] === k ? ' aria-current="page"' : "") + ">" + ic(x[1]) + "<span>" + esc(tx(x[2], x[3])) + "</span>" + b + "</a>";
@@ -416,6 +423,7 @@
   function refreshUser() {
     var jobs = [loadNotifs()];
     if (user) jobs.push(loadReqs(), loadMsgs(), loadEnr(), loadAcad());
+    if (user && SP) jobs.push(SP.load(C()), SP.loadSch(C()));
     if (isAdmin() && tab() === "admin") jobs.push(loadAdmin());
     return Promise.all(jobs.map(function (p) { return p.catch(function (e) { console.warn(e); }); })).then(draw);
   }
@@ -432,6 +440,7 @@
     var main = $("#stuMain");
     main.addEventListener("click", function (e) {
       var b = e.target.closest("button, a"); if (!b) return;
+      if (SP && user && SP.onClick(C(), b)) return;
       var d = b.dataset;
       if (d.mode) { mode = d.mode; msg = null; draw(); }
       else if (b.hasAttribute("data-pwtoggle")) { var inp = b.previousElementSibling, show = inp.type === "password"; inp.type = show ? "text" : "password"; b.textContent = show ? tx("إخفاء", "Hide") : tx("إظهار", "Show"); b.setAttribute("aria-label", show ? tx("إخفاء كلمة المرور", "Hide password") : tx("إظهار كلمة المرور", "Show password")); }
@@ -468,6 +477,7 @@
     });
     main.addEventListener("change", function (e) {
       var el = e.target, d = el.dataset;
+      if (SP && user && SP.onChange(C(), el)) return;
       if (d.jr) { var j = LS.get(key("mep-journey"), {}); if (el.checked) j[d.jr] = new Date().toISOString().slice(0, 10); else delete j[d.jr]; LS.set(key("mep-journey"), j); push(); draw(); }
       else if ("themeT" in d) { var tb = document.getElementById("mepTheme"); if (tb) tb.click(); else if (window.MEPTheme) MEPTheme.apply(el.checked ? "dark" : "light"); }
       else if ("langT" in d) { var lb = document.getElementById("mepLangBtn"); if (lb) lb.click(); }
@@ -477,6 +487,7 @@
     });
     main.addEventListener("submit", function (e) {
       e.preventDefault(); var f = e.target, fd = new FormData(f);
+      if (SP && user && SP.onSubmit(C(), f)) return;
       if (f.id === "authForm") return onAuthSubmit(f);
       if (f.id === "msgForm" || f.dataset.reply) {
         var body = String(fd.get("body") || "").trim(); if (!body) return;
@@ -526,6 +537,7 @@
   function render() {
     M.mount("account", M.banner({ ar: "لوحتي", en: "My dashboard" }, { ar: "دوراتك، محفوظاتك، طلباتك، إشعاراتك ورحلتك الدراسية في مكان واحد.", en: "Your courses, saved items, requests, notifications and study journey in one place." }) + '<div class="mep-wrap" id="stuMain"></div>');
     if (/(^|&|#)type=recovery/.test(location.hash)) mode = "reset";
+    if (LS.get("mep-revoked-note", 0)) { LS.set("mep-revoked-note", 0); msg = ["err", tx("سُجّل خروجك من هذا الجهاز بطلب من حسابك. سجّل الدخول مجددًا.", "This device was signed out from your account. Please sign in again.")]; }
     draw(); wire();
     if (!SB_URL || !SB_KEY) return M.renderAccount();
     loadLib().then(function () {
@@ -542,12 +554,19 @@
       console.warn("Supabase unavailable", e); M.renderAccount();
     });
   }
+  var PCOLS = "role,full_name,avatar_url,country,target_countries,university,major,study_stage,target_degree,interests,goals,bio,privacy,notify,onboarded_at";
+  function loadProfile() {   // الحقول الجديدة إن شُغّل ترحيل المرحلة الأولى، وإلا الحقول الأساسية
+    return sb.from("profiles").select(PCOLS).eq("id", user.id).maybeSingle().then(function (r) {
+      if (!r.error) { profile = r.data ? Object.assign(r.data, { __v1: true }) : null; return; }
+      return sb.from("profiles").select("role,full_name").eq("id", user.id).maybeSingle().then(function (x) { profile = x.data; });
+    });
+  }
   function afterAuth() {
     profile = null;
     var p = Promise.resolve();
     if (user) {
       adoptSession(user);
-      p = Promise.all([sb.from("profiles").select("role,full_name").eq("id", user.id).maybeSingle().then(function (r) { profile = r.data; }), pull()]).catch(function (e) { console.warn(e); });
+      p = Promise.all([loadProfile().then(function () { return SP && SP.onAuth(C()); }), pull()]).catch(function (e) { console.warn(e); });
     }
     return p.then(function () { ready = true; exTitles(); return refreshUser(); });
   }
