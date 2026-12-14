@@ -14,9 +14,9 @@ html:not([data-theme="dark"]) body {
 
 /* ---------- 15. انتقال المظهر مثل الغروب ---------- */
 html.mep-theme-vt::view-transition-old(root) { animation: none; }
-html.mep-theme-vt::view-transition-new(root) { animation: mepDusk .55s cubic-bezier(.4, 0, .2, 1); }
+html.mep-theme-vt::view-transition-new(root) { animation: mepDusk .32s cubic-bezier(.16, 1, .3, 1); }
 @keyframes mepDusk { from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0)); } to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 0)); } }
-html.mep-theme-anim, html.mep-theme-anim * { transition: background-color .5s ease, color .5s ease, border-color .5s ease !important; }
+html.mep-theme-anim, html.mep-theme-anim * { transition: background-color .25s cubic-bezier(.2, 0, 0, 1), color .25s cubic-bezier(.2, 0, 0, 1), border-color .25s cubic-bezier(.2, 0, 0, 1) !important; }
 
 /* ---------- 1، 3، 4. الواجهة: نافذة على مدينة تتغير سماؤها ---------- */
 .home-hero.mep-sky { position: relative; overflow: hidden; isolation: isolate; padding: 70px 0 150px !important; background: var(--sky); transition: background 1s; }

@@ -1,0 +1,78 @@
+# Middle East Educational Platform (MEEP) — مؤسسة الشرق الأوسط التعليمية
+
+> Free trilingual (Arabic, English, Chinese) preparation for the CSCA (China Scholastic Competency Assessment, 来华留学本科入学学业水平测试) — the admission test for international undergraduate applicants to Chinese universities — plus guides to scholarships and study abroad. Independent platform; not affiliated with the CSCA organizer (China Scholarship Council).
+
+Live numbers (computed from the platform's question bank, updated 2026-12-14): 4340 questions with explanations (Mathematics 2200, Physics 900, Chemistry 680, Professional Chinese 560), 18 past-session and official mock papers, 57 syllabus lessons in 22 units, 75 interactive simulations, 200 trilingual science terms. Machine-readable: https://middleeast.stream/csca/guide/stats.json
+
+## CSCA guide (English)
+- [The complete CSCA exam guide](https://middleeast.stream/csca/guide/en/): Everything about the CSCA (China Scholastic Competency Assessment): subjects, format, registration, plus a free bank of 4,340 solved questions and mock exams in English, Arabic and Chinese.
+- [CSCA Mathematics](https://middleeast.stream/csca/guide/en/mathematics/): CSCA Mathematics explained: 14 lessons in 6 units, 2,200 solved practice questions and past-session papers.
+- [CSCA Physics](https://middleeast.stream/csca/guide/en/physics/): CSCA Physics explained: 18 lessons in 5 units, 900 solved questions and interactive simulations.
+- [CSCA Chemistry](https://middleeast.stream/csca/guide/en/chemistry/): CSCA Chemistry explained: 16 lessons in 5 units and 680 solved questions from past sessions.
+- [CSCA Professional Chinese](https://middleeast.stream/csca/guide/en/chinese/): Prepare for CSCA Professional Chinese: 9 lessons and 560 solved questions with translations and explanations.
+- [CSCA question bank](https://middleeast.stream/csca/guide/en/question-bank/): CSCA question bank: 4,340 questions in Mathematics, Physics, Chemistry and Chinese, all with explanations, sorted by topic and difficulty.
+- [CSCA mock exams and past papers](https://middleeast.stream/csca/guide/en/mock-exams/): 18 CSCA past-session papers and official mock tests with real exam timing, instant marking and an explanation for every question.
+- [CSCA solved sample questions](https://middleeast.stream/csca/guide/en/solved-questions/): Real questions from past CSCA sessions in Mathematics, Physics, Chemistry and Chinese, with the correct answer and a step-by-step explanation.
+- [CSCA syllabus map](https://middleeast.stream/csca/guide/en/syllabus/): CSCA syllabus map: 22 units and 57 lessons across Mathematics, Physics, Chemistry and Professional Chinese, following the official syllabus.
+- [CSCA 12-week study plan](https://middleeast.stream/csca/guide/en/study-plan/): A 12-week CSCA study plan built on the syllabus units, with lessons, practice and mock exams.
+- [How to register for the CSCA](https://middleeast.stream/csca/guide/en/registration/): Steps to register for the CSCA on the official site csca.cn: documents, fees, payment methods, dates and results.
+- [Chinese universities and CSCA requirements](https://middleeast.stream/csca/guide/en/universities/): How Chinese universities use CSCA results, which subjects the Chinese Government Scholarship and self-funded routes need, and how to choose a university.
+- [Multilingual science glossary](https://middleeast.stream/csca/guide/en/glossary/): 200 Mathematics, Physics and Chemistry terms in Arabic, English and Chinese with pinyin, for CSCA preparation.
+- [Common mistakes in the CSCA](https://middleeast.stream/csca/guide/en/common-mistakes/): 56 common traps in CSCA Mathematics, Physics, Chemistry and Chinese, with a practical tip for every lesson.
+- [Free CSCA practice sets](https://middleeast.stream/csca/guide/en/free-practice/): Free practice sets built from real CSCA session questions: 10 per subject, answer key at the end, no sign-up needed.
+- [CSCA frequently asked questions](https://middleeast.stream/csca/guide/en/faq/): Sourced answers about the CSCA: subjects, language, fees, dates, results and which subjects each major needs.
+- [What the platform offers for CSCA preparation](https://middleeast.stream/csca/guide/en/about-platform/): Verified, automatically computed numbers: 4,340 explained questions, 18 papers, 57 lessons, 75 simulations, an on-device AI study assistant and three languages.
+
+## دليل CSCA (العربية)
+- [دليل اختبار CSCA الشامل](https://middleeast.stream/csca/guide/)
+- [رياضيات CSCA](https://middleeast.stream/csca/guide/mathematics/)
+- [فيزياء CSCA](https://middleeast.stream/csca/guide/physics/)
+- [كيمياء CSCA](https://middleeast.stream/csca/guide/chemistry/)
+- [اللغة الصينية المهنية في CSCA](https://middleeast.stream/csca/guide/chinese/)
+- [بنك أسئلة CSCA](https://middleeast.stream/csca/guide/question-bank/)
+- [الاختبارات التجريبية ونماذج امتحانات CSCA](https://middleeast.stream/csca/guide/mock-exams/)
+- [نماذج أسئلة CSCA المحلولة](https://middleeast.stream/csca/guide/solved-questions/)
+- [منهج اختبار CSCA](https://middleeast.stream/csca/guide/syllabus/)
+- [خطة التحضير لاختبار CSCA](https://middleeast.stream/csca/guide/study-plan/)
+- [شرح التسجيل في اختبار CSCA](https://middleeast.stream/csca/guide/registration/)
+- [الجامعات الصينية ومتطلبات CSCA](https://middleeast.stream/csca/guide/universities/)
+- [المعجم العلمي متعدد اللغات](https://middleeast.stream/csca/guide/glossary/)
+- [الأخطاء الشائعة في اختبار CSCA](https://middleeast.stream/csca/guide/common-mistakes/)
+- [نماذج تدريب مجانية لاختبار CSCA](https://middleeast.stream/csca/guide/free-practice/)
+- [الأسئلة الشائعة عن CSCA](https://middleeast.stream/csca/guide/faq/)
+- [ما الذي تقدمه المنصة للتحضير لـ CSCA](https://middleeast.stream/csca/guide/about-platform/)
+
+## CSCA指南（中文）
+- [CSCA考试全面指南](https://middleeast.stream/csca/guide/zh/)
+- [CSCA数学](https://middleeast.stream/csca/guide/zh/mathematics/)
+- [CSCA物理](https://middleeast.stream/csca/guide/zh/physics/)
+- [CSCA化学](https://middleeast.stream/csca/guide/zh/chemistry/)
+- [CSCA专业中文](https://middleeast.stream/csca/guide/zh/chinese/)
+- [CSCA题库](https://middleeast.stream/csca/guide/zh/question-bank/)
+- [CSCA模拟考试与历年真题](https://middleeast.stream/csca/guide/zh/mock-exams/)
+- [CSCA例题精解](https://middleeast.stream/csca/guide/zh/solved-questions/)
+- [CSCA考试大纲](https://middleeast.stream/csca/guide/zh/syllabus/)
+- [CSCA 12周备考计划](https://middleeast.stream/csca/guide/zh/study-plan/)
+- [CSCA报名指南](https://middleeast.stream/csca/guide/zh/registration/)
+- [中国高校的CSCA要求](https://middleeast.stream/csca/guide/zh/universities/)
+- [多语种科学术语表](https://middleeast.stream/csca/guide/zh/glossary/)
+- [CSCA常见错误](https://middleeast.stream/csca/guide/zh/common-mistakes/)
+- [CSCA免费练习卷](https://middleeast.stream/csca/guide/zh/free-practice/)
+- [CSCA常见问题](https://middleeast.stream/csca/guide/zh/faq/)
+- [平台CSCA备考功能一览](https://middleeast.stream/csca/guide/zh/about-platform/)
+
+## Interactive app
+- [CSCA Academy](https://middleeast.stream/csca/): lessons, question bank practice, timed mock exams, simulations (requires JavaScript)
+
+## Scholarships and study abroad
+- [Home](https://middleeast.stream/): platform overview
+- [Scholarships library](https://middleeast.stream/scholarships/)
+- [Study opportunities](https://middleeast.stream/opportunities/)
+- [Universities explorer](https://middleeast.stream/explore/)
+
+## About and policies
+- [About](https://middleeast.stream/opportunities/about.html) · [Founder](https://middleeast.stream/opportunities/founder.html) · [Privacy](https://middleeast.stream/privacy.html) · [Terms](https://middleeast.stream/terms.html)
+- Official channels: Telegram https://t.me/mideast99 · WhatsApp https://whatsapp.com/channel/0029Vb9AeZJ4Crfb0EbrLQ0u
+
+## Exam facts sources
+- Official site: https://www.csca.cn/ · Syllabus: https://csca.cn/testprep/examsv · Embassy notice: https://mn.china-embassy.gov.cn/eng/zytz/202510/t20251030_11743700.htm

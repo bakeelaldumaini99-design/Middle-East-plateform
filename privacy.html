@@ -2,13 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#7a0d1e">
   <meta name="description" content="سياسة الخصوصية — منصة الشرق الأوسط التعليمية: ما البيانات التي نستخدمها عند الدخول بحساب Google وأين يُحفظ تقدم الطالب.">
   <title>سياسة الخصوصية | منصة الشرق الأوسط التعليمية</title>
   <link rel="icon" href="brand-logo.png">
-  <link rel="stylesheet" href="fonts/fonts.css?v=20261211m"><link rel="stylesheet" href="opportunities/brand.css?v=20261214a">
-  <script src="opportunities/theme.js?v=20261214a"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261211m"><link rel="stylesheet" href="opportunities/brand.css?v=20261214t">
+  <link rel="stylesheet" href="opportunities/meep.css?v=20261214t">
+<script src="opportunities/theme.js?v=20261214t"></script>
   <style>
     :root { --ink: #2a2430; --muted: #6f6880; --bg: #f6f4fa; --card: #fff; --line: #e7e2ee; --wine: #7a0d1e; }
     html[data-theme="dark"] { --ink: #ebe8f2; --muted: #a9a3b8; --bg: #121119; --card: #1c1b26; --line: #2f2c3d; --wine: #ff8597; }
@@ -25,42 +26,86 @@
     .muted { color: var(--muted); font-size: .9rem; }
     .mep-theme-btn.floating { position: fixed; top: 12px; left: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #fff; background: #16224e; cursor: pointer; }
   </style>
+<!--seo:start-->
+<link rel="canonical" href="https://middleeast.stream/privacy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مؤسسة الشرق الأوسط التعليمية">
+<meta property="og:title" content="سياسة الخصوصية | منصة الشرق الأوسط التعليمية">
+<meta property="og:description" content="سياسة الخصوصية — منصة الشرق الأوسط التعليمية: ما البيانات التي نستخدمها عند الدخول بحساب Google وأين يُحفظ تقدم الطالب.">
+<meta property="og:url" content="https://middleeast.stream/privacy">
+<meta property="og:image" content="https://middleeast.stream/meep-emblem.png">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary">
+<!--seo:end-->
 </head>
 <body>
-  <header><div class="w"><a href="./">← منصة الشرق الأوسط التعليمية</a><h1>سياسة الخصوصية</h1><div class="muted" style="color:#fff;opacity:.85">آخر تحديث: 3 ديسمبر 2026</div></div></header>
+  <header><div class="w"><a href="./">← منصة الشرق الأوسط التعليمية</a><h1>سياسة الخصوصية</h1><div class="muted" style="color:#fff;opacity:.85">آخر تحديث: 14 ديسمبر 2026</div></div></header>
   <main>
     <section>
       <h2>من نحن</h2>
-      <p>منصة الشرق الأوسط التعليمية (middleeast.stream) منصة عربية مجانية للمنح الدراسية، تضم أكاديمية CSCA ومنصة التدريب على امتحان المفاضلة لمنح التبادل الثقافي.</p>
+      <p>منصة الشرق الأوسط التعليمية (middleeast.stream) منصة عربية مجانية للمنح الدراسية والتعلّم، تضم مكتبة المنح، وأكاديمية الشرق الأوسط، وأكاديمية CSCA، ومنصة التدريب على امتحان التبادل الثقافي.</p>
+    </section>
+    <section>
+      <h2>التصفح بدون حساب</h2>
+      <p>يمكنك استخدام أغلب المنصة بدون حساب. في هذه الحالة تُحفظ مفضلتك وتقدّمك وإعداداتك في متصفحك على جهازك فقط (localStorage)، ولا نستخدم أدوات إعلانات أو تتبّع من أطراف ثالثة.</p>
+    </section>
+    <section>
+      <h2>ما نحفظه عند إنشاء حساب</h2>
+      <p>إذا أنشأت حسابًا (بالبريد وكلمة المرور أو بحساب Google)، نحفظ في قاعدة بيانات المنصة لدى Supabase:</p>
+      <ul>
+        <li><b>بيانات الحساب:</b> الاسم، البريد الإلكتروني، ونوع الحساب (طالب، معلّم، مشرف…). كلمة المرور تُدار وتُشفَّر لدى Supabase ولا نراها.</li>
+        <li><b>الملف الشخصي (اختياري):</b> الصورة الشخصية، الدولة، الجامعة أو المدرسة، التخصص، المرحلة الدراسية والمستهدفة، بلدان الدراسة المفضلة، الاهتمامات، الأهداف، ونبذة. تُستخدم لترشيح المنح والدورات المناسبة لك.</li>
+        <li><b>إعدادات الخصوصية والإشعارات:</b> ظهور ملفك، ظهورك في لوحة المتصدرين، ومن يمكنه مراسلتك.</li>
+        <li><b>الأجهزة والجلسات:</b> معرّف عشوائي لكل جهاز، ووصف مختصر له (مثل «Android · Chrome»)، ووقت آخر استخدام، حتى تتمكن من رؤية أجهزتك وإخراج أي جهاز منها.</li>
+        <li><b>التعلّم:</b> تسجيلك في الدورات، الدروس المجتازة ودرجاتها، محاولات الاختبار النهائي، المشاريع والملاحظات، والشهادات الصادرة (الاسم ورقم الشهادة يظهران عند التحقق من الشهادة).</li>
+        <li><b>النقاط والشارات:</b> تُحسب من دروسك واختباراتك وشهاداتك الفعلية. في لوحة المتصدرين يظهر اسمك الأول ونقاطك فقط، ويمكنك إخفاء نفسك من إعدادات الخصوصية.</li>
+        <li><b>التواصل والطلبات:</b> رسائلك مع فريق المنصة، وطلباتك (دورة، منحة، خدمة) وحالتها، والإشعارات الموجّهة لك.</li>
+        <li><b>سجل النشاط في أكاديمية CSCA:</b> عند الدخول نسجّل أحداثًا مختصرة (تسجيل الدخول، الصفحة، إكمال اختبار) لمساعدة الإدارة على متابعة الاستخدام وتحسين المحتوى.</li>
+      </ul>
+      <p>بياناتك محمية بقواعد صلاحيات على مستوى قاعدة البيانات: لا يرى أي طالب بيانات طالب آخر. يطّلع مدير المنصة على ما يلزم فقط لإدارة الحسابات والرد على الطلبات والرسائل، وتُسجَّل عمليات الإدارة الحساسة في سجل مراجعة.</p>
     </section>
     <section>
       <h2>الدخول بحساب Google</h2>
-      <p>الدخول اختياري. إذا اخترت «الدخول بحساب Google» نطلب من Google فقط: <b>اسمك، وبريدك الإلكتروني، وصورتك</b> لعرضها داخل المنصة، وصلاحية <b>مجلد التطبيق الخاص</b> في Google Drive (drive.appdata).</p>
-      <p>مجلد التطبيق مجلد مخفي داخل Google Drive الخاص بك، لا تستطيع المنصة رؤية أي ملف آخر في Drive، ولا يستطيع أحد غيرك رؤية ما فيه.</p>
+      <p>الدخول بحساب Google اختياري. نطلب من Google فقط: اسمك، وبريدك الإلكتروني، وصورتك. في أكاديمية CSCA قد نطلب أيضًا صلاحية مجلد التطبيق الخاص في Google Drive (drive.appdata) لمزامنة تقدّمك بين أجهزتك. مجلد التطبيق مخفي داخل Drive الخاص بك، ولا تستطيع المنصة رؤية أي ملف آخر فيه.</p>
     </section>
     <section>
-      <h2>ما الذي نحفظه وأين</h2>
+      <h2>ما لا نفعله</h2>
       <ul>
-        <li><b>تقدمك الدراسي</b> (الأسئلة التي حللتها، الدروس المكتملة، نتائج الاختبارات، آخر مكان وصلت إليه) يُحفظ في متصفحك على جهازك، وإذا دخلت بحساب Google يُحفظ أيضاً في مجلد التطبيق داخل Google Drive الخاص بك حتى يظهر على أجهزتك الأخرى.</li>
-        <li><b>لا نملك خادماً يخزن بياناتك.</b> لا نرسل تقدمك أو بريدك إلى أي جهة أخرى، ولا نبيع أي بيانات، ولا نستخدمها للإعلانات.</li>
-        <li>يُستخدم رمز الدخول من Google داخل متصفحك فقط، وتنتهي صلاحيته تلقائياً.</li>
+        <li>لا نبيع بياناتك ولا نشاركها لأغراض إعلانية أو تسويقية.</li>
+        <li>لا نجمع موقعك الجغرافي أو جهات اتصالك.</li>
+        <li>لا نرسل بياناتك الشخصية إلى مزوّدي الذكاء الاصطناعي إلا بالقدر اللازم لميزة تطلبها بنفسك، وسنوضح ذلك داخل الميزة قبل استخدامها.</li>
       </ul>
     </section>
     <section>
-      <h2>حذف بياناتك</h2>
+      <h2>مزوّدو الخدمة</h2>
       <ul>
-        <li>«تسجيل الخروج» داخل المنصة يمسح بياناتك من الجهاز ويلغي صلاحية الدخول.</li>
-        <li>لحذف النسخة المحفوظة في حسابك: افتح Google Drive ← الإعدادات ← إدارة التطبيقات ← «منصة الشرق الأوسط التعليمية» ← حذف البيانات المخفية، أو ألغِ صلاحية التطبيق من myaccount.google.com/permissions.</li>
+        <li><b>Supabase:</b> قاعدة البيانات وتسجيل الدخول وتخزين الصور الشخصية.</li>
+        <li><b>Cloudflare:</b> استضافة الموقع وتوصيله.</li>
+        <li><b>Google:</b> تسجيل الدخول بحساب Google ومزامنة Drive عند اختيارك لها.</li>
       </ul>
     </section>
     <section>
-      <h2>التواصل</h2>
-      <p>لأي استفسار عن الخصوصية: واتساب ‎+967 716 621 214</p>
+      <h2>حقوقك وحذف بياناتك</h2>
+      <ul>
+        <li>يمكنك تعديل ملفك الشخصي وإعدادات الخصوصية في أي وقت من «حسابي ← إعداداتي».</li>
+        <li>يمكنك إخراج أي جهاز من «إعداداتي ← الأجهزة».</li>
+        <li>لحذف حسابك وكل بياناته من قاعدة البيانات، راسلنا عبر واتساب وسنحذفه خلال 30 يومًا.</li>
+        <li>لحذف نسخة Drive: افتح Google Drive ← الإعدادات ← إدارة التطبيقات ← «منصة الشرق الأوسط التعليمية» ← حذف البيانات المخفية، أو ألغِ صلاحية التطبيق من myaccount.google.com/permissions.</li>
+        <li>البيانات المحفوظة في متصفحك تُحذف بتسجيل الخروج أو بمسح بيانات المتصفح.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>الأعمار</h2>
+      <p>المنصة موجّهة للطلاب بعمر 16 سنة فأكثر. إذا كان عمرك أقل، استخدم المنصة بإشراف وليّ أمرك.</p>
+    </section>
+    <section>
+      <h2>التواصل والتحديثات</h2>
+      <p>لأي استفسار أو طلب يخص الخصوصية: واتساب ‎+967 716 621 214. سننشر أي تغيير على هذه الصفحة مع تاريخ التحديث.</p>
     </section>
     <section class="en">
       <h2>Privacy Policy (English summary)</h2>
-      <p>Middle East Educational Platform (middleeast.stream) is a free study platform. Signing in with Google is optional. If you sign in, we request your name, email address and profile picture (to display in the app) and access to the app's own hidden folder in your Google Drive (drive.appdata scope), which we use only to store your study progress so it syncs across your devices. We cannot see any other files in your Drive.</p>
-      <p>We do not operate a server that stores your data, we do not share or sell any data, and we do not use it for advertising. Your progress is also kept in your browser's local storage. Signing out clears it from the device; you can delete the stored copy from Google Drive (Settings → Manage apps) or revoke access at myaccount.google.com/permissions. Contact: WhatsApp +967 716 621 214.</p>
+      <p>Middle East Educational Platform (middleeast.stream) is a free study and scholarships platform. Most of it works without an account; then your favorites and progress stay in your browser's local storage. If you create an account (email/password or Google), we store in our Supabase database: your name, email and role; optional profile details (photo, country, school, major, study stage and goals, preferred countries, interests, bio) used to recommend scholarships and courses; privacy and notification settings; a random device ID, a short device label and last-seen time for session management; course enrolments, lesson results, exams, projects, notes and certificates; points and badges computed from those results (the leaderboard shows only your first name and points, and you can opt out); messages and requests you send us; and, in the CSCA academy, short activity events (login, page, quiz completed). Access is restricted by database row-level security, so students cannot see each other's data; administrators access only what is needed to run the service, and sensitive admin actions are audit-logged.</p>
+      <p>With Google sign-in we request your name, email address and profile picture, and in the CSCA academy optionally the app's own hidden Google Drive folder (drive.appdata) to sync progress; we cannot see any other files. We do not sell data or use it for advertising. Service providers: Supabase (database, auth, avatar storage), Cloudflare (hosting), Google (sign-in, Drive sync). You can edit your profile and remove devices in Account → Settings, and request full account deletion via WhatsApp (+967 716 621 214); we delete it within 30 days. You can revoke Google access at myaccount.google.com/permissions.</p>
       <p>The app's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</p>
     </section>
   </main>

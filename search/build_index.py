@@ -197,6 +197,10 @@ add("tool", "study-timer/", "مؤقت المذاكرة", "Study timer",
     "ساعة وتايمر للمذاكرة مع تشجيع، وموسيقى التركيز من اليوتيوب.",
     "A study timer with a clock, encouragement and focus music from YouTube.",
     "مؤقت تايمر مذاكرة ساعة تركيز بومودورو pomodoro timer study focus")
+add("tool", "opportunities/compress.html", "ضغط الملفات", "Compress files",
+    "صغّر حجم ملفات PDF والصور وملفات Word لتناسب حد الرفع في بوابات المنح، بالحجم والجودة التي تختارها. يعمل داخل جهازك.",
+    "Shrink PDFs, images and Word files to fit scholarship portal upload limits, at the size and quality you choose. Runs on your device.",
+    "ضغط تصغير حجم ملف pdf صورة صور word وورد jpg png رفع compress reduce size shrink")
 
 # ---- 6c) majors guide + success stories (majors/data.js, stories/data.js) ----
 def load(rel, var):

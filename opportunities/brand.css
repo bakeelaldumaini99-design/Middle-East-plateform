@@ -13,16 +13,7 @@
   --mep-grad-btn: linear-gradient(90deg, #8B0E1D 0%, #a3162a 100%);
   --mep-shadow: 0 10px 28px rgba(80, 30, 20, .09);
 }
-/* الوضع الليلي «منتصف الليل»: كحلي عميق + ذهبي + لمسة سماوية — ليس قلبًا للألوان بل هوية ليلية مستقلة */
-html[data-theme="dark"] {
-  --mep-bg: #060D1C; --mep-card: #0E1B31; --mep-surface: #112440; --mep-ink: #F1F5F9; --mep-muted: #9CAEC6; --mep-line: #1C3253;
-  --mep-navy: #8CB8FF; --mep-navy-2: #60A5FA; --mep-wine: #E6C35C; --mep-wine-2: #D4AF37; --mep-gold: #D4AF37;
-  --mep-cyan: #22D3EE; --mep-blue: #2563EB; --mep-g: #D4AF37;
-  --mep-hdr: rgba(8, 17, 34, .86); --mep-hdr-ink: #F1F5F9; --mep-beige: #13284a;
-  --mep-grad-head: linear-gradient(120deg, #0B1830 0%, #14305A 45%, #6E0F1E 100%);
-  --mep-grad-btn: linear-gradient(90deg, #8B0E1D 0%, #2563EB 140%);
-  --mep-shadow: 0 14px 34px rgba(0, 0, 0, .5), 0 0 0 1px rgba(148, 163, 184, .06);
-}
+/* ألوان الوضع الليلي في meep.css (المصدر الوحيد للرموز)؛ هنا فقط طبقات الزجاج والإضاءة */
 html[data-theme="dark"] body { background: radial-gradient(1200px 600px at 85% -10%, rgba(37, 99, 235, .14), transparent 60%),
   radial-gradient(900px 500px at -10% 30%, rgba(34, 211, 238, .06), transparent 60%), var(--mep-bg) fixed; }
 html[data-theme="dark"] .mep-topbar { -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); border-bottom-color: rgba(148, 163, 184, .12); }
@@ -117,6 +108,7 @@ html[data-theme="dark"] .meep-hero .mh-arch { opacity: .3; }
 html[data-theme="dark"] .meep-hero .mh-word { color: #f2d38a; }
 html[data-theme="dark"] .meep-hero h2.mh-ar { color: #fff; }
 html[data-theme="dark"] .meep-hero .mh-en, html[data-theme="dark"] .meep-hero .mh-tag { color: #cfc6d6; }
+html[data-theme="dark"] .meep-hero h1.mh-ar .mh-sub { color: #CBD5E1; }
 
 /* الواجهة: عمود النص + الكرة الأرضية التفاعلية */
 .meep-hero .mh-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 12px 28px; }

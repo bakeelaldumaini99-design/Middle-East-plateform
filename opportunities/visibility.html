@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Global Visibility Dashboard | مؤسسة الشرق الأوسط التعليمية</title>
+<link rel="icon" href="../brand-logo.png" type="image/png">
+<link rel="stylesheet" href="../fonts/fonts.css?v=20261211m">
+<link rel="stylesheet" href="../csca/guide/guide.css?v=20261214b">
+<style>
+.ok{color:#15803D;font-weight:600}.bad{color:#B91C1C;font-weight:600}.warn{color:#B45309;font-weight:600}
+.alert{border-inline-start:4px solid #B91C1C;background:#FEF2F2;padding:10px 14px;border-radius:8px;margin:8px 0}
+.off{border-inline-start:4px solid #64748B;background:#F1F5F9;padding:10px 14px;border-radius:8px;margin:8px 0;font-size:15px}
+td,th{font-size:14px}code{font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../meep-emblem-sm.png" alt="" width="34" height="34">Global Visibility Dashboard</a>
+<nav class="langs"><a href="account.html">لوحة الإدارة</a></nav></div></header>
+<main class="wrap">
+<h1>الظهور العالمي — Global Visibility</h1>
+<p class="meta">كل الأرقام هنا من فحوص حقيقية: فحص يومي يعمل من شبكة GitHub (خارج بيئة التطوير) بعد كل نشر، وسجلات IndexNow، وأرقام بنك الأسئلة. ما لا تتوفر له صلاحية يظهر «غير متصل» ولا تُعرض له أرقام.</p>
+<div id="app"><p>جارٍ التحميل…</p></div>
+</main>
+<script>
+(function () {
+  var REPO = 'bakeelaldumaini99-design/Middle-East-plateform';
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function j(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function when(d) { try { return new Date(d).toLocaleString('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return d; } }
+  function st(code, ch) { return ch ? '<span class="bad">تحدٍّ/CAPTCHA</span>' : code === 200 ? '<span class="ok">200</span>' : '<span class="bad">' + esc(code || 'خطأ') + '</span>'; }
+  function tbl(head, rows) { return '<div class="tw"><table><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
+  function sec(t, h) { return '<h2>' + t + '</h2>' + h; }
+  Promise.all([
+    j('https://raw.githubusercontent.com/' + REPO + '/seo-status/status.json').catch(function () { return null; }),
+    j('https://api.github.com/repos/' + REPO + '/actions/workflows/seo.yml/runs?branch=main&per_page=8').catch(function () { return null; }),
+    j('../csca/guide/stats.json').catch(function () { return null; })
+  ]).then(function (res) {
+    var s = res[0], runs = res[1], stats = res[2], h = '', alerts = [];
+    if (!s) h += '<div class="off">لم يكتمل أول فحص خارجي بعد (يعمل تلقائيًا بعد كل نشر ويوميًا). أعد تحميل الصفحة لاحقًا.</div>';
+    else {
+      if (s.pages.problems.length) alerts.push(s.pages.problems.length + ' صفحة في خريطة الموقع لا تستجيب بـ 200 أو عليها noindex أو تحدٍّ.');
+      if (!s.robots || s.robots.status !== 200) alerts.push('robots.txt لا يستجيب بـ 200.');
+      if (s.robots && s.robots.blocksAll) alerts.push('robots.txt يمنع كل الروبوتات!');
+      if (!s.sitemap || s.sitemap.status !== 200 || !s.sitemap.urls) alerts.push('خريطة الموقع غير متاحة أو فارغة.');
+      Object.keys(s.bots).forEach(function (b) { Object.keys(s.bots[b]).forEach(function (p) { var r = s.bots[b][p]; if (r.status !== 200 || r.challenge) alerts.push(b + ' ← ' + p + ': ' + (r.challenge ? 'تحدٍّ' : r.status)); }); });
+      if (s.tls && s.tls.validTo && (new Date(s.tls.validTo) - Date.now()) < 14 * 864e5) alerts.push('شهادة SSL تنتهي خلال أقل من 14 يومًا.');
+      h += alerts.length ? alerts.map(function (a) { return '<div class="alert">' + esc(a) + '</div>'; }).join('') : '<p class="ok">لا توجد تنبيهات تعطّل فهرسة في آخر فحص.</p>';
+      h += '<div class="stats">' + [[s.pages.ok + ' / ' + s.pages.total, 'صفحة سليمة في خريطة الموقع'], [s.sitemap.urls, 'رابطًا في sitemap.xml'], [s.robots.status === 200 ? '✓' : '✗', 'robots.txt'], [when(s.checkedAt), 'آخر فحص']].map(function (x) { return '<div class="stat"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>';
+      var paths = Object.keys(s.bots[Object.keys(s.bots)[0]] || {});
+      h += sec('وصول روبوتات البحث', '<p class="meta">' + esc(s.note) + '</p>' + tbl(['الروبوت'].concat(paths.map(function (p) { return '<code dir="ltr">' + esc(p) + '</code>'; })), Object.keys(s.bots).map(function (b) { return [esc(b)].concat(paths.map(function (p) { var r = s.bots[b][p]; return st(r.status, r.challenge) + ' <small>' + r.ms + 'ms</small>'; })); })));
+      h += sec('النطاق والشهادة', tbl(['البند', 'النتيجة'], [
+        ['IPv4 (A)', esc(JSON.stringify(s.dns['middleeast.stream'].A))], ['IPv6 (AAAA)', esc(JSON.stringify(s.dns['middleeast.stream'].AAAA))],
+        ['www → النطاق الرئيسي', esc(s.redirects.www.status + ' ' + (s.redirects.www.location || s.redirects.www.error || ''))], ['http → https', esc(s.redirects.http.status + ' ' + (s.redirects.http.location || s.redirects.http.error || ''))],
+        ['SSL', esc((s.tls.issuer || '') + ' · ينتهي ' + (s.tls.validTo || s.tls.error))]]));
+      h += sec('السرعة (PageSpeed Insights)', tbl(['الصفحة', 'الأداء', 'LCP', 'CLS', 'TBT', 'بيانات المستخدمين الحقيقية (CrUX)'], Object.keys(s.speed).map(function (k) { var x = s.speed[k]; return x.error ? [esc(k), '<span class="warn">' + esc(x.error) + '</span>', '', '', '', ''] : [esc(k), x.score, (x.lcp / 1000).toFixed(2) + 's', x.cls.toFixed(3), Math.round(x.tbt) + 'ms', x.field ? esc('LCP ' + x.field.lcp + 'ms · INP ' + x.field.inp + 'ms · CLS ' + (x.field.cls / 100)) : 'لا توجد بيانات كافية بعد']; })));
+      if (s.pages.problems.length) h += sec('صفحات بها مشكلة', tbl(['الرابط', 'الحالة', 'noindex'], s.pages.problems.map(function (p) { return ['<code dir="ltr">' + esc(p.url) + '</code>', st(p.status, p.challenge), p.noindex ? 'نعم' : '']; })));
+      if (s.pages.thin.length) h += sec('صفحات محتواها قليل في HTML', '<ul>' + s.pages.thin.map(function (u) { return '<li><code dir="ltr">' + esc(u) + '</code></li>'; }).join('') + '</ul><p class="meta">صفحات تعتمد على JavaScript لعرض المحتوى.</p>');
+    }
+    if (runs && runs.workflow_runs) h += sec('IndexNow (إرسال تلقائي بعد كل نشر)', tbl(['التاريخ', 'الحالة', 'الالتزام'], runs.workflow_runs.filter(function (r) { return r.event === 'push'; }).map(function (r) { return [when(r.created_at), r.conclusion === 'success' ? '<span class="ok">نجح</span>' : '<span class="bad">' + esc(r.conclusion || r.status) + '</span>', '<a href="' + esc(r.html_url) + '" rel="noopener">' + esc(r.head_sha.slice(0, 7)) + '</a>']; })) + '<p class="meta">نجاح الإرسال لا يعني اكتمال الفهرسة.</p>');
+    if (stats) h += sec('أرقام المحتوى المنشورة', '<p>' + stats.total + ' سؤالًا · ' + stats.papers + ' نموذجًا · ' + stats.lessons + ' درسًا · ' + stats.simulations + ' محاكاة · ' + stats.glossaryTerms + ' مصطلحًا · آخر تحديث للبنك ' + esc(stats.dataUpdated) + '</p>');
+    h += sec('مصادر تحتاج صلاحية', [
+      ['Google Search Console', 'الصفحات المفهرسة، مرات الظهور، النقرات، ترتيب الكلمات، الدول، أخطاء الفهرسة'],
+      ['Bing Webmaster Tools', 'الفهرسة في Bing وCopilot وكلمات البحث'],
+      ['Google Analytics 4', 'الزيارات ومصادرها والدول، والزيارات القادمة من ChatGPT وPerplexity وغيرها'],
+      ['Cloudflare Analytics / AI Crawl Control', 'زيارات روبوتات البحث والذكاء الاصطناعي الموثّقة وآخر زيارة لكل روبوت']
+    ].map(function (x) { return '<div class="off"><b>' + x[0] + ' — غير متصل.</b> يعرض بعد الربط: ' + x[1] + '.</div>'; }).join(''));
+    $('#app').innerHTML = h;
+  });
+})();
+</script>
+</body>
+</html>

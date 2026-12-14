@@ -213,12 +213,12 @@
   function haveDb() { return !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.fetch); }
   function byPos(a, b) { return (a.position || 0) - (b.position || 0); }
   function seedItems() { return (window.MEEP_CATALOG_SEED || []).map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.id = r.kind + ":" + r.slug; if (o.published == null) o.published = true; return o; }).sort(byPos); }
-  /* النسخة الاحتياطية الكبيرة (الجامعات الإضافية) لا تُحمَّل إلا عند تعذّر الوصول لقاعدة البيانات */
+  /* البيانات المضمّنة (seed-1..7، ~630KB) نسخة احتياطية فقط: لا تُحمَّل إلا إن تأخرت قاعدة البيانات أو فشلت */
+  var SEEDS = [["seed-1.js", "20261209a"], ["seed-2.js", "20261209a"], ["seed-3.js", "20261209a"], ["seed-4.js", "20261209b"], ["seed-5.js", "20261210a"], ["seed-6.js", "20261210a"], ["seed-7.js", "20261211i"]], seedP = null;
+  function addScript(f) { return new Promise(function (res) { var s = document.createElement("script"); s.src = f[0] + "?v=" + f[1]; s.onload = s.onerror = function () { res(); }; document.head.appendChild(s); }); }
   function fromSeed() {
-    return new Promise(function (res) {
-      var s = document.createElement("script"); s.src = "seed-7.js?v=20261211i"; s.onload = s.onerror = function () { res(); };
-      document.head.appendChild(s);
-    }).then(function () { if (SRC !== "db") { ITEMS = seedItems(); SRC = "seed"; } return ITEMS; });
+    if (!seedP) seedP = addScript(SEEDS[0]).then(function () { return Promise.all(SEEDS.slice(1).map(addScript)); });
+    return seedP.then(function () { if (SRC !== "db") { ITEMS = seedItems(); SRC = "seed"; } return ITEMS; });
   }
   /* يجلب كل الصفوف على دفعات: الخادم يحدّ الرد الواحد (1000 صف) والكتالوج أكبر من ذلك */
   function getAll(path) {
@@ -239,25 +239,69 @@
       return Promise.all(ps).then(function (rs) { return rs.reduce(function (acc, x) { return acc.concat(x.a); }, f.a); });
     }).then(function (rows) { if (to) clearTimeout(to); return rows; }, function (e) { if (to) clearTimeout(to); throw e; });
   }
-  /* إن لم تردّ قاعدة البيانات خلال 3.5 ثانية (شبكة بطيئة أو محجوبة) نعرض البيانات المضمّنة فورًا،
-     ويستمر التحميل في الخلفية؛ إذا وصلت البيانات لاحقًا تُستخدم في الصفحة التالية. */
-  var DB_WAIT = 3500;
+  /* الكتالوج (~3500 صف) كبير على شبكات الجوال، لذلك:
+     1) نحفظ آخر نسخة من قاعدة البيانات في Cache Storage ونعرضها فورًا في الزيارات التالية، ونحدّثها في الخلفية كل 3 ساعات.
+     2) في أول زيارة: إن لم تصل البيانات خلال 3.5 ثانية نعرض البيانات المضمّنة (المحمّلة أصلًا)، ثم نعيد رسم الصفحة الحالية عند وصول القاعدة.
+     3) النسخة الاحتياطية الكبيرة seed-7 لا تُحمَّل إلا عند فشل القاعدة. */
+  var DB_WAIT = 4000, CACHE_NAME = "mep-data-catalog", CACHE_KEY = "./__catalog_v1", CACHE_TTL = 3 * 36e5;
+  var CAT_PATH = "catalog_items?select=*&published=eq.true&order=kind.asc,slug.asc";
+  function readCache() {
+    if (!window.caches) return Promise.resolve(null);
+    return caches.open(CACHE_NAME).then(function (c) { return c.match(CACHE_KEY); })
+      .then(function (r) { return r ? r.json() : null; })
+      .then(function (o) { return o && o.rows && o.rows.length ? o : null; }, function () { return null; });
+  }
+  function writeCache(rows) {
+    if (!window.caches) return;
+    try { caches.open(CACHE_NAME).then(function (c) { return c.put(CACHE_KEY, new Response(JSON.stringify({ t: Date.now(), rows: rows }), { headers: { "Content-Type": "application/json" } })); }).catch(function () {}); } catch (e) {}
+  }
+  /* إعادة رسم الصفحة الحالية بالبيانات الكاملة، إلا إذا كان الطالب يكتب في حقل بحث/تصفية (لا نمسح ما كتبه) */
+  function repaint() {
+    var m = document.getElementById("mepMain"), a = document.activeElement;
+    if (m && ((a && m.contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) || [].some.call(m.querySelectorAll("input[type=search],input[type=text]"), function (i) { return i.value; }))) return;
+    var y = window.scrollY; TOP = false; route(); if (y) setTimeout(function () { window.scrollTo(0, y); }, 0);
+  }
+  /* الجامعات (~3200 صف، ~90% من الحجم) تُجلب على حدة: بقية الأقسام تظهر فور وصول جزئها الصغير */
+  /* NEED_UNI: الصفحة تنتظر الجامعات (حتى 3.5 ث). الصفحة الرئيسية للدليل تُرسم فورًا ثم تُحدَّث أعدادها عند وصولها */
+  var NEED_UNI = false, UNI_DONE = false, HUB_VIEW = false;
+  function needsUni(r, sec) { return r.a === "country" || !!(sec && (sec.r === "universities" || sec.r === "countries")); }
   function load() {
     if (loading) return loading;
     loading = new Promise(function (resolve) {
-      ITEMS = seedItems(); SRC = "seed";
-      if (!haveDb()) return fromSeed().then(function () { resolve(ITEMS); });
-      var done = false;
-      function fin() { if (!done) { done = true; resolve(ITEMS); } }
-      var wait = setTimeout(function () { fromSeed().then(fin); }, DB_WAIT);
-      getAll("catalog_items?select=*&published=eq.true&order=kind.asc,slug.asc")
-        .then(function (rows) {
-          if (rows && rows.length) {
-            ITEMS = rows.sort(byPos); SRC = "db";
-            if (done) loading = Promise.resolve(ITEMS); else { clearTimeout(wait); fin(); }
-          } else { clearTimeout(wait); return fromSeed().then(fin); }
-        })
-        .catch(function () { clearTimeout(wait); return fromSeed().then(fin); });
+      ITEMS = []; SRC = "seed";
+      if (!haveDb()) return fromSeed().then(function () { UNI_DONE = true; resolve(ITEMS); });
+      readCache().then(function (cached) {
+        if (cached) {
+          ITEMS = cached.rows; SRC = "db"; UNI_DONE = true; resolve(ITEMS);
+          if (Date.now() - (cached.t || 0) > CACHE_TTL) Promise.all([getAll(CAT_PATH + "&kind=neq.university"), getAll(CAT_PATH + "&kind=eq.university")])
+            .then(function (p) { var rows = p[0].concat(p[1]).sort(byPos); if (rows.length) { ITEMS = rows; writeCache(rows); } }, function () {});
+          return;
+        }
+        var done = false, rest = null, seeded = false;
+        function fin() { if (!done) { done = true; resolve(ITEMS); } }
+        function useSeeds() {
+          if (seeded) return; seeded = true;
+          fromSeed().then(function () {
+            if (UNI_DONE && SRC === "db") return;
+            var su = seedItems();
+            ITEMS = rest ? rest.concat(su.filter(function (i) { return i.kind === "university"; })).sort(byPos) : su;
+            if (done) { loading = Promise.resolve(ITEMS); repaint(); } else fin();
+          });
+        }
+        /* شبكة بطيئة أو قاعدة محجوبة: بعد 4 ثوانٍ نبدأ تحميل النسخة الاحتياطية بالتوازي */
+        var wait = setTimeout(useSeeds, DB_WAIT);
+        var pRest = getAll(CAT_PATH + "&kind=neq.university").then(function (rows) {
+          if (!rows || !rows.length) throw new Error("empty");
+          rest = rows; if (UNI_DONE) return;
+          if (!NEED_UNI) { ITEMS = rows.concat(ITEMS.filter(function (i) { return i.kind === "university"; })).sort(byPos); SRC = "db"; if (done) { loading = Promise.resolve(ITEMS); repaint(); } else fin(); }
+        });
+        var pUni = getAll(CAT_PATH + "&kind=eq.university");
+        Promise.all([pRest, pUni]).then(function (p) {
+          clearTimeout(wait); UNI_DONE = true;
+          var rows = rest.concat(p[1] || []).sort(byPos); ITEMS = rows; SRC = "db"; writeCache(rows);
+          if (done) { loading = Promise.resolve(ITEMS); if (NEED_UNI || HUB_VIEW || seeded) repaint(); } else fin();
+        }, function () { clearTimeout(wait); useSeeds(); });
+      });
     });
     return loading;
   }
@@ -755,6 +799,7 @@
         ["⚖️", { ar: "مقارنة المنح", en: "Compare scholarships" }, "../opportunities/compare.html", { ar: "الراتب والسكن واللغة وموعد الإغلاق", en: "Stipend, housing, language and deadline" }],
         ["⏰", { ar: "الرزنامة الأكاديمية", en: "Academic calendar" }, "../opportunities/calendar.html", { ar: "كل المواعيد مع تذكير على جوالك", en: "All deadlines with a phone reminder" }],
         ["⏱", { ar: "مؤقت المذاكرة", en: "Study timer" }, "../study-timer/", { ar: "ساعة وتايمر وتشجيع وأنت تذاكر", en: "Clock, timer and encouragement while you study" }],
+        ["🗜️", { ar: "ضغط الملفات", en: "Compress files" }, "../opportunities/compress.html", { ar: "صغّر PDF والصور لحد الرفع في البوابة", en: "Shrink PDFs and images to fit portal upload limits" }],
         ["🗺️", { ar: "خريطة الجامعات", en: "Universities map" }, "../opportunities/map.html", { ar: "الصين والشرق الأوسط ودول أخرى", en: "China, the Middle East and more" }],
         ["📝", { ar: "نماذج جاهزة", en: "Ready templates" }, "../opportunities/templates.html", { ar: "سيرة ذاتية وخطاب دافع وتوصية", en: "CV, motivation and recommendation letters" }],
         ["📖", { ar: "الدليل الشامل", en: "Comprehensive guide" }, "../guide.html", { ar: "16 فصلًا من الحلم إلى القبول", en: "16 chapters from dream to admission" }],
@@ -797,6 +842,8 @@
   }
   function route() {
     var r = parse(), tok = ++TOKEN, sec = secByR(r.a);
+    NEED_UNI = !UNI_DONE && needsUni(r, sec);
+    HUB_VIEW = !r.a;
     /* قائمة التخصصات انتقلت إلى «دليل التخصصات» المستقل؛ صفحات التخصص القديمة (#/majors/<id>) تبقى تعمل */
     if (r.a === "majors" && !r.b) { location.replace("../majors/"); return; }
     if (!ITEMS) document.getElementById("mepMain").innerHTML = loadingHtml();

@@ -1,0 +1,258 @@
+/* ============================================================
+   MEEP Design System — الطبقة المركزية للهوية
+   Tokens: الألوان، الخطوط، المسافات، الزوايا، الظلال، الحركة
+   يُحمَّل بعد brand.css وقبل theme.js في كل الصفحات. التوثيق: DESIGN_SYSTEM.md
+   ============================================================ */
+:root {
+  /* Brand */
+  --meep-burgundy: #8B0E1D; --meep-burgundy-deep: #600A15; --meep-navy: #0B1F3A;
+  --meep-gold: #DDAE36; --meep-gold-muted: #B8892A; --meep-ivory: #FAF8F4; --meep-white: #FFFFFF;
+  /* Neutral */
+  --meep-text: #111827; --meep-text-2: #64748B; --meep-bg: #F8F9FB; --meep-border: #E2E8F0; --meep-surface: #FFFFFF;
+  /* Semantic */
+  --meep-success: #15803D; --meep-warning: #B45309; --meep-error: #B91C1C; --meep-info: #2563EB;
+  /* Type */
+  --meep-font: "MEP Sans", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --meep-font-display: "MEP Kufi", "MEP Sans", sans-serif;      /* للشعار وواجهة الرئيسية فقط */
+  --meep-font-zh: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --fs-xs: .75rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.125rem; --fs-xl: 1.375rem; --fs-2xl: 1.75rem; --fs-3xl: clamp(1.9rem, 4vw, 2.5rem);
+  /* Spacing (4px grid) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+  /* Radius, elevation */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-pill: 999px;
+  --sh-1: 0 1px 2px rgba(17, 24, 39, .06), 0 1px 3px rgba(17, 24, 39, .04);
+  --sh-2: 0 4px 14px rgba(17, 24, 39, .07);
+  --sh-3: 0 14px 34px rgba(17, 24, 39, .11);
+  --ring: 0 0 0 3px rgba(184, 137, 42, .45);
+  /* Icons */
+  --ic-16: 16px; --ic-20: 20px; --ic-24: 24px; --ic-32: 32px;
+  /* Motion */
+  --dur-fast: 120ms; --dur-std: 180ms; --dur-smooth: 250ms; --dur-complex: 320ms;
+  --ease-std: cubic-bezier(.2, 0, 0, 1); --ease-in: cubic-bezier(.16, 1, .3, 1);
+
+  /* ربط المتغيرات القديمة بالـ Tokens حتى تتوحد كل الصفحات دون تعديلها واحدة واحدة */
+  --mep-c: var(--meep-burgundy); --mep-g: var(--meep-gold); --mep-w: var(--meep-ivory);
+  --mep-wine: var(--meep-burgundy); --mep-wine-2: var(--meep-burgundy-deep);
+  --mep-navy: var(--meep-navy); --mep-navy-2: #1E3A5F;
+  --mep-gold: var(--meep-gold-muted); --mep-brown: var(--meep-gold-muted);
+  --mep-ink: var(--meep-text); --mep-muted: var(--meep-text-2);
+  --mep-line: var(--meep-border); --mep-bg: var(--meep-bg); --mep-card: var(--meep-surface); --mep-beige: var(--meep-ivory);
+  --mep-green: var(--meep-success); --mep-red: var(--meep-error); --mep-amber: var(--meep-warning);
+  --mep-radius: var(--r-lg); --mep-shadow: var(--sh-2);
+  --mep-grad-head: linear-gradient(135deg, var(--meep-burgundy-deep) 0%, var(--meep-burgundy) 100%);
+  --mep-grad-btn: linear-gradient(0deg, var(--meep-burgundy), var(--meep-burgundy));
+  --mep-hdr: #FFFFFF; --mep-hdr-ink: var(--meep-burgundy);
+}
+/* الوضع الليلي «منتصف الليل»: كحلي عميق + ذهبي + لمسة سماوية (هوية ليلية مستقلة، ليست قلبًا للألوان) */
+html[data-theme="dark"] {
+  --meep-text: #F1F5F9; --meep-text-2: #9CAEC6; --meep-bg: #060D1C; --meep-border: #1C3253; --meep-surface: #0E1B31; --meep-ivory: #13284a;
+  --meep-elevated: #112440; --meep-cyan: #22D3EE; --meep-blue: #2563EB; --meep-gold-night: #D4AF37;
+  --meep-success: #4ADE80; --meep-warning: #FBBF24; --meep-error: #F87171; --meep-info: #60A5FA;
+  --sh-1: 0 1px 2px rgba(0, 0, 0, .4); --sh-2: 0 6px 18px rgba(0, 0, 0, .4); --sh-3: 0 16px 38px rgba(0, 0, 0, .55);
+  --ring: 0 0 0 3px rgba(34, 211, 238, .4);
+  --mep-wine: #E6C35C; --mep-wine-2: #D4AF37; --mep-navy: #8CB8FF; --mep-navy-2: #60A5FA; --mep-gold: #D4AF37; --mep-g: #D4AF37;
+  --mep-w: #FAF8F4; --mep-hdr: rgba(8, 17, 34, .86); --mep-hdr-ink: #F2D38A;
+  --mep-grad-head: linear-gradient(120deg, #0B1830 0%, #14305A 45%, #6E0F1E 100%);
+  --mep-grad-btn: linear-gradient(90deg, #8B0E1D 0%, #2563EB 140%);
+  --mep-shadow: 0 14px 34px rgba(0, 0, 0, .5), 0 0 0 1px rgba(148, 163, 184, .06);
+}
+
+/* ---------- Typography ---------- */
+body { font-family: var(--meep-font); color: var(--meep-text); background-color: var(--meep-bg); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body.guide-site { font-family: var(--meep-font); background-color: var(--meep-bg); color: var(--meep-text); }
+html:not([data-theme="dark"]) body:not(.meep-x) { background-image: none; }   /* بلا ملمس خلفية مشتت */
+h1, h2, h3, h4 { font-family: var(--meep-font); font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+.mep-display, .meep-display { font-family: var(--meep-font-display); }
+:lang(zh) { font-family: var(--meep-font-zh); }
+.meep-num, .stu-stat strong, .stu-big, [data-count] { font-variant-numeric: tabular-nums; }
+p, li { line-height: 1.8; }
+
+/* ---------- Icons ---------- */
+.ic { width: var(--ic-20); height: var(--ic-20); flex: none; vertical-align: middle; stroke-width: 1.75; }
+.ic.s16 { width: var(--ic-16); height: var(--ic-16); } .ic.s24 { width: var(--ic-24); height: var(--ic-24); } .ic.s32 { width: var(--ic-32); height: var(--ic-32); }
+.mep-cat .ico .ic { width: var(--ic-24); height: var(--ic-24); color: #fff; }
+.hi-card .ico .ic, .mep-tool .ico .ic { width: var(--ic-24); height: var(--ic-24); }
+
+/* ---------- Focus & selection (WCAG) ---------- */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--meep-gold-muted); outline-offset: 2px; border-radius: 6px; }
+::selection { background: rgba(221, 174, 54, .35); color: inherit; }
+
+/* ---------- Motion primitives ---------- */
+:where(.mep-btn, .stu-tabs a, .mep-theme-btn, .mep-acct, .mep-lang-btn, .mep-bbar a, .sr-trigger, .stu-chip span) {
+  transition: background-color var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std),
+    box-shadow var(--dur-std) var(--ease-std), transform var(--dur-fast) var(--ease-std);
+}
+:where(.mep-btn, .mep-theme-btn, .mep-acct, .mep-bbar .mep-sq, button.stu-link):active { transform: scale(.97); }
+.mep-btn { box-shadow: var(--sh-1); }
+.mep-btn:hover { background: var(--meep-burgundy-deep); box-shadow: var(--sh-2); }
+.mep-btn[disabled], .mep-btn[aria-busy="true"] { opacity: .6; cursor: not-allowed; box-shadow: none; transform: none; }
+/* البطاقات التفاعلية ترتفع 2–3px فقط */
+:where(a.mep-card, a.hi-card, a.mep-tool, a.stu-stat, .mep-cat, a.rl-card) { transition: transform var(--dur-std) var(--ease-std), box-shadow var(--dur-std) var(--ease-std), border-color var(--dur-std) var(--ease-std); }
+@media (hover: hover) {
+  :where(a.mep-card, a.hi-card, a.mep-tool, a.stu-stat, a.rl-card):hover { transform: translateY(-3px); box-shadow: var(--sh-3); }
+  .mep-cat:hover { transform: translateY(-3px); box-shadow: var(--sh-3); }
+}
+.mep-progress i { transition: width var(--dur-complex) var(--ease-in); }
+/* ظهور المحتوى مرة واحدة عند فتح الصفحة */
+@keyframes meepIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes meepFade { from { opacity: 0; } to { opacity: 1; } }
+.meep-enter { animation: meepIn var(--dur-smooth) var(--ease-in) both; }
+.meep-stagger > * { animation: meepIn var(--dur-smooth) var(--ease-in) both; }
+.meep-stagger > :nth-child(2) { animation-delay: 40ms; } .meep-stagger > :nth-child(3) { animation-delay: 80ms; }
+.meep-stagger > :nth-child(4) { animation-delay: 120ms; } .meep-stagger > :nth-child(n+5) { animation-delay: 160ms; }
+.stu-body, .mep-banner > .mep-wrap { animation: meepIn var(--dur-smooth) var(--ease-in) both; }
+.stu-toast { animation: meepIn var(--dur-std) var(--ease-in) both; }
+
+/* ---------- Status signals (نص + أيقونة + لون، لا يعتمد على اللون وحده) ---------- */
+.meep-status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 700; line-height: 1.6;
+  border: 1px solid currentColor; background: color-mix(in srgb, currentColor 8%, transparent); white-space: nowrap; }
+.meep-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.meep-status.is-open, .meep-status.is-done { color: var(--meep-success); }
+.meep-status.is-closing, .meep-status.is-review { color: var(--meep-warning); }
+.meep-status.is-closed { color: var(--meep-text-2); }
+.meep-status.is-closed::before { border-radius: 2px; }
+.meep-status.is-submitted, .meep-status.is-info { color: var(--meep-info); }
+.meep-status.is-error { color: var(--meep-error); }
+.meep-dot-unread { width: 8px; height: 8px; border-radius: 50%; background: var(--meep-burgundy); display: inline-block; }
+.meep-verified { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--meep-info); color: #fff; vertical-align: -3px; }
+.meep-verified .ic { width: 12px; height: 12px; stroke-width: 3; }
+
+/* ---------- Loading & empty states ---------- */
+.meep-skel { position: relative; overflow: hidden; background: var(--meep-border); border-radius: var(--r-sm); min-height: 14px; }
+.meep-skel::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); animation: meepShimmer 1.2s var(--ease-std) infinite; }
+html[data-theme="dark"] .meep-skel::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .06), transparent); }
+@keyframes meepShimmer { to { transform: translateX(100%); } }
+.meep-empty { text-align: center; padding: var(--sp-10) var(--sp-4); color: var(--meep-text-2); }
+.meep-empty .ic { width: var(--ic-32); height: var(--ic-32); color: var(--meep-gold-muted); margin-bottom: var(--sp-2); }
+.meep-empty b { display: block; color: var(--meep-text); font-size: var(--fs-lg); margin-bottom: var(--sp-1); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .meep-skel::after { display: none; }
+}
+
+/* عداد حقيقي داخل عناصر القائمة (غير المقروء) */
+.mep-cnt { margin-inline-start: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill); background: var(--meep-burgundy); color: #fff; font: 700 .72rem/20px var(--meep-font); font-style: normal; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* الصفحة الرئيسية: دعوة ختامية */
+.home-cta-box { margin: var(--sp-8) 0; padding: var(--sp-8) var(--sp-6); border-radius: var(--r-xl); background: var(--meep-navy); color: #fff; text-align: center; box-shadow: var(--sh-2); }
+.home-cta-box h2 { margin: 0 0 var(--sp-2); color: #fff; font-size: var(--fs-2xl); }
+.home-cta-box p { margin: 0 auto var(--sp-5); max-width: 560px; color: rgba(255,255,255,.82); line-height: 1.8; }
+.home-cta-act { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; }
+.home-cta-act .mep-btn { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.home-cta .home-cta-act .mep-btn.ghost, [data-theme="dark"] .home-cta .home-cta-act .mep-btn.ghost { background: transparent; color: #fff !important; border: 1px solid rgba(255,255,255,.5); }
+.home-cta-act .mep-btn .ic { width: var(--ic-20); height: var(--ic-20); }
+[data-theme="dark"] .home-cta-box { background: #0f2747; }
+
+/* جرس الإشعارات ولوحته السريعة */
+.mep-bell { position: relative; display: inline-grid; place-items: center; color: var(--meep-burgundy); cursor: pointer; }
+.mep-bell .ic { width: var(--ic-20); height: var(--ic-20); }
+.mep-bell .mep-bdg { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--meep-burgundy); color: #fff; font: 700 .68rem/18px var(--meep-font); font-style: normal; text-align: center; box-shadow: 0 0 0 2px var(--meep-white); }
+[data-theme="dark"] .mep-bell { color: var(--meep-gold); }
+.mep-np { position: fixed; z-index: 1200; background: var(--mep-card, #fff); color: var(--meep-text); border: 1px solid var(--meep-border); border-radius: var(--r-lg); box-shadow: var(--sh-3); overflow: hidden; animation: meepIn var(--dur-std) var(--ease-in); }
+.mep-np-h { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--meep-border); }
+.mep-np-x { background: none; border: 0; color: var(--meep-burgundy); font: 600 var(--fs-sm) var(--meep-font); cursor: pointer; padding: var(--sp-1) var(--sp-2); border-radius: var(--r-sm); }
+.mep-np-l { max-height: 50vh; overflow: auto; }
+.mep-np-it { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); color: var(--meep-text-2); text-decoration: none; border-bottom: 1px solid var(--meep-border); line-height: 1.6; }
+.mep-np-it.un { color: var(--meep-text); font-weight: 600; }
+.mep-np-it:hover { background: var(--meep-bg); }
+.mep-np-e { margin: 0; padding: var(--sp-6) var(--sp-4); text-align: center; color: var(--meep-text-2); }
+.mep-np-f { display: block; padding: var(--sp-3); text-align: center; color: var(--meep-burgundy); font-weight: 700; text-decoration: none; }
+.mep-np .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[data-theme="dark"] .mep-np-x, [data-theme="dark"] .mep-np-f { color: var(--meep-gold); }
+@media (max-width: 760px) { body.has-bbar .mep-bell { display: none; } }
+
+/* أيقونات بدل الإيموجي داخل النصوص */
+.ic-emo { display: inline-flex; vertical-align: -.16em; margin-inline-end: .3em; line-height: 1; }
+.ic-emo .ic { width: 1.1em; height: 1.1em; }
+.mep-empty .big .ic-emo .ic, .big > .ic-emo .ic { width: 1em; height: 1em; }
+.mep-badge .mep-sdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-inline-end: 6px; vertical-align: .1em; }
+
+/* الأداء: حجز مساحة الشريط العلوي قبل أن تضيف السكربتات المؤجلة زر البحث والأزرار (يمنع إزاحة المحتوى CLS) */
+@media (max-width: 359px) { .mep-topbar > .mep-wrap { min-height: 163px; } }
+@media (min-width: 360px) and (max-width: 599px) { .mep-topbar > .mep-wrap { min-height: 117px; } }
+@media (min-width: 600px) and (max-width: 760px) { .mep-topbar > .mep-wrap { min-height: 104px; } }
+/* التطبيقات التي ترسم محتواها بالسكربت: يبقى التذييل أسفل الشاشة حتى يكتمل الرسم */
+#mepMain, #meaApp { min-height: 100vh; display: flow-root; }
+/* على الجوال تُستبدل القائمة الأفقية بزر القائمة؛ نخفيها من أول رسم (مع JS فقط) بدل إخفائها لاحقًا */
+@media (max-width: 1023px) { html.mep-js .mep-topbar ~ .mep-nav, html.mep-js .mep-nav-line { display: none; } }
+
+/* ---- Homepage SEO sections (tools/seo/home.js) ---- */
+.mep-brand .mep-h1{margin:0;color:var(--mep-hdr-ink);font-size:clamp(1.05rem,2.1vw,1.3rem);font-weight:800;white-space:nowrap}
+@media (max-width:760px){.mep-topbar .mep-brand .mep-h1{font-size:.98rem;line-height:1.45;white-space:normal}}
+.meep-hero h1.mh-ar{margin:6px 0 10px;font:800 clamp(1.35rem,3.6vw,2rem) "MEP Kufi","Cairo",sans-serif;color:var(--mep-c)}
+.meep-hero h1.mh-ar .mh-sub{display:block;margin-top:6px;font:600 clamp(.95rem,2.2vw,1.15rem) "IBM Plex Sans Arabic",sans-serif;color:var(--mep-ink-2,#334155)}
+html[data-theme="dark"] .meep-hero h1.mh-ar{color:#fff}
+.meep-hero .mh-intro{max-width:760px;margin:6px auto 14px;font-size:.98rem;line-height:1.85;color:var(--mep-ink-2,#334155)}
+.hs{margin-top:34px}
+.hs-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:16px}
+.hs-card{background:var(--mep-card,#fff);border:1px solid var(--mep-line,#E2E8F0);border-radius:14px;padding:16px;transition:border-color .18s,transform .18s}
+.hs-card:hover{border-color:#8B0E1D;transform:translateY(-2px)}
+.hs-card h3{margin:8px 0 4px;font-size:1.02rem}.hs-card h3 a{color:var(--mep-ink,#0B1F3A);text-decoration:none}
+.hs-card h3 a::after{content:"";position:absolute;inset:0}.hs-card{position:relative}
+.hs-card p{margin:0;font-size:.92rem;line-height:1.75;color:var(--mep-muted,#64748B)}
+.hs-ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#F7E9EB;color:#8B0E1D}
+.hs-why{display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:16px}
+.hs-w{display:flex;gap:10px;align-items:flex-start}.hs-w h3{margin:0;font-size:.98rem}.hs-w p{margin:2px 0 0;font-size:.9rem;line-height:1.7;color:var(--mep-muted,#64748B)}
+.hs-ck{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#E8F5EC;color:#15803D;margin-top:2px}.hs-ck .ic{width:15px;height:15px}
+.hs-nums{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:16px}
+.hs-n{background:var(--mep-card,#fff);border:1px solid var(--mep-line,#E2E8F0);border-radius:12px;padding:14px;text-align:center}
+.hs-n b{display:block;font-size:1.6rem;color:#8B0E1D;font-variant-numeric:tabular-nums}.hs-n span{font-size:.85rem;color:var(--mep-muted,#64748B)}
+.hs-faq{margin-top:14px}.hs-faq summary h3{display:inline;font-size:1rem;margin:0}
+.hs-ch{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:14px}
+.hs-chl{display:block;padding:14px 16px;border-radius:12px;background:#0B1F3A;color:#fff!important;text-decoration:none}.hs-chl b{display:block}.hs-chl span{font-size:.85rem;opacity:.8}
+html[data-theme="dark"] .hs-ic{background:rgba(139,14,29,.25);color:#f3c1c7}
+@media (prefers-reduced-motion:reduce){.hs-card{transition:none}.hs-card:hover{transform:none}}
+.hs-intro{max-width:860px;margin:0 auto;font-size:.98rem;line-height:1.9;color:var(--mep-ink-2,#334155);text-align:center}
+
+/* ================= Responsive & Adaptive shell (mobile-first) =================
+   الجوال ≤760: شريط سفلي ثابت + درج جانبي. التابلت 761–1023: رأس مضغوط + درج + شريط سفلي عائم.
+   الكمبيوتر ≥1024: قائمة علوية بقوائم منسدلة ومحتوى بعرض محدود. */
+html { -webkit-tap-highlight-color: transparent; }
+/* المناطق الآمنة (iPhone/Android) مع viewport-fit=cover */
+.mep-topbar > .mep-wrap, .mep-nav > .mep-wrap, .mep-footer > .mep-wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+.mep-topbar { padding-top: max(12px, env(safe-area-inset-top)); }
+/* التابلت: رأس مضغوط، والقائمة واللغة داخل الدرج */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .mep-topbar .mep-lang-btn { display: none; }
+  .mep-topbar .mep-brand { flex: 0 1 auto; }
+  .mep-topbar .mep-brand h1, .mep-topbar .mep-brand .mep-h1 { font-size: 1rem; }
+  .mep-topbar .sr-trigger { flex: 1 1 120px; min-width: 0; }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  .mep-topbar .mep-brand .en { font-size: 0; letter-spacing: 0; white-space: nowrap; }
+  .mep-topbar .mep-brand .en b { font-size: .74rem; letter-spacing: 1.5px; }
+}
+/* أهداف لمس مريحة على الأجهزة اللمسية */
+@media (pointer: coarse) {
+  .mep-btn, .mep-acct, .mep-theme-btn, .mep-lang-btn, .mep-ib, .sr-trigger { min-height: 44px; }
+}
+/* لا تمرير أفقي: الحقول والجداول والصور تتقيد بعرض الشاشة */
+img, video, iframe { max-width: 100%; }
+input, select, textarea { min-width: 0; max-width: 100%; }
+.rl-search input { min-width: 0; width: 100%; }
+/* الكمبيوتر: تفاعل البطاقات */
+@media (hover: hover) and (pointer: fine) {
+  .hs-card, .mep-card, .rl-card { transition: transform var(--dur-fast, 180ms) ease, box-shadow var(--dur-fast, 180ms) ease, border-color var(--dur-fast, 180ms) ease; }
+  .hs-card:hover, .mep-card:hover, .rl-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(11, 31, 58, .10); }
+}
+/* الشاشات الواسعة: لا يمتد النص بلا حد */
+@media (min-width: 1440px) { .mep-wrap { max-width: 1280px; } }
+/* هياكل التحميل (Skeleton) للحاويات التي تُملأ بالسكربت */
+.mep-skel { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); padding: 8px 0; }
+.mep-skel i { display: block; height: 140px; border-radius: 16px; background: linear-gradient(90deg, rgba(139,14,29,.05) 25%, rgba(139,14,29,.10) 37%, rgba(139,14,29,.05) 63%); background-size: 400% 100%; animation: mepSkel 1.3s ease infinite; }
+html[data-theme="dark"] .mep-skel i { background-image: linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.09) 37%, rgba(255,255,255,.04) 63%); }
+#mepFeatured:empty, #mepHomeRails:empty { min-height: 160px; border-radius: 16px; background: linear-gradient(90deg, rgba(139,14,29,.04) 25%, rgba(139,14,29,.09) 37%, rgba(139,14,29,.04) 63%); background-size: 400% 100%; animation: mepSkel 1.3s ease infinite; }
+@keyframes mepSkel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+/* انتقالات صفحات خفيفة بين صفحات المنصة (المتصفحات الداعمة فقط) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .mep-skel i, #mepFeatured:empty, #mepHomeRails:empty { animation: none; }
+  .hs-card, .mep-card, .rl-card { transition: none; }
+  .hs-card:hover, .mep-card:hover, .rl-card:hover { transform: none; }
+}
+.mep-ib { border-radius: 12px; }

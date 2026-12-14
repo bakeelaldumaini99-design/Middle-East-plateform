@@ -1,0 +1,28 @@
+name: Stats refresh
+on:
+  schedule:
+    - cron: '41 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: stats-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Read live counts from the database
+        run: node tools/seo/db-stats.js
+      - name: Rebuild public pages with the new numbers
+        run: node tools/seo/build.js
+      - name: Commit if the numbers changed
+        run: |
+          git config user.name "stats-refresh"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git commit -m "Refresh public platform numbers from the database" -q
+          git push
