@@ -1,0 +1,20 @@
+/* ---- Homepage SEO sections (tools/seo/home.js) ---- */
+.hs{margin-top:34px}
+.hs-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:16px}
+.hs-card{background:var(--mep-card,#fff);border:1px solid var(--mep-line,#E2E8F0);border-radius:14px;padding:16px;transition:border-color .18s,transform .18s}
+.hs-card:hover{border-color:#8B0E1D;transform:translateY(-2px)}
+.hs-card h3{margin:8px 0 4px;font-size:1.02rem}.hs-card h3 a{color:var(--mep-ink,#0B1F3A);text-decoration:none}
+.hs-card h3 a::after{content:"";position:absolute;inset:0}.hs-card{position:relative}
+.hs-card p{margin:0;font-size:.92rem;line-height:1.75;color:var(--mep-muted,#64748B)}
+.hs-ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#F7E9EB;color:#8B0E1D}
+.hs-why{display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:16px}
+.hs-w{display:flex;gap:10px;align-items:flex-start}.hs-w h3{margin:0;font-size:.98rem}.hs-w p{margin:2px 0 0;font-size:.9rem;line-height:1.7;color:var(--mep-muted,#64748B)}
+.hs-ck{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#E8F5EC;color:#15803D;margin-top:2px}.hs-ck .ic{width:15px;height:15px}
+.hs-nums{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:16px}
+.hs-n{background:var(--mep-card,#fff);border:1px solid var(--mep-line,#E2E8F0);border-radius:12px;padding:14px;text-align:center}
+.hs-n b{display:block;font-size:1.6rem;color:#8B0E1D;font-variant-numeric:tabular-nums}.hs-n span{font-size:.85rem;color:var(--mep-muted,#64748B)}
+.hs-faq{margin-top:14px}.hs-faq summary h3{display:inline;font-size:1rem;margin:0}
+.hs-ch{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:14px}
+.hs-chl{display:block;padding:14px 16px;border-radius:12px;background:#0B1F3A;color:#fff!important;text-decoration:none}.hs-chl b{display:block}.hs-chl span{font-size:.85rem;opacity:.8}
+html[data-theme="dark"] .hs-ic{background:rgba(139,14,29,.25);color:#f3c1c7}
+@media (prefers-reduced-motion:reduce){.hs-card{transition:none}.hs-card:hover{transform:none}}
