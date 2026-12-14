@@ -130,3 +130,13 @@ html[data-theme="dark"] .meep-skel::after { background: linear-gradient(90deg, t
 
 /* عداد حقيقي داخل عناصر القائمة (غير المقروء) */
 .mep-cnt { margin-inline-start: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill); background: var(--meep-burgundy); color: #fff; font: 700 .72rem/20px var(--meep-font); font-style: normal; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* الصفحة الرئيسية: دعوة ختامية */
+.home-cta-box { margin: var(--sp-8) 0; padding: var(--sp-8) var(--sp-6); border-radius: var(--r-xl); background: var(--meep-navy); color: #fff; text-align: center; box-shadow: var(--sh-2); }
+.home-cta-box h2 { margin: 0 0 var(--sp-2); color: #fff; font-size: var(--fs-2xl); }
+.home-cta-box p { margin: 0 auto var(--sp-5); max-width: 560px; color: rgba(255,255,255,.82); line-height: 1.8; }
+.home-cta-act { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; }
+.home-cta-act .mep-btn { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.home-cta .home-cta-act .mep-btn.ghost, [data-theme="dark"] .home-cta .home-cta-act .mep-btn.ghost { background: transparent; color: #fff !important; border: 1px solid rgba(255,255,255,.5); }
+.home-cta-act .mep-btn .ic { width: var(--ic-20); height: var(--ic-20); }
+[data-theme="dark"] .home-cta-box { background: #0f2747; }
