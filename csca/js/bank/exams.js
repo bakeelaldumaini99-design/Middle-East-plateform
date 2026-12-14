@@ -19,6 +19,8 @@ window.EXAMS = {
     note: { ar: 'من ورقة اختبار الفيزياء الرسمية بتاريخ ٢٥ أبريل ٢٠٢٦', en: 'From the official physics examination paper of 25 April 2026', zh: '选自 2026年4月25日物理官方试卷' } },
   '2026-06': { kind: 'recalled', date: '2026-06', name: { ar: 'اختبار CSCA — يونيو ٢٠٢٦', en: 'CSCA exam — June 2026', zh: 'CSCA 考试 — 2026年6月' },
     note: { ar: 'أسئلة مسترجعة من دورة يونيو ٢٠٢٦ (نسخة غير مكتملة)، أعيدت صياغتها وحُلّت وتُرجمت', en: 'Recalled from the June 2026 session (incomplete set); re‑typeset, solved and translated', zh: '2026年6月考试回忆题（不完整），由平台重新排版、解答并翻译' } },
+  '2026-11': { kind: 'recalled', date: '2026-11', name: { ar: 'اختبار CSCA — نوفمبر ٢٠٢٦', en: 'CSCA exam — November 2026', zh: 'CSCA 考试 — 2026年11月' },
+    note: { ar: 'أسئلة مسترجعة من دورة نوفمبر ٢٠٢٦ (٤٨ سؤالًا لكل مادة)، أعيدت صياغتها وحُلّت وتُرجمت على المنصة', en: 'Recalled from the November 2026 session (48 questions per subject); re‑typeset, solved and translated by the platform', zh: '2026年11月考试回忆题（每科48题），由平台重新排版、解答并翻译' } },
   'phys-book-E': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الشغل والطاقة', en: 'Physics workbook — Work & energy', zh: '物理练习册 — 功和能' },
     note: { ar: 'أسئلة مختارة من كتاب تمارين الفيزياء التحضيري، حُلّت وتُرجمت وشُرحت على المنصة', en: 'Selected questions from the preparatory physics workbook, solved, translated and explained by the platform', zh: '选自物理预科练习册，由平台解答、翻译与讲解' } },
   'phys-book-U6': { kind: 'book', date: '2026-12', name: { ar: 'كتاب تمارين الفيزياء — الوحدة ٦: المجال الكهربائي', en: 'Physics workbook — Unit 6: Electric field', zh: '物理练习册 — 第6单元 电场' },
