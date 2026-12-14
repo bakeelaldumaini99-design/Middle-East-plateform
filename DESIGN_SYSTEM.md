@@ -47,7 +47,7 @@
 - Easing: `--ease-std: cubic-bezier(.2,0,0,1)`، `--ease-in: cubic-bezier(.16,1,.3,1)`.
 - transform/opacity فقط. رفع البطاقة 3px عند hover (أجهزة hover فقط). ضغط الأزرار scale .97.
 - `.meep-enter` و`.meep-stagger` للدخول. `prefers-reduced-motion` يلغي كل ذلك.
-- لا مكتبات حركة ولا حركة مستمرة، باستثناء واحد: الكرة الأرضية في واجهة الرئيسية (`opportunities/globe.js`، canvas بلا مكتبة) تدور ببطء، وتتوقف خارج الشاشة وعند إخفاء التبويب، وتصبح ثابتة مع `prefers-reduced-motion` أو حفظ البيانات أو الأجهزة الضعيفة.
+- Motion (vanilla، MIT) مُضمَّنة في `opportunities/vendor/motion/motion.min.js` (≈71KB gzip) وتُحمَّل فقط في الصفحة التي تحتاج حركة لا يكفيها CSS. لا حركة مستمرة، باستثناء الكرة الأرضية: الكرة الأرضية في واجهة الرئيسية (`opportunities/globe.js`، canvas بلا مكتبة) تدور ببطء، وتتوقف خارج الشاشة وعند إخفاء التبويب، وتصبح ثابتة مع `prefers-reduced-motion` أو حفظ البيانات أو الأجهزة الضعيفة.
 - عمق البطاقات (`touches.js` → `depth`): ميلان خفيف مع المؤشر ولمعة على أجهزة الماوس، وضغطة قصيرة على اللمس.
 
 ## مكونات الحالة
@@ -70,3 +70,14 @@
 - Generated pages (CSCA guide, /en/, /zh/) get a static no-JS bottom bar from `tools/seo/bbar.js` and follow the system dark mode.
 - Quiz UI (`csca/css/style.css`, `exchange-exam/exx.css`): ≥48px options on touch, sticky prev/next bar on phones, scrollable question palette that keeps the current question centred; side panel 320px on ≥1440px.
 - Skeleton shimmer for JS-filled home containers, `@view-transition` page fades; both off under `prefers-reduced-motion`.
+
+## MEEP UI — مكونات Magic UI منقولة (2026-12-14)
+`opportunities/meep-ui.js` + قسم «MEEP UI» في `meep.css`. كلها opt-in ولا تُحمَّل في أي صفحة حتى يُطلب استخدامها.
+| المكوّن | الاستخدام |
+|---|---|
+| Magic Card | `data-mui="spot"` على بطاقة (أجهزة الماوس فقط) |
+| Border Beam | `data-mui="beam"` على عنصر له `border-radius` و`position` |
+| Number Ticker | `<b data-mui="ticker" data-n="4340">4,340</b>` (الرقم الحقيقي مكتوب في HTML لأجل SEO) |
+| Shimmer Button | `class="mep-btn mui-shimmer"` |
+| Circular Progress | `MEEPUI.ring(pct, label)` يعيد HTML |
+لإضافتها لصفحة: `<script src="/opportunities/meep-ui.js?v=…" defer></script>`.
