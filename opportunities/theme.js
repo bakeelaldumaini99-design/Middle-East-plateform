@@ -1,6 +1,6 @@
 /* الوضع الليلي — زر قمر/شمس مشترك لكل صفحات المنصة */
 (function () {
-  var KEY = "mep-theme", root = document.documentElement;
+  var KEY = "mep-theme", root = document.documentElement; root.classList.add("mep-js");
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function syncAcademy(v) {
@@ -42,7 +42,7 @@
         vt.finished.then(function () { root.classList.remove("mep-theme-vt"); }, function () { root.classList.remove("mep-theme-vt"); });
       } else {
         root.classList.add("mep-theme-anim"); done();
-        setTimeout(function () { root.classList.remove("mep-theme-anim"); }, 600);
+        setTimeout(function () { root.classList.remove("mep-theme-anim"); }, 320);
       }
     });
   }
@@ -51,13 +51,15 @@
   (function () {
     var s = document.currentScript && document.currentScript.src, base;
     try { base = new URL("./", s).href; } catch (e) { return; }
-    var v = "?v=20261211n";
+    var v = "?v=20261214b";
     /* خطوط Google تُحمَّل في الخلفية: إن كانت بطيئة أو محجوبة تظهر الصفحة فورًا بخط النظام */
-    if (!document.getElementById("mepTouchFonts")) { var fl = document.createElement("link"); fl.id = "mepTouchFonts"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@600&display=swap"; document.head.appendChild(fl); }
+    /* الخطوط الزخرفية (توقيع المؤسس) تُحمَّل فقط في الصفحات التي تستعملها */
+    var decoFonts = function () { if (document.getElementById("mepTouchFonts") || !document.querySelector(".mep-sign, .mep-wordmark")) return; var fl = document.createElement("link"); fl.id = "mepTouchFonts"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cinzel:wght@600&display=swap"; document.head.appendChild(fl); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decoFonts); else decoFonts(); window.addEventListener("load", decoFonts);
     if (!document.getElementById("mepTouchCss")) { var l = document.createElement("link"); l.id = "mepTouchCss"; l.rel = "stylesheet"; l.href = base + "touches.css" + v; document.head.appendChild(l); }
     if (!document.getElementById("mepTouchJs")) { var j = document.createElement("script"); j.id = "mepTouchJs"; j.src = base + "touches.js" + v; j.defer = true; document.head.appendChild(j); }
     // بوابة البحث العامة (زر في رأس الصفحة + نافذة بحث) — لا تُحمَّل داخل أكاديمية CSCA لأنها لا تستدعي theme.js
-    if (!document.getElementById("mepSearchJs")) { var q = document.createElement("script"); q.id = "mepSearchJs"; q.src = base + "../search/search.js?v=20261211i"; q.defer = true; document.head.appendChild(q); }
+    if (!document.getElementById("mepSearchJs")) { var q = document.createElement("script"); q.id = "mepSearchJs"; q.src = base + "../search/search.js?v=20261214h"; q.defer = true; document.head.appendChild(q); }
   })();
   window.MEPTheme = { apply: apply };
 })();
@@ -129,9 +131,50 @@
     try { return s ? new URL("../", s).href : "/"; } catch (e) { return "/"; }
   })();
   var root = document.documentElement;
-  var ICONS = {"house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>", "grad": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "menu": "<path d=\"M4 6h16\"/><path d=\"M4 12h16\"/><path d=\"M4 18h16\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "landmark": "<path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/><path d=\"M10 18v-7\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M12 2 20 7H4z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "book": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/>", "flask": "<path d=\"M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2\"/><path d=\"M8.5 2h7\"/><path d=\"M7 16h10\"/>", "play": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m10 8 6 4-6 4z\"/>", "languages": "<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>", "clip": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>", "news": "<path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2\"/><path d=\"M18 14h-8\"/><path d=\"M15 18h-5\"/><path d=\"M10 6h8v4h-8z\"/>", "library": "<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z\"/>", "star": "<path d=\"M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26z\"/>", "folder": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/><path d=\"m9 13 2 2 4-4\"/>", "calendar": "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>", "file": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "timer": "<path d=\"M10 2h4\"/><path d=\"m12 14 3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>", "calc": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M8 6h8\"/><path d=\"M16 14v4\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>", "bot": "<path d=\"M12 8V4H8\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/><path d=\"M2 14h2\"/><path d=\"M20 14h2\"/><path d=\"M15 13v2\"/><path d=\"M9 13v2\"/>", "buoy": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>", "brief": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/>", "scale": "<path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"M7 21h10\"/><path d=\"M12 3v18\"/><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><path d=\"M4 22v-7\"/>", "grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>", "chev": "<path d=\"m6 9 6 6 6-6\"/>", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "sliders": "<path d=\"M20 7h-9\"/><path d=\"M14 17H5\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>", "msg": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>", "route": "<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>", "dash": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "bookmark": "<path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"/>", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "shrink": "<path d=\"m14 10 7-7\"/><path d=\"M20 10h-6V4\"/><path d=\"m3 21 7-7\"/><path d=\"M4 14h6v6\"/>", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>"};
+  var ICONS = {"house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","search":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>","heart":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>","grad":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","menu":"<path d=\"M4 6h16\"/><path d=\"M4 12h16\"/><path d=\"M4 18h16\"/>","moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","landmark":"<path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/><path d=\"M10 18v-7\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M12 2 20 7H4z\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","book":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/>","flask":"<path d=\"M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2\"/><path d=\"M8.5 2h7\"/><path d=\"M7 16h10\"/>","play":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m10 8 6 4-6 4z\"/>","languages":"<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>","clip":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","news":"<path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2\"/><path d=\"M18 14h-8\"/><path d=\"M15 18h-5\"/><path d=\"M10 6h8v4h-8z\"/>","library":"<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>","compass":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z\"/>","star":"<path d=\"M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26z\"/>","folder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/><path d=\"m9 13 2 2 4-4\"/>","calendar":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>","file":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","timer":"<path d=\"M10 2h4\"/><path d=\"m12 14 3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","calc":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M8 6h8\"/><path d=\"M16 14v4\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","bot":"<path d=\"M12 8V4H8\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/><path d=\"M2 14h2\"/><path d=\"M20 14h2\"/><path d=\"M15 13v2\"/><path d=\"M9 13v2\"/>","buoy":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>","brief":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/>","scale":"<path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"M7 21h10\"/><path d=\"M12 3v18\"/><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>","award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>","flag":"<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><path d=\"M4 22v-7\"/>","grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","chev":"<path d=\"m6 9 6 6 6-6\"/>","bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","megaphone":"<path d=\"m3 11 18-5v12L3 14v-3z\"/><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>","sliders":"<path d=\"M20 7h-9\"/><path d=\"M14 17H5\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","msg":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>","route":"<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>","dash":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","bookmark":"<path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"/>","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","logout":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","shrink":"<path d=\"m14 10 7-7\"/><path d=\"M20 10h-6V4\"/><path d=\"m3 21 7-7\"/><path d=\"M4 14h6v6\"/>","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>","phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","pen":"<path d=\"M13 21h8\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","alert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/>","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>","pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","mail":"<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>"};
   function svg(n, cls) { return '<svg class="' + (cls || "ic") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || "") + "</svg>"; }
   window.MEPICON = { svg: svg, has: function (n) { return !!ICONS[n]; } };
+
+  /* ---------- إيموجي الواجهة → أيقونات SVG (مركزيًا، للنصوص المعروضة فقط) ----------
+     لا يلمس السمات ولا الحقول ولا روابط المشاركة؛ أعلام الدول ودوائر الحالة والقلوب تبقى كما هي. */
+  var EMO = { "🧭": "compass", "📅": "calendar", "🗓": "calendar", "⏳": "timer", "⏰": "timer", "🕘": "timer", "🛡": "shield", "🗂": "folder",
+    "🔗": "link", "📞": "phone", "📝": "pen", "✍": "pen", "📘": "book", "📖": "book", "📚": "library", "📍": "pin", "📋": "clip", "📄": "file",
+    "🎓": "grad", "🌍": "globe", "🌏": "globe", "✉": "mail", "✈": "send", "⚠": "alert", "✅": "check", "👤": "user", "🧮": "calc", "🤖": "bot",
+    "🔎": "search", "🔍": "search", "💬": "msg", "🏷": "tag", "🏠": "house", "🏅": "award", "🌟": "star", "⭐": "star", "💼": "brief", "📰": "news",
+    "🎯": "target", "🏛": "landmark", "🗣": "languages", "🏮": "languages", "🛎": "bell", "🔔": "bell", "❓": "info", "🧰": "brief", "🧠": "sparkles", "📢": "megaphone", "⚖": "scale" };
+  var EMO_RE = new RegExp("(" + Object.keys(EMO).join("|") + ")️?\\s?", "g");
+  var EMO_SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|SELECT|TITLE|NOSCRIPT|CODE|PRE|svg)$/i;
+  function emoText(t) {
+    var v = t.nodeValue; if (!v || v.length > 400) return;
+    EMO_RE.lastIndex = 0; if (!EMO_RE.test(v)) return;
+    var el = t.parentNode; if (!el || el.closest && el.closest("[data-no-ic],[contenteditable]")) return;
+    var f = document.createDocumentFragment(), last = 0; EMO_RE.lastIndex = 0;
+    v.replace(EMO_RE, function (m, e, i) {
+      if (i > last) f.appendChild(document.createTextNode(v.slice(last, i)));
+      var w = document.createElement("span"); w.className = "ic-emo"; w.setAttribute("aria-hidden", "true");
+      w.innerHTML = svg(EMO[e]); f.appendChild(w); last = i + m.length; return m;
+    });
+    if (last < v.length) f.appendChild(document.createTextNode(v.slice(last)));
+    el.replaceChild(f, t);
+  }
+  function emoScan(root) {
+    if (!root || root.nodeType === 3) { if (root && root.parentNode && !EMO_SKIP.test(root.parentNode.nodeName)) emoText(root); return; }
+    if (root.nodeType !== 1 || EMO_SKIP.test(root.nodeName)) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode; return p && !EMO_SKIP.test(p.nodeName) && !(p.closest && p.closest("svg,textarea,select")) ? 1 : 2; } }), list = [], n;
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(emoText);
+  }
+  var emoQ = [], emoT = 0;
+  function emoFlush() { emoT = 0; var q = emoQ; emoQ = []; q.forEach(function (n) { if (n.isConnected) emoScan(n); }); }
+  function emoStart() {
+    if (!document.body || !window.MutationObserver) return;
+    emoScan(document.body);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { if (m.type === "characterData") emoQ.push(m.target); else m.addedNodes.forEach(function (n) { emoQ.push(n); }); });
+      if (!emoT) emoT = requestAnimationFrame(emoFlush);
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", emoStart); else emoStart();
 
   function lang() {
     var l = root.getAttribute("lang") || "";
@@ -144,7 +187,26 @@
 
   var HOME = I("home", "", "house", "الرئيسية", "Home");
   var GROUPS = [
-    { g: "opps", i: "grad", t: { ar: "الفرص والمنح", en: "Opportunities" }, s: { ar: "المنح", en: "Scholarships" }, items: [
+    { g: "me", i: "user", t: { ar: "مساحتي الشخصية", en: "My space" }, s: { ar: "مساحتي", en: "Me" }, items: [
+      I("account", "opportunities/account.html", "dash", "لوحتي", "My dashboard"),
+      I("my-learn", "opportunities/account.html#learn", "book", "تعلّمي", "My learning"),
+      I("favs", "opportunities/account.html#saved", "heart", "محفوظاتي", "Saved"),
+      I("journey", "opportunities/account.html#journey", "route", "رحلتي الدراسية", "My journey"),
+      I("notifs", "opportunities/account.html#notifs", "bell", "إشعاراتي", "Notifications"),
+      I("certs", "opportunities/account.html#certs", "award", "شهاداتي", "Certificates")
+    ] },
+    { g: "learn", i: "book", t: { ar: "التعليم والتطوير", en: "Learning" }, s: { ar: "التعلّم", en: "Learn" }, items: [
+      I("academy", "academy/", "grad", "أكاديمية الشرق الأوسط", "Middle East Academy"),
+      I("csca", "csca/", "flask", "أكاديمية CSCA", "CSCA Academy"),
+      I("ex-courses", "explore/#/courses", "play", "الدورات", "Courses"),
+      I("ex-languages", "explore/#/languages", "languages", "اللغات", "Languages"),
+      I("ex-tests", "explore/#/tests", "clip", "الاختبارات", "Tests"),
+      I("majors", "majors/", "book", "دليل التخصصات", "Majors guide"),
+      I("ex-articles", "explore/#/articles", "news", "المقالات", "Articles"),
+      I("guides", "scholarships/", "library", "مكتبة الأدلة", "Guides library"),
+      I("guide", "guide.html", "compass", "الدليل الشامل", "Complete guide")
+    ] },
+    { g: "opps", i: "grad", t: { ar: "المنح والمستقبل", en: "Scholarships & future" }, s: { ar: "المنح", en: "Scholarships" }, items: [
       I("hub", "opportunities/", "sparkles", "كل الفرص والمنح", "All opportunities"),
       I("ex-scholarships", "explore/#/scholarships", "grad", "المنح الدراسية", "Scholarships"),
       I("lang", "opportunities/china-language.html", "languages", "برامج اللغة الصينية", "Chinese language"),
@@ -153,39 +215,29 @@
       I("hungary", "opportunities/hungary.html", "flag", "المنحة المجرية", "Hungary"),
       I("kazakh", "opportunities/kazakhstan.html", "flag", "المنحة الكازاخستانية", "Kazakhstan"),
       I("exchange", "opportunities/exchange.html", "users", "التبادل الثقافي", "Cultural exchange"),
-      I("compare", "opportunities/compare.html", "scale", "مقارنة المنح", "Compare")
-    ] },
-    { g: "unis", i: "landmark", t: { ar: "الجامعات والتخصصات", en: "Universities" }, s: { ar: "الجامعات", en: "Universities" }, items: [
+      I("compare", "opportunities/compare.html", "scale", "مقارنة المنح", "Compare"),
       I("ex-universities", "explore/#/universities", "landmark", "الجامعات", "Universities"),
       I("ex-countries", "explore/#/countries", "globe", "الدول", "Countries"),
-      I("majors", "majors/", "book", "دليل التخصصات", "Majors guide"),
-      I("map", "opportunities/map.html", "map", "خريطة الجامعات", "Universities map")
+      I("map", "opportunities/map.html", "map", "خريطة الجامعات", "Universities map"),
+      I("ex-jobs", "explore/#/jobs", "brief", "الوظائف", "Jobs")
     ] },
-    { g: "learn", i: "book", t: { ar: "التعلّم", en: "Learn" }, items: [
-      I("academy", "academy/", "grad", "أكاديمية الشرق الأوسط", "Middle East Academy"),
-      I("csca", "csca/", "flask", "أكاديمية CSCA", "CSCA Academy"),
-      I("ex-courses", "explore/#/courses", "play", "الدورات", "Courses"),
-      I("ex-languages", "explore/#/languages", "languages", "اللغات", "Languages"),
-      I("ex-tests", "explore/#/tests", "clip", "الاختبارات", "Tests"),
-      I("ex-articles", "explore/#/articles", "news", "المقالات", "Articles"),
-      I("guides", "scholarships/", "library", "مكتبة الأدلة", "Guides library"),
-      I("guide", "guide.html", "compass", "الدليل الشامل", "Complete guide"),
-      I("stories", "stories/", "star", "قصص النجاح", "Success stories")
-    ] },
-    { g: "tools", i: "calc", t: { ar: "الأدوات", en: "Tools" }, items: [
+    { g: "tools", i: "calc", t: { ar: "الأدوات الذكية", en: "Smart tools" }, s: { ar: "الأدوات", en: "Tools" }, items: [
       I("fileprep", "opportunities/file-prep.html", "folder", "ملف المنحة", "Scholarship file"),
       I("calendar", "opportunities/calendar.html", "calendar", "الرزنامة الأكاديمية", "Academic calendar"),
       I("templates", "opportunities/templates.html", "file", "نماذج جاهزة", "Templates"),
       I("timer", "study-timer/", "timer", "مؤقت المذاكرة", "Study timer"),
       I("compress", "opportunities/compress.html", "shrink", "ضغط الملفات", "Compress files"),
-      I("ex-tools", "explore/#/tools", "calc", "كل الأدوات", "All tools"),
-      I("ex-ai", "explore/#/ai", "bot", "أدوات الذكاء الاصطناعي", "AI tools")
+      I("ex-ai", "explore/#/ai", "bot", "أدوات الذكاء الاصطناعي", "AI tools"),
+      I("ex-tools", "explore/#/tools", "calc", "كل الأدوات", "All tools")
     ] },
-    { g: "more", i: "grid", t: { ar: "المزيد", en: "More" }, items: [
-      I("ex-services", "explore/#/services", "buoy", "الخدمات", "Services"),
-      I("ex-jobs", "explore/#/jobs", "brief", "الوظائف", "Jobs"),
-      I("account", "opportunities/account.html", "dash", "لوحتي", "My dashboard"),
+    { g: "community", i: "users", t: { ar: "المجتمع", en: "Community" }, items: [
+      I("stories", "stories/", "star", "قصص النجاح", "Success stories"),
       I("channels", "opportunities/channels.html", "megaphone", "قنواتي", "My channels"),
+      I("ex-services", "explore/#/services", "buoy", "الخدمات", "Services"),
+      I("messages", "opportunities/account.html#messages", "msg", "مراسلاتي", "Messages")
+    ] },
+    { g: "settings", i: "sliders", t: { ar: "الإعدادات", en: "Settings" }, items: [
+      I("settings", "opportunities/account.html#settings", "sliders", "إعدادات الحساب", "Account settings"),
       I("about", "opportunities/about.html", "info", "من نحن", "About us")
     ] }
   ];
@@ -361,7 +413,7 @@
   }
 
   /* ---------- القائمة الجانبية (الجوال) ---------- */
-  var DRW = null, DRW_OPENER = null;
+  var DRW = null, DRW_OPENER = null, DRW_ST = (function () { try { return JSON.parse(localStorage.getItem("mep-drw-st")) || {}; } catch (e) { return {}; } })();
   function drwBuild() {
     if (DRW) return DRW;
     var en = lang() === "en";
@@ -371,8 +423,8 @@
       '<div class="mep-drw-h"><img src="' + ROOT + 'meep-emblem-sm.png" alt=""><b>' + (en ? "Middle East Educational Platform" : "منصة الشرق الأوسط التعليمية") + '</b><button type="button" class="mep-ib" data-x aria-label="' + (en ? "Close" : "إغلاق") + '">' + svg("x") + "</button></div>" +
       '<div class="mep-drw-b"><a class="mep-drw-a' + (CUR === "home" ? " active" : "") + '" href="' + href("") + '" data-nav="home"><span class="mep-sq">' + svg("house") + '</span><span class="lb">' + esc(L(HOME.t)) + "</span></a>" +
       GROUPS.map(function (G) {
-        var has = G.items.some(function (it) { return it.k === CUR; });
-        return '<div class="mep-drw-g' + (has ? " open cur" : "") + '"><button type="button" class="mep-drw-gb" aria-expanded="' + has + '"><span class="mep-sq">' + svg(G.i) + '</span><span class="lb">' + esc(L(G.t)) + "</span>" + svg("chev", "ic cv") + "</button>" +
+        var has = G.items.some(function (it) { return it.k === CUR; }), op = has || DRW_ST[G.g] === 1;
+        return '<div class="mep-drw-g' + (op ? " open" : "") + (has ? " cur" : "") + '" data-g="' + G.g + '"><button type="button" class="mep-drw-gb" aria-expanded="' + op + '"><span class="mep-sq">' + svg(G.i) + '</span><span class="lb">' + esc(L(G.t)) + "</span>" + svg("chev", "ic cv") + "</button>" +
           '<div class="mep-drw-l">' + G.items.map(function (it) { return itemLink(it); }).join("") + "</div></div>";
       }).join("") +
       (lb ? '<div class="mep-drw-f"><button type="button" class="mep-drw-a" data-lang><span class="mep-sq">' + svg("globe") + '</span><span class="lb">' + (en ? "العربية" : "English") + "</span></button></div>" : "") +
@@ -385,11 +437,12 @@
       if (t.hasAttribute("data-lang")) { var b = document.getElementById("mepLangBtn"); if (b) b.click(); return; }
       if (t.classList.contains("mep-drw-gb")) {
         var g = t.parentNode, on = !g.classList.contains("open");
-        g.classList.toggle("open", on); t.setAttribute("aria-expanded", on ? "true" : "false"); return;
+        g.classList.toggle("open", on); t.setAttribute("aria-expanded", on ? "true" : "false");
+        DRW_ST[g.getAttribute("data-g")] = on ? 1 : 0; try { localStorage.setItem("mep-drw-st", JSON.stringify(DRW_ST)); } catch (er) {} return;
       }
       setTimeout(drwClose, 0);
     });
-    DRW = d; return d;
+    DRW = d; badge(LSget("mep-nt-unread", 0)); return d;
   }
   function drwOpen() {
     var d = drwBuild(); DRW_OPENER = document.activeElement;
@@ -413,28 +466,34 @@
     b.addEventListener("click", drwOpen);
   }
 
-  /* ---------- الشريط السفلي: الرئيسية، البحث، المفضلة، قنواتي، الإشعارات ---------- */
+  /* ---------- الشريط السفلي: الرئيسية، التعلّم، المنح، الإشعارات، حسابي ---------- */
   var BBAR = [
     I("home", "", "house", "الرئيسية", "Home"),
-    I("search", "explore/", "search", "البحث", "Search"),
-    I("favs", "opportunities/account.html#saved", "heart", "المفضلة", "Favorites"),
-    I("channels", "opportunities/channels.html", "megaphone", "قنواتي", "Channels"),
-    I("notifs", "opportunities/account.html#notifs", "bell", "الإشعارات", "Alerts")
+    I("learn", "academy/", "book", "التعلّم", "Learn"),
+    I("opps", "opportunities/", "grad", "المنح", "Scholarships"),
+    I("notifs", "opportunities/account.html#notifs", "bell", "الإشعارات", "Alerts"),
+    I("me", "opportunities/account.html", "user", "حسابي", "Account")
   ];
   function bbarKey() {
     var p = location.pathname, r; try { r = new URL(ROOT).pathname; } catch (e) { r = "/"; }
-    var rel = p.indexOf(r) === 0 ? p.slice(r.length) : p.replace(/^\//, "");
+    var rel = p.indexOf(r) === 0 ? p.slice(r.length) : p.replace(/^\//, ""), h = location.hash;
     if (rel === "" || rel === "index.html") return "home";
-    if (/^explore\//.test(rel) && /^#\/favs/.test(location.hash)) return "favs";
-    if (/^opportunities\/account\.html/.test(rel)) return /^#saved/.test(location.hash) ? "favs" : /^#notifs/.test(location.hash) ? "notifs" : "";
-    if (/^opportunities\/channels\.html/.test(rel)) return "channels";
-    if (/^explore\/?$/.test(rel) || /^explore\/index\.html/.test(rel)) return /^#\/search/.test(location.hash) ? "search" : "";
+    if (/^opportunities\/account\.html/.test(rel)) return /^#notifs/.test(h) ? "notifs" : "me";
+    if (/^(academy|csca|majors|study-timer|exchange-exam)\//.test(rel) || rel === "guide.html") return "learn";
+    if (/^scholarships\//.test(rel) || /^opportunities\/((index|bachelor|graduate|china-language|hungary|kazakhstan|exchange|compare|map)\.html)?$/.test(rel)) return "opps";
+    if (/^explore\//.test(rel)) return /^#\/(scholarships|universities|countries|jobs)/.test(h) ? "opps" : /^#\/(courses|languages|tests|articles)/.test(h) ? "learn" : "";
     return "";
   }
   /* عداد الإشعارات غير المقروءة: إشعارات القاعدة (العامة + الشخصية) ومواعيد الإغلاق التي حسبتها لوحة الطالب */
   function LSget(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function LSset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function badge(n) {
+    document.querySelectorAll('.mep-drw a[data-nav="notifs"], .mep-navg a[data-nav="notifs"]').forEach(function (m) {
+      var e = m.querySelector(".mep-cnt"); if (!n) { if (e) e.remove(); return; }
+      if (!e) { e = document.createElement("em"); e.className = "mep-cnt"; m.appendChild(e); } e.textContent = n > 99 ? "99+" : n;
+    });
+    var bl = document.getElementById("mepBell");
+    if (bl) { var be = bl.querySelector(".mep-bdg"); if (!n) { if (be) be.remove(); } else { if (!be) { be = document.createElement("em"); be.className = "mep-bdg"; bl.appendChild(be); } be.textContent = n > 99 ? "99+" : n; } bl.setAttribute("aria-label", L({ ar: "الإشعارات", en: "Notifications" }) + (n ? " (" + n + ")" : "")); }
     var a = document.querySelector('#mepBbar a[data-k="notifs"]'); if (!a) return;
     var b = a.querySelector(".mep-bdg");
     if (!n) { if (b) b.remove(); a.setAttribute("aria-label", L({ ar: "الإشعارات", en: "Alerts" })); return; }
@@ -456,6 +515,7 @@
     var h = { apikey: key }, tk = token(); if (tk) h.Authorization = "Bearer " + tk;
     fetch(url + "/rest/v1/student_notifications?select=id,kind,title,url&order=created_at.desc&limit=100", { headers: h }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
       if (!rows) return;
+      LSset("mep-nt-cache", rows.slice(0, 20).map(function (n) { return { id: n.id, kind: n.kind, title: n.title, url: n.url }; }));
       var read = LSget("mep-nt-read", []), prefs = LSget("mep-prefs", {}), mute = prefs.mute || {};
       var fresh = rows.filter(function (n) { return read.indexOf("n" + n.id) < 0; });
       var n = fresh.length + LSget("mep-nt-local", []).filter(function (id) { return read.indexOf(id) < 0; }).length;
@@ -474,6 +534,54 @@
       }
     }).catch(function () {});
   }
+  /* ---------- مركز الإشعارات السريع (جرس الشريط العلوي) ---------- */
+  var NP = null;
+  function ntUrl(x) { return x.url ? (/^https:/.test(x.url) ? x.url : ROOT + x.url) : ROOT + "opportunities/account.html#notifs"; }
+  function npRender() {
+    var rows = LSget("mep-nt-cache", []), read = LSget("mep-nt-read", []), en = lang() === "en";
+    var list = rows.slice(0, 6).map(function (x) {
+      var t = x.title || {}, un = read.indexOf("n" + x.id) < 0;
+      return '<a class="mep-np-it' + (un ? " un" : "") + '" href="' + esc(ntUrl(x)) + '" data-id="n' + esc(x.id) + '">' + (un ? '<span class="meep-dot-unread" aria-hidden="true"></span><span class="sr">' + (en ? "Unread: " : "غير مقروء: ") + "</span>" : "") + esc(L(t) || t.ar || "") + "</a>";
+    }).join("");
+    NP.querySelector(".mep-np-l").innerHTML = list || '<p class="mep-np-e">' + (en ? "No notifications yet." : "لا توجد إشعارات بعد.") + "</p>";
+    var n = LSget("mep-nt-unread", 0); NP.querySelector("[data-all-read]").hidden = !n;
+  }
+  function npToggle(btn) {
+    if (!NP) {
+      var en = lang() === "en";
+      NP = document.createElement("div"); NP.className = "mep-np"; NP.id = "mepNp"; NP.hidden = true; NP.setAttribute("role", "dialog"); NP.setAttribute("aria-label", en ? "Notifications" : "الإشعارات");
+      NP.innerHTML = '<div class="mep-np-h"><b>' + (en ? "Notifications" : "الإشعارات") + '</b><button type="button" class="mep-np-x" data-all-read>' + (en ? "Mark all read" : "تحديد الكل كمقروء") + '</button></div><div class="mep-np-l"></div><a class="mep-np-f" href="' + ROOT + 'opportunities/account.html#notifs">' + (en ? "Open notification center" : "فتح مركز الإشعارات") + "</a>";
+      document.body.appendChild(NP);
+      NP.addEventListener("click", function (e) {
+        var it = e.target.closest(".mep-np-it"), all = e.target.closest("[data-all-read]"), read = LSget("mep-nt-read", []);
+        if (it) { if (read.indexOf(it.getAttribute("data-id")) < 0) read.push(it.getAttribute("data-id")); LSset("mep-nt-read", read.slice(-400)); LSset("mep-nt-unread", Math.max(0, LSget("mep-nt-unread", 0) - 1)); return; }
+        if (all) {
+          LSget("mep-nt-cache", []).forEach(function (x) { if (read.indexOf("n" + x.id) < 0) read.push("n" + x.id); });
+          LSget("mep-nt-local", []).forEach(function (id) { if (read.indexOf(id) < 0) read.push(id); });
+          LSset("mep-nt-read", read.slice(-400)); LSset("mep-nt-unread", 0); badge(0); npRender();
+        }
+      });
+      document.addEventListener("click", function (e) { if (NP && !NP.hidden && !NP.contains(e.target) && !e.target.closest("#mepBell")) npClose(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && NP && !NP.hidden) { npClose(); var b = document.getElementById("mepBell"); if (b) b.focus(); } });
+    }
+    if (!NP.hidden) return npClose();
+    npRender(); NP.hidden = false; btn.setAttribute("aria-expanded", "true");
+    var r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 16);
+    NP.style.width = w + "px"; NP.style.top = (r.bottom + 8) + "px";
+    NP.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+  }
+  function npClose() { if (!NP || NP.hidden) return; NP.hidden = true; var b = document.getElementById("mepBell"); if (b) b.setAttribute("aria-expanded", "false"); }
+  function bell() {
+    var host = document.querySelector(".mep-topbar .mep-wrap, .guide-nav .guide-wrap");
+    if (!host || document.getElementById("mepBell") || /account\.html$/.test(location.pathname)) return;
+    var b = document.createElement("button"); b.type = "button"; b.id = "mepBell"; b.className = "mep-theme-btn mep-bell";
+    b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-label", L({ ar: "الإشعارات", en: "Notifications" }));
+    b.innerHTML = svg("bell");
+    var before = host.querySelector("#mepTheme, #mepAcct, .mep-lang-btn");
+    if (before) host.insertBefore(b, before); else host.appendChild(b);
+    b.addEventListener("click", function (e) { e.stopPropagation(); npToggle(b); });
+  }
   function bbarActive() {
     var bar = document.getElementById("mepBbar"); if (!bar) return;
     var k = bbarKey();
@@ -482,7 +590,7 @@
   function bbar() {
     if (!document.body || document.body.hasAttribute("data-no-bbar")) return;
     if (!document.querySelector(".mep-topbar, .guide-nav")) return;
-    css(); menuBtn();
+    css(); menuBtn(); bell();
     if (document.getElementById("mepBbar")) return;
     var n = document.createElement("nav"); n.id = "mepBbar"; n.className = "mep-bbar";
     n.setAttribute("aria-label", lang() === "en" ? "Quick navigation" : "تنقّل سريع");

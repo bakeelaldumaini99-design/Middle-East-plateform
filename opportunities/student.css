@@ -143,3 +143,25 @@ html[data-theme=dark] .stu-bub:not(.adm) .ic, html[data-theme=dark] .stu-cd { co
 .stu-complete .mep-progress, .stu-resume .mep-progress { margin: 8px 0; }
 .stu-row select { min-width: 130px; }
 .stu-row.col > div { flex: none; }
+
+/* Phase 6: النقاط والشارات (خلف مفتاح gamification) */
+.stu-gam-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.stu-gam-top strong { display: block; font-size: 1.05rem; }
+.stu-gam-top small { color: var(--meep-text-2, #64748B); }
+.stu-gam-streak { display: grid; justify-items: center; min-width: 72px; padding: 8px 10px; border-radius: 12px; background: var(--meep-ivory, #FAF8F4); border: 1px solid var(--meep-border, #E2E8F0); color: var(--meep-burgundy, #8B0E1D); }
+.stu-gam-streak b { font-size: 1.25rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stu-gam-streak small { font-size: .72rem; color: var(--meep-text-2, #64748B); }
+.stu-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 12px 0 4px; }
+.stu-badges li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(221,174,54,.14); border: 1px solid var(--meep-gold, #DDAE36); color: #5c430a; font-weight: 600; font-size: .85rem; }
+.stu-badges .ic { width: 16px; height: 16px; color: var(--meep-gold-muted, #B8892A); }
+[data-theme="dark"] .stu-gam-streak { background: rgba(255,255,255,.04); color: var(--meep-gold); }
+[data-theme="dark"] .stu-badges li { color: #f2d38a; }
+.stu-gam .mep-progress { height: 8px; margin: 8px 0; }
+.stu-lb-l { list-style: none; padding: 0; margin: 0; }
+.stu-lb-l li { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--meep-border, #E2E8F0); font-variant-numeric: tabular-nums; }
+.stu-lb-l li b { flex: 1; }
+.stu-lb-l li span:last-child { color: var(--meep-text-2, #64748B); font-size: .9rem; }
+.stu-lb-l .rk { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--meep-bg, #F8F9FB); font-weight: 700; font-size: .85rem; }
+.stu-lb-l li:nth-child(-n+3) .rk { background: rgba(221,174,54,.2); color: #5c430a; }
+.stu-lb-l li.me { background: rgba(139,14,29,.05); border-radius: 8px; }
+[data-theme="dark"] .stu-lb-l li:nth-child(-n+3) .rk { color: #f2d38a; }

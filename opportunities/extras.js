@@ -79,7 +79,7 @@
     return '<div class="mep-remind-btns">' +
       '<a class="mep-btn sm" href="' + icsHref([it]) + '" download="deadline-' + esc(it.id) + '.ics">📅 ' + esc(tx("أضف إلى تقويم الجوال", "Add to phone calendar")) + "</a>" +
       '<a class="mep-btn sm ghost" href="' + esc(gcalHref(it)) + '" target="_blank" rel="noopener">🗓️ Google Calendar</a>' +
-      '<a class="mep-btn sm ghost wa" href="' + esc(waHref(it)) + '" target="_blank" rel="noopener">🟢 ' + esc(tx("اطلب تذكيرًا عبر واتساب", "Ask for a WhatsApp reminder")) + "</a>" +
+      '<a class="mep-btn sm ghost wa" href="' + esc(waHref(it)) + '" target="_blank" rel="noopener">' + (window.MEPICON ? MEPICON.svg("msg") + " " : "") + esc(tx("اطلب تذكيرًا عبر واتساب", "Ask for a WhatsApp reminder")) + "</a>" +
       "</div>";
   }
   function remindBlock(id) {
@@ -349,11 +349,11 @@
     var f = featuredPick(); if (!f) return "";
     var left = f.deadline ? M.daysLeft(f.deadline) : null;
     return '<article class="mep-feat mep-fade">' +
-      '<div class="mep-feat-top"><span class="mep-feat-badge">⭐ ' + esc(tx("منحة الأسبوع المميزة", "Scholarship of the Week")) + "</span>" +
-      (left != null ? '<span class="mep-feat-left">⏳ ' + esc(left > 0 ? tx("يغلق بعد " + left + " يوم", left + " days left") : tx("يغلق اليوم", "Closes today")) + "</span>" : "") + "</div>" +
+      '<div class="mep-feat-top"><span class="mep-feat-badge">' + (window.MEPICON ? MEPICON.svg("star") + " " : "") + esc(tx("منحة الأسبوع المميزة", "Scholarship of the Week")) + "</span>" +
+      (left != null ? '<span class="mep-feat-left">' + (window.MEPICON ? MEPICON.svg("timer") + " " : "") + esc(left > 0 ? tx("يغلق بعد " + left + " يوم", left + " days left") : tx("يغلق اليوم", "Closes today")) + "</span>" : "") + "</div>" +
       '<div class="mep-feat-body"><span class="mep-feat-flag">' + f.flag + "</span><div>" +
       "<h3>" + esc(t(f.name)) + "</h3><p class=\"mep-feat-tag\">" + esc(t(f.tag)) + "</p></div></div>" +
-      '<ul class="mep-feat-perks">' + f.perks.map(function (x) { return "<li>✓ " + esc(t(x)) + "</li>"; }).join("") + "</ul>" +
+      '<ul class="mep-feat-perks">' + f.perks.map(function (x) { return "<li>" + (window.MEPICON ? MEPICON.svg("check") + " " : "") + esc(t(x)) + "</li>"; }).join("") + "</ul>" +
       '<div class="mep-feat-foot"><a class="mep-btn" href="' + esc(f.page) + '">' + esc(tx("التفاصيل وطريقة التقديم ←", "Details & how to apply →")) + "</a>" +
       (f.deadline ? "<small>" + esc(tx("آخر موعد: ", "Deadline: ") + M.fmtDate(f.deadline)) + "</small>" : "") + "</div></article>";
   }
@@ -446,8 +446,8 @@
       var share = "https://wa.me/" + D.contact.whatsapp + "?text=" + encodeURIComponent(tx("مرحبًا، أحب أشارك تجربتي مع منصة الشرق الأوسط التعليمية: ", "Hello, I'd like to share my experience with the Middle East Educational Platform: "));
       ts.innerHTML = (D.testimonials.length
         ? '<div class="mep-testi-grid">' + D.testimonials.map(function (x) { return '<figure class="mep-testi"><blockquote>“' + esc(t(x.text)) + '”</blockquote><figcaption><b>' + esc(x.name) + "</b>" + (x.from ? " — " + esc(x.from) : "") + (x.program ? "<small>" + esc(t(x.program)) + "</small>" : "") + "</figcaption></figure>"; }).join("") + "</div>"
-        : '<div class="mep-empty"><div class="big">💬</div><p>' + esc(tx("كن أول من يشارك تجربته! استفدت من المنصة أو حصلت على قبول؟ أرسل لنا قصتك لننشرها هنا بإذنك.", "Be the first to share! Did the platform help you or did you get admitted? Send us your story and we'll publish it here with your permission.")) + "</p></div>") +
-        '<p style="text-align:center;margin-top:14px"><a class="mep-btn ghost" href="' + esc(share) + '" target="_blank" rel="noopener">🟢 ' + esc(tx("شارك تجربتك عبر واتساب", "Share your experience on WhatsApp")) + "</a></p>";
+        : '<div class="mep-empty"><div class="big">' + (window.MEPICON ? MEPICON.svg("msg") : "") + '</div><p>' + esc(tx("كن أول من يشارك تجربته! استفدت من المنصة أو حصلت على قبول؟ أرسل لنا قصتك لننشرها هنا بإذنك.", "Be the first to share! Did the platform help you or did you get admitted? Send us your story and we'll publish it here with your permission.")) + "</p></div>") +
+        '<p style="text-align:center;margin-top:14px"><a class="mep-btn ghost" href="' + esc(share) + '" target="_blank" rel="noopener">' + (window.MEPICON ? MEPICON.svg("msg") + " " : "") + esc(tx("شارك تجربتك عبر واتساب", "Share your experience on WhatsApp")) + "</a></p>";
     }
   }
 
@@ -482,7 +482,7 @@
       '<p class="mep-note">' + esc(tx("كل محتوى المنصة مجاني. لا نطلب أي رسوم مقابل المعلومات أو التقديم، واحذر ممن يطلب منك مالًا باسم المنصة.", "All platform content is free. We never charge for information or applications — beware of anyone asking you for money in the platform's name.")) + "</p></section>" +
       '<section class="mep-section mep-fade"><h3>💬 ' + esc(tx("تواصل معنا", "Contact us")) + "</h3><p>" +
       esc(tx("عندك سؤال، أو وجدت معلومة تحتاج تصحيحًا، أو تريد مشاركة قصة قبولك؟ يسعدنا تواصلك.", "Have a question, found something to correct, or want to share your admission story? We'd love to hear from you.")) + "</p>" +
-      '<div class="mep-card-foot"><a class="mep-btn" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener">🟢 ' + esc(tx("راسلنا على واتساب", "Message us on WhatsApp")) + "</a>" +
+      '<div class="mep-card-foot"><a class="mep-btn" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener">' + (window.MEPICON ? MEPICON.svg("msg") + " " : "") + esc(tx("راسلنا على واتساب", "Message us on WhatsApp")) + "</a>" +
       (c.telegram ? '<a class="mep-btn ghost" href="' + esc(c.telegram) + '" target="_blank" rel="noopener noreferrer">✈️ ' + esc(tx("قناتنا على تلجرام", "Our Telegram channel")) + "</a>" : "") +
       (phone ? '<a class="mep-btn ghost" href="tel:' + esc(phone) + '">📞 ' + esc(c.phone) + "</a>" : "") + "</div></section>" +
       "</div>";

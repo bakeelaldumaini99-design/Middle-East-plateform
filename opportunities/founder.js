@@ -42,7 +42,7 @@
   ];
   var contact = D.contact || {};
   var links = '<div class="mep-card-foot">' +
-    (contact.whatsapp ? '<a class="mep-btn" href="https://wa.me/' + esc(contact.whatsapp) + '" target="_blank" rel="noopener noreferrer">🟢 ' + esc(tx("واتساب المنصة", "Platform WhatsApp")) + "</a>" : "") +
+    (contact.whatsapp ? '<a class="mep-btn" href="https://wa.me/' + esc(contact.whatsapp) + '" target="_blank" rel="noopener noreferrer">💬 ' + esc(tx("واتساب المنصة", "Platform WhatsApp")) + "</a>" : "") +
     (contact.telegram ? '<a class="mep-btn ghost" href="' + esc(contact.telegram) + '" target="_blank" rel="noopener noreferrer">✈️ ' + esc(tx("قناة تلجرام", "Telegram channel")) + "</a>" : "") + "</div>";
 
   var html = M.banner({ ar: "مؤسس المنصة", en: "Platform founder" }, { ar: "بكيل شاجع شاجع الدميني", en: "Bakeel Shajea Shajea Aldumaini" }) +
