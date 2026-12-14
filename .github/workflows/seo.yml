@@ -1,0 +1,29 @@
+name: SEO
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Guide stats match the live question bank
+        run: node tools/seo/build.js --check
+  indexnow:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Wait for the Cloudflare deploy
+        run: sleep 180
+      - name: Submit changed URLs to IndexNow
+        run: node tools/seo/indexnow.js $(git diff --name-only HEAD~1 HEAD)
