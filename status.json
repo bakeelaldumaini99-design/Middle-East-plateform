@@ -1,0 +1,276 @@
+{
+ "checkedAt": "2026-12-14T13:22:01.382Z",
+ "runner": "GitHub Actions (Linux)",
+ "note": "Bot rows use the bot User-Agent from a GitHub IP; they detect UA-based blocking, not IP-verified bot handling.",
+ "dns": {
+  "middleeast.stream": {
+   "A": [
+    "172.67.182.232",
+    "104.21.75.230"
+   ],
+   "AAAA": [
+    "2606:4700:3031::ac43:b6e8",
+    "2606:4700:3034::6815:4be6"
+   ]
+  },
+  "www.middleeast.stream": {
+   "A": [
+    "172.67.182.232",
+    "104.21.75.230"
+   ],
+   "AAAA": [
+    "2606:4700:3031::ac43:b6e8",
+    "2606:4700:3034::6815:4be6"
+   ]
+  }
+ },
+ "tls": {
+  "validTo": "Feb 19 18:00:52 2027 GMT",
+  "issuer": "Google Trust Services"
+ },
+ "redirects": {
+  "www": {
+   "status": 301,
+   "location": "https://middleeast.stream/"
+  },
+  "http": {
+   "status": 200,
+   "location": null
+  }
+ },
+ "bots": {
+  "browser": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 161
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 115
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 110
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 103
+   }
+  },
+  "Googlebot": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 100
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 31
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 29
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 34
+   }
+  },
+  "Bingbot": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 24
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 27
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 117
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 89
+   }
+  },
+  "OAI-SearchBot": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 33
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 33
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 31
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 18
+   }
+  },
+  "ChatGPT-User": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 101
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 30
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 17
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 19
+   }
+  },
+  "Claude-SearchBot": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 22
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 18
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 18
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 17
+   }
+  },
+  "PerplexityBot": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 19
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 18
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 27
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 18
+   }
+  },
+  "Baiduspider": {
+   "/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 21
+   },
+   "/csca/guide/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 19
+   },
+   "/csca/guide/en/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 19
+   },
+   "/csca/guide/zh/": {
+    "status": 200,
+    "challenge": false,
+    "ms": 18
+   }
+  }
+ },
+ "sitemap": {
+  "status": 200,
+  "urls": 90
+ },
+ "pages": {
+  "total": 90,
+  "ok": 90,
+  "problems": [],
+  "thin": [
+   "https://middleeast.stream/academy/",
+   "https://middleeast.stream/csca/",
+   "https://middleeast.stream/exchange-exam/",
+   "https://middleeast.stream/explore/",
+   "https://middleeast.stream/majors/",
+   "https://middleeast.stream/opportunities/about",
+   "https://middleeast.stream/opportunities/bachelor",
+   "https://middleeast.stream/opportunities/calendar",
+   "https://middleeast.stream/opportunities/channels",
+   "https://middleeast.stream/opportunities/china-language",
+   "https://middleeast.stream/opportunities/compare",
+   "https://middleeast.stream/opportunities/compress",
+   "https://middleeast.stream/opportunities/exchange",
+   "https://middleeast.stream/opportunities/file-prep",
+   "https://middleeast.stream/opportunities/founder",
+   "https://middleeast.stream/opportunities/graduate",
+   "https://middleeast.stream/opportunities/hungary",
+   "https://middleeast.stream/opportunities/",
+   "https://middleeast.stream/opportunities/kazakhstan",
+   "https://middleeast.stream/opportunities/map",
+   "https://middleeast.stream/opportunities/templates",
+   "https://middleeast.stream/stories/",
+   "https://middleeast.stream/study-timer/",
+   "https://middleeast.stream/csca/guide/zh/registration/",
+   "https://middleeast.stream/csca/guide/zh/universities/",
+   "https://middleeast.stream/csca/guide/zh/faq/",
+   "https://middleeast.stream/csca/guide/zh/about-platform/"
+  ]
+ },
+ "robots": {
+  "status": 200,
+  "sitemap": true,
+  "blocksAll": true
+ },
+ "speed": {
+  "/ mobile": {
+   "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+  },
+  "/ desktop": {
+   "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+  },
+  "/csca/guide/ mobile": {
+   "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+  },
+  "/csca/guide/ desktop": {
+   "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+  }
+ }
+}
