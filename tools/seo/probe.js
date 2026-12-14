@@ -31,9 +31,23 @@ function certExpiry(host) {
     s.on('error', e => res({ error: e.message })); s.on('timeout', () => { s.destroy(); res({ error: 'timeout' }); });
   });
 }
+function starBlocksAll(txt) {
+  // robots groups: consecutive User-agent lines followed by rules; true only if the * group has "Disallow: /"
+  let agents = [], inRules = false, star = false;
+  for (const raw of txt.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, '').trim(); if (!line) continue;
+    const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/); if (!m) continue;
+    const k = m[1].toLowerCase(), v = m[2].trim();
+    if (k === 'user-agent') { if (inRules) { agents = []; inRules = false; } agents.push(v); continue; }
+    inRules = true;
+    if (k === 'disallow' && v === '/' && agents.includes('*')) star = true;
+  }
+  return star;
+}
+const textSize = b => { const t = b.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' '); return t.split(/\s+/).filter(Boolean).length + Math.round((t.match(/[\u4e00-\u9fff]/g) || []).length / 2); };
 async function psi(url, strategy) {
   try {
-    const r = await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?category=performance&strategy=' + strategy + '&url=' + encodeURIComponent(url), { signal: AbortSignal.timeout(90000) });
+    const r = await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?category=performance&strategy=' + strategy + '&url=' + encodeURIComponent(url) + (process.env.PSI_KEY ? '&key=' + process.env.PSI_KEY : ''), { signal: AbortSignal.timeout(90000) });
     const j = await r.json(); if (!r.ok) return { error: (j.error && j.error.message || r.status + '').slice(0, 160) };
     const a = j.lighthouseResult.audits, f = j.loadingExperience && j.loadingExperience.metrics;
     return { score: Math.round(j.lighthouseResult.categories.performance.score * 100), lcp: a['largest-contentful-paint'].numericValue, cls: a['cumulative-layout-shift'].numericValue, tbt: a['total-blocking-time'].numericValue,
@@ -51,9 +65,9 @@ async function psi(url, strategy) {
   const sm = await get(SITE + '/sitemap.xml');
   const locs = [...(sm.body || '').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   out.sitemap = { status: sm.status, urls: locs.length };
-  const pages = []; for (const u of locs) { const r = await get(u); const noindex = /<meta[^>]+name="robots"[^>]+noindex/i.test(r.body || '') || /noindex/i.test(r.xrobots || ''); const words = (r.body || '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length; pages.push({ url: u, status: r.status, noindex, challenge: !!r.challenge, words, ms: r.ms }); }
+  const pages = []; for (const u of locs) { const r = await get(u); const noindex = /<meta[^>]+name="robots"[^>]+noindex/i.test(r.body || '') || /noindex/i.test(r.xrobots || ''); const words = textSize(r.body || ''); pages.push({ url: u, status: r.status, noindex, challenge: !!r.challenge, words, ms: r.ms }); }
   out.pages = { total: pages.length, ok: pages.filter(p => p.status === 200 && !p.noindex && !p.challenge).length, problems: pages.filter(p => p.status !== 200 || p.noindex || p.challenge), thin: pages.filter(p => p.status === 200 && p.words < 150).map(p => p.url) };
-  const rb = await get(SITE + '/robots.txt'); out.robots = { status: rb.status, sitemap: /Sitemap:\s*https:\/\/middleeast\.stream\/sitemap\.xml/i.test(rb.body || ''), blocksAll: /User-agent:\s*\*\s*\n(?:[^\n]*\n)*?Disallow:\s*\/\s*\n/i.test(rb.body || '') };
+  const rb = await get(SITE + '/robots.txt'); out.robots = { status: rb.status, sitemap: /Sitemap:\s*https:\/\/middleeast\.stream\/sitemap\.xml/i.test(rb.body || ''), blocksAll: starBlocksAll(rb.body || '') };
   out.speed = {}; for (const u of [SITE + '/', SITE + '/csca/guide/']) for (const s of ['mobile', 'desktop']) out.speed[u.replace(SITE, '') + ' ' + s] = await psi(u, s);
   fs.writeFileSync(process.argv[2] || 'status.json', JSON.stringify(out, null, 1));
   console.log('pages ok', out.pages.ok, '/', out.pages.total, 'problems', out.pages.problems.length);
