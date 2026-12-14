@@ -440,13 +440,16 @@
         return '<div class="mep-drw-g' + (op ? " open" : "") + (has ? " cur" : "") + '" data-g="' + G.g + '"><button type="button" class="mep-drw-gb" aria-expanded="' + op + '"><span class="mep-sq">' + svg(G.i) + '</span><span class="lb">' + esc(L(G.t)) + "</span>" + svg("chev", "ic cv") + "</button>" +
           '<div class="mep-drw-l">' + G.items.map(function (it) { return itemLink(it); }).join("") + "</div></div>";
       }).join("") +
-      (lb ? '<div class="mep-drw-f"><button type="button" class="mep-drw-a" data-lang><span class="mep-sq">' + svg("globe") + '</span><span class="lb">' + (en ? "العربية" : "English") + "</span></button></div>" : "") +
+      '<div class="mep-drw-f">' + (lb ? '<button type="button" class="mep-drw-a" data-lang><span class="mep-sq">' + svg("globe") + '</span><span class="lb">' + (en ? "العربية" : "English") + "</span></button>" : "") +
+      '<button type="button" class="mep-drw-a" data-theme-tg><span class="mep-sq">' + svg(root.getAttribute("data-theme") === "dark" ? "sun" : "moon") + '</span><span class="lb">' + (root.getAttribute("data-theme") === "dark" ? (en ? "Light mode" : "الوضع النهاري") : (en ? "Dark mode" : "الوضع الليلي")) + "</span></button></div>" +
       "</div></aside>";
     document.body.appendChild(d);
     d.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-x], .mep-drw-gb, [data-lang], a");
+      var t = e.target.closest("[data-x], .mep-drw-gb, [data-lang], [data-theme-tg], a");
       if (!t) return;
       if (t.hasAttribute("data-x")) return drwClose();
+      if (t.hasAttribute("data-theme-tg")) { var tb = document.getElementById("mepTheme"); if (tb) tb.click(); var dk = root.getAttribute("data-theme") === "dark";
+        t.querySelector(".mep-sq").innerHTML = svg(dk ? "sun" : "moon"); t.querySelector(".lb").textContent = dk ? (en ? "Light mode" : "الوضع النهاري") : (en ? "Dark mode" : "الوضع الليلي"); return; }
       if (t.hasAttribute("data-lang")) { var b = document.getElementById("mepLangBtn"); if (b) b.click(); return; }
       if (t.classList.contains("mep-drw-gb")) {
         var g = t.parentNode, on = !g.classList.contains("open");
@@ -599,8 +602,12 @@
   function bbarActive() {
     var bar = document.getElementById("mepBbar"); if (!bar) return;
     var k = bbarKey();
-    bar.querySelectorAll("a").forEach(function (a) { var on = a.getAttribute("data-k") === k; a.classList.toggle("active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    var act = null;
+    bar.querySelectorAll("a").forEach(function (a) { var on = a.getAttribute("data-k") === k; a.classList.toggle("active", on); if (on) { a.setAttribute("aria-current", "page"); act = a; } else a.removeAttribute("aria-current"); });
+    /* مؤشر زجاجي ينزلق إلى العنصر النشط */
+    if (act) { bar.style.setProperty("--bx", act.offsetLeft + "px"); bar.style.setProperty("--bw", act.offsetWidth + "px"); bar.classList.add("has-ind"); } else bar.classList.remove("has-ind");
   }
+  window.addEventListener("resize", function () { if (document.getElementById("mepBbar")) bbarActive(); });
   function bbar() {
     if (!document.body || document.body.hasAttribute("data-no-bbar")) return;
     if (!document.querySelector(".mep-topbar, .guide-nav")) return;

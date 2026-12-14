@@ -417,7 +417,8 @@
       // أرقام الواجهة: أربعة من نفس المصدر (تتحدّث معًا من قاعدة البيانات)
       var hs = $("#mhStats");
       if (hs) hs.innerHTML = nums.filter(function (n) { return ["universities", "countries", "scholarships", "questions"].indexOf(n[0]) > -1; })
-        .map(function (n) { return '<div class="mh-stat"><b data-k="' + n[0] + '" data-to="' + n[1] + '" data-p="' + n[3] + '" data-s="">' + n[3] + "0</b><span>" + esc(n[2]) + "</span></div>"; }).join("");
+        .map(function (n) { var ic = { universities: "landmark", countries: "grad", scholarships: "file", questions: "book" }[n[0]];
+          return '<div class="mh-stat">' + (window.MEPICON ? '<span class="mh-si">' + MEPICON.svg(ic) + "</span>" : "") + '<div><b data-k="' + n[0] + '" data-to="' + n[1] + '" data-p="' + n[3] + '" data-s="">' + n[3] + "0</b><span>" + esc(n[2]) + "</span></div></div>"; }).join("");
       var ran = false;
       // يعدّ من القيمة المعروضة حاليًا إلى الهدف (data-to)؛ يُستدعى ثانيةً إن وصلت الأرقام الحيّة بعد بدء العدّ
       var count = function (b, ms) {
