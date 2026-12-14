@@ -1,0 +1,15 @@
+# Cloudflare Pages headers (ignored by other hosts)
+/csca/admin*
+  X-Robots-Tag: noindex, nofollow
+/academy/admin*
+  X-Robots-Tag: noindex, nofollow
+/opportunities/account*
+  X-Robots-Tag: noindex
+/csca/verify*
+  X-Robots-Tag: noindex
+/academy/verify*
+  X-Robots-Tag: noindex
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
