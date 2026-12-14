@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: Probe the live site from GitHub's network
+        env:
+          PSI_KEY: ${{ secrets.PSI_KEY }}
         run: node tools/seo/probe.js /tmp/status.json
       - name: Publish report to the seo-status branch
         run: |
