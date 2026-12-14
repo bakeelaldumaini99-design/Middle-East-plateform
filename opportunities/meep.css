@@ -456,3 +456,47 @@ html[data-theme="dark"] .mh-below .mh-q.is-main b { color: #fff; }
   .mh-below .mh-stat { padding: 12px; border-radius: 18px; gap: 10px; }
   .mh-below .mh-stat b { font-size: 1.3rem; } .mh-below .mh-si .ic { width: 26px; height: 26px; }
 }
+
+/* Laurel on the side cards (reference) */
+.mh-below .mh-q:not(.is-main)::after { content: ""; position: absolute; bottom: 10px; width: 26px; height: 46px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2084%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F4DBA5%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23D4AF67%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A8823F%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M30%2080%20Q8%2050%2022%2010%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22/%3E%3Cg%20fill%3D%22url%28%23g%29%22%3E%3Cellipse%20cx%3D%2224.0%22%20cy%3D%2274.0%22%20rx%3D%227%22%20ry%3D%222.8%22%20transform%3D%22rotate%28-60%2024.0%2074.0%29%22/%3E%3Cellipse%20cx%3D%2235.0%22%20cy%3D%2271.0%22%20rx%3D%226%22%20ry%3D%222.5%22%20transform%3D%22rotate%28-130%2035.0%2071.0%29%22/%3E%3Cellipse%20cx%3D%2216.0%22%20cy%3D%2261.6%22%20rx%3D%227%22%20ry%3D%222.8%22%20transform%3D%22rotate%28-52%2016.0%2061.6%29%22/%3E%3Cellipse%20cx%3D%2227.0%22%20cy%3D%2258.6%22%20rx%3D%226%22%20ry%3D%222.5%22%20transform%3D%22rotate%28-122%2027.0%2058.6%29%22/%3E%3Cellipse%20cx%3D%2210.2%22%20cy%3D%2249.2%22%20rx%3D%227%22%20ry%3D%222.8%22%20transform%3D%22rotate%28-44%2010.2%2049.2%29%22/%3E%3Cellipse%20cx%3D%2221.2%22%20cy%3D%2246.2%22%20rx%3D%226%22%20ry%3D%222.5%22%20transform%3D%22rotate%28-114%2021.2%2046.2%29%22/%3E%3Cellipse%20cx%3D%228.0%22%20cy%3D%2236.8%22%20rx%3D%227%22%20ry%3D%222.8%22%20transform%3D%22rotate%28-36%208.0%2036.8%29%22/%3E%3Cellipse%20cx%3D%2219.0%22%20cy%3D%2233.8%22%20rx%3D%226%22%20ry%3D%222.5%22%20transform%3D%22rotate%28-106%2019.0%2033.8%29%22/%3E%3Cellipse%20cx%3D%2210.0%22%20cy%3D%2224.4%22%20rx%3D%227%22%20ry%3D%222.8%22%20transform%3D%22rotate%28-28%2010.0%2024.4%29%22/%3E%3Cellipse%20cx%3D%2221.0%22%20cy%3D%2221.4%22%20rx%3D%226%22%20ry%3D%222.5%22%20transform%3D%22rotate%28-98%2021.0%2021.4%29%22/%3E%3Cellipse%20cx%3D%2215.8%22%20cy%3D%2212.0%22%20rx%3D%227%22%20ry%3D%222.8%22%20transform%3D%22rotate%28-20%2015.8%2012.0%29%22/%3E%3Cellipse%20cx%3D%2226.8%22%20cy%3D%229.0%22%20rx%3D%226%22%20ry%3D%222.5%22%20transform%3D%22rotate%28-90%2026.8%209.0%29%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; opacity: .85; pointer-events: none; }
+.mh-below .mh-q:first-child::after { inset-inline-start: 6px; transform: scaleX(-1); }
+.mh-below .mh-q:last-child::after { inset-inline-end: 6px; }
+html[dir="ltr"] .mh-below .mh-q:first-child::after { transform: none; } html[dir="ltr"] .mh-below .mh-q:last-child::after { transform: scaleX(-1); }
+/* Thick gold pedestal */
+html body .meep-hero .mh-base { height: 13%; bottom: 3%; background: radial-gradient(ellipse at 50% 35%, rgba(255, 240, 200, .55) 0%, rgba(212, 175, 103, .28) 40%, rgba(20, 28, 50, .9) 72%);
+  box-shadow: 0 0 0 2px #F4DBA5, 0 0 0 4px rgba(168, 130, 63, .9), 0 9px 0 2px #8a6526, 0 10px 0 4px rgba(120, 88, 30, .9), 0 16px 30px 6px rgba(0, 0, 0, .55), 0 0 44px 10px rgba(212, 175, 103, .4); }
+/* Header buttons: gold rim */
+html body .mep-topbar .mep-theme-btn, html body .mep-topbar .mep-acct, html body .mep-topbar .mep-ib { border-color: rgba(244, 219, 165, .75) !important; }
+/* Mobile: globe like the reference (no zoom buttons; pinch still works) */
+@media (max-width: 760px) { html body .meep-hero .mh-gz { display: none; } }
+/* Explorer now sits on the ivory area below the stats */
+.mh-below .mh-gx { margin-top: 22px; }
+/* Mobile hero proportions as in the reference: cards and stats in the first screen */
+@media (max-width: 760px) {
+  html body .meep-hero { padding: 10px 0 58px; }
+  html body .meep-hero .mh-grid { padding-top: 8px; gap: 4px; }
+  html body .meep-hero .mh-word { font-size: 2.75rem; margin: 0 0 4px; }
+  html body .meep-hero .mh-en { font-size: .78rem; }
+  html body .meep-hero h1.mh-ar { font-size: 1.34rem; margin: 8px 0 2px; line-height: 1.4; }
+  html body .meep-hero h1.mh-ar .mh-sub { font-size: .84rem; line-height: 1.6; margin-top: 4px; }
+  html body .meep-hero .mh-gcol { max-width: 310px; }
+  html body .meep-hero .mh-gcol .mh-globe { max-width: 222px; margin: 0 auto; }
+  html body .meep-hero .mh-gwrap { padding-bottom: 8%; }
+  html body .meep-hero .mh-base { left: 17%; right: 17%; }
+  .mh-cap { width: 30%; top: 2%; } .mh-dip { width: 29%; top: 40%; } .mh-book { width: 28%; bottom: 7%; }
+  .mh-below .mh-q { min-height: 136px; }
+}
+@media (max-width: 760px) {
+  html body .meep-hero h1.mh-ar { font-size: min(1.32rem, 5.5vw); }
+  html body .meep-hero h1.mh-ar .mh-sub { font-size: min(.84rem, 3.5vw); }
+  html body .meep-hero .mh-gcol { max-width: 290px; }
+  html body .meep-hero .mh-gcol .mh-globe { max-width: 196px; }
+  html body .meep-hero .mh-gwrap { padding-bottom: 7%; }
+  html body .meep-hero { padding-bottom: 50px; }
+  .mh-below .mh-q { min-height: 124px; padding: 12px 6px 10px; gap: 4px; }
+  .mh-below .mh-qi { width: 38px; height: 38px; } .mh-below .mh-qi .ic { width: 30px; height: 30px; }
+  .mh-below .mh-quick { margin-bottom: 12px; }
+  .mh-below .mh-stat { padding: 10px 12px; }
+}
+.mh-below .mh-si { order: -1; }
+@media (max-width: 760px) { .mh-below .mh-stat span { font-size: .72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mh-below .mh-stat > div, .mh-below .mh-stat > span:not(.mh-si) { min-width: 0; } }
