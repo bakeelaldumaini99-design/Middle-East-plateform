@@ -444,12 +444,15 @@
   }
 
   /* ---------- صفحة hub: بطاقات الفئات + المساعد ---------- */
+  /* صورة حقيقية خلف بطاقة الفئة (صور CC0 في assets/scholar) */
+  var CATPH = { "china-language": 1, bachelor: 1, graduate: 1, hungary: 1, kazakhstan: 1 };
+  function catPh(k) { return CATPH[k] ? '<img class="mep-cat-ph" src="../assets/scholar/' + k + '.webp" alt="" loading="lazy" decoding="async">' : ""; }
   function renderHub() {
     var order = ["china-language", "bachelor", "graduate"];
     var pages = { "china-language": "china-language.html", bachelor: "bachelor.html", graduate: "graduate.html" };
     var catsHtml = order.map(function (k) {
       var c = CATS[k];
-      return '<a class="mep-cat ' + c.grad + ' mep-fade" href="' + pages[k] + '">' +
+      return '<a class="mep-cat' + (CATPH[k] ? " has-ph " : " ") + c.grad + ' mep-fade" href="' + pages[k] + '">' + catPh(k) +
         '<span class="ico">' + c.ico + "</span><h3>" + esc(t(c.title)) + "</h3><p>" + esc(t(c.sub)) + "</p>" +
         '<span class="go">' + esc(t(T.details)) + " ←</span></a>";
     }).join("");
@@ -460,7 +463,7 @@
       ["exchange.html", "g-lang", "🌍", T.nav.exchange, { ar: "مقاعد لطلاب اليمن في الصين والمجر والمغرب وتونس وكوبا والجزائر.", en: "Seats for Yemeni students in China, Hungary, Morocco, Tunisia, Cuba and Algeria." }],
       ["file-prep.html", "g-bach", "📋", T.nav.fileprep, { ar: "قائمة تفاعلية لتجهيز وثائق كل منحة خطوة بخطوة.", en: "An interactive checklist to prepare each scholarship's documents." }]
     ].map(function (e) {
-      return '<a class="mep-cat ' + e[1] + ' mep-fade" href="' + e[0] + '"><span class="ico">' + e[2] + "</span><h3>" + esc(t(e[3])) + "</h3><p>" + esc(t(e[4])) + '</p><span class="go">' + esc(t(T.details)) + " ←</span></a>";
+      return '<a class="mep-cat' + (CATPH[e[0].replace(".html", "")] ? " has-ph " : " ") + e[1] + ' mep-fade" href="' + e[0] + '">' + catPh(e[0].replace(".html", "")) + '<span class="ico">' + e[2] + "</span><h3>" + esc(t(e[3])) + "</h3><p>" + esc(t(e[4])) + '</p><span class="go">' + esc(t(T.details)) + " ←</span></a>";
     }).join("");
 
     var quiz = '<section class="mep-quiz mep-fade" id="finder">' +
@@ -518,6 +521,18 @@
   }
 
   /* ---------- صفحات التفاصيل (مجرية / كازاخستانية / تبادل) ---------- */
+  /* دليل عملي قابل للطي (محتوى عربي) */
+  function guideHtml(g) {
+    function tx(v) { return esc(v).replace(/\b((?:[a-z0-9-]+\.)+(?:hu|com|org|net))\b/g, '<a href="https://$1" target="_blank" rel="noopener" dir="ltr">$1</a>').replace(/\n/g, "<br>"); }
+    function li(a) { return a.map(function (x) { return "<li>" + tx(x) + "</li>"; }).join(""); }
+    return '<section class="mep-section mep-fade mep-guide" lang="ar" dir="rtl"><h3>💡 ' + esc(g.title) + "</h3>" + (g.sub ? '<p class="mep-guide-sub">' + esc(g.sub) + "</p>" : "") +
+      (lang === "en" ? '<p class="mep-note" dir="ltr" lang="en">This practical guide is available in Arabic.</p>' : "") +
+      g.parts.map(function (p, i) {
+        return '<details class="mep-guide-part"' + (i === 0 ? " open" : "") + "><summary>" + esc(p.h) + "</summary><div class=\"mep-guide-body\">" + p.items.map(function (it) {
+          return it.h4 ? "<h4>" + esc(it.h4) + "</h4>" : it.ul ? "<ul>" + li(it.ul) + "</ul>" : it.ol ? "<ol>" + li(it.ol) + "</ol>" : "<p>" + tx(it.p) + "</p>";
+        }).join("") + "</div></details>";
+      }).join("") + "</section>";
+  }
   function renderDetail(key) {
     var d = D.details[key];
     var navKey = key === "kazakhstan" ? "kazakh" : key;
@@ -548,6 +563,8 @@
       d.howToApply.map(function (x) { return "<li>" + esc(t(x)) + "</li>"; }).join("") + "</ol>" +
       (d.applyUrl ? '<div class="mep-card-foot"><a class="mep-btn" href="' + esc(d.applyUrl) + '" target="_blank" rel="noopener">' + esc(t(T.apply)) + " ↗</a></div>" : "") +
       "</section>";
+
+    if (d.guide) html += guideHtml(d.guide);
 
     if (d.notes && d.notes.length)
       html += '<section class="mep-section mep-fade"><h3>⚠️ ' + esc(t(T.important)) + "</h3>" +

@@ -348,7 +348,7 @@
   function featuredHtml() {
     var f = featuredPick(); if (!f) return "";
     var left = f.deadline ? M.daysLeft(f.deadline) : null;
-    return '<article class="mep-feat mep-fade">' +
+    return '<article class="mep-feat mep-fade' + (f.img ? " has-ph" : "") + '">' + (f.img ? '<img class="mep-feat-ph" src="' + esc((window.MEP_NAV_BASE || "") + f.img) + '" alt="" loading="lazy" decoding="async">' : "") +
       '<div class="mep-feat-top"><span class="mep-feat-badge">' + (window.MEPICON ? MEPICON.svg("star") + " " : "") + esc(tx("منحة الأسبوع المميزة", "Scholarship of the Week")) + "</span>" +
       (left != null ? '<span class="mep-feat-left">' + (window.MEPICON ? MEPICON.svg("timer") + " " : "") + esc(left > 0 ? tx("يغلق بعد " + left + " يوم", left + " days left") : tx("يغلق اليوم", "Closes today")) + "</span>" : "") + "</div>" +
       '<div class="mep-feat-body"><span class="mep-feat-flag">' + f.flag + "</span><div>" +

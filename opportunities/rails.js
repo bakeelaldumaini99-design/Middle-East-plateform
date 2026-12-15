@@ -23,12 +23,13 @@
   };
   function cover(o) {
     var c = o.c || ["#7a0d1e", "#3b0610"];
-    return '<div class="rl-cover" style="background:linear-gradient(135deg,' + esc(c[0]) + "," + esc(c[1]) + ')">' +
-      '<span class="emo" aria-hidden="true">' + esc(o.ico || "📘") + "</span>" +
+    return '<div class="rl-cover' + (o.img ? " has-ph" : "") + '" style="background:linear-gradient(135deg,' + esc(c[0]) + "," + esc(c[1]) + ')">' +
+      (o.img ? '<img class="rl-ph" src="' + esc(o.img) + '" alt="" loading="lazy" decoding="async"><span class="rl-flag" aria-hidden="true">' + esc(o.ico || "") + "</span>"
+        : '<span class="emo" aria-hidden="true">' + esc(o.ico || "📘") + "</span>") +
       (o.lbl ? '<span class="lbl">' + esc(o.lbl) + "</span>" : "") +
       (o.badge ? '<span class="new">' + esc(o.badge) + "</span>" : "") + "</div>";
   }
-  /* o: {href, ico, c, lbl, badge, tags[], title, en, sum, meta, key, share} */
+  /* o: {href, ico, img, c, lbl, badge, tags[], title, en, sum, meta, key, share} */
   function card(o) {
     var on = o.key && isFav(o.key);
     return '<article class="rl-card">' +

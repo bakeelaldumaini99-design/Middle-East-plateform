@@ -204,7 +204,7 @@
     if (!items.length || !window.MEPR) return "";
     return MEPR.rail({ id: "meaFeat", ico: "⭐", title: tx("منح مميزة", "Featured scholarships"), count: items.length, all: "../opportunities/", cards: items.map(function (f) {
       var d = f.deadline ? M.daysLeft(f.deadline) : null;
-      return MEPR.card({ href: "../" + f.page, ico: f.flag, lbl: d != null ? "⏳ " + tx(d + " يوم", d + " days") : "", tags: [L(f.tag)], title: L(f.name), sum: (f.perks || []).slice(0, 2).map(L).join(" · "), meta: f.deadline ? tx("آخر موعد: ", "Deadline: ") + M.fmtDate(f.deadline) : "", key: "featured:" + f.id });
+      return MEPR.card({ href: "../" + f.page, ico: f.flag, img: f.img ? "../" + f.img : "", lbl: d != null ? "⏳ " + tx(d + " يوم", d + " days") : "", tags: [L(f.tag)], title: L(f.name), sum: (f.perks || []).slice(0, 2).map(L).join(" · "), meta: f.deadline ? tx("آخر موعد: ", "Deadline: ") + M.fmtDate(f.deadline) : "", key: "featured:" + f.id });
     }) });
   }
   function ext() {

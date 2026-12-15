@@ -508,3 +508,44 @@ html body .meep-hero .mh-gcol { max-width: 600px; }
 /* Country panel below the list (ivory area) */
 .mh-below .mh-gp { position: static; max-height: none; margin-top: 10px; }
 @media (max-width: 760px) { .mh-below .mh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mh-below .mh-stat { min-width: 0; } }
+
+/* ---------- بطاقات المنح بصور حقيقية (CC0 في assets/scholar) ---------- */
+html body .mep-cat.has-ph { background: #3a0a16; isolation: isolate; min-height: 250px; }
+.mep-cat .mep-cat-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.mep-cat.has-ph::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 8, 14, 0) 0%, rgba(32, 10, 18, .35) 32%, rgba(80, 9, 28, .86) 68%, rgba(70, 8, 24, .96) 100%); }
+.mep-cat.has-ph:hover .mep-cat-ph { transform: scale(1.05); }
+html body .mep-cat.has-ph .ico { width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .5); background: rgba(20, 8, 14, .28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 1.25rem; }
+html body .mep-cat.has-ph .ico .ic { width: 22px; height: 22px; }
+.mep-cat.has-ph h3, .mep-cat.has-ph p { text-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.mep-cat.has-ph p { opacity: .95; }
+@media (prefers-reduced-motion: reduce) { .mep-cat .mep-cat-ph { transition: none; } .mep-cat.has-ph:hover .mep-cat-ph { transform: none; } }
+
+/* غلاف بطاقات الشرائط: صورة بدل العلم على خلفية سادة، والعلم شارة صغيرة */
+.rl-cover.has-ph::before { display: none; }
+.rl-cover .rl-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.rl-cover.has-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(20, 6, 12, .55) 100%); pointer-events: none; }
+.rl-card:hover .rl-cover .rl-ph { transform: scale(1.04); }
+.rl-cover .rl-flag { position: absolute; z-index: 1; top: 10px; inset-inline-start: 10px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, .92); font-size: 1.35rem; line-height: 1; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
+.rl-cover.has-ph .lbl, .rl-cover.has-ph .new { z-index: 1; }
+
+/* منحة الأسبوع: صورة الدولة أعلى البطاقة */
+.mep-feat .mep-feat-ph { display: block; position: relative; width: calc(100% + 44px); max-width: none; margin: -20px -22px 14px; aspect-ratio: 21 / 8; object-fit: cover; border-bottom: 2px solid #f0c24e; }
+
+/* ---------- الدليل العملي في صفحات المنح (أقسام قابلة للطي) ---------- */
+.mep-guide-sub { margin: -4px 0 12px; color: var(--meep-text-2, #6b6e78); font-size: .9rem; }
+.mep-guide-part { border: 1px solid rgba(121, 13, 38, .14); border-radius: 14px; background: rgba(255, 255, 255, .55); margin: 0 0 10px; overflow: hidden; }
+html[data-theme="dark"] .mep-guide-part { background: rgba(255, 255, 255, .03); border-color: rgba(214, 182, 123, .2); }
+.mep-guide-part > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; padding: 12px 16px; font-weight: 800; color: var(--lx-burgundy, #790D26); }
+html[data-theme="dark"] .mep-guide-part > summary { color: #D6B67B; }
+.mep-guide-part > summary::-webkit-details-marker { display: none; }
+.mep-guide-part > summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .25s; margin-top: -4px; }
+.mep-guide-part[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.mep-guide-body { padding: 0 16px 14px; line-height: 1.95; }
+.mep-guide-body h4 { margin: 12px 0 4px; font-size: 1rem; color: var(--meep-text, #20232D); }
+html[data-theme="dark"] .mep-guide-body h4 { color: #F1EEE7; }
+.mep-guide-body p { margin: 6px 0; }
+.mep-guide-body ul, .mep-guide-body ol { margin: 6px 0; padding-inline-start: 22px; }
+.mep-guide-body li { margin: 4px 0; }
+.mep-guide-body a { color: var(--lx-burgundy, #790D26); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .mep-guide-part > summary::after { transition: none; } }
