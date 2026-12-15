@@ -242,19 +242,34 @@
     return api;
   }
 
+  /* أيقونات المراحل وصور المعالم (Wikimedia Commons، انظر assets/scholar/land/CREDITS.md) */
+  var SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">';
+  var LVIC = {
+    all: SV + '<path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>',
+    "بكالوريوس": SV + '<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.3v4.2c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.2"/><path d="M21 10v5"/></svg>',
+    "ماجستير": SV + '<path d="M2 5.5c3.3-1 6.7-1 10 1.2 3.3-2.2 6.7-2.2 10-1.2v13c-3.3-1-6.7-1-10 1.2-3.3-2.2-6.7-2.2-10-1.2z"/><path d="M12 6.7v13.2"/></svg>',
+    "دكتوراه": SV + '<path d="M6 20h12"/><path d="M8 20a6 6 0 0 1 8.5-8.5"/><path d="m10.5 4 4 4-3.2 3.2-4-4z"/><path d="m13.6 6.9 1.6-1.6"/><path d="M9 14.5h4"/></svg>',
+    ex: SV + '<circle cx="12" cy="12" r="6.5"/><path d="M5.5 12h13M12 5.5c2 2 2 11 0 13M12 5.5c-2 2-2 11 0 13"/><path d="M3 8.5A9.5 9.5 0 0 1 17 3.6"/><path d="m17.5 1.8-.4 1.9 1.9.4"/><path d="M21 15.5A9.5 9.5 0 0 1 7 20.4"/><path d="m6.5 22.2.4-1.9-1.9-.4"/></svg>'
+  };
+  var LAND = {"CN": "Daniel Case · CC BY-SA 3.0", "TR": "Constantin Barbu · CC BY 2.0", "MY": "cloud.shepherd · CC BY 2.0", "RU": "Юрий Д.К. · CC BY 4.0", "DE": "Leonhard Lenz · CC BY-SA 4.0", "DZ": "Abderrahmane boudjenane · CC BY-SA 4.0", "CU": "Kate Perez · CC BY-SA 4.0", "TN": "Skiki · CC BY-SA 3.0", "KZ": "Matti Blume · CC BY-SA 4.0", "SA": "Sammy Six · CC BY 2.0", "HU": "David Spigiel · CC BY-SA 4.0", "MA": "Milamber's portfolio · CC BY 2.0"};
+  function count(n) {
+    if (en()) return n + (n === 1 ? " scholarship" : " scholarships");
+    return n + (n === 1 || n > 10 ? " منحة" : " منح");
+  }
   /* ---------- الواجهة النصية: مرشحات المرحلة، أزرار الدول، لوحة التفاصيل ---------- */
   function explorer(box, wrap, listOnly) {
     var G = null;
     var L = {
       title: { ar: "الدول المانحة على المنصة", en: "Scholarship countries on the platform" },
       hint: listOnly ? { ar: "اضغط دولة لترى منحها", en: "Tap a country to see its scholarships" } : { ar: "اضغط دولة على الكرة أو من القائمة لترى منحها", en: "Tap a country on the globe or in the list to see its scholarships" },
-      all: { ar: "الكل", en: "All" }, ex: { ar: "التبادل الثقافي", en: "Cultural exchange" },
+      all: { ar: "الكل", en: "All" }, ex: { ar: "التبادل الثقافي", en: "Cultural exchange" }, exs: { ar: "تبادل ثقافي", en: "Exchange" },
       sch: { ar: "منحة في الدليل", en: "scholarships in the directory" }, unis: { ar: "جامعة", en: "universities" },
       pages: { ar: "أدلة وصفحات المنصة", en: "Platform guides and pages" }, allSch: { ar: "كل منح الدولة", en: "All scholarships here" },
       country: { ar: "صفحة الدولة", en: "Country page" }, close: { ar: "إغلاق", en: "Close" }, dl: { ar: "الموعد", en: "Deadline" },
       zin: { ar: "تكبير", en: "Zoom in" }, zout: { ar: "تصغير", en: "Zoom out" }, zreset: { ar: "إعادة الضبط", en: "Reset view" },
       none: { ar: "لا توجد منح مفصّلة لهذه الدولة في الدليل بعد؛ راجع الصفحات أدناه.", en: "No detailed scholarships for this country in the directory yet; see the pages below." },
-      region: { ar: "مستكشف المنح", en: "Scholarship explorer" }
+      region: { ar: "مستكشف المنح", en: "Scholarship explorer" },
+      photo: { ar: "الصورة", en: "Photo" }, credits: { ar: "صور المعالم من Wikimedia Commons بتراخيص CC — المصادر والمؤلفون", en: "Landmark photos from Wikimedia Commons under CC licences — sources and authors" }
     };
     var filt = "";
     var panel = document.createElement("div"); panel.className = "mh-gp"; panel.id = "mhGp"; panel.hidden = true; panel.setAttribute("role", "region"); panel.setAttribute("aria-live", "polite");
@@ -270,11 +285,16 @@
       var lvs = [["", L.all], ["بكالوريوس", LV["بكالوريوس"]], ["ماجستير", LV["ماجستير"]], ["دكتوراه", LV["دكتوراه"]], ["ex", L.ex]];
       box.setAttribute("aria-label", tx(L.region));
       box.innerHTML = '<div class="mh-gh"><b>' + esc(tx(L.title)) + " <span>(" + M.length + ")</span></b><small>" + esc(tx(L.hint)) + "</small></div>" +
-        '<div class="mh-gf" role="group">' + lvs.map(function (l) { return '<button type="button" data-f="' + l[0] + '" aria-pressed="' + (filt === l[0]) + '">' + esc(tx(l[1])) + "</button>"; }).join("") + "</div>" +
-        '<div class="mh-gc">' + M.map(function (c) {
-          var off = G && !G.isOn(c), s = G && G.selected() === c;
-          return '<button type="button" data-c="' + c.c + '" aria-pressed="' + !!s + '"' + (off ? ' class="off"' : "") + ">" + flag(c.c) + " " + esc(en() ? c.n[1] : c.n[0]) + (c.sch.length ? "<i>" + c.sch.length + "</i>" : "") + "</button>";
-        }).join("") + "</div>";
+        '<div class="mh-gf gx-lvs" role="group">' + lvs.map(function (l) { return '<button type="button" class="gx-lv" data-f="' + l[0] + '" aria-pressed="' + (filt === l[0]) + '"><span class="gx-ic" aria-hidden="true">' + LVIC[l[0] || "all"] + "</span><span>" + esc(tx(l[1])) + "</span></button>"; }).join("") + "</div>" +
+        '<div class="mh-gc gx-ccs">' + M.map(function (c) {
+          var off = G && !G.isOn(c), s = G && G.selected() === c, n = c.sch.length;
+          var pill = n ? count(n) : c.ex ? tx(L.exs) : c.unis ? c.unis + " " + tx(L.unis) : "";
+          return '<button type="button" class="gx-cc' + (LAND[c.c] ? "" : " noimg") + (off ? " off" : "") + '" data-c="' + c.c + '" aria-pressed="' + !!s + '"' +
+            (LAND[c.c] ? ' style="--gx-img:url(\'' + BASE + "assets/scholar/land/" + c.c.toLowerCase() + '.webp\')" title="' + esc(tx(L.photo) + ": " + LAND[c.c] + " — Wikimedia Commons") + '"' : "") + ">" +
+            '<span class="gx-ph" aria-hidden="true"></span><span class="gx-tx"><img class="gx-fl" src="' + BASE + "assets/flags/" + c.c.toLowerCase() + '.svg" alt="" width="32" height="24" loading="lazy" decoding="async">' +
+            "<b>" + esc(en() ? c.n[1] : c.n[0]) + "</b>" + (pill ? "<em>" + esc(pill) + "</em>" : "") + "</span></button>";
+        }).join("") + "</div>" +
+        '<p class="gx-cred"><a href="' + BASE + 'assets/scholar/land/CREDITS.md" target="_blank" rel="noopener">' + esc(tx(L.credits)) + "</a></p>";
       var s = G && G.selected(); if (s) show(s); else panel.hidden = true;
     }
     function show(c, fromGlobe) {
@@ -298,12 +318,23 @@
       panel.querySelector(".x").addEventListener("click", function () { G.select(null); var b = box.querySelector('[data-c="' + c.c + '"]'); if (b) b.focus(); });
       if (!fromGlobe && panel.scrollIntoView && innerWidth <= 960) panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
-    function $$c() { [].forEach.call(box.querySelectorAll("[data-c]"), function (b) { var s = G && G.selected(); b.setAttribute("aria-pressed", !!(s && s.c === b.getAttribute("data-c"))); }); }
+    function $$c() { [].forEach.call(box.querySelectorAll("[data-c]"), function (b) { var s = G && G.selected(), on = !!(s && s.c === b.getAttribute("data-c")); b.setAttribute("aria-pressed", on);
+      var row = b.parentNode; if (on && row && row.scrollWidth > row.clientWidth + 4) { var r = b.getBoundingClientRect(), q = row.getBoundingClientRect(); if (r.left < q.left || r.right > q.right) row.scrollBy({ left: r.left < q.left ? r.left - q.left - 14 : r.right - q.right + 14, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } }); }
     box.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b || !G) return;
       if (b.hasAttribute("data-f")) { filt = b.getAttribute("data-f"); G.filter(filt); render(); return; }
       if (b.hasAttribute("data-c")) { var c = b.getAttribute("data-c"), s = G.selected(); G.select(s && s.c === c ? null : c); }
     });
+    /* جذب مغناطيسي وبارالاكس خفيف لبطاقات الدول (مؤشر دقيق فقط، ويتوقف مع تقليل الحركة) */
+    if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var raf = 0;
+      box.addEventListener("pointermove", function (e) {
+        var b = e.target.closest && e.target.closest(".gx-cc"); if (!b || raf) return;
+        raf = requestAnimationFrame(function () { raf = 0; var r = b.getBoundingClientRect();
+          b.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3)); b.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3)); });
+      });
+      box.addEventListener("pointerout", function (e) { var b = e.target.closest && e.target.closest(".gx-cc"); if (b && !b.contains(e.relatedTarget)) { b.style.setProperty("--mx", 0); b.style.setProperty("--my", 0); } });
+    }
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && G && G.selected()) G.select(null); });
     return { bind: function (g) { G = g; render(); }, render: render, show: show, zoomed: function () {} };
   }
