@@ -315,3 +315,19 @@ html[dir="ltr"] .mx-back svg { transform: scaleX(-1); }
   html[data-theme="dark"] body.mea-lms .mep-bbar a.active, html[data-theme="dark"] body.mea-lms .mep-bbar a.active .mep-sq { color: #D6B67B; }
   html[data-theme="dark"] body.mea-lms .mep-bbar.has-ind::before { background: rgba(214, 182, 123, .1); }
 }
+
+/* الأقسام المتخصصة في أكاديمية MEEP: CSCA + SAT/IELTS/TOEFL قريبًا */
+.mx-tracks .mh-csca { margin-top: 4px; }
+.mx-soon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.mx-soon-c { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px 12px; border-radius: 16px; text-align: center; text-decoration: none;
+  background: #fff; border: 1px solid rgba(10, 26, 58, .12); box-shadow: 0 6px 18px rgba(10, 26, 58, .06); transition: transform .2s ease, box-shadow .2s ease; }
+.mx-soon-c:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(10, 26, 58, .12); }
+.mx-soon-c b { font: 800 1.25rem/1.2 "MEP Latin", sans-serif; color: #0A1A3A; letter-spacing: .5px; }
+.mx-soon-c small { font: 500 .78rem/1.45 var(--meep-font, inherit); color: #5A6478; }
+.mx-soon-c em { margin-top: 6px; padding: 2px 10px; border-radius: 999px; font: 700 .72rem/1.6 var(--meep-font, inherit); font-style: normal; color: #790D26; background: rgba(121, 13, 38, .08); border: 1px solid rgba(121, 13, 38, .18); }
+html[data-theme="dark"] .mx-soon-c { background: #1B1D25; border-color: rgba(214, 182, 123, .16); box-shadow: none; }
+html[data-theme="dark"] .mx-soon-c b { color: #F1ECE3; }
+html[data-theme="dark"] .mx-soon-c small { color: #A9A9B3; }
+html[data-theme="dark"] .mx-soon-c em { color: #D6B67B; background: rgba(214, 182, 123, .1); border-color: rgba(214, 182, 123, .25); }
+@media (max-width: 420px) { .mx-soon { gap: 8px; } .mx-soon-c { padding: 12px 4px 10px; } .mx-soon-c b { font-size: 1.05rem; } .mx-soon-c small { font-size: .68rem; } }
+@media (prefers-reduced-motion: reduce) { .mx-soon-c { transition: none; } }

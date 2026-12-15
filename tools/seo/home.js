@@ -205,7 +205,7 @@ ${alt}
 <meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="/brand-logo.png" type="image/png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
-<link rel="stylesheet" href="/csca/guide/guide.css?v=20261214d">
+<link rel="stylesheet" href="/csca/guide/guide.css?v=20261215c">
 <link rel="stylesheet" href="/csca/guide/home.css?v=20261214a">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
@@ -214,7 +214,7 @@ ${alt}
 <nav class="langs" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><a href="/en/" hreflang="en" lang="en"${lg === 'en' ? ' aria-current="page"' : ''}>English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans"${lg === 'zh' ? ' aria-current="page"' : ''}>中文</a></nav></div></header>
 <main>
 <section class="hx-hero"><div class="wrap">
-<img src="/meep-emblem.png" alt="MEEP" width="120" height="97">
+<img src="/assets/brand/meep-mark.webp" alt="MEEP" width="120" height="98">
 <h1>${esc(H.h1[lg])}<span>${esc(H.h1sub[lg])}</span></h1>
 <p class="lead">${esc(H.intro(n)[lg])}</p>
 <p><a class="cta" href="/csca/guide/${lg}/">${esc(H.cta1[lg])}</a> <a class="cta alt" href="/opportunities/">${esc(H.cta2[lg])}</a></p>

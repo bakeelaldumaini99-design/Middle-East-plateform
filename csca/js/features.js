@@ -342,7 +342,7 @@
     c.save(); c.strokeStyle = 'rgba(20,32,74,0.035)'; c.lineWidth = 1;
     for (let y = 120; y < H - 110; y += 9) { c.beginPath(); for (let x = 110; x <= W - 110; x += 10) { const yy = y + Math.sin(x / 38 + y / 50) * 3; x === 110 ? c.moveTo(x, yy) : c.lineTo(x, yy); } c.stroke(); }
     c.restore();
-    const logo = await loadImg((document.querySelector('.brand img') || {}).src || '../brand-logo.png');
+    const logo = await loadImg('../brand-logo.png');
     if (logo) { c.save(); c.globalAlpha = 0.04; c.drawImage(logo, W / 2 - 280, 450, 560, 560); c.restore(); }
 
     // frame

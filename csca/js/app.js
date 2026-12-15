@@ -190,7 +190,7 @@
     <div class="gate">
       <section class="gate-art">
         <div class="row" style="justify-content:space-between;position:relative;z-index:1">
-          <div class="brand"><img src="../brand-logo.png" alt=""><div><b>${t('brand')}</b><small>${t('brandSub')}</small></div></div>
+          <div class="brand"><img src="../assets/brand/meep-mark.webp" alt="MEEP"><div><b>${t('brand')}</b><small>${t('brandSub')}</small></div></div>
           ${langPills()}
         </div>
         <svg class="gate-orbit" viewBox="0 0 400 400" aria-hidden="true">
@@ -211,7 +211,7 @@
       </section>
       <section class="gate-form">
         <div class="gate-card">
-          <img class="logo-lg" src="../brand-logo.png" alt="">
+          <img class="logo-lg" src="../assets/brand/meep-mark.webp" alt="MEEP">
           <h2>${t('brand')}</h2>
           <div class="muted" style="font-weight:700;color:var(--gold)">${t('brandSub')}</div>
           <div class="gate-resume"><b>${L('↩ كمّل من حيث توقفت', '↩ Pick up where you left off', '↩从上次停下的地方继续')}</b><span>${L('كل ما تحله يُحفظ تلقائياً: الدروس، والأسئلة، والاختبار الذي لم تكمله بوقته المتبقي.', 'Everything is saved automatically: lessons, questions, and any unfinished exam with its remaining time.', '一切自动保存：课程、题目，以及未完成考试的剩余时间。')}</span></div>
@@ -344,7 +344,7 @@
     $('#root').innerHTML = `
     <div class="shell">
       <aside class="side" id="side">
-        <a class="brand" href="#/home"><img src="../brand-logo.png" alt=""><div><b>${t('brand')}</b><small>${t('brandSub')}</small></div></a>
+        <a class="brand" href="#/home"><img src="../assets/brand/meep-mark.webp" alt="MEEP"><div><b>${t('brand')}</b><small>${t('brandSub')}</small></div></a>
         <nav class="nav" id="nav">
           ${nav.slice(0, 1).map(navItem).join('')}
           <div class="nav-cap">${t('subjects')}</div>
@@ -1061,7 +1061,7 @@
     const c = bankCounts();
     const ex = Object.keys(EXAMS).map(k => ({ k, e: EXAMS[k], n: BANK.filter(q => q.src && q.src.exam === k).length })).filter(x => x.n);
     v.innerHTML = `<div class="crumbs"><a href="#/home">${t('home')}</a> / ${t('about')}</div>
-      <div class="hero"><div class="row" style="gap:18px"><img src="../brand-logo.png" alt="" style="width:86px;height:86px;position:relative"><div><h1 style="margin:0">${t('brand')}</h1><div style="color:var(--gold-2);font-weight:800">${t('brandSub')}</div><p style="margin:6px 0 0">${t('tagline')}</p></div></div></div>
+      <div class="hero"><div class="row" style="gap:18px"><img src="../assets/brand/meep-mark.webp" alt="MEEP" style="width:86px;height:86px;object-fit:contain;position:relative"><div><h1 style="margin:0">${t('brand')}</h1><div style="color:var(--gold-2);font-weight:800">${t('brandSub')}</div><p style="margin:6px 0 0">${t('tagline')}</p></div></div></div>
       <div class="grid g2" style="margin-top:18px">
         <div class="card"><h3>${t('designerRole')}</h3><div class="row"><span class="qnum" style="width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),var(--gold));font-size:22px">ب</span><div><b style="font-size:18px">${t('designerName')}</b><div class="muted">${t('designer')}</div></div></div>
           <p class="muted" style="margin-top:12px">${t('founder')} · ${t('contact')}: <a href="tel:${CFG.founderPhone.replace(/\s/g, '')}" dir="ltr">${CFG.founderPhone}</a> · <a href="${CFG.founderWhatsApp}" target="_blank" rel="noopener">WhatsApp ↗</a></p>

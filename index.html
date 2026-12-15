@@ -68,8 +68,8 @@
     @media (max-width: 420px) { .hi-card { padding: 14px 12px; } .hi-card b { font-size: .98rem; } .hi-card small { font-size: .8rem; } }
   </style>
 <link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261214t">
-<link rel="stylesheet" href="opportunities/meep.css?v=20261215b">
-<script src="opportunities/theme.js?v=20261214v"></script>
+<link rel="stylesheet" href="opportunities/meep.css?v=20261215c">
+<script src="opportunities/theme.js?v=20261215c"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -95,10 +95,10 @@
 
   <header class="mep-topbar">
     <div class="mep-wrap">
-      <img class="mep-logo" src="meep-emblem-sm.png" alt="شعار منصة الشرق الأوسط التعليمية MEEP" width="70" height="56">
-      <div class="mep-brand">
-        <p class="mep-h1">منصة الشرق الأوسط التعليمية</p>
-        <span class="en"><b>MEEP</b> · Middle East Educational Platform</span>
+      <img class="mep-logo mep-mark" src="assets/brand/meep-mark.webp" alt="شعار منصة الشرق الأوسط التعليمية MEEP" width="70" height="57">
+      <div class="mep-brand mep-b2">
+        <p class="mep-h1"><span class="b2-ar">الشرق الأوسط</span><i class="b2-sep" aria-hidden="true"></i><b class="b2-meep" lang="en">MEEP</b></p>
+        <span class="b2-sub">المنصة التعليمية</span>
       </div>
       <a class="mep-acct" id="mepAcct" href="opportunities/account.html" aria-label="تسجيل الدخول"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><b>تسجيل الدخول</b></a>
     </div>
@@ -141,22 +141,30 @@
     <section class="home-hero meep-hero">
       <div class="mep-wrap mh-grid">
         <div class="mh-head">
-          <div class="mh-word" lang="en">MEEP</div>
+          <h1 class="mh-ar">مؤسسة الشرق الأوسط التعليمية</h1>
           <div class="mh-en" lang="en"><i></i>Middle East Educational Platform<i></i></div>
-          <h1 class="mh-ar">مؤسسة الشرق الأوسط التعليمية<span class="mh-sub">منصة متكاملة للتحضير لاختبار CSCA والمنح الدراسية والتعليم الإلكتروني</span></h1>
+          <p class="mh-sub">بوابتك نحو مستقبل أكاديمي عالمي</p>
           <p class="mh-tag">طريقك إلى الدراسة الجامعية يبدأ من هنا: منح دراسية موثقة من مصادرها الرسمية، وأكاديمية CSCA للتحضير، وأدلة تأخذك خطوة بخطوة حتى القبول.</p>
         </div>
         <div class="mh-gcol">
-          <div class="mh-gwrap"><img class="mh-gimg" src="assets/hero/globe.webp" width="896" height="544" alt="كرة أرضية ذهبية تربط اليمن بدول المنح الدراسية حول العالم" decoding="async" fetchpriority="high"></div>
+          <div class="mh-gwrap"><img class="mh-gimg" src="assets/brand/hero-globe.webp" width="1096" height="660" alt="كرة أرضية ذهبية تربط اليمن بدول المنح الدراسية حول العالم" decoding="async" fetchpriority="high"></div>
         </div>
       </div>
+      <div class="mep-wrap mh-csca-w"><a class="mh-csca" href="csca/" aria-label="أكاديمية MEEP: قسم CSCA للتحضير لاختبار CSCA">
+        <span class="mh-cs-logo" lang="en" aria-hidden="true"><b>meep.</b><span>Academy</span></span>
+        <i class="mh-cs-div" aria-hidden="true"></i>
+        <span class="mh-cs-txt"><b lang="en">CSCA</b><strong>أكاديمية الشرق الأوسط</strong><small>للتحضير لاختبار CSCA</small></span>
+        <img class="mh-cs-art" src="assets/brand/csca-books.webp" alt="" width="372" height="364" loading="lazy" decoding="async">
+        <span class="mh-cs-go" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+        <span class="mh-cs-moto"><i></i>تعلّم • تدرّب • تفوّق<i></i></span>
+      </a></div>
       <svg class="mh-curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V40Q720 -26 1440 40V90z" fill="var(--mh-below)"/><path d="M0 40Q720 -26 1440 40" fill="none" stroke="#D4AF67" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
     </section>
 
     <section class="mep-wrap mh-below" aria-label="الأقسام الرئيسية">
       <div class="mh-quick">
             <a class="mh-q" href="explore/#/scholarships"><span class="mh-qi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><b>المنح الدراسية</b><small>منح موثقة من مصادرها الرسمية</small><span class="mh-go"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></a>
-            <a class="mh-q is-main" href="csca/"><span class="mh-qi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span><b>أكاديمية CSCA</b><small>بنك أسئلة واختبارات تجريبية</small><span class="mh-go"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></a>
+            <a class="mh-q is-main" href="academy/"><span class="mh-qi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span><b>أكاديمية MEEP</b><small>دورات وشهادات وقسم CSCA</small><span class="mh-go"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></a>
             <a class="mh-q" href="opportunities/exchange.html"><span class="mh-qi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><b>التبادل الثقافي</b><small>مقاعد طلاب اليمن وامتحان المفاضلة</small><span class="mh-go"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></a>
       </div>
       <div class="mh-stats" id="mhStats" aria-label="أرقام المنصة"></div>
@@ -414,7 +422,7 @@
 
   <script src="config.js"></script>
   <script src="opportunities/data.js?v=20261215b"></script>
-  <script src="opportunities/opp.js?v=20261215b"></script>
+  <script src="opportunities/opp.js?v=20261215c"></script>
   <script src="opportunities/extras.js?v=20261215b"></script>
   <script src="opportunities/advisor.js?v=20261204b"></script>
   <script>MEPX.homeExtras();</script>

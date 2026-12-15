@@ -433,7 +433,7 @@
     var d = document.createElement("div"); d.className = "mep-drw"; d.id = "mepDrw"; d.hidden = true;
     var lb = document.getElementById("mepLangBtn");
     d.innerHTML = '<div class="mep-drw-bg" data-x></div><aside class="mep-drw-p" role="dialog" aria-modal="true" aria-label="' + (en ? "Menu" : "القائمة") + '">' +
-      '<div class="mep-drw-h"><img src="' + ROOT + 'meep-emblem-sm.png" alt=""><b>' + (en ? "Middle East Educational Platform" : "منصة الشرق الأوسط التعليمية") + '</b><button type="button" class="mep-ib" data-x aria-label="' + (en ? "Close" : "إغلاق") + '">' + svg("x") + "</button></div>" +
+      '<div class="mep-drw-h"><img src="' + ROOT + 'assets/brand/meep-mark.webp" alt=""><b>' + (en ? "MEEP | Middle East" : "MEEP | الشرق الأوسط") + '<small>' + (en ? "Educational Platform" : "المنصة التعليمية") + '</small></b><button type="button" class="mep-ib" data-x aria-label="' + (en ? "Close" : "إغلاق") + '">' + svg("x") + "</button></div>" +
       '<div class="mep-drw-b"><a class="mep-drw-a' + (CUR === "home" ? " active" : "") + '" href="' + href("") + '" data-nav="home"><span class="mep-sq">' + svg("house") + '</span><span class="lb">' + esc(L(HOME.t)) + "</span></a>" +
       GROUPS.map(function (G) {
         var has = G.items.some(function (it) { return it.k === CUR; }), op = has || DRW_ST[G.g] === 1;

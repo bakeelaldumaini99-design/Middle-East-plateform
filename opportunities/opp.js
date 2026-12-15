@@ -161,9 +161,11 @@
     }).join("");
     return '' +
     '<header class="mep-topbar"><div class="mep-wrap">' +
-      '<img class="mep-logo" src="../meep-emblem-sm.png" alt="MEEP" width="70" height="56">' +
-      '<div class="mep-brand"><h1>' + esc(t(T.siteName)) + '</h1>' +
-      '<span class="en"><b>MEEP</b> · Middle East Educational Platform</span></div>' +
+      '<img class="mep-logo mep-mark" src="' + (window.MEP_NAV_BASE || "") + '../assets/brand/meep-mark.webp" alt="MEEP" width="70" height="57">' +
+      '<div class="mep-brand mep-b2"><h1 class="mep-h1" aria-label="' + esc(t(T.siteName)) + '">' +
+        (lang === "ar" ? '<span class="b2-ar">الشرق الأوسط</span><i class="b2-sep" aria-hidden="true"></i><b class="b2-meep" lang="en">MEEP</b>'
+                       : '<b class="b2-meep">MEEP</b><i class="b2-sep" aria-hidden="true"></i><span class="b2-ar">Middle East</span>') + "</h1>" +
+      '<span class="b2-sub">' + (lang === "ar" ? "المنصة التعليمية" : "Educational Platform") + "</span></div>" +
       '<a class="mep-acct" id="mepAcct" href="' + B + 'account.html"></a>' +
       '<button class="mep-lang-btn" id="mepLangBtn">' + (lang === "ar" ? "English" : "العربية") + "</button>" +
     "</div></header>" +

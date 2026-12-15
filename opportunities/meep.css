@@ -549,3 +549,115 @@ html[data-theme="dark"] .mep-guide-body h4 { color: #F1EEE7; }
 .mep-guide-body li { margin: 4px 0; }
 .mep-guide-body a { color: var(--lx-burgundy, #790D26); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .mep-guide-part > summary::after { transition: none; } }
+
+/* ================================================================
+   هوية MEEP المؤسسية (2026-12): كحلي + عنابي + ذهبي مطفي
+   الشعار: MEEP | الشرق الأوسط — المنصة التعليمية ؛ أكاديمية: MEEP Academy (قسم CSCA)
+   ================================================================ */
+:root {
+  --meep-navy: #0A1A3A; --meep-navy-deep: #061230; --meep-navy-2: #12264E; --meep-navy-line: rgba(168, 186, 222, .34);
+  --meep-gold-matte: #D6B67B; --meep-gold-matte-2: #B8975A; --meep-burgundy: #790D26;
+  --meep-gold-text: linear-gradient(180deg, #F2DDAE 0%, #D6B67B 48%, #B48F52 100%);
+  --lx-hdr: radial-gradient(90% 140% at 12% -30%, rgba(46, 84, 160, .35) 0%, transparent 60%), linear-gradient(180deg, #0B1C3E 0%, #071533 100%);
+}
+html[data-theme="dark"] { --lx-hdr: radial-gradient(90% 140% at 12% -30%, rgba(46, 84, 160, .28) 0%, transparent 60%), linear-gradient(180deg, #081633 0%, #050F26 100%); }
+html body .mep-topbar { box-shadow: inset 0 -1px 0 rgba(214, 182, 123, .22), 0 6px 20px rgba(4, 12, 32, .25); }
+html body .mep-topbar .mep-theme-btn, html body .mep-topbar .mep-acct, html body .mep-topbar .mep-ib {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)); color: #fff; border: 1px solid var(--meep-navy-line) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 4px 12px rgba(0, 0, 0, .25); }
+html body .mep-topbar .mep-theme-btn .ic, html body .mep-topbar .mep-ib .ic, html body .mep-topbar .mep-bell .ic, html body .mep-topbar .mep-acct .ic { color: #fff; }
+html body .mep-topbar .mep-lang-btn { color: var(--meep-gold-matte); border-color: rgba(214, 182, 123, .55); }
+html body .mep-topbar .sr-trigger { background: rgba(255, 255, 255, .05); border: 1px solid var(--meep-navy-line); color: rgba(255, 255, 255, .88); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+html body .mep-bell .mep-bdg { background: var(--meep-gold-matte); color: #1A1406; box-shadow: 0 0 0 2px #0A1A3A; }
+/* الشعار الجديد */
+html body .mep-topbar .mep-logo.mep-mark { height: 50px; width: auto; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .35)); }
+html body .mep-topbar .mep-brand.mep-b2 { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+html body .mep-topbar .mep-b2 .mep-h1 { display: flex; align-items: center; gap: 10px; margin: 0; white-space: nowrap; color: #fff; font: 800 1.2rem/1.2 "MEP Kufi", var(--meep-font); text-shadow: none; }
+html body .mep-topbar .mep-b2 .b2-meep { font: 800 1.85rem/1 "MEP Latin", "MEP Kufi", sans-serif; letter-spacing: 1.5px; background: var(--meep-gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html body .mep-topbar .mep-b2 .b2-sep { flex: none; width: 1.5px; height: 1.25em; background: rgba(214, 182, 123, .75); }
+html body .mep-topbar .mep-b2 .b2-sub { display: block; color: var(--meep-gold-matte); font: 700 .98rem/1.3 "MEP Kufi", var(--meep-font); letter-spacing: 0; }
+@media (max-width: 760px) {
+  html body .mep-topbar .mep-logo.mep-mark { height: 42px; }
+  html body .mep-topbar .mep-b2 .mep-h1 { font-size: 1rem; gap: 8px; }
+  html body .mep-topbar .mep-b2 .b2-meep { font-size: 1.45rem; }
+  html body .mep-topbar .mep-b2 .b2-sub { font-size: .84rem; }
+  html body .mep-topbar .mep-theme-btn, html body .mep-topbar .mep-acct, html body .mep-topbar .mep-ib { border-radius: 14px; }
+}
+@media (max-width: 359px) { html body .mep-topbar .mep-b2 .mep-h1 { font-size: .9rem; } html body .mep-topbar .mep-b2 .b2-meep { font-size: 1.2rem; } }
+.mep-drw-h b small { display: block; font-size: .78rem; font-weight: 700; color: var(--meep-gold-matte); }
+html body .mep-drw-h { background: var(--lx-hdr); } html body .mep-drw-h b { color: #fff; } html body .mep-drw-h .mep-ib { color: #fff; }
+
+/* الواجهة الرئيسية: سماء كحلية مرصعة بالنجوم */
+html body .meep-hero { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22300%22%3E%3Ccircle%20cx%3D%22165%22%20cy%3D%2277%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.61%22/%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%22274%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%22259%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.27%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%22214%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.38%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%22217%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.70%22/%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%22114%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.77%22/%3E%3Ccircle%20cx%3D%22295%22%20cy%3D%22299%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.28%22/%3E%3Ccircle%20cx%3D%22113%22%20cy%3D%2223%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.72%22/%3E%3Ccircle%20cx%3D%22148%22%20cy%3D%22214%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.55%22/%3E%3Ccircle%20cx%3D%22292%22%20cy%3D%22157%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.70%22/%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%2252%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22190%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.55%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%22288%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%22254%22%20cy%3D%22272%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.68%22/%3E%3Ccircle%20cx%3D%22238%22%20cy%3D%22299%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22127%22%20cy%3D%2292%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.30%22/%3E%3Ccircle%20cx%3D%22153%22%20cy%3D%22268%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%22373%22%20cy%3D%22229%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.58%22/%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2260%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.48%22/%3E%3Ccircle%20cx%3D%22387%22%20cy%3D%22175%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.76%22/%3E%3Ccircle%20cx%3D%22215%22%20cy%3D%2220%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.67%22/%3E%3Ccircle%20cx%3D%22293%22%20cy%3D%22160%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22304%22%20cy%3D%22254%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.69%22/%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2247%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%2233%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.65%22/%3E%3Ccircle%20cx%3D%22158%22%20cy%3D%22295%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%22197%22%20cy%3D%22177%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.77%22/%3E%3Ccircle%20cx%3D%22181%22%20cy%3D%2286%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.31%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22111%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%22203%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.75%22/%3E%3Ccircle%20cx%3D%22254%22%20cy%3D%2241%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.50%22/%3E%3Ccircle%20cx%3D%22281%22%20cy%3D%22142%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.70%22/%3E%3Ccircle%20cx%3D%22281%22%20cy%3D%22142%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.79%22/%3E%3Ccircle%20cx%3D%22349%22%20cy%3D%22194%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.33%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2277%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.61%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%22248%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%22144%22%20cy%3D%222%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.48%22/%3E%3Ccircle%20cx%3D%22189%22%20cy%3D%22289%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.77%22/%3E%3Ccircle%20cx%3D%22353%22%20cy%3D%22263%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.61%22/%3E%3Ccircle%20cx%3D%22378%22%20cy%3D%2227%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.74%22/%3E%3Ccircle%20cx%3D%22399%22%20cy%3D%22286%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.47%22/%3E%3Ccircle%20cx%3D%22201%22%20cy%3D%2253%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.60%22/%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2297%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.79%22/%3E%3Ccircle%20cx%3D%22225%22%20cy%3D%2283%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.44%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2252%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%2251%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%22106%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.46%22/%3E%3Ccircle%20cx%3D%22324%22%20cy%3D%22129%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.58%22/%3E%3Ccircle%20cx%3D%22242%22%20cy%3D%2262%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.72%22/%3E%3Ccircle%20cx%3D%22238%22%20cy%3D%22245%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%2273%22%20cy%3D%2252%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.66%22/%3E%3Ccircle%20cx%3D%22245%22%20cy%3D%2282%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.26%22/%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22185%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%22270%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.79%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%22133%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%22182%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.54%22/%3E%3Ccircle%20cx%3D%22398%22%20cy%3D%22257%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.60%22/%3E%3Ccircle%20cx%3D%22313%22%20cy%3D%2299%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.70%22/%3E%3Ccircle%20cx%3D%22378%22%20cy%3D%22116%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.53%22/%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%2214%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.68%22/%3E%3Ccircle%20cx%3D%22241%22%20cy%3D%22132%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22176%22%20cy%3D%22228%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.78%22/%3E%3Ccircle%20cx%3D%22186%22%20cy%3D%2241%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.31%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22100%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.36%22/%3E%3Ccircle%20cx%3D%22319%22%20cy%3D%220%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.75%22/%3E%3Ccircle%20cx%3D%22176%22%20cy%3D%2243%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.75%22/%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22102%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.74%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%22170%22%20r%3D%220.5%22%20fill%3D%22%23fff%22%20opacity%3D%220.69%22/%3E%3Ccircle%20cx%3D%22369%22%20cy%3D%22202%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.47%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2281%22%20r%3D%220.6%22%20fill%3D%22%23fff%22%20opacity%3D%220.80%22/%3E%3C/svg%3E") 0 0 / 400px 300px repeat, radial-gradient(60% 70% at 22% 55%, rgba(53, 92, 170, .32), transparent 70%), radial-gradient(40% 40% at 50% 100%, rgba(214, 182, 123, .14), transparent 70%), linear-gradient(180deg, #071533 0%, #0A1A3A 55%, #0B1C3E 100%);
+  padding: 6px 0 64px; text-align: start; }
+html body .meep-hero::before, html body .meep-hero .mh-word { display: none; }
+html body .meep-hero .mh-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 0 18px; padding-top: 6px; align-items: center; }
+html body .meep-hero .mh-head { text-align: start; }
+html body .meep-hero h1.mh-ar { margin: 0 0 8px; font: 800 clamp(1rem, 4.3vw, 2.5rem) / 1.35 "MEP Kufi", var(--meep-font); text-shadow: 0 2px 12px rgba(0, 0, 0, .4); }
+html body .meep-hero .mh-en { display: flex; align-items: center; gap: 8px; justify-content: flex-start; margin: 0 0 8px; color: var(--meep-gold-matte); font: 600 clamp(.66rem, 2.6vw, 1.05rem) / 1.3 "MEP Latin", var(--meep-font); white-space: nowrap; }
+html body .meep-hero .mh-en i { flex: 1 1 16px; max-width: 46px; height: 1.5px; background: var(--meep-gold-matte); }
+html body .meep-hero .mh-sub { margin: 0; color: rgba(236, 233, 228, .86); font: 500 clamp(.74rem, 3vw, 1.15rem) / 1.6 var(--meep-font); }
+html body .meep-hero .mh-tag { margin: 8px 0 0; max-width: 520px; text-align: start; }
+html body .meep-hero .mh-gcol { max-width: 620px; justify-self: stretch; margin-inline-end: -10px; }
+html body .meep-hero .mh-gwrap { padding: 0; }
+html body .meep-hero .mh-gimg { width: 100%; height: auto; }
+@media (max-width: 960px) { html body .meep-hero .mh-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); padding-top: 4px; } html body .meep-hero .mh-gcol { max-width: none; } }
+@media (max-width: 760px) { html body .meep-hero { padding: 2px 0 56px; } html body .meep-hero .mh-gcol { max-width: none; margin-inline-end: -18px; } }
+
+/* بانر أكاديمية MEEP — قسم CSCA */
+.mh-csca-w { position: relative; z-index: 2; margin-top: 4px; }
+.mh-csca { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; grid-template-areas: "go art txt div logo" "go art moto moto moto"; align-items: center; gap: 4px 12px;
+  max-width: 980px; margin: 0 auto; padding: 14px 16px 10px; border-radius: 20px; text-decoration: none; color: #fff;
+  background: radial-gradient(80% 120% at 85% 50%, rgba(46, 84, 160, .3), transparent 65%), linear-gradient(180deg, #0E2049 0%, #0A1938 100%);
+  border: 1.5px solid rgba(214, 182, 123, .85); box-shadow: 0 0 0 1px rgba(214, 182, 123, .15), 0 14px 34px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06); transition: transform .25s, box-shadow .25s; }
+.mh-csca:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(214, 182, 123, .35), 0 18px 40px rgba(0, 0, 0, .4); }
+.mh-cs-logo { grid-area: logo; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 14px 8px; border: 2px solid var(--meep-gold-matte); border-radius: 16px; direction: ltr; line-height: 1; }
+.mh-cs-logo b { font: 800 2.1rem/1 "MEP Latin", sans-serif; letter-spacing: -.5px; background: var(--meep-gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mh-cs-logo span { font: 700 1.2rem/1.1 "MEP Latin", sans-serif; color: #fff; margin-top: 2px; }
+.mh-cs-div { grid-area: div; width: 1.5px; align-self: stretch; margin: 6px 0; background: linear-gradient(180deg, transparent, var(--meep-gold-matte), transparent); }
+.mh-cs-txt { grid-area: txt; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.mh-cs-txt b { font: 800 2.4rem/1 "MEP Latin", sans-serif; letter-spacing: 2px; background: var(--meep-gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mh-cs-txt strong { margin-top: 6px; font: 800 1.2rem/1.3 "MEP Kufi", var(--meep-font); color: #fff; }
+.mh-cs-txt small { font: 500 .92rem/1.5 var(--meep-font); color: rgba(236, 233, 228, .85); }
+.mh-cs-art { grid-area: art; width: 104px; height: auto; }
+.mh-cs-go { grid-area: go; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--meep-gold-matte); color: #0A1A3A; box-shadow: 0 4px 12px rgba(214, 182, 123, .35); }
+.mh-cs-go .ic { width: 18px; height: 18px; }
+html[dir="rtl"] .mh-cs-go .ic { transform: none; }
+.mh-cs-moto { grid-area: moto; display: flex; align-items: center; gap: 12px; justify-content: center; color: var(--meep-gold-matte); font: 800 1.05rem/1.4 "MEP Kufi", var(--meep-font); white-space: nowrap; }
+.mh-cs-moto i { flex: 1 1 30px; max-width: 160px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--meep-gold-matte)); }
+.mh-cs-moto i:last-child { background: linear-gradient(90deg, var(--meep-gold-matte), transparent); }
+@media (max-width: 760px) {
+  .mh-csca { gap: 2px 8px; padding: 10px 10px 8px; border-radius: 16px; }
+  .mh-cs-logo { padding: 4px 8px 6px; border-radius: 12px; border-width: 1.5px; } .mh-cs-logo b { font-size: 1.32rem; } .mh-cs-logo span { font-size: .78rem; }
+  .mh-cs-txt b { font-size: 1.5rem; letter-spacing: 1px; } .mh-cs-txt strong { margin-top: 3px; font-size: .8rem; } .mh-cs-txt small { font-size: .66rem; }
+  .mh-cs-art { width: 58px; } .mh-cs-go { width: 26px; height: 26px; } .mh-cs-go .ic { width: 15px; height: 15px; }
+  .mh-cs-moto { font-size: .74rem; gap: 8px; } .mh-cs-moto i { max-width: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .mh-csca { transition: none; } }
+
+/* بطاقات الأقسام الثلاث كما في الهوية */
+.mh-below .mh-q:not(.is-main)::after { display: none; }
+.mh-below .mh-q:not(.is-main) b { color: #14213F; }
+html[data-theme="dark"] .mh-below .mh-q:not(.is-main) b { color: #F3EEE4; }
+.mh-below .mh-q .mh-qi { color: var(--meep-gold-matte-2); }
+.mh-below .mh-q .mh-go { border-color: var(--meep-gold-matte); color: var(--meep-gold-matte-2); }
+@media (max-width: 760px) {
+  html body .mep-topbar .mep-logo.mep-mark { height: 38px; }
+  html body .mep-topbar .mep-b2 .mep-h1 { font-size: .9rem; gap: 6px; }
+  html body .mep-topbar .mep-b2 .b2-meep { font-size: 1.22rem; letter-spacing: 1px; }
+  html body .mep-topbar .mep-b2 .b2-sub { font-size: .76rem; }
+  html body .meep-hero .mh-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 8px; }
+  html body .meep-hero h1.mh-ar { font-size: min(3.75vw, 1.05rem); white-space: nowrap; margin-bottom: 6px; }
+}
+@media (max-width: 359px) { html body .mep-topbar .mep-b2 .mep-h1 { font-size: .8rem; } html body .mep-topbar .mep-b2 .b2-meep { font-size: 1.05rem; } html body .mep-topbar .mep-b2 .b2-sub { font-size: .68rem; } }
+@media (max-width: 760px) {
+  html body .mep-topbar .mep-b2 .mep-h1 { font-size: clamp(.74rem, 3.4vw, .98rem); gap: 5px; }
+  html body .mep-topbar .mep-b2 .b2-meep { font-size: clamp(.98rem, 4.6vw, 1.3rem); }
+  html body .mep-topbar .mep-b2 .b2-sub { font-size: clamp(.66rem, 3vw, .84rem); }
+  html body .mep-topbar .mep-logo.mep-mark { height: clamp(32px, 9.5vw, 42px); }
+  html body .meep-hero .mh-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 4px; }
+  html body .meep-hero h1.mh-ar { font: 800 min(3.55vw, 1.05rem) / 1.4 var(--meep-font); }
+  html body .meep-hero .mh-en { font-size: min(2.45vw, .9rem); gap: 5px; }
+  html body .meep-hero .mh-en i { max-width: 16px; flex-basis: 8px; }
+  html body .meep-hero .mh-sub { font-size: min(3.1vw, .95rem); }
+}

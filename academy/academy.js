@@ -255,13 +255,28 @@
         '<span class="mx-go">' + (s.done >= s.total ? tx("أكمل متطلبات الشهادة", "Finish certificate steps") : tx("استكمل التعلّم", "Continue learning")) + "</span></a>";
     }).catch(function () { return ""; });
   }
+  /* الأقسام المتخصصة: CSCA قسم قائم، وSAT وIELTS وTOEFL قيد الإعداد وتربط مؤقتًا بصفحات الاختبارات في «استكشف» */
+  function tracks() {
+    var chev = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+    var soon = [["sat", "SAT", tx("اختبار القبول الجامعي", "College admission test")], ["ielts", "IELTS", tx("اختبار اللغة الإنجليزية", "English language test")], ["toefl", "TOEFL", tx("اختبار اللغة الإنجليزية", "English language test")]];
+    return '<section class="mx-sec mx-tracks">' + sh(tx("الأقسام المتخصصة", "Specialised tracks")) +
+      '<a class="mh-csca" href="../csca/" aria-label="' + tx("أكاديمية MEEP: قسم CSCA للتحضير لاختبار CSCA", "MEEP Academy: CSCA track for CSCA exam preparation") + '">' +
+      '<span class="mh-cs-logo" lang="en" aria-hidden="true"><b>meep.</b><span>Academy</span></span><i class="mh-cs-div" aria-hidden="true"></i>' +
+      '<span class="mh-cs-txt"><b lang="en">CSCA</b><strong>' + tx("أكاديمية الشرق الأوسط", "MEEP Academy") + "</strong><small>" + tx("للتحضير لاختبار CSCA", "CSCA exam preparation") + "</small></span>" +
+      '<img class="mh-cs-art" src="../assets/brand/csca-books.webp" alt="" width="372" height="364" loading="lazy"><span class="mh-cs-go" aria-hidden="true">' + chev + "</span>" +
+      '<span class="mh-cs-moto"><i></i>' + tx("تعلّم • تدرّب • تفوّق", "Learn • Practise • Excel") + "<i></i></span></a>" +
+      '<div class="mx-soon">' + soon.map(function (t) {
+        return '<a class="mx-soon-c" href="../explore/#/tests/' + t[0] + '"><b lang="en">' + t[1] + "</b><small>" + t[2] + '</small><em>' + tx("قريبًا", "Coming soon") + "</em></a>";
+      }).join("") + "</div>" +
+      '<p class="mx-note">' + tx("أقسام SAT وIELTS وTOEFL قيد الإعداد داخل الأكاديمية، وحتى إطلاقها تفتح البطاقة صفحة الاختبار في «استكشف».", "SAT, IELTS and TOEFL tracks are being prepared; until then each card opens the test page in Explore.") + "</p></section>";
+  }
   function vHome() {
     return Promise.all([courses(), ext()]).then(function (r) {
       var list = r[0], xs = r[1];
       return withProg(list).then(function (ps) {
         fillCont(list, ps);
         return (function (cont) {
-          return hero() + search("") + quick("") + cont +
+          return hero() + search("") + quick("") + cont + tracks() +
             '<section class="mx-sec">' + sh(tx("استكشف المجالات", "Explore fields")) + chips("", "#/cat/") + "</section>" +
             '<section class="mx-sec">' + sh(tx("دورات أكاديمية الشرق الأوسط", "MEEP Academy courses"), null, "mxCourses") + '<p class="mx-note">' + tx("دورات قصيرة من إعداد المنصة: دروس مكتوبة، تمارين، اختبار نهائي ومشروع، ثم شهادة يمكن التحقق منها.", "Short courses by MEEP: written lessons, exercises, a final exam and a project, then a verifiable certificate.") + "</p>" +
             '<div class="mx-grid">' + list.map(function (c, i) { return ownCard(c, ps[i]); }).join("") + "</div></section>" +
