@@ -767,3 +767,13 @@ html[data-theme="dark"] body .mh-gx .gx-lvs .gx-lv:not([aria-pressed="true"]) .g
 html body .mh-gx .gx-cred { margin: -10px 0 6px; font: 500 .7rem/1.5 var(--meep-font, "Tajawal"), sans-serif; text-align: start; }
 html body .mh-gx .gx-cred a { color: rgba(90, 100, 120, .85); text-decoration: none; border-bottom: 1px dotted currentColor; }
 html[data-theme="dark"] body .mh-gx .gx-cred a { color: rgba(203, 213, 225, .6); }
+
+/* «ماذا تقدم منصة الشرق الأوسط؟»: صف أفقي يُسحب جانبيًا بدل الشبكة الطولية */
+html body #services .hs-grid { display: flex; flex-wrap: nowrap; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
+  padding: 6px 16px 14px; margin: 16px -16px 0; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(184, 144, 47, .55) transparent; }
+html body #services .hs-grid > .hs-card { flex: 0 0 clamp(230px, 74vw, 290px); scroll-snap-align: start; display: flex; flex-direction: column; }
+html body #services .hs-grid::-webkit-scrollbar { height: 6px; }
+html body #services .hs-grid::-webkit-scrollbar-thumb { background: rgba(184, 144, 47, .55); border-radius: 99px; }
+html body #services .hs-grid::-webkit-scrollbar-track { background: transparent; }
+@media (hover: none) { html body #services .hs-grid { scrollbar-width: none; } html body #services .hs-grid::-webkit-scrollbar { display: none; } }
+@media (prefers-reduced-motion: reduce) { html body #services .hs-grid { scroll-behavior: auto; } }
