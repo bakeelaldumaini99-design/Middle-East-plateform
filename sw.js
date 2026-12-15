@@ -1,5 +1,5 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261215d";
+var VERSION = "mep-20261215e";
 var CORE = [
   "./", "index.html", "guide.html", "brand-logo.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/brand.css?v=20261214v", "fonts/fonts.css?v=20261211m", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261215b", "opportunities/opp.js?v=20261215c",

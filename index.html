@@ -27,11 +27,6 @@
     .home-place .tx { flex: 1; }
     .home-place b { display: block; font: 800 1.15rem "Cairo", sans-serif; color: var(--mep-wine); }
     .home-place small { color: var(--mep-muted); font-size: .9rem; }
-    .home-journey { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 -8px; font-weight: 800; color: var(--mep-navy); font-size: .9rem; }
-    .home-journey span { display: inline-flex; align-items: center; gap: 6px; }
-    .home-journey b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--mep-grad-btn); color: #fff; font-size: .8rem; }
-    .home-journey i { width: 26px; height: 2px; background: var(--mep-line); }
-    @media (max-width: 600px) { .home-journey { gap: 4px; font-size: .78rem; flex-wrap: nowrap; } .home-journey i { width: 10px; } .home-journey b { width: 20px; height: 20px; font-size: .7rem; } }
     @media (max-width: 600px) { .home-place { flex-wrap: wrap; } .home-place .mep-btn { width: 100%; text-align: center; } }
     .home-intent { position: relative; z-index: 2; }
     .home-intent + .mep-stats { margin-top: 22px; }
@@ -257,76 +252,6 @@
       <p class="home-sec-sub home-csca-links">دليل اختبار CSCA: <a href="csca/guide/">الدليل الشامل</a> · <a href="csca/guide/mathematics/">الرياضيات</a> · <a href="csca/guide/physics/">الفيزياء</a> · <a href="csca/guide/chemistry/">الكيمياء</a> · <a href="csca/guide/question-bank/">بنك الأسئلة</a> · <a href="csca/guide/mock-exams/">الاختبارات التجريبية</a> · <a href="csca/guide/faq/">الأسئلة الشائعة</a> · <a href="csca/guide/en/" hreflang="en" lang="en">English</a> · <a href="csca/guide/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></p>
     </section>
 
-    <section class="mep-wrap">
-      <h2 class="home-sec-title">أدوات تساعدك على التقديم</h2>
-      <div class="home-journey">
-        <span><b>1</b> الاختيار</span><i></i><span><b>2</b> التعلّم والاستعداد</span><i></i><span><b>3</b> التقديم</span>
-      </div>
-      <div class="mep-cats">
-        <a class="mep-cat g-grad mep-fade" href="opportunities/index.html#finder">
-          <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span>
-          <h3>مساعد اختيار المنحة</h3>
-          <p>أجب عن ثلاثة أسئلة قصيرة لنعرض لك الفرص الأنسب لك</p>
-          <span class="go">ابدأ الآن ←</span>
-        </a>
-        <a class="mep-cat g-bach mep-fade" href="opportunities/compare.html">
-          <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
-          <h3>مقارنة المنح</h3>
-          <p>قارن منحتين أو ثلاثًا: الراتب الشهري، السكن، شروط اللغة، وموعد الإغلاق</p>
-          <span class="go">قارن الآن ←</span>
-        </a>
-        <a class="mep-cat g-lang mep-fade" href="opportunities/map.html">
-          <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span>
-          <h3>خريطة الجامعات التفاعلية</h3>
-          <p>الصين والشرق الأوسط ودول أخرى: اضغط على مدينة لترى جامعاتها ومنحها</p>
-          <span class="go">افتح الخريطة ←</span>
-        </a>
-        <a class="mep-cat g-grad mep-fade" href="guide.html">
-          <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
-          <h3>الدليل الشامل للاستعداد</h3>
-          <p>من الحلم إلى القبول الجامعي — 16 فصلًا لبناء ملف أكاديمي قوي</p>
-          <span class="go">اقرأ الدليل ←</span>
-        </a>
-        <a class="mep-cat g-bach mep-fade" href="scholarships/">
-          <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span>
-          <h3>مكتبة أدلة المنح</h3>
-          <p>أدلة سؤال وجواب: الصين، تركيا، روسيا، السعودية، البنك الإسلامي، ألمانيا</p>
-          <span class="go">تصفح المكتبة ←</span>
-        </a>
-        <a class="mep-cat g-lang mep-fade" href="opportunities/file-prep.html">
-          <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
-          <h3>ملف المنحة</h3>
-          <p>قائمة تفاعلية لتجهيز وثائق كل منحة خطوة بخطوة ومتابعة ما أنجزته</p>
-          <span class="go">ابدأ التجهيز ←</span>
-        </a>
-        <a class="mep-cat g-bach mep-fade" href="study-timer/">
-          <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/></svg></span>
-          <h3>مؤقت المذاكرة</h3>
-          <p>ساعة وتايمر وتشجيع وأنت تذاكر، ومعك موسيقى التركيز من اليوتيوب</p>
-          <span class="go">ابدأ المذاكرة ←</span>
-        </a>
-        <a class="mep-cat g-grad mep-fade" href="opportunities/compress.html">
-          <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg></span>
-          <h3>ضغط الملفات</h3>
-          <p>صغّر ملفات PDF والصور وWord لتناسب حد الرفع في بوابات المنح، بالحجم والجودة التي تختارها</p>
-          <span class="go">اضغط ملفك ←</span>
-        </a>
-        <a class="mep-cat g-grad mep-fade" href="opportunities/templates.html">
-          <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></span>
-          <h3>مكتبة النماذج الجاهزة</h3>
-          <p>نماذج Word مجانية: سيرة ذاتية أكاديمية، خطة دراسية، خطاب دافع وتوصية</p>
-          <span class="go">حمّل النماذج ←</span>
-        </a>
-        <a class="mep-cat g-bach mep-fade" href="opportunities/calendar.html">
-          <span class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
-          <h3>الرزنامة الأكاديمية</h3>
-          <p>كل مواعيد الإغلاق مع تذكير على تقويم جوالك قبل الإغلاق بأسبوع</p>
-          <span class="go">افتح الرزنامة ←</span>
-        </a>
-      </div>
-      <p class="mep-note home-note">تنبيه: لا تَعِد المنصة بقبول مضمون في أي منحة. القرار النهائي دائمًا للجهة المانحة الرسمية — تحقق من الشروط والمواعيد من روابط المصدر الرسمي المذكورة في كل صفحة قبل التقديم.</p>
-    </section>
-
     <section class="mep-wrap" id="explore">
       <div class="hc-box">
       <h2 class="hc-t">تصفح حسب القسم</h2>
@@ -346,6 +271,8 @@
       </div>
       </div>
     </section>
+
+    <p class="mep-note home-note">تنبيه: لا تَعِد المنصة بقبول مضمون في أي منحة. القرار النهائي دائمًا للجهة المانحة الرسمية — تحقق من الشروط والمواعيد من روابط المصدر الرسمي المذكورة في كل صفحة قبل التقديم.</p>
 
     <section class="mep-wrap" id="rails">
       <div id="mepHomeRails"></div>
