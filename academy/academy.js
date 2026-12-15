@@ -51,7 +51,11 @@
   function courses() {
     if (cache.list) return Promise.resolve(cache.list);
     return rest("academy_courses?select=id,slug,title,meta,position&published=eq.true&order=position").then(function (rows) {
-      if (!rows.length) throw new Error("empty"); return rows;
+      if (!rows.length) throw new Error("empty");
+      /* عدد الدروس للبطاقات من الفهرس الثابت عند غيابه في قاعدة البيانات */
+      return fetch("content/index.json").then(function (r) { return r.json(); }).catch(function () { return []; }).then(function (ix) {
+        rows.forEach(function (c) { if (c.lessons == null) ix.forEach(function (x) { if (x.slug === c.slug) c.lessons = x.lessons; }); }); return rows;
+      });
     }).catch(function () { return fetch("content/index.json").then(function (r) { return r.json(); }); }).then(function (rows) { cache.list = rows; return rows; });
   }
   function course(slug) {
@@ -133,14 +137,67 @@
       (o.note ? '<p class="mep-src mea-note">' + esc(o.note) + "</p>" : "") + "</article>";
   }
 
-  /* ---------- الفهرس ---------- */
+  /* ---------- الفهرس: واجهة أكاديمية حديثة (Premium LMS) ---------- */
+  var IMGP = "../assets/academy/";
+  var CIMG = { "ai-for-students": "course-ai.webp", "scholarship-masterclass": "course-scholar.webp" };
+  var CATS = [
+    { k: "ai", i: "bot", ar: "الذكاء الاصطناعي", en: "AI" },
+    { k: "code", i: "code", ar: "البرمجة", en: "Programming" },
+    { k: "data", i: "chart", ar: "علوم البيانات", en: "Data science" },
+    { k: "lang", i: "languages", ar: "اللغات", en: "Languages" },
+    { k: "biz", i: "brief", ar: "الأعمال والإدارة", en: "Business" },
+    { k: "tech", i: "chip", ar: "المهارات التقنية", en: "Tech skills" },
+    { k: "acad", i: "grad", ar: "المهارات الأكاديمية", en: "Academic skills" }
+  ];
+  var SCAT = {
+    ai: "ai-for-students kaggle-intro-ml kaggle-intermediate-ml kaggle-deep-learning kaggle-computer-vision kaggle-nlp cs50ai elements-of-ai google-ml-crash-course fast-ai",
+    code: "kaggle-python cs50x cs50p cs50w cs50r cs50g freecodecamp full-stack-open",
+    data: "kaggle-pandas kaggle-data-visualization kaggle-intro-sql kaggle-advanced-sql kaggle-data-cleaning kaggle-feature-engineering cs50-sql",
+    lang: "british-council-learnenglish",
+    biz: "hubspot-academy google-skillshop hp-life",
+    tech: "cisco-skills-for-all ibm-skillsbuild aws-skill-builder microsoft-learn simplilearn-skillup",
+    acad: "scholarship-masterclass saylor-academy openlearn khan-academy mit-ocw edraak rwaq doroob"
+  };
+  var XIC = {
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/></svg>',
+    chip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  };
+  function xic(n) { return XIC[n] || ic(n); }
+  function catOf(slug) { for (var k in SCAT) if ((" " + SCAT[k] + " ").indexOf(" " + slug + " ") >= 0) return k; return ""; }
+  function catBy(k) { return CATS.filter(function (c) { return c.k === k; })[0]; }
+  function catName(k) { var c = catBy(k); return c ? tx(c.ar, c.en) : ""; }
+  function catImg(k) { return IMGP + "cat-" + (catBy(k) ? k : "acad") + ".webp"; }
+  function ownImg(slug) { return CIMG[slug] ? IMGP + CIMG[slug] : catImg(catOf(slug)); }
+  function hrs(min) { var h = Math.round(min / 60); return h ? tx(h === 1 ? "ساعة واحدة" : h === 2 ? "ساعتان" : h + " ساعات", h + (h === 1 ? " hour" : " hours")) : ""; }
+  function nLessons(n) { return n ? tx(n + (n > 10 ? " درسًا" : " دروس"), n + " lessons") : ""; }
+  function pctTxt(d, n) { var v = n ? Math.round(d / n * 1000) / 10 : 0; return v + "%"; }
+
   function card(o) {
-    var on = isFav(o.favKey);
-    return '<article class="mea-card"><a href="' + esc(o.href) + '"' + (o.ext ? ' target="_blank" rel="noopener"' : "") + ">" + cover(o) +
-      '<div class="b"><h3>' + esc(o.title) + "</h3>" + (o.en ? '<p class="en">' + esc(o.en) + "</p>" : "") + (o.sum ? '<p class="sum">' + esc(o.sum) + "</p>" : "") +
-      '<div class="mea-meta">' + (o.meta || []).filter(Boolean).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>" +
-      (o.progress != null ? '<div class="mep-progress"><i style="width:' + o.progress + '%"></i></div>' : "") + "</div></a>" +
-      '<button type="button" class="mea-fav' + (on ? " on" : "") + '" data-fav="' + esc(o.favKey) + '" aria-pressed="' + on + '" aria-label="' + tx("حفظ في المفضلة", "Save") + '">' + ic("heart") + "</button></article>";
+    var on = isFav(o.favKey), tgt = o.ext ? ' target="_blank" rel="noopener"' : "";
+    return '<article class="mx-card mx-rv' + (o.cls ? " " + o.cls : "") + '"><a class="mx-cv" href="' + esc(o.href) + '"' + tgt + ' tabindex="-1" aria-hidden="true">' +
+      (o.image ? '<img src="' + esc(o.image) + '" alt="" loading="lazy" decoding="async">' : '<span class="mx-noimg">' + ic("book") + "</span>") +
+      (o.provider ? '<span class="mx-prov">' + esc(o.provider) + "</span>" : "") + "</a>" +
+      '<div class="mx-b"><p class="mx-k">' + esc([o.cat, o.level].filter(Boolean).join(" • ")) + "</p>" +
+      '<h3><a href="' + esc(o.href) + '"' + tgt + ">" + esc(o.title) + "</a></h3>" + (o.sum ? '<p class="mx-sum">' + esc(o.sum) + "</p>" : "") +
+      '<ul class="mx-m">' + (o.meta || []).filter(function (x) { return x && x[1]; }).map(function (x) { return "<li>" + xic(x[0]) + esc(x[1]) + "</li>"; }).join("") + "</ul>" +
+      (o.progress != null ? '<div class="mx-bar" role="progressbar" aria-valuenow="' + o.progress + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + o.progress + '%"></i></div>' : "") +
+      '<div class="mx-f"><a class="mx-go" href="' + esc(o.href) + '"' + tgt + ">" + esc(o.cta || tx("ابدأ التعلّم", "Start learning")) + "</a>" +
+      '<button type="button" class="mx-fav' + (on ? " on" : "") + '" data-fav="' + esc(o.favKey) + '" aria-pressed="' + on + '" aria-label="' + tx("حفظ في المفضلة", "Save") + '">' + ic("heart") + "</button></div></div></article>";
+  }
+  function ownCard(c, p) {
+    var m = c.meta || {}, n = typeof c.lessons === "number" ? c.lessons : (c.lessons || []).length || 0;
+    var done = p ? Object.keys(p.lessons).filter(function (k) { return p.lessons[k].passed; }).length : 0, k = catOf(c.slug);
+    return card({ href: "#/c/" + c.slug, title: L(c.title), sum: L(m.subtitle), image: m.image || ownImg(c.slug), provider: "MEEP", cat: catName(k) || L(m.field), level: L(m.level),
+      meta: [["award", p && p.cert ? tx("حصلت على الشهادة", "Certificate earned") : tx("شهادة إتمام", "Certificate")], ["timer", m.duration_min ? hrs(m.duration_min) : ""], ["book", nLessons(n)]],
+      cta: p && p.cert ? tx("عرض الشهادة", "View certificate") : done ? tx("استكمل التعلّم", "Continue learning") : tx("ابدأ التعلّم", "Start learning"),
+      favKey: "academy:" + c.slug, progress: done && n ? Math.min(100, Math.round(done / n * 100)) : null });
+  }
+  function extCard(r, cls) {
+    var m = r.meta || {}, k = catOf(r.slug);
+    return card({ href: "#/x/" + encodeURIComponent(r.slug), title: L(r.title), image: m.image || catImg(k), provider: L(m.provider), cat: catName(k), cls: cls,
+      meta: [["award", certLabel(m.cert)], ["languages", L(m.language)], ["timer", L(m.duration)]], cta: tx("التفاصيل", "Details"), favKey: "course:" + r.slug });
   }
   function featuredRail() {
     var items = (D.featured && D.featured.items || []).filter(function (f) { var d = f.deadline ? M.daysLeft(f.deadline) : 1; return d == null || d >= 0; });
@@ -150,35 +207,155 @@
       return MEPR.card({ href: "../" + f.page, ico: f.flag, lbl: d != null ? "⏳ " + tx(d + " يوم", d + " days") : "", tags: [L(f.tag)], title: L(f.name), sum: (f.perks || []).slice(0, 2).map(L).join(" · "), meta: f.deadline ? tx("آخر موعد: ", "Deadline: ") + M.fmtDate(f.deadline) : "", key: "featured:" + f.id });
     }) });
   }
-  function tabs(k) {
-    return '<nav class="mea-tabs"><a href="#/" class="' + (k === "me" ? "on" : "") + '">' + ic("library") + tx("دورات الشرق الأوسط", "Middle East courses") + '</a><a href="#/global" class="' + (k === "global" ? "on" : "") + '">' + ic("globe") + tx("المنصات العالمية", "Global platforms") + "</a></nav>";
+  function ext() {
+    return cache.ext ? Promise.resolve(cache.ext) : rest("catalog_items?select=kind,slug,title,summary,url,meta,position&kind=eq.course&published=eq.true&order=position").catch(function () { return null; }).then(function (r) { if (r) cache.ext = r; return r || []; });
+  }
+  function sh(title, more, id) {
+    return '<div class="mx-sh"' + (id ? ' id="' + id + '"' : "") + "><h2>" + esc(title) + "</h2>" + (more ? '<a href="' + esc(more[0]) + '">' + esc(more[1]) + xic("arrow") + "</a>" : "") + "</div>";
+  }
+  function search(q) {
+    return '<form class="mx-search" id="mxSearch" role="search">' + ic("search") + '<input type="search" name="q" value="' + esc(q || "") + '" placeholder="' + tx("ابحث عن دورة أو مهارة...", "Search for a course or skill...") + '" aria-label="' + tx("ابحث عن دورة أو مهارة", "Search courses") + '" enterkeyhint="search"></form>';
+  }
+  function quick(k) {
+    return '<nav class="mx-quick" aria-label="' + tx("مساحتي", "My space") + '">' + [["my", "book", tx("دوراتي", "My courses")], ["favs", "heart", tx("المفضلة", "Favorites")], ["certs", "award", tx("شهاداتي", "My certificates")]].map(function (x) {
+      return '<a href="#/' + x[0] + '"' + (k === x[0] ? ' class="on" aria-current="page"' : "") + ">" + ic(x[1]) + "<span>" + x[2] + "</span></a>";
+    }).join("") + "</nav>";
+  }
+  function chips(cur, base) {
+    return '<div class="mx-chips">' + CATS.map(function (c) { return '<a href="' + base + c.k + '"' + (cur === c.k ? ' class="on" aria-current="true"' : "") + ">" + xic(c.i) + "<span>" + tx(c.ar, c.en) + "</span></a>"; }).join("") +
+      '<a href="' + (base === "#/cat/" ? "#/global" : "#/global") + '"' + (cur === "all" ? ' class="on"' : "") + ">" + ic("grid") + "<span>" + tx("عرض الكل", "View all") + "</span></a></div>";
   }
   function hero() {
-    return '<section class="mea-hero"><div><span class="mea-kicker">' + tx("تعلّم ذاتي · كتابي · بشهادة إتمام", "Self-paced · text-based · certificate") + "</span><h2>" + tx("تعلّم بعمق في أقل من أربع ساعات", "Learn in depth in under four hours") + "</h2><p>" + tx("دورات قصيرة لا تتجاوز أربع ساعات: دروس مقالية متعمقة، وتمارين بثلاثة مستويات، واختبار نهائي، ومشروع تطبيقي، وشهادة إتمام يمكن التحقق منها.", "Short courses up to four hours: in-depth written lessons, three-level exercises, a final exam, an applied project and a verifiable certificate.") + "</p></div></section>";
+    return '<section class="mx-hero mx-rv"><div class="mx-ht"><span class="mx-kick">MEEP ACADEMY</span><h1>' + tx("مستقبلك يبدأ من هنا", "Your future starts here") + "</h1>" +
+      '<p class="mx-tag">' + tx("تعلّم اليوم، تميّز غداً.", "Learn today, excel tomorrow.") + "</p><p class=\"mx-sub\">" + tx("دورات متخصصة، مهارات عملية وشهادات إتمام قابلة للتحقق.", "Focused courses, practical skills and verifiable completion certificates.") + "</p>" +
+      '<button type="button" class="mx-cta" data-go="mxCourses">' + tx("استكشف الدورات", "Explore courses") + xic("arrow") + "</button></div>" +
+      '<div class="mx-hi" aria-hidden="true"><img src="' + IMGP + 'hero.webp" alt="" decoding="async" fetchpriority="high"></div></section>';
+  }
+  function ph(title, sub) {
+    return '<header class="mx-ph mx-rv"><a class="mx-back" href="#/">' + xic("arrow") + tx("الأكاديمية", "Academy") + "</a><h1>" + esc(title) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</header>";
+  }
+  function empty(icon, t, link) { return '<div class="mx-empty mx-rv">' + ic(icon) + "<p>" + t + "</p>" + (link ? '<a class="mx-go" href="' + esc(link[0]) + '">' + esc(link[1]) + "</a>" : "") + "</div>"; }
+  function withProg(list) { return Promise.all(list.map(function (c) { return progress({ slug: c.slug, id: c.id, lessons: [] }).catch(function () { return null; }); })); }
+  /* «تابع من حيث توقفت»: أول دورة بدأها الطالب ولم يُنهِ دروسها */
+  function contCard(list, ps) {
+    var cands = list.map(function (c, i) { return { c: c, p: ps[i] }; }).filter(function (x) {
+      var p = x.p, d = p ? Object.keys(p.lessons).filter(function (k) { return p.lessons[k].passed; }).length : 0;
+      return (lastLesson(x.c, p) || d) && !(p && p.cert);
+    });
+    if (!cands.length) return Promise.resolve("");
+    var x = cands[0];
+    return course(x.c.slug).then(function (c) {
+      var p = x.p || { lessons: {} }, s = pct(c, p), last = lastLesson(c, p);
+      var nxt = c.lessons.filter(function (l) { return !(p.lessons[l.lid] && p.lessons[l.lid].passed); })[0];
+      var lid = last && c.lessons.some(function (l) { return l.lid === last; }) ? last : nxt && nxt.lid;
+      var href = s.done >= s.total || !lid ? "#/c/" + c.slug : "#/l/" + c.slug + "/" + lid, cur = c.lessons.filter(function (l) { return l.lid === lid; })[0];
+      return '<a class="mx-cont mx-rv" href="' + href + '"><img src="' + esc(ownImg(c.slug)) + '" alt="" loading="lazy"><div class="mx-ci"><small>' + tx("تابع من حيث توقفت", "Pick up where you left off") + "</small><b>" + esc(L(c.title)) + "</b>" +
+        "<span>" + tx("أكملت " + s.done + " من " + s.total + (s.total > 10 ? " درسًا" : " دروس"), s.done + " of " + s.total + " lessons done") + (cur && s.done < s.total ? " · " + esc(L(cur.title)) : "") + "</span>" +
+        '<div class="mx-bar"><i style="width:' + (s.total ? s.done / s.total * 100 : 0) + '%"></i></div><em>' + pctTxt(s.done, s.total) + " " + tx("نسبة الإنجاز", "complete") + "</em></div>" +
+        '<span class="mx-go">' + (s.done >= s.total ? tx("أكمل متطلبات الشهادة", "Finish certificate steps") : tx("استكمل التعلّم", "Continue learning")) + "</span></a>";
+    }).catch(function () { return ""; });
   }
   function vHome() {
-    return courses().then(function (list) {
-      return Promise.all(list.map(function (c) { return progress({ slug: c.slug, id: c.id, lessons: [] }).catch(function () { return null; }); })).then(function (ps) {
-        var cards = list.map(function (c, i) {
-          var m = c.meta || {}, p = ps[i], n = c.lessons || (p && Object.keys(p.lessons).length) || null;
-          var done = p ? Object.keys(p.lessons).filter(function (k) { return p.lessons[k].passed; }).length : 0;
-          return card({ href: "#/c/" + c.slug, title: L(c.title), en: EN ? c.title.ar : c.title.en, sum: L(m.subtitle), icon: m.icon, colors: m.colors, provider: tx("منصة الشرق الأوسط", "MEEP"),
-            meta: [L(m.level), m.duration_min ? tx("حتى " + Math.round(m.duration_min / 60) + " ساعات", "Up to " + Math.round(m.duration_min / 60) + "h") : "", L(m.cert_cost) ? tx("شهادة ", "Certificate ") + L(m.cert_cost) : ""],
-            favKey: "academy:" + c.slug, progress: done && typeof n === "number" && c.lessons ? Math.round(done / n * 100) : null });
-        }).join("");
-        var cont = list.map(function (c) { var l = LS.get("mea-last:" + c.slug, null); return l ? '<a class="mea-cont" href="#/l/' + c.slug + "/" + l + '">' + ic("play") + "<span>" + tx("أكمل من حيث توقفت: ", "Continue: ") + esc(L(c.title)) + "</span></a>" : ""; }).join("");
-        return hero() + tabs("me") + cont + '<div class="mea-grid">' + cards + "</div>" + featuredRail();
+    return Promise.all([courses(), ext()]).then(function (r) {
+      var list = r[0], xs = r[1];
+      return withProg(list).then(function (ps) {
+        fillCont(list, ps);
+        return (function (cont) {
+          return hero() + search("") + quick("") + cont +
+            '<section class="mx-sec">' + sh(tx("استكشف المجالات", "Explore fields")) + chips("", "#/cat/") + "</section>" +
+            '<section class="mx-sec">' + sh(tx("دورات أكاديمية الشرق الأوسط", "MEEP Academy courses"), null, "mxCourses") + '<p class="mx-note">' + tx("دورات قصيرة من إعداد المنصة: دروس مكتوبة، تمارين، اختبار نهائي ومشروع، ثم شهادة يمكن التحقق منها.", "Short courses by MEEP: written lessons, exercises, a final exam and a project, then a verifiable certificate.") + "</p>" +
+            '<div class="mx-grid">' + list.map(function (c, i) { return ownCard(c, ps[i]); }).join("") + "</div></section>" +
+            (xs.length ? '<section class="mx-sec mx-glob">' + sh(tx("المنصات العالمية", "Global platforms"), ["#/global", tx("عرض الكل (" + xs.length + ")", "View all (" + xs.length + ")")]) +
+              '<p class="mx-note">' + tx("دورات مجانية من جهات عالمية تُدرس على مواقعها الرسمية، منفصلة عن دورات المنصة.", "Free courses from global providers, taken on their official sites, separate from MEEP courses.") + "</p>" +
+              '<div class="mx-rail">' + xs.slice(0, 8).map(function (x) { return extCard(x, "mx-sm"); }).join("") + "</div></section>" : "") +
+            featuredRail();
+        })('<div id="mxCont"></div>');
       });
     });
   }
-  function vGlobal() {
-    var get = cache.ext ? Promise.resolve(cache.ext) : rest("catalog_items?select=kind,slug,title,summary,url,meta,position&kind=eq.course&published=eq.true&order=position").catch(function () { return []; }).then(function (r) { cache.ext = r; return r; });
-    return get.then(function (rows) {
-      var body = rows.length ? '<div class="mea-grid">' + rows.map(function (r) { var m = r.meta || {};
-        return card({ href: "#/x/" + encodeURIComponent(r.slug), title: L(r.title), en: EN ? (r.title || {}).ar : (r.title || {}).en, sum: L(r.summary), icon: m.icon || "🌐", colors: m.colors || ["#14204a", "#2b3a8f"], image: m.image, logo: m.logo, provider: L(m.provider),
-          meta: [L(m.language), certLabel(m.cert), L(m.duration)], favKey: "course:" + r.slug }); }).join("") + "</div>"
-        : '<div class="mea-empty">' + ic("globe") + "<p>" + tx("تعذّر تحميل الدورات العالمية الآن. جرّب صفحة الدورات في «استكشف».", "Could not load global courses now. Try the Explore courses page.") + '</p><a class="mep-btn" href="../explore/#/courses">' + tx("الدورات في استكشف", "Explore courses") + "</a></div>";
-      return hero() + tabs("global") + '<p class="mep-src mea-note">' + tx("دورات من جهات عالمية مثل Harvard وMicrosoft وGoogle، تُدرس على مواقعها الرسمية. التكلفة والشهادة كما تعلنها الجهة المقدّمة.", "Courses from providers such as Harvard, Microsoft and Google, taken on their official sites. Cost and certificate as announced by each provider.") + "</p>" + body;
+  /* بطاقة المتابعة تُحمَّل بعد عرض الصفحة حتى لا تنتظر الواجهة نصوص الدروس */
+  function fillCont(list, ps) {
+    contCard(list, ps).then(function (h) { var tries = 0; (function put() { var el = $("#mxCont"); if (el) { if (h) el.outerHTML = h; } else if (++tries < 20) setTimeout(put, 50); })(); });
+  }
+  function vGlobal(k) {
+    return ext().then(function (rows) {
+      var f = k ? rows.filter(function (r) { return catOf(r.slug) === k; }) : rows;
+      var body = rows.length ? (f.length ? '<div class="mx-grid">' + f.map(function (r) { return extCard(r); }).join("") + "</div>" : empty("info", tx("لا توجد دورات في هذا المجال حاليًا.", "No courses in this field yet."), ["#/global", tx("كل الدورات العالمية", "All global courses")]))
+        : empty("globe", tx("تعذّر تحميل الدورات العالمية الآن. جرّب صفحة الدورات في «استكشف».", "Could not load global courses now. Try the Explore courses page."), ["../explore/#/courses", tx("الدورات في استكشف", "Explore courses")]);
+      return ph(tx("المنصات العالمية", "Global platforms"), tx("دورات من جهات عالمية مثل Harvard وMicrosoft وGoogle، تُدرس على مواقعها الرسمية. التكلفة والشهادة كما تعلنها الجهة المقدّمة.", "Courses from providers such as Harvard, Microsoft and Google, taken on their official sites. Cost and certificate as announced by each provider.")) +
+        chips(k || "all", "#/global/") + body;
+    });
+  }
+  function vCat(k) {
+    var c = catBy(k); if (!c) return vHome();
+    return Promise.all([courses(), ext()]).then(function (r) {
+      var own = r[0].filter(function (x) { return catOf(x.slug) === k; }), xs = r[1].filter(function (x) { return catOf(x.slug) === k; });
+      return withProg(own).then(function (ps) {
+        var lab = k === "lang" ? '<a class="mx-cont mx-lab mx-rv" href="../explore/#/languages"><span class="mx-li">' + ic("languages") + '</span><div class="mx-ci"><small>' + tx("داخل المنصة", "On MEEP") + "</small><b>" + tx("مختبر اللغات", "Language lab") + "</b><span>" + tx("التركية والصينية والإنجليزية: نطق، مفردات، بطاقات واختبارات.", "Turkish, Chinese and English: pronunciation, vocabulary, cards and quizzes.") + '</span></div><span class="mx-go">' + tx("ادخل المختبر", "Open the lab") + "</span></a>" : "";
+        return ph(tx(c.ar, c.en), tx("دورات المنصة والدورات العالمية في هذا المجال.", "MEEP and global courses in this field.")) + chips(k, "#/cat/") + lab +
+          (own.length ? '<section class="mx-sec">' + sh(tx("من أكاديمية الشرق الأوسط", "From MEEP Academy")) + '<div class="mx-grid">' + own.map(function (x, i) { return ownCard(x, ps[i]); }).join("") + "</div></section>" : "") +
+          (xs.length ? '<section class="mx-sec">' + sh(tx("من المنصات العالمية", "From global platforms")) + '<div class="mx-grid">' + xs.map(function (x) { return extCard(x); }).join("") + "</div></section>" : "") +
+          (!own.length && !xs.length && !lab ? empty("info", tx("لا توجد دورات في هذا المجال حاليًا.", "No courses in this field yet."), ["#/global", tx("كل الدورات العالمية", "All global courses")]) : "");
+      });
+    });
+  }
+  function norm(s) { return String(s || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي"); }
+  function vSearch(q) {
+    q = decodeURIComponent(q || "").trim(); var nq = norm(q);
+    return Promise.all([courses(), ext()]).then(function (r) {
+      function hit(parts) { return nq && norm(parts.join(" ")).indexOf(nq) >= 0; }
+      var own = r[0].filter(function (c) { var m = c.meta || {}; return hit([c.title.ar, c.title.en, L(m.subtitle), (m.subtitle || {}).en, L(m.field), catName(catOf(c.slug)), c.slug]); });
+      var xs = r[1].filter(function (x) { var m = x.meta || {}; return hit([(x.title || {}).ar, (x.title || {}).en, L(x.summary), (m.provider || {}).ar, (m.provider || {}).en, catName(catOf(x.slug)), x.slug]); });
+      return withProg(own).then(function (ps) {
+        var n = own.length + xs.length;
+        return ph(tx("نتائج البحث", "Search results"), q ? tx(n + " نتيجة عن «" + q + "»", n + " results for “" + q + "”") : "") + search(q) +
+          (n ? '<div class="mx-grid">' + own.map(function (c, i) { return ownCard(c, ps[i]); }).join("") + xs.map(function (x) { return extCard(x); }).join("") + "</div>"
+            : empty("search", tx("لم نجد دورة بهذا الاسم. جرّب كلمة أخرى أو ابحث في كل المنصة.", "No course matched. Try another word or search the whole platform."), null)) +
+          (q ? '<p class="mx-note"><button type="button" class="mx-link" data-site-q="' + esc(q) + '">' + ic("search") + tx("ابحث عن «" + q + "» في كل المنصة", "Search “" + q + "” across MEEP") + "</button></p>" : "");
+      });
+    });
+  }
+  function vMy() {
+    return courses().then(function (list) {
+      return withProg(list).then(function (ps) {
+        var mine = list.map(function (c, i) { return { c: c, p: ps[i] }; }).filter(function (x) { var p = x.p; return p && (p.cert || Object.keys(p.lessons).length || lastLesson(x.c, p)); });
+        fillCont(list, ps);
+        return (function (cont) {
+          return ph(tx("دوراتي", "My courses"), tx("الدورات التي بدأتها وتقدّمك فيها.", "Courses you started and your progress.")) + quick("my") + cont +
+            (mine.length ? '<div class="mx-grid">' + mine.map(function (x) { return ownCard(x.c, x.p); }).join("") + "</div>" : empty("book", tx("لم تبدأ أي دورة بعد. اختر دورة وابدأ أول درس.", "You have not started a course yet. Pick one and open the first lesson."), ["#/", tx("تصفح الدورات", "Browse courses")])) +
+            (!user ? '<p class="mx-note">' + tx("تقدّمك محفوظ على هذا الجهاز فقط. سجّل الدخول من «لوحتي» ليُحفظ في حسابك.", "Your progress is saved on this device only. Sign in from My dashboard to keep it in your account.") + "</p>" : "");
+        })('<div id="mxCont"></div>');
+      });
+    });
+  }
+  function vFavs() {
+    var f = LS.get(favKey(), {});
+    return Promise.all([courses(), ext()]).then(function (r) {
+      var own = r[0].filter(function (c) { return f["academy:" + c.slug]; }), xs = r[1].filter(function (x) { return f["course:" + x.slug]; });
+      return withProg(own).then(function (ps) {
+        return ph(tx("المفضلة", "Favorites"), tx("الدورات التي حفظتها لتعود إليها.", "Courses you saved for later.")) + quick("favs") +
+          (own.length + xs.length ? '<div class="mx-grid">' + own.map(function (c, i) { return ownCard(c, ps[i]); }).join("") + xs.map(function (x) { return extCard(x); }).join("") + "</div>"
+            : empty("heart", tx("لا توجد دورات محفوظة. اضغط القلب على أي دورة لحفظها هنا.", "No saved courses. Tap the heart on any course to save it here."), ["#/", tx("تصفح الدورات", "Browse courses")]));
+      });
+    });
+  }
+  function vCerts() {
+    var head = ph(tx("شهاداتي", "My certificates"), tx("مكتبتك الشخصية لشهادات الإتمام، ولكل شهادة رقم تسلسلي ورابط تحقق.", "Your personal library of completion certificates, each with a serial and a verification link.")) + quick("certs");
+    var verify = '<a class="mx-cont mx-lab mx-rv" href="verify.html"><span class="mx-li">' + ic("shield") + '</span><div class="mx-ci"><b>' + tx("التحقق من شهادة", "Verify a certificate") + "</b><span>" + tx("أدخل الرقم التسلسلي لأي شهادة صادرة من الأكاديمية للتأكد من صحتها.", "Enter the serial of any certificate issued by the academy to confirm it.") + '</span></div><span class="mx-go">' + tx("تحقق", "Verify") + "</span></a>";
+    return supa().catch(function () { return null; }).then(function () {
+      if (!user) return head + needLogin() + verify;
+      return sb.from("academy_certificates").select("serial,course_id,course_title,hours,score,issued_at").eq("revoked", false).order("issued_at", { ascending: false }).then(function (r) {
+        var rows = r.data || [];
+        return courses().then(function (list) {
+          var byId = {}; list.forEach(function (c) { if (c.id) byId[c.id] = c; });
+          return head + (rows.length ? '<div class="mx-certs">' + rows.map(function (x) {
+            var c = byId[x.course_id], slug = c && c.slug;
+            return '<article class="mx-cert mx-rv"><span class="mx-li">' + ic("award") + "</span><div class=\"mx-ci\"><b>" + esc(L(x.course_title)) + "</b><span>" + tx("صدرت ", "Issued ") + esc(M.fmtDate(String(x.issued_at).slice(0, 10))) + " · " + esc(x.hours) + tx(" ساعات", " h") + " · " + tx("الدرجة ", "Score ") + esc(x.score) + "%</span>" +
+              '<small dir="ltr">No. ' + esc(x.serial) + '</small></div><div class="mx-ca">' + (slug ? '<a class="mx-go" href="#/cert/' + esc(slug) + '">' + tx("عرض وتحميل", "View & download") + "</a>" : "") +
+              '<a class="mx-link" href="verify.html?id=' + encodeURIComponent(x.serial) + '">' + ic("shield") + tx("رابط التحقق", "Verification link") + "</a></div></article>";
+          }).join("") + "</div>" : empty("award", tx("لم تحصل على شهادة بعد. أكمل دروس دورة واختبارها النهائي ومشروعها لتصدر شهادتك.", "No certificates yet. Finish a course's lessons, final exam and project to get yours."), ["#/", tx("ابدأ دورة", "Start a course")])) + verify;
+        });
+      });
     });
   }
   function certLabel(c) { return { free: tx("شهادة مجانية", "Free certificate"), badge: tx("شارة رقمية", "Digital badge"), varies: tx("الشهادة تختلف", "Certificate varies"), none: tx("بدون شهادة", "No certificate") }[c] || ""; }
@@ -201,7 +378,7 @@
           '<li class="' + (p.cert ? "done" : "") + '"><a href="#/cert/' + slug + '"><span class="n">' + ic("award") + "</span><span class='t'>" + tx("شهادة الإتمام", "Certificate") + "</span><small>" + (p.cert ? p.cert.serial : tx("تصدر تلقائيًا عند الاستحقاق", "Issued when eligible")) + "</small></a></li></ol></section>";
         var mins = c.lessons.reduce(function (s, l) { return s + l.minutes; }, 0);
         return template({
-          title: L(c.title), en: EN ? c.title.ar : c.title.en, subtitle: L(m.subtitle), icon: m.icon, colors: m.colors, image: m.image, provider: tx("منصة الشرق الأوسط التعليمية", "Middle East Educational Platform"),
+          title: L(c.title), en: EN ? c.title.ar : c.title.en, subtitle: L(m.subtitle), icon: m.icon, colors: m.colors, image: m.image || ownImg(c.slug), provider: tx("منصة الشرق الأوسط التعليمية", "Middle East Educational Platform"),
           description: L(m.description), objectives: (m.objectives || []).map(L), cost: L(m.cost), certCost: L(m.cert_cost), language: L(m.language), certType: L(m.cert_type),
           duration: tx("حتى " + Math.round((m.duration_min || 240) / 60) + " ساعات (قراءة وتمارين " + mins + " د + الاختبارات والمشروع)", "Up to " + Math.round((m.duration_min || 240) / 60) + " hours (" + mins + " min lessons + exams & project)"),
           level: L(m.level), field: L(m.field), topicsHtml: topics, majors: (m.majors || []).map(L), favKey: "academy:" + slug, shareUrl: location.href.split("#")[0] + "#/c/" + slug,
@@ -220,7 +397,7 @@
       var m = it.meta || {}, url = /^https:\/\//.test(it.url || "") ? it.url : (m.sources || [])[0];
       var bodyHtml = it.body ? '<section class="mep-section"><h3>' + ic("news") + tx("تفاصيل", "Details") + '</h3><div class="mea-prose">' + md(L(it.body)) + "</div></section>" : "";
       return template({
-        title: L(it.title), en: EN ? (it.title || {}).ar : (it.title || {}).en, icon: m.icon || "🌐", colors: m.colors || ["#14204a", "#2b3a8f"], image: m.image, logo: m.logo, provider: L(m.provider),
+        title: L(it.title), en: EN ? (it.title || {}).ar : (it.title || {}).en, icon: m.icon || "🌐", colors: m.colors || ["#14204a", "#2b3a8f"], image: m.image || catImg(catOf(it.slug)), logo: m.logo, provider: L(m.provider),
         description: L(it.summary), objectives: (m.objectives || []).map(L), cost: L(m.cost) || L(m.tuition), certCost: L(m.cert_cost) || L(m.certificate), language: L(m.language), certType: certLabel(m.cert),
         duration: L(m.duration), level: L(m.level), field: L(m.field), topics: (m.topics || []).map(L), majors: (m.majors || []).map(L), extra: bodyHtml,
         favKey: "course:" + slug, shareUrl: location.href, start: url ? { href: url, label: tx("ابدأ على الموقع الرسمي", "Start on the official site"), ext: true } : null,
@@ -438,7 +615,7 @@
   /* ---------- التوجيه ---------- */
   function route() {
     var h = (location.hash || "#/").slice(2).split("/"), k = h[0], el = app(); if (!el) return;
-    var job = k === "global" ? vGlobal() : k === "c" ? vCourse(h[1]) : k === "x" ? vExternal(decodeURIComponent(h[1] || "")) : k === "l" ? vLesson(h[1], h[2]) :
+    var job = k === "global" ? vGlobal(h[1]) : k === "cat" ? vCat(h[1]) : k === "s" ? vSearch(h.slice(1).join("/")) : k === "my" ? vMy() : k === "favs" ? vFavs() : k === "certs" ? vCerts() : k === "c" ? vCourse(h[1]) : k === "x" ? vExternal(decodeURIComponent(h[1] || "")) : k === "l" ? vLesson(h[1], h[2]) :
       k === "final" ? vFinal(h[1]) : k === "project" ? vProject(h[1]) : k === "cert" ? vCert(h[1]) : vHome();
     el.innerHTML = '<p class="mep-src mea-wait">' + tx("جارٍ التحميل...", "Loading...") + "</p>";
     job.then(function (html) {
@@ -452,7 +629,9 @@
   }
   function wire() {
     document.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-fav],[data-copy],#meaFinalStart,#meaPdf,#meaPng,[data-share]"); if (!b || !app().contains(b)) return;
+      var b = e.target.closest("[data-fav],[data-copy],#meaFinalStart,#meaPdf,#meaPng,[data-share],[data-go],[data-site-q]"); if (!b || !app().contains(b)) return;
+      if (b.dataset.go) { var tg = document.getElementById(b.dataset.go); if (tg) tg.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); return; }
+      if (b.dataset.siteQ) { if (window.MEEP_SEARCH) window.MEEP_SEARCH.open(b.dataset.siteQ); else location.href = "../explore/"; return; }
       if (b.dataset.fav && !b.classList.contains("rl-ib")) {
         e.preventDefault(); var on = toggleFav(b.dataset.fav); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
         var sp = $("span", b); if (sp) sp.textContent = on ? tx("محفوظة", "Saved") : tx("أضف للمفضلة", "Save");
@@ -466,7 +645,8 @@
     document.addEventListener("submit", function (e) {
       var f = e.target; if (!app().contains(f)) return;
       e.preventDefault();
-      if (f.id === "meaQuizForm") supa().then(function () { submitQuiz(f); });
+      if (f.id === "mxSearch") { var q = f.q.value.trim(); if (q) location.hash = "#/s/" + encodeURIComponent(q); }
+      else if (f.id === "meaQuizForm") supa().then(function () { submitQuiz(f); });
       else if (f.id === "meaFinalForm") submitFinal(f);
       else if (f.id === "meaProjForm") {
         var txt = f.content.value.trim(); if (txt.length < +f.dataset.min) return toast(errText("project_too_short"), true);
@@ -479,7 +659,7 @@
     window.addEventListener("hashchange", route);
   }
   function start() {
-    M.mount("academy", M.banner({ ar: "أكاديمية الشرق الأوسط", en: "Middle East Academy" }, { ar: "تعلّم ذاتي كتابي بدورات قصيرة وشهادات إتمام قابلة للتحقق.", en: "Self-paced written courses with verifiable completion certificates." }) + '<div class="mep-wrap" id="meaApp"></div>');
+    M.mount("academy", '<div class="mep-wrap mx" id="meaApp"></div>');
     wire(); route();
     supa().then(function () { if (user) route(); }).catch(function () {});
   }
