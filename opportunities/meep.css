@@ -777,3 +777,19 @@ html body #services .hs-grid::-webkit-scrollbar-thumb { background: rgba(184, 14
 html body #services .hs-grid::-webkit-scrollbar-track { background: transparent; }
 @media (hover: none) { html body #services .hs-grid { scrollbar-width: none; } html body #services .hs-grid::-webkit-scrollbar { display: none; } }
 @media (prefers-reduced-motion: reduce) { html body #services .hs-grid { scroll-behavior: auto; } }
+/* ===== Home: «لماذا تختار» + «المنصة بالأرقام» + الأسئلة الشائعة كصفوف أفقية (المحتوى كامل في الصفحة لمحركات البحث) ===== */
+html body .hs-why, html body #numbers .hs-nums, html body #home-faq .hs-faq, html body #faq #mepFaq {
+  display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 12px; max-width: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
+  padding: 6px 16px 14px; margin: 16px -16px 0; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: rgba(184, 144, 47, .55) transparent; }
+html body .hs-why > .hs-w { flex: 0 0 clamp(230px, 72vw, 290px); scroll-snap-align: start; align-self: stretch;
+  background: var(--mep-card, #fff); border: 1px solid var(--mep-line, #E2E8F0); border-radius: 14px; padding: 14px; }
+html body #numbers .hs-nums > .hs-n { flex: 0 0 clamp(130px, 38vw, 160px); scroll-snap-align: start; align-self: stretch; }
+html body #home-faq .hs-faq > .mep-faq-item, html body #faq #mepFaq > .mep-faq-item { flex: 0 0 clamp(240px, 74vw, 300px); scroll-snap-align: start; margin: 0; }
+html body #home-faq .hs-faq > .mep-faq-item > p, html body #faq #mepFaq > .mep-faq-item > p { max-height: 230px; overflow-y: auto; }
+html body .hs-why::-webkit-scrollbar, html body #numbers .hs-nums::-webkit-scrollbar, html body #home-faq .hs-faq::-webkit-scrollbar, html body #faq #mepFaq::-webkit-scrollbar { height: 6px; }
+html body .hs-why::-webkit-scrollbar-thumb, html body #numbers .hs-nums::-webkit-scrollbar-thumb, html body #home-faq .hs-faq::-webkit-scrollbar-thumb, html body #faq #mepFaq::-webkit-scrollbar-thumb { background: rgba(184, 144, 47, .55); border-radius: 99px; }
+@media (hover: none) {
+  html body .hs-why, html body #numbers .hs-nums, html body #home-faq .hs-faq, html body #faq #mepFaq { scrollbar-width: none; }
+  html body .hs-why::-webkit-scrollbar, html body #numbers .hs-nums::-webkit-scrollbar, html body #home-faq .hs-faq::-webkit-scrollbar, html body #faq #mepFaq::-webkit-scrollbar { display: none; } }
