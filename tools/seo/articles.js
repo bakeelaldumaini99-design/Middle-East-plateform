@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const SITE = 'https://middleeast.stream';
 const A = require('./articles-content');
 const { ORG } = require('./content');
-const bbar = require('./bbar');
+const SHELL = require('./shell');
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = s => String(s).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
@@ -18,12 +18,9 @@ const url = a => '/articles/' + a.slug + '/';
 const dateAr = d => { const [y, m, dd] = d.split('-'); return `${+dd} ${['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][m - 1]} ${y}`; };
 const mins = n => n + (n > 10 ? ' دقيقة' : ' دقائق');
 const minutes = a => Math.max(3, Math.round(strip(a.lead + ' ' + a.body + ' ' + a.faq.map(x => x.join(' ')).join(' ')).split(' ').length / 180));
-const CSS_V = '20261226a';
 const ldTag = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
-const GNAV = [['/articles/', 'المقالات'], ['/csca/guide/', 'دليل CSCA'], ['/csca/', 'أكاديمية CSCA'], ['/scholarships/', 'أدلة المنح'], ['/opportunities/', 'الفرص والمنح'], ['/exchange-exam/', 'امتحان التبادل الثقافي'], ['/opportunities/templates', 'النماذج']];
-
-function shell({ title, desc, canon, ld, body, current, ogType }) {
+function shell({ title, desc, canon, ld, body, ogType }) {
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -47,24 +44,14 @@ function shell({ title, desc, canon, ld, body, current, ogType }) {
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="theme-color" content="#0B1F3A">
-<link rel="icon" href="/assets/brand/logo-96.png" type="image/png">
 <link rel="alternate" type="application/rss+xml" title="مقالات منصة الشرق الأوسط التعليمية" href="${SITE}/articles/feed.xml">
-<link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
-<link rel="stylesheet" href="/csca/guide/guide.css?v=${CSS_V}">
-<link rel="stylesheet" href="/articles/articles.css?v=${CSS_V}">
+${SHELL.head('ar')}
 ${ldTag(ld)}
 </head>
-<body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/meep-emblem-sm.png" alt="" width="34" height="34">${esc(ORG.name.ar)}</a>
-<nav class="langs" aria-label="روابط سريعة"><a href="/articles/"${current === 'index' ? ' aria-current="page"' : ''}>كل المقالات</a><a href="${ORG.sameAs[0]}" rel="noopener">تيليجرام</a></nav></div></header>
-<nav class="gnav" aria-label="أقسام المنصة"><ul>${GNAV.map(([h, t]) => `<li><a href="${h}"${h === '/articles/' && current === 'index' ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
+<body class="pg">
+${SHELL.top('ar', 'ex-articles')}
 ${body}
-<footer class="foot"><div class="wrap cols">
-<div><b>${esc(ORG.name.ar)}</b><br>Middle East Educational Platform · MEEP<br><a href="/opportunities/about">عن المنصة</a> · <a href="/opportunities/founder">المؤسس: ${esc(ORG.founder.ar)}</a></div>
-<div><b>قنواتنا الرسمية</b><br><a href="${ORG.sameAs[0]}" rel="noopener">قناة تيليجرام</a><br><a href="${ORG.sameAs[1]}" rel="noopener">قناة واتساب</a><br><a href="${ORG.group}" rel="noopener">مجموعة واتساب</a></div>
-<div><a href="/articles/">المقالات</a><br><a href="/csca/guide/">دليل CSCA</a><br><a href="/privacy.html">الخصوصية</a> · <a href="/terms.html">الشروط</a></div>
-</div></footer>
-${bbar('ar', current === 'index' ? 'learn' : 'opps')}
+${SHELL.foot('ar', `<a href="/articles/">كل المقالات</a> · <a href="${ORG.group}" rel="noopener">مجموعة واتساب</a>`)}
 </body>
 </html>
 `;
@@ -85,25 +72,28 @@ function articlePage(a) {
     crumbsLd(abs, [['الرئيسية', '/'], ['المقالات', '/articles/'], [a.h1, u]]),
     { '@type': 'FAQPage', '@id': abs + '#faq', mainEntity: a.faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) }
   ] };
-  const body = `<main class="wrap art">
-<p class="crumbs"><a href="/">الرئيسية</a> › <a href="/articles/">المقالات</a> › ${esc(a.tag)}</p>
+  const body = `<main class="pg-main narrow art">
 <article>
+<header class="pg-hero">
+<p class="crumbs"><a href="/">الرئيسية</a> › <a href="/articles/">المقالات</a> › ${esc(a.tag)}</p>
+<p class="pg-kicker">${esc(a.tag)}</p>
 <h1>${esc(a.h1)}</h1>
-<p class="meta"><span class="tag">${esc(a.tag)}</span> نُشر: <time datetime="${a.published}">${dateAr(a.published)}</time>${a.modified !== a.published ? ` · آخر تحديث: <time datetime="${a.modified}">${dateAr(a.modified)}</time>` : ''} · قراءة ${mins(minutes(a))} · إعداد فريق <a href="/opportunities/about">${esc(ORG.name.ar)}</a></p>
 <p class="lead">${a.lead}</p>
-<nav class="toc" aria-label="محتويات المقال"><b>محتويات المقال</b><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}<li><a href="#faq">أسئلة شائعة</a></li></ol></nav>
-${a.body.trim()}
-<section class="faq" id="faq-sec"><h2 id="faq">أسئلة شائعة</h2>
+<p class="meta">نُشر: <time datetime="${a.published}">${dateAr(a.published)}</time>${a.modified !== a.published ? ` · آخر تحديث: <time datetime="${a.modified}">${dateAr(a.modified)}</time>` : ''} · قراءة ${mins(minutes(a))} · إعداد فريق <a href="/opportunities/about">${esc(ORG.name.ar)}</a></p>
+</header>
+<nav class="pg-card toc" aria-label="محتويات المقال"><b>محتويات المقال</b><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}<li><a href="#faq">أسئلة شائعة</a></li></ol></nav>
+${SHELL.cards(a.body.trim())}
+<section class="pg-card faq" aria-labelledby="faq"><h2 id="faq">أسئلة شائعة</h2>
 ${a.faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('\n')}
 </section>
 <aside class="tg"><b>تصلك المواعيد أولًا بأول</b><span>نعلن فتح المنح ومواعيد الاختبارات في قناتنا على تيليجرام.</span><a class="cta" href="${ORG.sameAs[0]}" rel="noopener">انضم إلى القناة</a></aside>
-<p class="meta srcs"><b>المصادر:</b> ${a.sources.map(([h, t]) => `<a href="${esc(h)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>
-<p class="note">منصة تعليمية مستقلة، غير تابعة لأي جهة مانحة. جمعنا المعلومات من المصادر الرسمية والإعلانات المنشورة حتى تاريخ آخر تحديث، والمرجع الملزم دائمًا هو إعلان الجهة الرسمية للدورة التي تتقدم لها.</p>
+<section class="pg-card"><p class="meta srcs"><b>المصادر:</b> ${a.sources.map(([h, t]) => `<a href="${esc(h)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>
+<p class="note">منصة تعليمية مستقلة، غير تابعة لأي جهة مانحة. جمعنا المعلومات من المصادر الرسمية والإعلانات المنشورة حتى تاريخ آخر تحديث، والمرجع النهائي دائمًا هو الإعلان الرسمي للجهة المانحة.</p></section>
 </article>
-<h2 class="rel-h">مقالات ذات صلة</h2>
-<div class="grid">${rel.map(r => `<a class="card" href="${url(r)}"><b>${esc(r.h1)}</b><span>${esc(r.desc)}</span></a>`).join('')}</div>
+<section class="pg-card"><h2>مقالات ذات صلة</h2>
+<div class="grid">${rel.map(r => `<a class="card" href="${url(r)}"><b>${esc(r.h1)}</b><span>${esc(r.desc)}</span></a>`).join('')}</div></section>
 </main>`;
-  return shell({ title: a.title + ' | منصة الشرق الأوسط التعليمية', desc: a.desc, canon: u, ld, body, current: a.slug, ogType: 'article' });
+  return shell({ title: a.title + ' | منصة الشرق الأوسط التعليمية', desc: a.desc, canon: u, ld, body, ogType: 'article' });
 }
 
 function indexPage(list) {
@@ -115,20 +105,25 @@ function indexPage(list) {
       mainEntity: { '@type': 'ItemList', itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + url(a), name: a.h1 })) } },
     crumbsLd(abs, [['الرئيسية', '/'], ['المقالات', '/articles/']])
   ] };
-  const body = `<main class="wrap">
+  const body = `<main class="pg-main narrow">
+<section class="pg-hero">
 <p class="crumbs"><a href="/">الرئيسية</a> › المقالات</p>
 <h1>مقالات المنح والدراسة في الخارج</h1>
 <p class="lead">أدلة عربية موثقة بالمصادر الرسمية: كيف تقدّم على المنح الكبرى، ومواعيد دورة 2027-2028، واختبار CSCA، وتجهيز ملفك خطوة بخطوة.</p>
-<div class="alist">${list.map(a => `<a class="card" href="${url(a)}"><span class="tag">${esc(a.tag)}</span><b>${esc(a.h1)}</b><span>${esc(a.desc)}</span><small><time datetime="${a.modified}">${dateAr(a.modified)}</time> · قراءة ${mins(minutes(a))}</small></a>`).join('\n')}</div>
-<h2>أدلة أخرى في المنصة</h2>
+<div class="pg-actions"><a class="cta" href="${ORG.sameAs[0]}" rel="noopener">تابع الجديد على تيليجرام</a> <a class="cta alt" href="/articles/feed.xml">خلاصة RSS</a></div>
+</section>
+<section class="pg-card"><h2>أحدث المقالات</h2>
+<div class="alist">${list.map(a => `<a class="card" href="${url(a)}"><span class="tag">${esc(a.tag)}</span><b>${esc(a.h1)}</b><span>${esc(a.desc)}</span><small><time datetime="${a.modified}">${dateAr(a.modified)}</time> · قراءة ${mins(minutes(a))}</small></a>`).join('')}</div>
+</section>
+<section class="pg-card"><h2>أدلة أخرى في المنصة</h2>
 <div class="grid">
 <a class="card" href="/csca/guide/"><b>دليل اختبار CSCA الشامل</b><span>المنهج والمواد والتسجيل وبنك الأسئلة بالعربية والإنجليزية والصينية.</span></a>
 <a class="card" href="/scholarships/"><b>مكتبة أدلة المنح</b><span>أدلة سؤال وجواب للمنح الصينية والتركية والروسية والسعودية وغيرها.</span></a>
 <a class="card" href="/opportunities/"><b>الفرص والمنح المفتوحة</b><span>منح البكالوريوس والدراسات العليا وبرامج اللغة مع المواعيد.</span></a>
 <a class="card" href="/explore/#/articles"><b>نصائح قصيرة</b><span>بطاقات مختصرة للتحضير والتقديم واختيار الجامعة.</span></a>
-</div>
+</div></section>
 </main>`;
-  return shell({ title, desc, canon: '/articles/', ld, body, current: 'index' });
+  return shell({ title, desc, canon: '/articles/', ld, body });
 }
 
 function feed(list) {

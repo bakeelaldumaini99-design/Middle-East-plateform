@@ -10,6 +10,7 @@
 'use strict';
 const fs = require('fs'), vm = require('vm'), path = require('path'), cp = require('child_process');
 const C = require('./content');
+const SHELL = require('./shell');
 const { T, UI, SUBJ, ORG, PAGES, NAV, NAVL, SRC, REVIEWED } = C;
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -133,7 +134,10 @@ const OFFICIAL_SRCS = [[SRC.official, 'csca.cn'], [SRC.embassy, 'Embassy of the 
 const BODY = {};
 BODY.index = lg => {
   const sc = S.subjects;
-  const body = `<p class="lead">${esc(L(C.WHAT, lg))}</p>
+  const body = `<p class="lead">${esc(L(T('اختبار موحّد ينظّمه مجلس المنح الصيني (CSC) لقياس جاهزية الطلاب الدوليين لمرحلة البكالوريوس في الجامعات الصينية. تستخدم الجامعات نتيجته في القبول والمنح، وكل مادة تُصحَّح من 0 إلى 100.',
+    'A standardised test run by the China Scholarship Council (CSC) that measures international applicants\' readiness for bachelor\'s study in China. Universities use it in admission and scholarship decisions; each subject is scored 0–100.',
+    'CSCA 是国家留学基金管理委员会（CSC）组织的统一测试，考查国际学生攻读中国本科的学业准备。高校将成绩用于录取和奖学金评定，每科满分100分。'), lg))}</p>
+<p class="pg-names"><span lang="en">China Scholastic Competency Assessment</span><span lang="zh-Hans">来华留学本科入学学业水平测试</span></p>
 <p><a class="cta" href="/csca/">${esc(L(UI.startFree, lg))}</a></p>
 <h2>${esc(L(T('المنصة بالأرقام', 'The platform in numbers', '平台数据'), lg))}</h2>
 ${statsGrid([[fmt(S.total, lg), L(T('سؤالًا في بنك الأسئلة', 'questions in the bank', '道题库题目'), lg)],
@@ -348,11 +352,15 @@ function orgLd() {
 function page(slug, lg) {
   const p = PAGES[slug], v = vars(slug), { body, ld } = BODY[slug](lg);
   const title = fill(L(p.title, lg), v), desc = fill(L(p.desc, lg), v), url = urlOf(slug, lg);
-  const crumbs = [[L(UI.home, lg), '/'], [L(UI.guide, lg), urlOf('index', lg)]].concat(slug === 'index' ? [] : [[L(NAVL[slug], lg), url]]);
+  const crumbs = [[L(UI.home, lg), lg === 'ar' ? '/' : '/' + lg + '/'], [L(UI.guide, lg), urlOf('index', lg)]].concat(slug === 'index' ? [] : [[L(NAVL[slug], lg), url]]);
   const graph = [orgLd(), { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: ORG.name.en, alternateName: ORG.name.ar, publisher: { '@id': SITE + '/#org' }, inLanguage: ['ar', 'en', 'zh-Hans'] },
     { '@type': 'WebPage', '@id': abs(url), url: abs(url), name: title, description: desc, inLanguage: HREF[lg], isPartOf: { '@id': SITE + '/#site' }, publisher: { '@id': SITE + '/#org' }, dateModified: MODIFIED },
     { '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: abs(c[1]) })) }].concat(ld);
   const alt = LANGS.map(l => `<link rel="alternate" hreflang="${HREF[l]}" href="${abs(urlOf(slug, l))}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${abs(urlOf(slug, 'ar'))}">`;
+  // الفقرة الافتتاحية (وأسماء الاختبار وزر البدء إن وُجدا) تنتقل إلى البانر، والباقي يُقسم إلى بطاقات
+  const m = body.match(/^\s*(<p class="lead">[\s\S]*?<\/p>)(\s*<p class="pg-names">[\s\S]*?<\/p>)?(\s*<p>(?:\s*<a class="cta[^"]*" href="[^"]*">[^<]*<\/a>)+\s*<\/p>)?/);
+  const heroLead = m ? m[1] + (m[2] || '') : '', heroCta = m && m[3] ? m[3].replace(/^\s*<p>/, '<div class="pg-actions">').replace(/<\/p>\s*$/, '</div>') : '';
+  const rest = m ? body.slice(m[0].length) : body;
   return `<!doctype html>
 <html lang="${HREF[lg]}" dir="${DIR[lg]}">
 <head>
@@ -378,28 +386,25 @@ ${LANGS.filter(l => l !== lg).map(l => `<meta property="og:locale:alternate" con
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="theme-color" content="#0B1F3A">
-<link rel="icon" href="/assets/brand/logo-96.png" type="image/png">
-<link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
-<link rel="stylesheet" href="/csca/guide/guide.css?v=${MODIFIED.replace(/-/g, '')}b">
+${SHELL.head(lg)}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
 </head>
-<body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/meep-emblem-sm.png" alt="" width="34" height="34">${esc(L(ORG.name, lg))}</a>
-<nav class="langs" aria-label="Language">${LANGS.map(l => `<a href="${urlOf(slug, l)}" hreflang="${HREF[l]}" lang="${HREF[l]}"${l === lg ? ' aria-current="page"' : ''}>${esc(UI.langName[l])}</a>`).join('')}</nav></div></header>
-<nav class="gnav" aria-label="${esc(L(UI.guide, lg))}"><ul>${NAV.map(k => `<li><a href="${urlOf(k, lg)}"${k === slug ? ' aria-current="page"' : ''}>${esc(L(NAVL[k], lg))}</a></li>`).join('')}</ul></nav>
-<main class="wrap">
+<body class="pg">
+${SHELL.top(lg, 'csca')}
+<main class="pg-main">
+<section class="pg-hero">
 <p class="crumbs">${crumbs.map((c, i) => i === crumbs.length - 1 ? esc(c[0]) : `<a href="${c[1]}">${esc(c[0])}</a>`).join(' › ')}</p>
+<nav class="pg-langs" aria-label="Language">${LANGS.map(l => `<a href="${urlOf(slug, l)}" hreflang="${HREF[l]}" lang="${HREF[l]}"${l === lg ? ' aria-current="page"' : ''}>${esc(UI.langName[l])}</a>`).join('')}</nav>
 <h1>${esc(L(p.h1, lg))}</h1>
-<p class="meta">${esc(L(UI.updated, lg))}: <time datetime="${MODIFIED}">${dateTxt(MODIFIED, lg)}</time> · ${esc(L(T('إعداد فريق', 'By the team of', '编写：'), lg))} <a href="/opportunities/about.html">${esc(L(ORG.name, lg))}</a></p>
-${body}
+${heroLead}
+<p class="meta">${esc(L(UI.updated, lg))}: <time datetime="${MODIFIED}">${dateTxt(MODIFIED, lg)}</time> · ${esc(L(T('إعداد فريق', 'By the team of', '编写：'), lg))} <a href="/opportunities/about">${esc(L(ORG.name, lg))}</a></p>
+${heroCta}
+</section>
+<nav class="pg-tabs" aria-label="${esc(L(UI.guide, lg))}">${NAV.map(k => `<a href="${urlOf(k, lg)}"${k === slug ? ' aria-current="page"' : ''}>${esc(L(NAVL[k], lg))}</a>`).join('')}</nav>
+${SHELL.cards(rest)}
 <p class="note">${esc(L(UI.disclaimer, lg))}</p>
 </main>
-<footer class="foot"><div class="wrap cols">
-<div><b>${esc(L(ORG.name, lg))}</b><br>Middle East Educational Platform · MEEP<br><a href="/opportunities/about.html">${esc(L(UI.about, lg))}</a> · <a href="/opportunities/founder.html">${esc(L(UI.founder, lg))}: ${esc(L(ORG.founder, lg))}</a></div>
-<div><b>${esc(L(UI.channels, lg))}</b><br><a href="${ORG.sameAs[0]}" rel="noopener">${esc(L(UI.telegram, lg))}</a><br><a href="${ORG.sameAs[1]}" rel="noopener">${esc(L(UI.waChannel, lg))}</a><br><a href="${ORG.group}" rel="noopener">${esc(L(UI.waGroup, lg))}</a></div>
-<div><a href="/csca/">${esc(L(T('أكاديمية CSCA', 'CSCA Academy', 'CSCA学院'), lg))}</a><br>${lg === 'ar' ? '<a href="/articles/">مقالات المنح واختبار CSCA</a><br>' : ''}<a href="/privacy.html">${esc(L(UI.privacy, lg))}</a><br><a href="/terms.html">${esc(L(UI.terms, lg))}</a></div>
-</div></footer>
-${require('./bbar')(lg, 'tests')}
+${SHELL.foot(lg, `<a href="/csca/">${esc(L(T('أكاديمية CSCA', 'CSCA Academy', 'CSCA学院'), lg))}</a>${lg === 'ar' ? ' · <a href="/articles/">مقالات المنح واختبار CSCA</a>' : ''}`)}
 </body>
 </html>
 `;

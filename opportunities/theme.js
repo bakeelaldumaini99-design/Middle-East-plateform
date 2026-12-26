@@ -15,7 +15,7 @@
   function pref() { var g = get(); return g === "dark" || g === "light" ? g : (mq && mq.matches ? "dark" : "light"); }
   apply(pref());
   if (mq) { var onOs = function () { if (!get()) { apply(pref()); var b = document.getElementById("mepTheme"); if (b) paint(b); } }; if (mq.addEventListener) mq.addEventListener("change", onOs); else if (mq.addListener) mq.addListener(onOs); }
-  function isEn() { return (root.getAttribute("lang") || "").indexOf("en") === 0; }
+  function isEn() { return /^(en|zh)/.test(root.getAttribute("lang") || ""); }
   function paint(b) {
     var dark = root.getAttribute("data-theme") === "dark";
     if (window.MEPICON) b.innerHTML = window.MEPICON.svg(dark ? "sun" : "moon"); else b.textContent = dark ? "☀️" : "🌙";
@@ -80,7 +80,7 @@
   var KEY = "mep-install-dismiss";
   function dismissedRecently() { try { var v = +localStorage.getItem(KEY); return v && Date.now() - v < 14 * 864e5; } catch (e) { return false; } }
   function standalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
-  var en = (document.documentElement.getAttribute("lang") || "").indexOf("en") === 0;
+  var en = /^(en|zh)/.test(document.documentElement.getAttribute("lang") || "");
   function tx(a, b) { return en ? b : a; }
   var deferred = null;
 
@@ -182,7 +182,7 @@
 
   function lang() {
     var l = root.getAttribute("lang") || "";
-    if (l) return l.indexOf("en") === 0 ? "en" : "ar";
+    if (l) return /^(en|zh)/.test(l) ? "en" : "ar";
     try { var v = localStorage.getItem("mep-lang"); return v === '"en"' || v === "en" ? "en" : "ar"; } catch (e) { return "ar"; }
   }
   function L(o) { return o[lang()] || o.ar; }
