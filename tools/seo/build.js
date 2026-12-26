@@ -397,7 +397,7 @@ ${body}
 <footer class="foot"><div class="wrap cols">
 <div><b>${esc(L(ORG.name, lg))}</b><br>Middle East Educational Platform · MEEP<br><a href="/opportunities/about.html">${esc(L(UI.about, lg))}</a> · <a href="/opportunities/founder.html">${esc(L(UI.founder, lg))}: ${esc(L(ORG.founder, lg))}</a></div>
 <div><b>${esc(L(UI.channels, lg))}</b><br><a href="${ORG.sameAs[0]}" rel="noopener">${esc(L(UI.telegram, lg))}</a><br><a href="${ORG.sameAs[1]}" rel="noopener">${esc(L(UI.waChannel, lg))}</a><br><a href="${ORG.group}" rel="noopener">${esc(L(UI.waGroup, lg))}</a></div>
-<div><a href="/csca/">${esc(L(T('أكاديمية CSCA', 'CSCA Academy', 'CSCA学院'), lg))}</a><br><a href="/privacy.html">${esc(L(UI.privacy, lg))}</a><br><a href="/terms.html">${esc(L(UI.terms, lg))}</a></div>
+<div><a href="/csca/">${esc(L(T('أكاديمية CSCA', 'CSCA Academy', 'CSCA学院'), lg))}</a><br>${lg === 'ar' ? '<a href="/articles/">مقالات المنح واختبار CSCA</a><br>' : ''}<a href="/privacy.html">${esc(L(UI.privacy, lg))}</a><br><a href="/terms.html">${esc(L(UI.terms, lg))}</a></div>
 </div></footer>
 ${require('./bbar')(lg, 'tests')}
 </body>
@@ -406,7 +406,7 @@ ${require('./bbar')(lg, 'tests')}
 }
 
 /* ---------- legacy public pages: head block ---------- */
-const EXCLUDE = /^(en|zh)\/index\.html$|^(404|offline)\.html$|(^|\/)(admin|verify)\.html$|^opportunities\/account\.html$|^templates\/|^csca\/guide\//;
+const EXCLUDE = /^(en|zh)\/index\.html$|^(404|offline)\.html$|(^|\/)(admin|verify)\.html$|^opportunities\/account\.html$|^templates\/|^csca\/guide\/|^articles\//;
 function publicPages() {
   const files = cp.execSync("git ls-files '*.html'", { cwd: ROOT }).toString().trim().split('\n');
   return files.filter(f => !EXCLUDE.test(f)).filter(f => {
@@ -465,7 +465,8 @@ function sitemap(pages) {
   const homeAlt = ['/', '/en/', '/zh/'].map((u, i) => `<xhtml:link rel="alternate" hreflang="${['ar', 'en', 'zh-Hans'][i]}" href="${SITE + u}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`;
   const legacy = pages.map(f => f === 'index.html' ? `<url><loc>${SITE}/</loc>${homeAlt}</url>` : `<url><loc>${SITE + pretty(f)}</loc></url>`)
     .concat(['/en/', '/zh/'].map(u => `<url><loc>${SITE + u}</loc>${homeAlt}</url>`));
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${legacy.concat(guide).join('\n')}\n</urlset>\n`;
+  const arts = ARTS.urls.map(a => `<url><loc>${SITE + a.loc}</loc><lastmod>${a.lastmod}</lastmod></url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${legacy.concat(arts, guide).join('\n')}\n</urlset>\n`;
 }
 function llms() {
   const en = k => abs(urlOf(k, 'en')), ar = k => abs(urlOf(k, 'ar')), zh = k => abs(urlOf(k, 'zh'));
@@ -487,7 +488,11 @@ ${NAV.map(k => `- [${L(PAGES[k].h1, 'zh')}](${zh(k)})`).join('\n')}
 ## Interactive app
 - [CSCA Academy](${SITE}/csca/): lessons, question bank practice, timed mock exams, simulations (requires JavaScript)
 
+## Articles (Arabic): scholarships 2027-2028 and CSCA
+${ARTS.list.map(a => `- [${a.h1}](${SITE + a.loc}): ${a.desc}`).join('\n')}
+
 ## Scholarships and study abroad
+- [Articles index](${SITE}/articles/)
 - [Home](${SITE}/): platform overview
 - [Scholarships library](${SITE}/scholarships/)
 - [Study opportunities](${SITE}/opportunities/)
@@ -521,9 +526,11 @@ if (CHECK) {
 write(path.join(ROOT, 'csca/guide/stats.json'), statsOut);
 for (const slug of NAV) for (const lg of LANGS) write(path.join(ROOT, urlOf(slug, lg).slice(1), 'index.html'), page(slug, lg));
 require('./home').run(write);
+const ARTS = require('./articles').run(write);
 const pre = require('./prerender').run(write);
 const pubs = publicPages();
 const nHeads = patchHeads(pubs);
 write(path.join(ROOT, 'sitemap.xml'), sitemap(pubs));
 write(path.join(ROOT, 'llms.txt'), llms());
-console.log(`prerendered: ${pre.pages} JS-only pages; stats: ${S.total} questions, ${S.papers} papers, ${S.lessons} lessons; ${NAV.length * LANGS.length} guide pages; ${pubs.length} public pages (${nHeads} heads patched); ${changed.length} files written`);
+console.log(`articles: ${ARTS.list.length}; prerendered: ${pre.pages} JS-only pages; stats: ${S.total} questions, ${S.papers} papers, ${S.lessons} lessons; ${NAV.length * LANGS.length} guide pages; ${pubs.length} public pages (${nHeads} heads patched); ${changed.length} files written`);
+if (process.env.SEO_DEBUG) console.log(changed.join('\n'));

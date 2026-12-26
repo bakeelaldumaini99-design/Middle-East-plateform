@@ -206,7 +206,7 @@
       I("ex-languages", "explore/#/languages", "languages", "اللغات", "Languages"),
       I("ex-tests", "explore/#/tests", "clip", "الاختبارات", "Tests"),
       I("majors", "majors/", "book", "دليل التخصصات", "Majors guide"),
-      I("ex-articles", "explore/#/articles", "news", "المقالات", "Articles"),
+      I("ex-articles", "articles/", "news", "المقالات", "Articles"),
       I("guides", "scholarships/", "library", "مكتبة الأدلة", "Guides library"),
       I("guide", "guide.html", "compass", "الدليل الشامل", "Complete guide")
     ] },

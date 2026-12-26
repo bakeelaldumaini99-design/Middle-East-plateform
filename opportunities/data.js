@@ -62,11 +62,11 @@ window.MEP_DATA = {
     hungary: {
       title: { ar: "المنحة المجرية — Stipendium Hungaricum", en: "Stipendium Hungaricum Scholarship" },
       badge: { ar: "منحة حكومية ممولة بالكامل", en: "Fully funded government scholarship" },
-      status: "pending",
-      deadline: "2027-01-15",
+      status: "open",
+      deadline: "2027-02-01",
       deadlineNote: {
-        ar: "تفتح البوابة عادة منتصف نوفمبر وتغلق منتصف يناير (دورة 2026 أغلقت 15 يناير 2026). موعد دورة 2027 يُعلن رسميًا في البوابة — قيد التحقق.",
-        en: "The portal usually opens mid-November and closes mid-January (the 2026 cycle closed Jan 15, 2026). The 2027 deadline is announced on the official portal — pending verification."
+        ar: "فُتح التقديم لدورة 2027/2028 في 14 ديسمبر 2026، ومُدّد الموعد النهائي من 15 يناير إلى 1 فبراير 2027 (إعلان الموقع الرسمي في 22 ديسمبر 2026). موعد الترشيح لدى الجهة المرسِلة في بلدك قد يختلف.",
+        en: "The 2027/2028 call opened on 14 December 2026, and the deadline was extended from 15 January to 1 February 2027 (official notice of 22 December 2026). Your Sending Partner's nomination deadline may differ."
       },
       about: {
         ar: "منحة حكومة المجر للطلاب الدوليين للدراسة في الجامعات المجرية لمراحل البكالوريوس والماجستير والدكتوراه، بتمويل يشمل الرسوم الدراسية كاملة ومعاشًا شهريًا (نحو 43,700 فورنت مجري) وبدل سكن أو سكنًا جامعيًا وتأمينًا صحيًا.",
@@ -442,7 +442,7 @@ window.MEP_DATA = {
       stipend: { ar: "لا يوجد", en: "None" },
       housing: { ar: "سكن جامعي على حساب الطالب: 800–1,000 يوان/شهر", en: "On-campus housing at own cost: CNY 800–1,000/month" },
       language: { ar: "لا يُشترط (برنامج لتعلّم اللغة)", en: "Not required (it is a language course)" } },
-    { id: "hungary", page: "hungary.html", fp: "fp-hungary", deadline: "2027-01-15",
+    { id: "hungary", page: "hungary.html", fp: "fp-hungary", deadline: "2027-02-01",
       name: { ar: "المنحة المجرية Stipendium Hungaricum", en: "Stipendium Hungaricum" },
       country: { ar: "المجر", en: "Hungary" },
       type: { ar: "منحة حكومية ممولة بالكامل", en: "Fully funded government scholarship" },
@@ -474,7 +474,7 @@ window.MEP_DATA = {
   featured: {
     pin: "",
     items: [
-      { id: "hungary", page: "opportunities/hungary.html", img: "assets/scholar/hungary.webp", deadline: "2027-01-15", flag: "🇭🇺",
+      { id: "hungary", page: "opportunities/hungary.html", img: "assets/scholar/hungary.webp", deadline: "2027-02-01", flag: "🇭🇺",
         name: { ar: "المنحة المجرية — Stipendium Hungaricum", en: "Stipendium Hungaricum (Hungary)" },
         tag: { ar: "ممولة بالكامل — جميع المراحل", en: "Fully funded — all levels" },
         perks: [

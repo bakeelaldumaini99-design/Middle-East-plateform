@@ -214,7 +214,7 @@
   function byPos(a, b) { return (a.position || 0) - (b.position || 0); }
   function seedItems() { return (window.MEEP_CATALOG_SEED || []).map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.id = r.kind + ":" + r.slug; if (o.published == null) o.published = true; return o; }).sort(byPos); }
   /* البيانات المضمّنة (seed-1..7، ~630KB) نسخة احتياطية فقط: لا تُحمَّل إلا إن تأخرت قاعدة البيانات أو فشلت */
-  var SEEDS = [["seed-1.js", "20261209a"], ["seed-2.js", "20261209a"], ["seed-3.js", "20261209a"], ["seed-4.js", "20261209b"], ["seed-5.js", "20261210a"], ["seed-6.js", "20261210a"], ["seed-7.js", "20261211i"]], seedP = null;
+  var SEEDS = [["seed-1.js", "20261226a"], ["seed-2.js", "20261209a"], ["seed-3.js", "20261209a"], ["seed-4.js", "20261209b"], ["seed-5.js", "20261210a"], ["seed-6.js", "20261210a"], ["seed-7.js", "20261211i"]], seedP = null;
   function addScript(f) { return new Promise(function (res) { var s = document.createElement("script"); s.src = f[0] + "?v=" + f[1]; s.onload = s.onerror = function () { res(); }; document.head.appendChild(s); }); }
   function fromSeed() {
     if (!seedP) seedP = addScript(SEEDS[0]).then(function () { return Promise.all(SEEDS.slice(1).map(addScript)); });

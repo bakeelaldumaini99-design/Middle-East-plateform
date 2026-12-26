@@ -64,7 +64,16 @@ Live numbers (computed from the platform's question bank, updated 2026-12-26): 4
 ## Interactive app
 - [CSCA Academy](https://middleeast.stream/csca/): lessons, question bank practice, timed mock exams, simulations (requires JavaScript)
 
+## Articles (Arabic): scholarships 2027-2028 and CSCA
+- [منحة الحكومة الصينية (CSC) 2027-2028: دليل التقديم الكامل](https://middleeast.stream/articles/chinese-government-scholarship-2027/): دليل منحة الحكومة الصينية 2027-2028: ما تغطيه المنحة، الشروط والأعمار، المستندات، الفرق بين Type A وType B، شرط اختبار CSCA للبكالوريوس، ومواعيد التقديم.
+- [منح التبادل الثقافي لطلاب اليمن 2027-2028: منح الصين والمجر](https://middleeast.stream/articles/yemen-cultural-exchange-2027/): أعلنت وزارة التعليم العالي اليمنية فتح التقديم لمنح الصين والمجر 2027-2028: التقديم في Campus China مع Type A ورقم الوكالة 8861، واختبار CSCA للبكالوريوس.
+- [منحة المجر (Stipendium Hungaricum) 2027-2028: الموعد الجديد وخطوات التقديم](https://middleeast.stream/articles/stipendium-hungaricum-2027/): مُدّد موعد التقديم على منحة المجر 2027-2028 إلى 1 فبراير 2027. تعرّف على ما تغطيه المنحة، وشروطها، والمستندات، وخطوات التقديم والترشيح من بلدك.
+- [اختبار CSCA (امتحان القبول الجامعي للطلاب الدوليين في الصين): الشرح الكامل](https://middleeast.stream/articles/csca-exam-explained/): ما هو اختبار CSCA ولماذا صار شرطًا لمنحة الحكومة الصينية للبكالوريوس؟ المواد وعدد الأسئلة والرسوم ومواعيد 2027 والتسجيل في csca.cn وكيف تستعد مجانًا.
+- [أشهر المنح الدراسية الممولة بالكامل لعام 2027-2028 للطلاب العرب](https://middleeast.stream/articles/fully-funded-scholarships-2027/): أشهر المنح الحكومية الممولة بالكامل لعام 2027-2028: الصين وتركيا والمجر وروسيا والسعودية وماليزيا، مع ما تغطيه كل منحة ومواعيدها وروابطها الرسمية.
+- [خطة الدراسة ورسائل التوصية لمنحة الحكومة الصينية: كيف تكتبها](https://middleeast.stream/articles/chinese-scholarship-study-plan/): دليل عملي لكتابة خطة الدراسة (Study Plan) والمقترح البحثي ورسالتي التوصية لمنحة الحكومة الصينية CSC، مع هيكل جاهز وأخطاء شائعة ونماذج مجانية للتحميل.
+
 ## Scholarships and study abroad
+- [Articles index](https://middleeast.stream/articles/)
 - [Home](https://middleeast.stream/): platform overview
 - [Scholarships library](https://middleeast.stream/scholarships/)
 - [Study opportunities](https://middleeast.stream/opportunities/)

@@ -366,7 +366,7 @@
   }
   function need() {
     if (window.MEP_SCH_COUNTRIES) return boot();
-    var s = document.createElement("script"); s.src = BASE + "opportunities/scholarships-index.js?v=20261214u"; s.onload = boot; s.onerror = boot; document.head.appendChild(s);
+    var s = document.createElement("script"); s.src = BASE + "opportunities/scholarships-index.js?v=20261226a"; s.onload = boot; s.onerror = boot; document.head.appendChild(s);
   }
   need();
 })();

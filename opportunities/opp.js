@@ -137,7 +137,7 @@
       ["../stories/",               "stories",         n.stories],
       ["../explore/#/courses",      "ex-courses",      n.exCourses],
       ["../explore/#/languages",    "ex-languages",    n.exLanguages],
-      ["../explore/#/articles",     "ex-articles",     n.exArticles],
+      ["../articles/",              "ex-articles",     n.exArticles],
       ["../explore/#/services",     "ex-services",     n.exServices],
       ["../explore/#/tests",        "ex-tests",        n.exTests],
       ["../explore/#/jobs",         "ex-jobs",         n.exJobs],

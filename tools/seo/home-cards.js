@@ -209,6 +209,9 @@ ${CATS.map(([h, i, t]) => `        <a class="hx-cat" href="${u(h)}"><i>${ic(i)}<
   out.push(card(C.know, '<div class="hx-list two">' + guides.map(([h, c, t]) => row(h, `<img src="${u('assets/scholar/land/' + c + '.webp')}" alt="" loading="lazy" decoding="async" width="96" height="72">`, esc(L(t)),
     `<em>${ic('book')}${esc(L(T('دليل سؤال وجواب', 'Q&A guide', '问答指南')))}</em><span>· ${esc(L(T('منصة الشرق الأوسط', 'in Arabic', '阿拉伯语')))}</span>`)).join('') + '</div>'));
 
+  // أحدث المقالات (عربية فقط) — من tools/seo/articles-content.js
+  if (lg === 'ar') out.push(require('./articles').homeBlock());
+
   // الخدمات
   const svc = [['opportunities/file-prep.html', 'file-check', T('تجهيز ملف المنحة وقوائم التحقق', 'Scholarship file & checklists', '奖学金材料与清单')],
     ['opportunities/templates.html', 'file', T('نماذج Word جاهزة للتقديم', 'Ready-made Word templates', '现成的Word申请模板')],
