@@ -13,6 +13,7 @@ const SITE = 'https://middleeast.stream';
 const T = (ar, en, zh) => ({ ar, en, zh });
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = n => Number(n).toLocaleString('en-US');
+const { cards, majorsCount } = require('./home-cards');
 
 function exchangeStats() {
   const w = {}, c = { window: w }; vm.createContext(c);
@@ -207,27 +208,25 @@ ${alt}
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
 <link rel="stylesheet" href="/csca/guide/guide.css?v=20261215c">
 <link rel="stylesheet" href="/csca/guide/home.css?v=20261214a">
+<link rel="stylesheet" href="/opportunities/home.css?v=20261226b">
+<script>try{document.documentElement.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
-<body class="home-x">
-<header class="top"><div class="wrap"><a class="brand" href="/${lg}/"><img src="/meep-emblem-sm.png" alt="" width="34" height="34">${esc(H.h1[lg])}</a>
+<body class="mh2 fx">
+<header class="top"><div class="wrap"><a class="brand" href="/${lg}/"><img class="mk" src="/assets/brand/meep-mark.webp" alt="" width="54" height="54"><span class="bn"><b>${lg === 'en' ? 'Middle East<i></i>MEEP' : '中东<i></i>MEEP'}</b><small>${lg === 'en' ? 'Educational Platform' : '教育平台'}</small></span></a>
 <nav class="langs" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><a href="/en/" hreflang="en" lang="en"${lg === 'en' ? ' aria-current="page"' : ''}>English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans"${lg === 'zh' ? ' aria-current="page"' : ''}>中文</a></nav></div></header>
 <main>
-<section class="hx-hero"><div class="wrap">
-<img src="/assets/brand/meep-mark.webp" alt="MEEP" width="120" height="98">
-<h1>${esc(H.h1[lg])}<span>${esc(H.h1sub[lg])}</span></h1>
-<p class="lead">${esc(H.intro(n)[lg])}</p>
-<p><a class="cta" href="/csca/guide/${lg}/">${esc(H.cta1[lg])}</a> <a class="cta alt" href="/opportunities/">${esc(H.cta2[lg])}</a></p>
-<p class="meta">${esc(H.langNote[lg])}</p>
-</div></section>
+${cards(lg, { majors: majorsCount() })}
+<section class="mep-wrap hs" aria-label="${lg === 'en' ? 'About the platform' : '关于平台'}"><p class="mh-intro hs-intro">${esc(H.intro(n)[lg])}</p></section>
 ${blockA(lg, n, '/')}
 ${blockB(lg, n)}
 </main>
 <footer class="foot"><div class="wrap cols">
 <div><b>Middle East Educational Platform</b><br>مؤسسة الشرق الأوسط التعليمية · MEEP<br><a href="/opportunities/about.html">About</a> · <a href="/opportunities/founder.html">Founder</a></div>
-<div><a href="/csca/guide/${lg}/">CSCA Guide</a><br><a href="/csca/">CSCA Academy</a><br><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>
+<div><a href="/csca/guide/${lg}/">CSCA Guide</a><br><a href="/csca/?lang=${lg}">CSCA Academy</a><br><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>
 </div></footer>
 ${require('./bbar')(lg, 'home')}
+<script src="/opportunities/home-ui.js?v=20261226a" defer></script>
 ${COUNTER}
 </body>
 </html>
@@ -245,6 +244,7 @@ function run(write) {
     if (!re.test(h)) throw new Error('marker home:' + tag + ' missing in index.html');
     h = h.replace(re, `<!--home:${tag}-->\n${html}\n<!--/home:${tag}-->`);
   };
+  put('cards', cards('ar', { majors: majorsCount() }));
   put('a', blockA('ar', n, ''));
   put('b', blockB('ar', n) + '\n' + COUNTER);
   put('intro', `<section class="mep-wrap hs" aria-label="عن المنصة"><p class="mh-intro hs-intro">${esc(H.intro(n).ar)}</p></section>`);

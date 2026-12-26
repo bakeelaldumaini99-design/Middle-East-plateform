@@ -12,6 +12,8 @@
   /* ------------------------------------------------------------------ prefs */
   const PREF_KEY = 'meep:prefs';
   const prefs = Object.assign({ lang: 'ar', digits: 'ea', theme: 'auto' }, safeGet(PREF_KEY) || {});
+  /* ?lang=ar|en|zh (from the /en/ and /zh/ home pages): open in that language, remember it, then drop it from the address */
+  (function () { try { const u = new URL(location.href), q = u.searchParams.get('lang'); if (q === 'ar' || q === 'en' || q === 'zh') { prefs.lang = q; safeSet(PREF_KEY, prefs); u.searchParams.delete('lang'); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) { } })();
   function safeGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
   // متابعة من حيث توقف الطالب: آخر صفحة وموضع التمرير والتدريب/الاختبار غير المكتمل

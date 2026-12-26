@@ -13,7 +13,7 @@
   /* ---------- لغة واتجاه ---------- */
   function isEn() {
     var l = (document.documentElement.getAttribute("lang") || "").toLowerCase();
-    if (l) return l.indexOf("en") === 0;
+    if (l) return l.indexOf("en") === 0 || l.indexOf("zh") === 0;   /* /zh/ تستعمل واجهة البحث الإنجليزية */
     try { return JSON.parse(localStorage.getItem("mep-lang")) === "en"; } catch (e) { return false; }
   }
   function X(ar, en) { return isEn() ? en : ar; }
