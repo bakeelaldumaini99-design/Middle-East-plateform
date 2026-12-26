@@ -1,2 +1,13 @@
 # GitHub Pages (Jekyll) skips dot-folders unless listed here; .well-known holds Android App Links verification
 include: [".well-known"]
+# Internal files kept in the repository but not published on the site (database setup scripts, private notes, a stray upload)
+exclude:
+  - "supabase_*.sql"
+  - PROJECT_STATE.md
+  - GITHUB_DEPLOY_AR.md
+  - README_AR.md
+  - PRIVACY_AR.md
+  - DESIGN_SYSTEM.md
+  - Only_Missing_Middle_East_Files.zip
+  - tools
+  - android

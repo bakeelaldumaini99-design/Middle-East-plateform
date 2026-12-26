@@ -4,7 +4,7 @@
 # Change ai-train to "yes" and remove the training-bot blocks if the platform decides to allow training.
 
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
+# Content-Signal: search=yes, ai-input=yes, ai-train=no   (Cloudflare content-signals policy; written as a comment because the site is served by GitHub Pages and Lighthouse/Search Console flag it as an unknown directive. The training bots below stay blocked.)
 Allow: /
 Disallow: /csca/admin.html
 Disallow: /academy/admin.html

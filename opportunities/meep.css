@@ -765,8 +765,8 @@ html[data-theme="dark"] body .mh-gx .gx-lvs .gx-lv:not([aria-pressed="true"]) .g
   html body .mh-gx .gx-ccs .gx-cc, html body .mh-gx .gx-ccs .gx-cc:hover, html body .mh-gx .gx-ccs .gx-cc[aria-pressed="true"] { transform: none; }
 }
 html body .mh-gx .gx-cred { margin: -10px 0 6px; font: 500 .7rem/1.5 var(--meep-font, "Tajawal"), sans-serif; text-align: start; }
-html body .mh-gx .gx-cred a { color: rgba(90, 100, 120, .85); text-decoration: none; border-bottom: 1px dotted currentColor; }
-html[data-theme="dark"] body .mh-gx .gx-cred a { color: rgba(203, 213, 225, .6); }
+html body .mh-gx .gx-cred a { color: #566174; text-decoration: none; border-bottom: 1px dotted currentColor; }
+html[data-theme="dark"] body .mh-gx .gx-cred a { color: rgba(203, 213, 225, .82); }
 
 /* «ماذا تقدم منصة الشرق الأوسط؟»: صف أفقي يُسحب جانبيًا بدل الشبكة الطولية */
 html body #services .hs-grid { display: flex; flex-wrap: nowrap; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
@@ -842,3 +842,6 @@ html:not([data-theme="dark"]) body .mep-bell .mep-bdg { background: #D4AF37; col
   html:not([data-theme="dark"]) body .mep-bbar.has-ind::before { display: none; }
   html:not([data-theme="dark"]) body .mep-bbar .mep-bdg { box-shadow: 0 0 0 2px #fff; }
 }
+
+/* تباين كافٍ (WCAG AA) لعدّاد المنح فوق الخلفية البيج */
+html:not([data-theme="dark"]) body .mep-sch-sec .sch-hd span { color: #4F5B6E; }

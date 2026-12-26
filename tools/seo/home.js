@@ -200,15 +200,19 @@ ${alt}
 <meta property="og:title" content="${esc(H.title[lg])}">
 <meta property="og:description" content="${esc(H.desc[lg])}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/meep-emblem.png">
+<meta property="og:image" content="${SITE}/assets/brand/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${lg === 'en' ? 'Middle East Educational Platform — CSCA exam prep and scholarships' : '中东教育平台 — CSCA备考与奖学金'}">
 <meta property="og:locale" content="${lg === 'en' ? 'en_US' : 'zh_CN'}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1F3A">
-<link rel="icon" href="/brand-logo.png" type="image/png">
+<link rel="icon" href="/assets/brand/logo-96.png" type="image/png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
 <link rel="stylesheet" href="/csca/guide/guide.css?v=20261215c">
 <link rel="stylesheet" href="/csca/guide/home.css?v=20261214a">
 <link rel="stylesheet" href="/opportunities/home.css?v=20261226b">
+<link rel="preload" as="image" href="/assets/brand/hero-globe.webp" imagesrcset="/assets/brand/hero-globe-560.webp 560w, /assets/brand/hero-globe.webp 1096w" imagesizes="(min-width: 761px) 44vw, 68vw" fetchpriority="high">
 <script>try{document.documentElement.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>

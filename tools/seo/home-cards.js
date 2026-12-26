@@ -150,7 +150,7 @@ ${body ? '      <div class="hx-body">' + body + '</div>\n' : ''}      ${more(mor
         <p class="lead">${esc(L(S.lead))}</p>
         <a class="hx-cta" href="${ar ? 'opportunities/' : guideP()}"><span>${esc(L(S.cta))}</span>${ic(ar ? 'arrow-l' : 'arrow-r')}</a>
       </div>
-      <div class="ph"><img src="${u('assets/brand/hero-globe.webp')}" width="1096" height="660" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="ph"><img src="${u('assets/brand/hero-globe.webp')}" srcset="${u('assets/brand/hero-globe-560.webp')} 560w, ${u('assets/brand/hero-globe.webp')} 1096w" sizes="(min-width: 761px) 44vw, 68vw" width="1096" height="660" alt="" fetchpriority="high"></div>
     </section>`);
 
   // الفئات

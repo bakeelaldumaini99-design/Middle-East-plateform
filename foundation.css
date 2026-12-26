@@ -105,3 +105,5 @@ html[data-theme="dark"] .guide-note { background: #2a2216; color: #f0d59a; }
 .mep-theme-btn { flex: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; border: 1.5px solid rgba(255,255,255,.75);
   background: rgba(255,255,255,.12); display: grid; place-items: center; font-size: 1rem; line-height: 1; padding: 0; }
 .mep-theme-btn.floating { position: fixed; top: 12px; left: 12px; z-index: 90; background: #16224e; border-color: #fff; }
+/* على الجوال يضيف theme.js للرأس زر الوضع الداكن وصف البحث بعد أول عرض؛ نحجز ارتفاعه النهائي حتى لا تقفز الصفحة أثناء التحميل */
+@media (max-width: 700px) { .guide-nav .guide-wrap { min-height: 156px; align-content: center; } }

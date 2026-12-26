@@ -14,6 +14,7 @@ const { T, UI, SUBJ, ORG, PAGES, NAV, NAVL, SRC, REVIEWED } = C;
 
 const ROOT = path.resolve(__dirname, '../..');
 const SITE = 'https://middleeast.stream';
+const OG_ALT = { ar: 'منصة الشرق الأوسط التعليمية — اختبار CSCA والمنح الدراسية', en: 'Middle East Educational Platform — CSCA exam prep and scholarships', zh: '中东教育平台 — CSCA备考与奖学金' };
 const LANGS = ['ar', 'en', 'zh'];
 const HREF = { ar: 'ar', en: 'en', zh: 'zh-Hans' };
 const LOCALE = { ar: 'ar_AR', en: 'en_US', zh: 'zh_CN' };
@@ -367,14 +368,17 @@ ${alt}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${abs(url)}">
-<meta property="og:image" content="${SITE}/meep-emblem.png">
+<meta property="og:image" content="${SITE}/assets/brand/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(OG_ALT[lg] || OG_ALT.ar)}">
 <meta property="og:locale" content="${LOCALE[lg]}">
 ${LANGS.filter(l => l !== lg).map(l => `<meta property="og:locale:alternate" content="${LOCALE[l]}">`).join('\n')}
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="theme-color" content="#0B1F3A">
-<link rel="icon" href="/brand-logo.png" type="image/png">
+<link rel="icon" href="/assets/brand/logo-96.png" type="image/png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
 <link rel="stylesheet" href="/csca/guide/guide.css?v=${MODIFIED.replace(/-/g, '')}b">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
@@ -418,13 +422,31 @@ function headBlock(f, h) {
   const lang = (h.match(/<html[^>]*lang="([a-z]+)/) || [])[1] || 'ar';
   const out = [`<link rel="canonical" href="${url}">`, '<meta property="og:type" content="website">', `<meta property="og:site_name" content="${esc(ORG.name.ar)}">`,
     `<meta property="og:title" content="${title}">`, desc && `<meta property="og:description" content="${desc}">`, `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${SITE}/meep-emblem.png">`, `<meta property="og:locale" content="${LOCALE[lang] || 'ar_AR'}">`, '<meta name="twitter:card" content="summary">'].filter(Boolean);
+    `<meta property="og:image" content="${SITE}/assets/brand/og-cover.jpg">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(OG_ALT[lang] || OG_ALT.ar)}">`, `<meta property="og:locale" content="${LOCALE[lang] || 'ar_AR'}">`, '<meta name="twitter:card" content="summary_large_image">'].filter(Boolean);
   if (f === 'index.html') {
     out.push(`<link rel="alternate" hreflang="ar" href="${SITE}/">`, `<link rel="alternate" hreflang="en" href="${SITE}/en/">`, `<link rel="alternate" hreflang="zh-Hans" href="${SITE}/zh/">`, `<link rel="alternate" hreflang="x-default" href="${SITE}/">`);
     out.push(`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [orgLd(),
       { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: ORG.name.en, alternateName: [ORG.name.ar, 'منصة الشرق الأوسط التعليمية'], publisher: { '@id': SITE + '/#org' }, inLanguage: ['ar', 'en', 'zh-Hans'] }] }).replace(/</g, '\\u003c')}</script>`);
   }
+  if (f !== 'index.html') out.push(`<script type="application/ld+json">${JSON.stringify(pageLd(f, h, url, title, desc, lang)).replace(/</g, '\\u003c')}</script>`);
   return '<!--seo:start-->\n' + out.join('\n') + '\n<!--seo:end-->';
+}
+/* WebPage + BreadcrumbList for every public page; FAQPage when the page is a Q&A guide (<details><summary>) */
+const SECTIONS = { opportunities: 'الفرص والمنح', scholarships: 'أدلة المنح', majors: 'دليل التخصصات', academy: 'الأكاديمية', explore: 'استكشف', stories: 'قصص النجاح', csca: 'أكاديمية CSCA', 'exchange-exam': 'امتحان التبادل الثقافي', 'study-timer': 'مؤقت المذاكرة' };
+const strip = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+function pageLd(f, h, url, title, desc, lang) {
+  const name = strip((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || title.split(' | ')[0]);
+  const dir = f.includes('/') ? f.split('/')[0] : '';
+  const crumbs = [{ n: lang === 'en' ? 'Home' : 'الرئيسية', u: SITE + '/' }];
+  if (dir && SECTIONS[dir] && !/(^|\/)index\.html$/.test(f)) crumbs.push({ n: SECTIONS[dir], u: SITE + '/' + dir + '/' });
+  crumbs.push({ n: name, u: url });
+  const graph = [
+    { '@type': 'WebPage', '@id': url + '#page', url, name, description: desc || undefined, inLanguage: lang, isPartOf: { '@id': SITE + '/#site' }, publisher: { '@id': SITE + '/#org' }, breadcrumb: { '@id': url + '#bc' } },
+    { '@type': 'BreadcrumbList', '@id': url + '#bc', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.n, item: c.u })) }
+  ];
+  const qa = [...h.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(m => [strip(m[1]), strip(m[2])]).filter(([q, a]) => q && a);
+  if (qa.length >= 2) graph.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 function patchHeads(pages) {
   let n = 0;
@@ -499,8 +521,9 @@ if (CHECK) {
 write(path.join(ROOT, 'csca/guide/stats.json'), statsOut);
 for (const slug of NAV) for (const lg of LANGS) write(path.join(ROOT, urlOf(slug, lg).slice(1), 'index.html'), page(slug, lg));
 require('./home').run(write);
+const pre = require('./prerender').run(write);
 const pubs = publicPages();
 const nHeads = patchHeads(pubs);
 write(path.join(ROOT, 'sitemap.xml'), sitemap(pubs));
 write(path.join(ROOT, 'llms.txt'), llms());
-console.log(`stats: ${S.total} questions, ${S.papers} papers, ${S.lessons} lessons; ${NAV.length * LANGS.length} guide pages; ${pubs.length} public pages (${nHeads} heads patched); ${changed.length} files written`);
+console.log(`prerendered: ${pre.pages} JS-only pages; stats: ${S.total} questions, ${S.papers} papers, ${S.lessons} lessons; ${NAV.length * LANGS.length} guide pages; ${pubs.length} public pages (${nHeads} heads patched); ${changed.length} files written`);
