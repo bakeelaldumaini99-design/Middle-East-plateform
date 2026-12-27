@@ -89,6 +89,7 @@
     KW: { flag: "🇰🇼", name: { ar: "الكويت", en: "Kuwait" }, blurb: { ar: "جامعة الكويت، جامعة حكومية في مدينة الكويت.", en: "Kuwait University, a state university in Kuwait City." } },
     BH: { flag: "🇧🇭", name: { ar: "البحرين", en: "Bahrain" }, blurb: { ar: "جامعة البحرين، جامعة حكومية.", en: "The University of Bahrain, a state university." } },
     LB: { flag: "🇱🇧", name: { ar: "لبنان", en: "Lebanon" }, blurb: { ar: "الجامعة الأمريكية في بيروت، من أعرق الجامعات الخاصة في المنطقة.", en: "The American University of Beirut, one of the region's oldest private universities." } },
+    PS: { flag: "🇵🇸", name: { ar: "دولة فلسطين", en: "State of Palestine" }, blurb: { ar: "جامعات فلسطينية عريقة مثل جامعة النجاح الوطنية وجامعة بيرزيت والجامعة الإسلامية في غزة وجامعة القدس، وتدرّس معظمها بالعربية والإنجليزية.", en: "Long-established Palestinian universities such as An-Najah National University, Birzeit University, the Islamic University of Gaza and Al-Quds University, teaching mostly in Arabic and English." } },
     YE: { flag: "🇾🇪", name: { ar: "اليمن", en: "Yemen" }, blurb: { ar: "جامعات يمنية حكومية عريقة مثل جامعة صنعاء وجامعة عدن.", en: "Long-established Yemeni state universities such as Sana'a University and the University of Aden." } },
     DE: { flag: "🇩🇪", name: { ar: "ألمانيا", en: "Germany" }, blurb: { ar: "جامعات حكومية رسومها منخفضة أو معدومة في كثير من الولايات (تختلف حسب الولاية والبرنامج)، ومن المنح المعروفة DAAD.", en: "State universities with low or no tuition in many federal states (varies by state and programme); DAAD is a well-known scholarship." } },
     GB: { flag: "🇬🇧", name: { ar: "المملكة المتحدة", en: "United Kingdom" }, blurb: { ar: "جامعات عريقة عالمية الصيت، ومن المنح المعروفة Chevening للدراسات العليا.", en: "Renowned long-established universities; Chevening is a well-known scholarship for postgraduate study." } },
@@ -102,13 +103,13 @@
     JP: { flag: "🇯🇵", name: { ar: "اليابان", en: "Japan" }, blurb: { ar: "جامعات حكومية وخاصة رائدة، ومن المنح المعروفة منحة MEXT الحكومية.", en: "Leading public and private universities; the MEXT government scholarship is well known." } },
     KR: { flag: "🇰🇷", name: { ar: "كوريا الجنوبية", en: "South Korea" }, blurb: { ar: "جامعات حكومية وخاصة رائدة، ومن المنح المعروفة منحة GKS الحكومية.", en: "Leading public and private universities; the GKS government scholarship is well known." } }
   };
-  var CORDER = ["CN", "TR", "MY", "HU", "RU", "KZ", "IN", "EG", "JO", "SA", "AE", "QA", "OM", "KW", "BH", "LB", "YE", "DE", "GB", "FR", "IT", "PL", "CZ", "US", "CA", "AU", "JP", "KR"];
+  var CORDER = ["CN", "TR", "MY", "HU", "RU", "KZ", "IN", "EG", "JO", "SA", "AE", "QA", "OM", "KW", "BH", "LB", "PS", "YE", "DE", "GB", "FR", "IT", "PL", "CZ", "US", "CA", "AU", "JP", "KR"];
   /* دول إضافية (من ملف countries.js): بطاقة عامة لكل دولة ليس لها نص مكتوب بخط اليد */
   (function () {
     var M = window.MEEP_COUNTRIES || {};
     function flagOf(c) { return c.length === 2 ? String.fromCharCode(0xD83C, 0xDDE6 + c.charCodeAt(0) - 65, 0xD83C, 0xDDE6 + c.charCodeAt(1) - 65) : "🌐"; }
     Object.keys(M).forEach(function (c) {
-      if (COUNTRIES[c]) return;
+      if (COUNTRIES[c] || (window.MEPPOLICY && MEPPOLICY.blocked(c))) return;
       COUNTRIES[c] = { flag: flagOf(c), name: { ar: M[c][0], en: M[c][1] },
         blurb: { ar: "جامعات ومؤسسات تعليم عالٍ في " + M[c][0] + ": بطاقات تعريفية بأسمائها ومواقعها الرسمية.", en: "Universities and higher-education institutions in " + M[c][1] + ": introductory cards with their names and official websites." } };
       CORDER.push(c);
@@ -212,9 +213,11 @@
   }
   function haveDb() { return !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.fetch); }
   function byPos(a, b) { return (a.position || 0) - (b.position || 0); }
-  function seedItems() { return (window.MEEP_CATALOG_SEED || []).map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.id = r.kind + ":" + r.slug; if (o.published == null) o.published = true; return o; }).sort(byPos); }
+  /* سياسة المحتوى (opportunities/theme.js): تُستبعد البيانات المحظورة من كل مصدر قبل العرض والبحث والعدّ */
+  function pol(rows) { return window.MEPPOLICY ? MEPPOLICY.clean(rows) : rows; }
+  function seedItems() { return pol(window.MEEP_CATALOG_SEED || []).map(function (r) { var o = {}; for (var k in r) o[k] = r[k]; o.id = r.kind + ":" + r.slug; if (o.published == null) o.published = true; return o; }).sort(byPos); }
   /* البيانات المضمّنة (seed-1..7، ~630KB) نسخة احتياطية فقط: لا تُحمَّل إلا إن تأخرت قاعدة البيانات أو فشلت */
-  var SEEDS = [["seed-1.js", "20261226a"], ["seed-2.js", "20261209a"], ["seed-3.js", "20261209a"], ["seed-4.js", "20261209b"], ["seed-5.js", "20261210a"], ["seed-6.js", "20261210a"], ["seed-7.js", "20261211i"]], seedP = null;
+  var SEEDS = [["seed-1.js", "20261226a"], ["seed-2.js", "20261209a"], ["seed-3.js", "20261209a"], ["seed-4.js", "20261209b"], ["seed-5.js", "20261210a"], ["seed-6.js", "20261210a"], ["seed-7.js", "20261227b"]], seedP = null;
   function addScript(f) { return new Promise(function (res) { var s = document.createElement("script"); s.src = f[0] + "?v=" + f[1]; s.onload = s.onerror = function () { res(); }; document.head.appendChild(s); }); }
   function fromSeed() {
     if (!seedP) seedP = addScript(SEEDS[0]).then(function () { return Promise.all(SEEDS.slice(1).map(addScript)); });
@@ -237,7 +240,7 @@
       if (total == null) return step < 1000 ? f.a : seq(f.a, step, step);
       var ps = []; for (var o = step; o < total; o += step) ps.push(one(o, false));
       return Promise.all(ps).then(function (rs) { return rs.reduce(function (acc, x) { return acc.concat(x.a); }, f.a); });
-    }).then(function (rows) { if (to) clearTimeout(to); return rows; }, function (e) { if (to) clearTimeout(to); throw e; });
+    }).then(function (rows) { if (to) clearTimeout(to); return pol(rows); }, function (e) { if (to) clearTimeout(to); throw e; });
   }
   /* الكتالوج (~3500 صف) كبير على شبكات الجوال، لذلك:
      1) نحفظ آخر نسخة من قاعدة البيانات في Cache Storage ونعرضها فورًا في الزيارات التالية، ونحدّثها في الخلفية كل 3 ساعات.
@@ -249,7 +252,7 @@
     if (!window.caches) return Promise.resolve(null);
     return caches.open(CACHE_NAME).then(function (c) { return c.match(CACHE_KEY); })
       .then(function (r) { return r ? r.json() : null; })
-      .then(function (o) { return o && o.rows && o.rows.length ? o : null; }, function () { return null; });
+      .then(function (o) { if (o && o.rows) o.rows = pol(o.rows); return o && o.rows && o.rows.length ? o : null; }, function () { return null; });
   }
   function writeCache(rows) {
     if (!window.caches) return;

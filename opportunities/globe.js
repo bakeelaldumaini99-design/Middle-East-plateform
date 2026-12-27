@@ -51,7 +51,7 @@
     if (!C.supabaseUrl || !C.supabaseAnonKey || !window.fetch) return;
     fetch(C.supabaseUrl + "/rest/v1/catalog_items?select=slug,country,url,tags,title,summary,meta,position&kind=eq.scholarship&published=eq.true&order=position.asc", { headers: { apikey: C.supabaseAnonKey } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (rows) { if (rows && rows.length) done(rows); })
+      .then(function (rows) { rows = (window.MEPPOLICY ? MEPPOLICY.clean(rows) : rows); if (rows && rows.length) done(rows); })
       .catch(function () {});
   }
 

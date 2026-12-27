@@ -1,15 +1,15 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261227c";
+var VERSION = "mep-20261227d";
 var CORE = [
   "./", "index.html", "guide.html", "assets/brand/logo-96.png", "icon-192.png", "manifest.webmanifest",
-  "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/brand.css?v=20261214v", "fonts/fonts.css?v=20261211m", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261226a", "opportunities/opp.js?v=20261226a",
-  "opportunities/extras.js?v=20261215b", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261227a", "search/search.js?v=20261226a", "search/search.css?v=20261211i", "search/site-index.js?v=20261211i", "opportunities/touches.js?v=20261214t", "opportunities/touches.css?v=20261214t", "opportunities/meep.css?v=20261226d", "opportunities/home.css?v=20261226b", "opportunities/home-ui.js?v=20261226a",
+  "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/brand.css?v=20261214v", "fonts/fonts.css?v=20261211m", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261226a", "opportunities/opp.js?v=20261227b",
+  "opportunities/extras.js?v=20261227b", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261227b", "search/search.js?v=20261227b", "search/search.css?v=20261211i", "search/site-index.js?v=20261211i", "opportunities/touches.js?v=20261214t", "opportunities/touches.css?v=20261214t", "opportunities/meep.css?v=20261227b", "opportunities/home.css?v=20261227b", "opportunities/home-ui.js?v=20261227b",
   "opportunities/china-language.html", "opportunities/hungary.html", "opportunities/kazakhstan.html", "opportunities/exchange.html",
   "opportunities/file-prep.html", "opportunities/calendar.html", "opportunities/compare.html", "opportunities/about.html",
   "opportunities/rails.css?v=20261215b", "opportunities/rails.js?v=20261215b", "majors/", "majors/data.js?v=20261211g", "majors/majors.js?v=20261211g",
   "stories/", "stories/data.js?v=20261211g", "stories/stories.js?v=20261211g",
-  "opportunities/account.html", "opportunities/channels.html", "opportunities/student.js?v=20261214f", "opportunities/student-profile.js?v=20261214g", "opportunities/student.css?v=20261214g", "explore/countries.js",
-  "academy/", "academy/academy.css?v=20261215c", "academy/academy.js?v=20261215c", "academy/content/index.json", "csca/js/qr.js",
+  "opportunities/account.html", "opportunities/channels.html", "opportunities/student.js?v=20261227b", "opportunities/student-profile.js?v=20261227b", "opportunities/student.css?v=20261214g", "explore/countries.js",
+  "academy/", "academy/academy.css?v=20261215c", "academy/academy.js?v=20261227b", "academy/content/index.json", "csca/js/qr.js",
   "offline.html"
 ];
 self.addEventListener("install", function (e) {

@@ -401,6 +401,7 @@
       .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
       .then(function (rows) {
         if (to) clearTimeout(to);
+        rows = (window.MEPPOLICY ? MEPPOLICY.clean(rows) : rows);
         if (!rows || !rows.length) return;
         var names = {}; (window.MEP_SCHOLARSHIPS || []).forEach(function (s) { names[s.country] = s.cn; });
         var fresh = rows.map(function (r) { var m = r.meta || {}; return { slug: r.slug, country: r.country, cn: names[r.country] || [r.country, r.country], url: r.url, tags: r.tags, position: r.position, title: r.title, summary: r.summary, meta: { coverage: m.coverage, stipend: m.stipend, deadline: m.deadline, asof: m.asof } }; });

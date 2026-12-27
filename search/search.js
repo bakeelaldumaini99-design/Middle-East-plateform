@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   if (window.MEEP_SEARCH) return;
-  var CS = document.currentScript, ROOT, V = "20261211i";
+  var CS = document.currentScript, ROOT, V = "20261227b";
   try { ROOT = new URL("../", CS.src).href; } catch (e) { return; }
 
   /* ---------- لغة واتجاه ---------- */
@@ -81,7 +81,7 @@
     ["دراسات عليا", "graduate", "postgraduate"], ["صينيه", "لغه صينيه", "mandarin", "chinese"], ["انجليزيه", "english", "انجليزي"], ["تركيه", "turkish", "تركي"],
     ["الصين", "صين", "china", "chinese", "中国"], ["تركيا", "تركيه", "turkey", "turkiye", "türkiye"], ["ماليزيا", "malaysia"], ["روسيا", "russia"], ["كازاخستان", "kazakhstan"],
     ["المجر", "هنغاريا", "hungary", "هنجاريا"], ["الهند", "india"], ["مصر", "egypt"], ["الاردن", "jordan"], ["السعوديه", "السعودية", "saudi", "saudi arabia"], ["الامارات", "uae", "emirates"],
-    ["قطر", "qatar"], ["عمان", "oman"], ["الكويت", "kuwait"], ["البحرين", "bahrain"], ["لبنان", "lebanon"], ["اليمن", "yemen"], ["المانيا", "germany", "deutschland"], ["بريطانيا", "المملكه المتحده", "uk", "britain", "united kingdom", "england"],
+    ["قطر", "qatar"], ["عمان", "oman"], ["الكويت", "kuwait"], ["البحرين", "bahrain"], ["لبنان", "lebanon"], ["فلسطين", "دوله فلسطين", "palestine", "state of palestine", "巴勒斯坦"], ["اليمن", "yemen"], ["المانيا", "germany", "deutschland"], ["بريطانيا", "المملكه المتحده", "uk", "britain", "united kingdom", "england"],
     ["فرنسا", "france"], ["ايطاليا", "italy"], ["بولندا", "poland"], ["التشيك", "czech", "czechia"], ["امريكا", "الولايات المتحده", "usa", "us", "america", "united states"], ["كندا", "canada"], ["استراليا", "australia"], ["اليابان", "japan"], ["كوريا", "كوريا الجنوبيه", "korea", "south korea"],
     ["بكين", "beijing"], ["شنغهاي", "shanghai"], ["هاربين", "harbin"], ["ووهان", "wuhan"], ["هانغتشو", "هانجتشو", "hangzhou"], ["قوانغتشو", "جوانجو", "guangzhou"], ["شنتشن", "shenzhen"], ["تشنغدو", "chengdu"], ["نانجينغ", "nanjing"],
     ["اسطنبول", "istanbul"], ["انقره", "ankara"], ["كوالالمبور", "kuala lumpur"], ["موسكو", "moscow"], ["بودابست", "budapest"], ["ديب سيك", "deepseek"], ["جيميني", "gemini"], ["كلود", "claude"],
@@ -126,8 +126,8 @@
   };
   var SITEG = { opp: "🎯", tool: "🧮", guide: "📖", lib: "🗂", faq: "❓", tmpl: "📄", csca: "🧠", page: "🏠", story: "🌟" };
   var ORDER = ["scholarship", "university", "country", "test", "ai", "course", "major", "story", "destination", "language", "opp", "tool", "guide", "lib", "faq", "tmpl", "csca", "page", "article", "service", "job"];
-  var CTRY = { CN: ["الصين", "China"], TR: ["تركيا", "Turkey"], MY: ["ماليزيا", "Malaysia"], HU: ["المجر", "Hungary"], RU: ["روسيا", "Russia"], KZ: ["كازاخستان", "Kazakhstan"], IN: ["الهند", "India"], EG: ["مصر", "Egypt"], JO: ["الأردن", "Jordan"], SA: ["السعودية", "Saudi Arabia"], AE: ["الإمارات", "United Arab Emirates"], QA: ["قطر", "Qatar"], OM: ["عُمان", "Oman"], KW: ["الكويت", "Kuwait"], BH: ["البحرين", "Bahrain"], LB: ["لبنان", "Lebanon"], YE: ["اليمن", "Yemen"], DE: ["ألمانيا", "Germany"], GB: ["المملكة المتحدة", "United Kingdom"], FR: ["فرنسا", "France"], IT: ["إيطاليا", "Italy"], PL: ["بولندا", "Poland"], CZ: ["التشيك", "Czechia"], US: ["الولايات المتحدة", "United States"], CA: ["كندا", "Canada"], AU: ["أستراليا", "Australia"], JP: ["اليابان", "Japan"], KR: ["كوريا الجنوبية", "South Korea"] };
-  var FLAG = { CN: "🇨🇳", TR: "🇹🇷", MY: "🇲🇾", HU: "🇭🇺", RU: "🇷🇺", KZ: "🇰🇿", IN: "🇮🇳", EG: "🇪🇬", JO: "🇯🇴", SA: "🇸🇦", AE: "🇦🇪", QA: "🇶🇦", OM: "🇴🇲", KW: "🇰🇼", BH: "🇧🇭", LB: "🇱🇧", YE: "🇾🇪", DE: "🇩🇪", GB: "🇬🇧", FR: "🇫🇷", IT: "🇮🇹", PL: "🇵🇱", CZ: "🇨🇿", US: "🇺🇸", CA: "🇨🇦", AU: "🇦🇺", JP: "🇯🇵", KR: "🇰🇷" };
+  var CTRY = { CN: ["الصين", "China"], TR: ["تركيا", "Turkey"], MY: ["ماليزيا", "Malaysia"], HU: ["المجر", "Hungary"], RU: ["روسيا", "Russia"], KZ: ["كازاخستان", "Kazakhstan"], IN: ["الهند", "India"], EG: ["مصر", "Egypt"], JO: ["الأردن", "Jordan"], SA: ["السعودية", "Saudi Arabia"], AE: ["الإمارات", "United Arab Emirates"], QA: ["قطر", "Qatar"], OM: ["عُمان", "Oman"], KW: ["الكويت", "Kuwait"], BH: ["البحرين", "Bahrain"], LB: ["لبنان", "Lebanon"], PS: ["دولة فلسطين", "State of Palestine"], YE: ["اليمن", "Yemen"], DE: ["ألمانيا", "Germany"], GB: ["المملكة المتحدة", "United Kingdom"], FR: ["فرنسا", "France"], IT: ["إيطاليا", "Italy"], PL: ["بولندا", "Poland"], CZ: ["التشيك", "Czechia"], US: ["الولايات المتحدة", "United States"], CA: ["كندا", "Canada"], AU: ["أستراليا", "Australia"], JP: ["اليابان", "Japan"], KR: ["كوريا الجنوبية", "South Korea"] };
+  var FLAG = { CN: "🇨🇳", TR: "🇹🇷", MY: "🇲🇾", HU: "🇭🇺", RU: "🇷🇺", KZ: "🇰🇿", IN: "🇮🇳", EG: "🇪🇬", JO: "🇯🇴", SA: "🇸🇦", AE: "🇦🇪", QA: "🇶🇦", OM: "🇴🇲", KW: "🇰🇼", BH: "🇧🇭", LB: "🇱🇧", PS: "🇵🇸", YE: "🇾🇪", DE: "🇩🇪", GB: "🇬🇧", FR: "🇫🇷", IT: "🇮🇹", PL: "🇵🇱", CZ: "🇨🇿", US: "🇺🇸", CA: "🇨🇦", AU: "🇦🇺", JP: "🇯🇵", KR: "🇰🇷" };
   var SITE_G = {};   // يُملأ من site-index.js
 
   /* ---------- الوثائق ---------- */
@@ -161,6 +161,7 @@
     return d;
   }
   function setCatalog(rows) {
+    if (window.MEPPOLICY) rows = MEPPOLICY.clean(rows);
     var out = [];
     (rows || []).forEach(function (r) { var d = catDoc(r); if (d) out.push(d); });
     if (out.length) { DOCS.cat = out; READY.cat = true; rebuild(); }
@@ -197,7 +198,7 @@
   function flagOf(c) { return c.length === 2 ? String.fromCharCode(0xD83C, 0xDDE6 + c.charCodeAt(0) - 65, 0xD83C, 0xDDE6 + c.charCodeAt(1) - 65) : ""; }
   function mergeCountries() {
     var M = window.MEEP_COUNTRIES || {};
-    Object.keys(M).forEach(function (c) { if (!CTRY[c]) { CTRY[c] = M[c]; FLAG[c] = flagOf(c); } });
+    Object.keys(M).forEach(function (c) { if (window.MEPPOLICY && MEPPOLICY.blocked(c)) return; if (!CTRY[c]) { CTRY[c] = M[c]; FLAG[c] = flagOf(c); } });
     buildCountries(); rebuild();
   }
   function loadCountries() {

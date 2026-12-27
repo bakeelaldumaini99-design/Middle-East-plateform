@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#7a0d1e">
+  <meta name="theme-color" content="#060D1C">
   <meta name="description" content="استعد لاختبار CSCA مع منصة الشرق الأوسط التعليمية، واكتشف بنوك الأسئلة والاختبارات التجريبية والشروحات العلمية والمنح الدراسية والدورات التعليمية.">
   <title>منصة الشرق الأوسط | CSCA والمنح الدراسية والتعليم الإلكتروني</title>
   <!--home:faqld-->
@@ -61,10 +61,11 @@
     @media (max-width: 420px) { .hi-card { padding: 14px 12px; } .hi-card b { font-size: .98rem; } .hi-card small { font-size: .8rem; } }
   </style>
 <link id="mepTouchCss" rel="stylesheet" href="opportunities/touches.css?v=20261214t">
-<link rel="stylesheet" href="opportunities/meep.css?v=20261226d">
-<link rel="stylesheet" href="opportunities/home.css?v=20261226b">
-<link rel="preload" as="image" href="assets/brand/hero-globe.webp" imagesrcset="assets/brand/hero-globe-560.webp 560w, assets/brand/hero-globe.webp 1096w" imagesizes="(min-width: 761px) 44vw, 68vw" fetchpriority="high">
-<script src="opportunities/theme.js?v=20261227a"></script>
+<link rel="stylesheet" href="opportunities/meep.css?v=20261227b">
+<link rel="stylesheet" href="opportunities/home.css?v=20261227b">
+<link rel="preload" as="image" href="assets/lux/hero-pavilion.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/lux/sch-cn.webp" fetchpriority="high">
+<script src="opportunities/theme.js?v=20261227b"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -137,10 +138,93 @@
 
   <main>
     <!--home:cards-->
-    <form class="hx-search" role="search" action="explore/" id="hxSearch">
-      <label class="hx-sf"><span class="hx-sr">ابحث في المنصة</span><input type="search" name="q" placeholder="ابحث في المنصة..." autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="بحث"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>بحث</span></button></label>
-      <button type="button" class="hx-ai" data-adv="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>بحث ذكي</span></button>
+    <section class="lx-hero" aria-labelledby="lxT">
+      <img class="lx-art" src="assets/lux/hero-pavilion.webp" width="512" height="293" alt="" fetchpriority="high" decoding="async">
+      <div class="lx-tx">
+        <h1 id="lxT">منحتك القادمة تبدأ من هنا</h1>
+        <p class="lx-lead">منح دراسية موثقة من مصادرها الرسمية، تتصدرها المنح الصينية، مع أدلة تأخذك خطوة بخطوة حتى القبول.</p>
+        <a class="lx-cta" href="explore/#/scholarships" data-adv="1"><span>اكتشف ما يناسبك</span></a>
+      </div>
+    </section>
+    <form class="lx-search" role="search" action="explore/" id="hxSearch">
+      <label class="lx-sf"><span class="hx-sr">ابحث عن منحة أو جامعة</span><input type="search" name="q" placeholder="ابحث عن منحة أو جامعة" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="بحث"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></label>
+      <a class="lx-filter" href="explore/#/scholarships" aria-label="تصفية المنح حسب الدولة والمرحلة" title="تصفية المنح حسب الدولة والمرحلة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></a>
     </form>
+    <section class="lx-sch" id="sch" data-f="" aria-labelledby="schT">
+      <div class="lx-chips" role="group" aria-label="تصفية المنح حسب الدولة">
+        <button type="button" class="lx-chip" data-c="" aria-pressed="true"><span>كل الدول</span></button>
+        <button type="button" class="lx-chip" data-c="CN" aria-pressed="false"><span>الصين</span><img class="lx-fl" src="assets/flags/cn.svg" alt="" width="22" height="16"></button>
+        <button type="button" class="lx-chip" data-c="TR" aria-pressed="false"><span>تركيا</span><img class="lx-fl" src="assets/flags/tr.svg" alt="" width="22" height="16"></button>
+        <button type="button" class="lx-chip" data-c="MY" aria-pressed="false"><span>ماليزيا</span><img class="lx-fl" src="assets/flags/my.svg" alt="" width="22" height="16"></button>
+        <button type="button" class="lx-chip" data-c="HU" aria-pressed="false"><span>المجر</span><img class="lx-fl" src="assets/flags/hu.svg" alt="" width="22" height="16"></button>
+      </div>
+      <h2 class="lx-h" id="schT"><span>المنح الدراسية</span></h2>
+      <div class="lx-grps">
+      <div class="lx-grp" data-c="CN">
+        <article class="lx-card">
+          <a class="lx-ln" href="explore/#/scholarships/csc">
+            <img class="lx-ph" src="assets/lux/sch-cn.webp" width="804" height="446" alt="" fetchpriority="high">
+            <span class="lx-ct"><span>الصين</span><img class="lx-fl" src="assets/flags/cn.svg" alt="" width="22" height="16"></span>
+            <span class="lx-cap"><b class="lx-t">المنحة الحكومية الصينية (CSC)</b><span class="lx-lv">بكالوريوس • ماجستير • دكتوراه</span><span class="lx-more">عرض التفاصيل<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></span>
+          </a>
+          <button type="button" class="lx-bm" data-fav="scholarship:csc" aria-pressed="false" aria-label="احفظ المنحة: المنحة الحكومية الصينية (CSC)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+        </article>
+        <div class="lx-rows">
+          <a class="lx-row top" href="explore/#/scholarships/csc-bilateral"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>المنحة الحكومية الصينية – البرنامج الثنائي (النوع A)</b><small>بكالوريوس • ماجستير • دكتوراه</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+          <a class="lx-row top" href="explore/#/scholarships/csc-university"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>المنحة الحكومية الصينية – برنامج الجامعات (النوع B)</b><small>ماجستير • دكتوراه</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+          <a class="lx-row top" href="explore/#/scholarships/beijing-gov"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>منحة بكين الحكومية للطلاب الدوليين</b><small>بكالوريوس • ماجستير</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+          <a class="lx-row top" href="explore/#/scholarships/shanghai-gov"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>منحة شنغهاي الحكومية</b><small>بكالوريوس • ماجستير</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+          <a class="lx-row" href="explore/#/scholarships/zhejiang-gov"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>منحة حكومة مقاطعة تشجيانغ</b><small>بكالوريوس • ماجستير</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+          <a class="lx-row" href="explore/#/scholarships/jiangsu-jasmine"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>منحة الياسمين في جيانغسو</b><small>بكالوريوس • ماجستير • دكتوراه</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+          <a class="lx-row" href="explore/#/scholarships/guangdong-gov"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>منحة قوانغدونغ الحكومية للطلاب الدوليين المتفوقين</b><small>بكالوريوس • ماجستير • دكتوراه</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+          <a class="lx-row" href="explore/#/scholarships/pkus"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>منحة جامعة بكين (PKUS)</b><small>بكالوريوس • ماجستير</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+          <a class="lx-row" href="explore/#/scholarships/tsinghua-tuition"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>منحة الرسوم في جامعة تسينغهوا</b><small>بكالوريوس</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+          <a class="lx-row" href="explore/#/scholarships/xjtu-freshman"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>منحة الطلاب الجدد في جامعة شيآن جياوتونغ</b><small>بكالوريوس</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+        </div>
+        <a class="lx-gmore" href="explore/#/scholarships?c=CN" data-c="CN"><span>6 منح أخرى في الصين</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      </div>
+      <div class="lx-grp" data-c="TR">
+        <article class="lx-card">
+          <a class="lx-ln" href="explore/#/scholarships/turkiye">
+            <img class="lx-ph" src="assets/lux/sch-tr.webp" width="803" height="423" alt="" loading="lazy" decoding="async">
+            <span class="lx-ct"><span>تركيا</span><img class="lx-fl" src="assets/flags/tr.svg" alt="" width="22" height="16"></span>
+            <span class="lx-cap"><b class="lx-t">منح تركيا (Türkiye Bursları)</b><span class="lx-lv">بكالوريوس • ماجستير • دكتوراه</span><span class="lx-more">عرض التفاصيل<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></span>
+          </a>
+          <button type="button" class="lx-bm" data-fav="scholarship:turkiye" aria-pressed="false" aria-label="احفظ المنحة: منح تركيا (Türkiye Bursları)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+        </article>
+        <div class="lx-rows x">
+          <a class="lx-row" href="explore/#/scholarships/koc-merit"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>منح الجدارة في جامعة كوتش</b><small>بكالوريوس</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+          <a class="lx-row" href="explore/#/scholarships/bilkent-merit"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>إعفاءات الرسوم في جامعة بيلكنت</b><small>بكالوريوس</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+        </div>
+        <a class="lx-gmore" href="explore/#/scholarships?c=TR" data-c="TR"><span>منحتان أخريان في تركيا</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      </div>
+      <div class="lx-grp" data-c="MY">
+        <article class="lx-card">
+          <a class="lx-ln" href="explore/#/scholarships/mis">
+            <img class="lx-ph" src="assets/lux/sch-my.webp" width="840" height="472" alt="" loading="lazy" decoding="async">
+            <span class="lx-ct"><span>ماليزيا</span><img class="lx-fl" src="assets/flags/my.svg" alt="" width="22" height="16"></span>
+            <span class="lx-cap"><b class="lx-t">المنحة الماليزية الدولية (MIS)</b><span class="lx-lv">ماجستير • دكتوراه</span><span class="lx-more">عرض التفاصيل<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></span>
+          </a>
+          <button type="button" class="lx-bm" data-fav="scholarship:mis" aria-pressed="false" aria-label="احفظ المنحة: المنحة الماليزية الدولية (MIS)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+        </article>
+        <div class="lx-rows x">
+          <a class="lx-row" href="explore/#/scholarships/mtcp"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></i><span class="tx"><b>برنامج التعاون الفني الماليزي (MTCP)</b><small>ماجستير</small></span><span class="hx-chev"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span></a>
+        </div>
+        <a class="lx-gmore" href="explore/#/scholarships?c=MY" data-c="MY"><span>منحة أخرى في ماليزيا</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      </div>
+      <div class="lx-grp" data-c="HU">
+        <article class="lx-card">
+          <a class="lx-ln" href="explore/#/scholarships/hungary">
+            <img class="lx-ph" src="assets/lux/sch-hu.webp" width="900" height="506" alt="" loading="lazy" decoding="async">
+            <span class="lx-ct"><span>المجر</span><img class="lx-fl" src="assets/flags/hu.svg" alt="" width="22" height="16"></span>
+            <span class="lx-cap"><b class="lx-t">منحة المجر (Stipendium Hungaricum)</b><span class="lx-lv">بكالوريوس • ماجستير • دكتوراه</span><span class="lx-more">عرض التفاصيل<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></span>
+          </a>
+          <button type="button" class="lx-bm" data-fav="scholarship:hungary" aria-pressed="false" aria-label="احفظ المنحة: منحة المجر (Stipendium Hungaricum)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></button>
+        </article>
+      </div>
+      </div>
+      <a class="lx-all" href="explore/#/scholarships"><span>تصفح جميع المنح الدراسية</span><span class="lx-n">17</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+    </section>
     <!--announce:csc-2027 — إعلان فتح المنحة الصينية. لإخفائه: ANNOUNCE = false في tools/seo/home-cards.js -->
     <section class="mep-wrap ann-wrap" aria-labelledby="annCscT">
       <div class="ann">
@@ -157,15 +241,6 @@
       </div>
     </section>
     <!--/announce:csc-2027-->
-    <section class="hx-hero" aria-label="مؤسسة الشرق الأوسط التعليمية">
-      <div class="tx">
-        <h1>مؤسسة الشرق الأوسط التعليمية</h1>
-        <p class="big">الشرق الأوسط.. بوابتك<span>نحو مستقبل أكاديمي عالمي.</span></p>
-        <p class="lead">منح دراسية موثقة من مصادرها الرسمية، وأكاديمية CSCA للتحضير، وأدلة تأخذك خطوة بخطوة حتى القبول.</p>
-        <a class="hx-cta" href="opportunities/"><span>اكتشف الفرص</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
-      </div>
-      <div class="ph"><img src="assets/brand/hero-globe.webp" srcset="assets/brand/hero-globe-560.webp 560w, assets/brand/hero-globe.webp 1096w" sizes="(min-width: 761px) 44vw, 68vw" width="1096" height="660" alt="" fetchpriority="high"></div>
-    </section>
     <section class="hx-card" id="cats" aria-labelledby="catsT">
       <h2 class="hx-cats-h" id="catsT">تصفح حسب الفئة</h2>
       <div class="hx-cats">
@@ -180,12 +255,6 @@
         <a class="hx-cat" href="explore/#/jobs"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></i><span>الوظائف</span></a>
         <a class="hx-cat" href="explore/#/tools"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></i><span>الأدوات</span></a>
       </div>
-    </section>
-    <section class="hx-card" id="sch" aria-labelledby="schT">
-      <div class="hx-head"><span class="hx-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><h2 class="hx-title" id="schT">المنح الدراسية</h2></div>
-      <p class="hx-sub">منح موثقة من مصادرها الرسمية مع الشروط والمواعيد وطريقة التقديم، مرتبة حسب الدولة والمرحلة.</p>
-      <div class="hx-body"><section class="mh-gx" id="mhGx" aria-label="مستكشف المنح"></section></div>
-      <a class="hx-more" href="explore/#/scholarships"><span>تصفح جميع المنح الدراسية</span><span class="hx-go"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17V7h10"/><path d="M17 17 7 7"/></svg></span></a>
     </section>
     <section class="hx-card" id="csca-sec" aria-labelledby="csca-secT">
       <div class="hx-head"><span class="hx-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></span><h2 class="hx-title" id="csca-secT">أكاديمية CSCA</h2></div>
@@ -326,13 +395,12 @@
 
   <script src="config.js"></script>
   <script src="opportunities/data.js?v=20261226a"></script>
-  <script src="opportunities/opp.js?v=20261226a"></script>
-  <script src="opportunities/extras.js?v=20261215b"></script>
+  <script src="opportunities/opp.js?v=20261227b"></script>
+  <script src="opportunities/extras.js?v=20261227b"></script>
   <script src="opportunities/advisor.js?v=20261204b"></script>
   <script>MEPX.homeExtras();</script>
-  <script src="opportunities/home-ui.js?v=20261226a"></script>
+  <script src="opportunities/home-ui.js?v=20261227b"></script>
   <script id="mepTouchJs" src="opportunities/touches.js?v=20261214t"></script>
-  <script>(function(){function g(){var s=document.createElement("script");s.src="opportunities/globe.js?v=20261215d";s.async=true;document.body.appendChild(s)}if(document.readyState==="complete")setTimeout(g,60);else addEventListener("load",function(){setTimeout(g,60)})})();</script>
   <script>
     // حركات الظهور البسيطة
     (function () {

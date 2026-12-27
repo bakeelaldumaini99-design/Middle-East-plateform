@@ -432,7 +432,7 @@
     if (!ex.length || !SB_URL) return;
     var or = ex.slice(0, 60).map(function (k) { var p = k.split(":"); return "and(kind.eq." + encodeURIComponent(p[0]) + ",slug.eq." + encodeURIComponent(p.slice(1).join(":")) + ")"; }).join(",");
     fetch(SB_URL + "/rest/v1/catalog_items?select=kind,slug,title&or=(" + or + ")", { headers: { apikey: SB_KEY } }).then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (rows) { rows.forEach(function (r) { cache.exTitles[r.kind + ":" + r.slug] = r.title; }); if (tab() === "saved") draw(); }).catch(function () {});
+      .then(function (rows) { rows = (window.MEPPOLICY ? MEPPOLICY.clean(rows) : rows); rows.forEach(function (r) { cache.exTitles[r.kind + ":" + r.slug] = r.title; }); if (tab() === "saved") draw(); }).catch(function () {});
   }
 
   /* ---------- الأحداث ---------- */
@@ -509,6 +509,7 @@
         sb.auth.updateUser({ password: String(fd.get("password")) }).then(function (r) { if (r.error) return toast(r.error.message, true); f.reset(); toast(tx("تم تغيير كلمة المرور.", "Password updated.")); });
       } else if (f.id === "ntfForm") {
         var url = String(fd.get("url") || "").trim(), dl = fd.get("deadline");
+        if (window.MEPPOLICY && MEPPOLICY.blockedText([fd.get("ar"), fd.get("en"), fd.get("body"), url].join(" "))) return toast(tx("لا يمكن النشر: هذا المحتوى غير مسموح في المنصة حسب سياسة المحتوى.", "Not published: this content is not allowed on the platform (content policy)."), true);
         sb.from("student_notifications").insert({ kind: fd.get("kind"), priority: fd.get("priority"), title: { ar: fd.get("ar"), en: fd.get("en") || fd.get("ar") },
           body: fd.get("body") ? { ar: fd.get("body"), en: fd.get("body") } : null, url: url || null, deadline: dl ? dl + "T23:59:59" : null }).then(function (r) {
           if (r.error) return toast(r.error.message, true); f.reset(); toast(tx("تم نشر الإشعار.", "Notification published.")); loadNotifs();

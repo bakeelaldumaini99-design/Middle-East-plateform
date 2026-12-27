@@ -208,7 +208,7 @@
     }) });
   }
   function ext() {
-    return cache.ext ? Promise.resolve(cache.ext) : rest("catalog_items?select=kind,slug,title,summary,url,meta,position&kind=eq.course&published=eq.true&order=position").catch(function () { return null; }).then(function (r) { if (r) cache.ext = r; return r || []; });
+    return cache.ext ? Promise.resolve(cache.ext) : rest("catalog_items?select=kind,slug,title,summary,url,meta,position&kind=eq.course&published=eq.true&order=position").catch(function () { return null; }).then(function (r) { if (r && window.MEPPOLICY) r = MEPPOLICY.clean(r); if (r) cache.ext = r; return r || []; });
   }
   function sh(title, more, id) {
     return '<div class="mx-sh"' + (id ? ' id="' + id + '"' : "") + "><h2>" + esc(title) + "</h2>" + (more ? '<a href="' + esc(more[0]) + '">' + esc(more[1]) + xic("arrow") + "</a>" : "") + "</div>";
@@ -408,7 +408,7 @@
   /* ---------- صفحة الدورة الخارجية ---------- */
   function vExternal(slug) {
     return rest("catalog_items?select=*&kind=eq.course&published=eq.true&slug=eq." + encodeURIComponent(slug)).then(function (r) {
-      var it = r[0]; if (!it) throw new Error("nf");
+      var it = r[0]; if (!it || (window.MEPPOLICY && MEPPOLICY.blocked(it))) throw new Error("nf");
       var m = it.meta || {}, url = /^https:\/\//.test(it.url || "") ? it.url : (m.sources || [])[0];
       var bodyHtml = it.body ? '<section class="mep-section"><h3>' + ic("news") + tx("تفاصيل", "Details") + '</h3><div class="mea-prose">' + md(L(it.body)) + "</div></section>" : "";
       return template({

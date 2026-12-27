@@ -6,6 +6,8 @@ var root = path.join(__dirname, "..");
 global.window = {};
 for (var i = 1; i <= 7; i++) require(path.join(root, "explore", "seed-" + i + ".js"));
 require(path.join(root, "explore", "countries.js"));
+var POLICY = require("./policy"); /* content policy: same list as the site (opportunities/theme.js) */
+window.MEEP_CATALOG_SEED = POLICY.clean(window.MEEP_CATALOG_SEED || []);
 var CN = window.MEEP_COUNTRIES || {};
 CN.CN = ["الصين", "China"]; CN.TR = ["تركيا", "Türkiye"]; CN.RU = ["روسيا", "Russia"]; CN.SA = ["السعودية", "Saudi Arabia"];
 function two(o) { return o && (o.ar || o.en) ? { ar: o.ar || "", en: o.en || "" } : null; }

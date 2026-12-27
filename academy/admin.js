@@ -85,6 +85,7 @@
     if (spec.fixed) Object.assign(row, spec.fixed);
     if (spec.scope) row[spec.scope] = cur.course;
     ["created_at", "updated_at"].forEach(function (k) { delete row[k]; });
+    if (window.MEPPOLICY && MEPPOLICY.blocked(row)) return fail(new Error(tx("لا يمكن الحفظ: هذا المحتوى غير مسموح في المنصة حسب سياسة المحتوى.", "Not saved: this content is not allowed on the platform (content policy).")));
     var op = i === "" ? (delete row[spec.key], sb.from(spec.table).insert(row)) : sb.from(spec.table).update(row).eq(spec.key, base[spec.key]);
     q(op).then(function () { toast(tx("تم الحفظ ✓", "Saved ✓")); if (name === "courses") courses = []; draw(); }).catch(fail);
   }

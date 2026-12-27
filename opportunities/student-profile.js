@@ -92,11 +92,12 @@
   /* ---------- منح تناسب الملف: مطابقة شروط فعلية (المرحلة، البلد المستهدف) مع ذكر السبب والناقص ---------- */
   function loadSch(c) {
     if (st.sch) return Promise.resolve(st.sch);
-    var seed = function () { return (window.MEEP_CATALOG_SEED || []).filter(function (x) { return x.kind === "scholarship"; }); };
+    var pol = function (rows) { return (window.MEPPOLICY ? MEPPOLICY.clean(rows) : rows); };
+    var seed = function () { return pol((window.MEEP_CATALOG_SEED || []).filter(function (x) { return x.kind === "scholarship"; })); };
     if (!c.SB_URL) return Promise.resolve(st.sch = seed());
     return fetch(c.SB_URL + "/rest/v1/catalog_items?select=slug,title,country,tags,url&kind=eq.scholarship&limit=300", { headers: { apikey: c.SB_KEY } })
       .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
-      .then(function (rows) { st.sch = rows.length ? rows : seed(); return st.sch; });
+      .then(function (rows) { rows = pol(rows); st.sch = rows.length ? rows : seed(); return st.sch; });
   }
   function matches(c) {
     var p = c.profile || {}, tag = TAG[p.target_degree], dest = p.target_countries || [];

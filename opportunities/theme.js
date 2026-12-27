@@ -1,3 +1,33 @@
+/*policy:start*/
+/* سياسة المحتوى (قرار إدارة المنصة): لا تُعرض في المنصة ولا تُضاف إليها أي دولة أو جامعة أو منحة أو رابط من قائمة الحظر أدناه،
+   بكل اللغات. كل جزء يقرأ بيانات من قاعدة البيانات أو من الملفات المضمّنة يمرّرها على MEPPOLICY.clean قبل العرض أو البحث أو العدّ،
+   ولوحة الإدارة ترفض حفظ أي سجل يطابقها. أدوات البناء (tools/policy.js) تقرأ هذا الجزء نفسه، فهو المصدر الوحيد للقائمة. */
+(function (g) {
+  var CC = { IL: 1, ISR: 1 };
+  var RX = /إسرائيل|اسرائيل|إسرائيلي|اسرائيلي|الكيان الصهيوني|\bisrael(?:i|is)?\b|以色列|\bisrail\b|İsrail|tel[\s-]?aviv|تل[\s-]?أبيب|تل[\s-]?ابيب|technion|تخنيون|weizmann|وايزمان|hebrew university|الجامعة العبرية|ben[\s-]?gurion|بن[\s-]?غوريون|bar[\s-]?ilan|بار[\s-]?إيلان|university of haifa|جامعة حيفا|ariel university|جامعة أرئيل|reichman university|\.ac\.il\b|\.org\.il\b|\.gov\.il\b|\.co\.il\b/i;
+  /* أسماء ليست لها علاقة بالدولة وتحتوي الكلمة نفسها (جامعة في الإكوادور) */
+  var OK = /universidad tecnol[oó]gica israel|uisrael\.ec/gi;
+  function flat(v, d) {
+    if (v == null || d > 3) return "";
+    if (typeof v === "string" || typeof v === "number") return String(v);
+    if (Array.isArray(v)) return v.map(function (x) { return flat(x, d + 1); }).join(" ");
+    if (typeof v === "object") { var o = ""; for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) o += " " + flat(v[k], d + 1); return o; }
+    return "";
+  }
+  function blockedText(t) { return RX.test(String(t || "").replace(OK, " ")); }
+  function blocked(r) {
+    if (!r) return false;
+    if (typeof r === "string") return blockedText(r) || !!CC[r.toUpperCase()];
+    var c = String(r.country || r.cc || r.code || "").toUpperCase();
+    if (CC[c]) return true;
+    return blockedText(flat([r.title, r.name, r.ar, r.en, r.summary, r.body, r.city, r.cityAr, r.url, r.tags, r.cn, r.meta], 0));
+  }
+  function clean(rows) { return Array.isArray(rows) ? rows.filter(function (r) { return !blocked(r); }) : rows; }
+  g.MEPPOLICY = { blocked: blocked, blockedText: blockedText, clean: clean, countries: Object.keys(CC),
+    PS: { code: "PS", flag: "🇵🇸", ar: "دولة فلسطين", en: "State of Palestine", zh: "巴勒斯坦国", tr: "Filistin Devleti" } };
+})(typeof window !== "undefined" ? window : globalThis);
+/*policy:end*/
+
 /* الوضع الليلي — زر قمر/شمس مشترك لكل صفحات المنصة */
 (function () {
   var KEY = "mep-theme", root = document.documentElement; root.classList.add("mep-js");
@@ -10,11 +40,9 @@
     if (v === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v === "dark" ? "#060D1C" : "#7a0d1e");
   }
-  /* بلا اختيار محفوظ: نتبع إعداد الجهاز (فاتح/داكن) ونتغير معه؛ اختيار المستخدم يُحفظ ويتقدم دائمًا */
-  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  function pref() { var g = get(); return g === "dark" || g === "light" ? g : (mq && mq.matches ? "dark" : "light"); }
+  /* بلا اختيار محفوظ: السمة الداكنة الفاخرة (كحلي وذهبي) هي الافتراضية؛ اختيار المستخدم (فاتح/داكن) يُحفظ ويتقدم دائمًا */
+  function pref() { var g = get(); return g === "dark" || g === "light" ? g : "dark"; }
   apply(pref());
-  if (mq) { var onOs = function () { if (!get()) { apply(pref()); var b = document.getElementById("mepTheme"); if (b) paint(b); } }; if (mq.addEventListener) mq.addEventListener("change", onOs); else if (mq.addListener) mq.addListener(onOs); }
   function isEn() { return /^(en|zh)/.test(root.getAttribute("lang") || ""); }
   function paint(b) {
     var dark = root.getAttribute("data-theme") === "dark";
@@ -63,7 +91,7 @@
     if (!document.getElementById("mepTouchCss")) { var l = document.createElement("link"); l.id = "mepTouchCss"; l.rel = "stylesheet"; l.href = base + "touches.css" + v; document.head.appendChild(l); }
     if (!document.getElementById("mepTouchJs")) { var j = document.createElement("script"); j.id = "mepTouchJs"; j.src = base + "touches.js" + v; j.defer = true; document.head.appendChild(j); }
     // بوابة البحث العامة (زر في رأس الصفحة + نافذة بحث) — لا تُحمَّل داخل أكاديمية CSCA لأنها لا تستدعي theme.js
-    if (!document.getElementById("mepSearchJs")) { var q = document.createElement("script"); q.id = "mepSearchJs"; q.src = base + "../search/search.js?v=20261226a"; q.defer = true; document.head.appendChild(q); }
+    if (!document.getElementById("mepSearchJs")) { var q = document.createElement("script"); q.id = "mepSearchJs"; q.src = base + "../search/search.js?v=20261227b"; q.defer = true; document.head.appendChild(q); }
   })();
   window.MEPTheme = { apply: apply };
 })();

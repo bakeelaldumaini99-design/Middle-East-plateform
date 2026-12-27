@@ -383,6 +383,7 @@
     if (!C.supabaseUrl || !C.supabaseAnonKey || !window.fetch) return;
     getAll(C.supabaseUrl + "/rest/v1/catalog_items?select=kind,country&published=eq.true&order=kind.asc,slug.asc", { apikey: C.supabaseAnonKey }, 12000)
       .then(function (rows) {
+        rows = (window.MEPPOLICY ? MEPPOLICY.clean(rows) : rows);
         if (!rows || !rows.length) return;
         var n = {}, ctry = {};
         rows.forEach(function (r) { n[r.kind] = (n[r.kind] || 0) + 1; if (r.kind === "university" && r.country) ctry[r.country] = 1; });

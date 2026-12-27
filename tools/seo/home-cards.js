@@ -1,6 +1,6 @@
 'use strict';
 /* بطاقات الواجهة الرئيسية بثلاث لغات (ar = /، en = /en/، zh = /zh/):
-   البحث، الإعلان، البانر، «تصفح حسب الفئة»، ثم بطاقات الأقسام بزر «تصفح الكل».
+   البانر الفاخر، البحث، «المنح الدراسية» (الصين أولًا)، الإعلان، «تصفح حسب الفئة»، ثم بطاقات الأقسام بزر «تصفح الكل».
    تُكتب في index.html بين <!--home:cards--> و<!--/home:cards-->، وفي en/index.html وzh/index.html كاملة (tools/seo/home.js).
    الأنماط: opportunities/home.css (تحت body.mh2). السلوك: opportunities/home-ui.js.
    لإخفاء إعلان المنحة: اجعل ANNOUNCE = false ثم شغّل node tools/seo/build.js */
@@ -33,8 +33,18 @@ const ic = n => { if (!I[n]) throw new Error('icon ' + n); return '<svg class="i
 
 /* ---------- النصوص ---------- */
 const S = {
-  q: T('ابحث في المنصة...', 'Search the platform...', '搜索平台…'), qLabel: T('ابحث في المنصة', 'Search the platform', '搜索平台'),
-  search: T('بحث', 'Search', '搜索'), ai: T('بحث ذكي', 'Ask AI', 'AI助手'),
+  qLabel: T('ابحث عن منحة أو جامعة', 'Search for a scholarship or university', '搜索奖学金或大学'), search: T('بحث', 'Search', '搜索'),
+  lxQ: T('ابحث عن منحة أو جامعة', 'Search scholarships', '搜索奖学金或大学'),
+  lxFilter: T('تصفية المنح حسب الدولة والمرحلة', 'Filter scholarships by country and level', '按国家和学历筛选奖学金'),
+  lxT: T('منحتك القادمة تبدأ من هنا', 'Your next scholarship starts here', '你的下一份奖学金，从这里开始'),
+  lxLead: T('منح دراسية موثقة من مصادرها الرسمية، تتصدرها المنح الصينية، مع أدلة تأخذك خطوة بخطوة حتى القبول.',
+    "Verified scholarships from their official sources, led by China's, with step-by-step guides all the way to admission.",
+    '来自官方渠道的可靠奖学金信息，以中国奖学金为首，并附一步步走到录取的申请指南。'),
+  lxCta: T('اكتشف ما يناسبك', 'Find your match', '发现适合你的'),
+  schT: T('المنح الدراسية', 'Scholarships', '奖学金'),
+  allC: T('كل الدول', 'All countries', '全部国家'), byC: T('تصفية المنح حسب الدولة', 'Filter scholarships by country', '按国家筛选奖学金'),
+  details: T('عرض التفاصيل', 'View details', '查看详情'), save: T('احفظ المنحة', 'Save scholarship', '收藏奖学金'),
+  allSch: T('تصفح جميع المنح الدراسية', 'Browse all scholarships', '查看全部奖学金'),
   annBadge: T('إعلان · فُتح التقديم', 'Announcement · Applications open', '公告 · 申请已开放'),
   annT: T('فُتح باب التقديم على المنحة الصينية الحكومية (CSC) لعام 2027', 'Applications are open for the Chinese Government Scholarship (CSC) 2027', '2027年中国政府奖学金（CSC）现已开放申请'),
   annP: T('منحة كاملة تغطي الرسوم الدراسية والسكن والتأمين الصحي مع مخصص شهري، للبكالوريوس والماجستير والدكتوراه، وتختلف التفاصيل من جامعة لأخرى. تابع الشروط والمواعيد وخطوات التقديم أولًا بأول على قناتنا في تليجرام.',
@@ -42,12 +52,6 @@ const S = {
     '全额奖学金，涵盖学费、住宿和医疗保险，并提供每月生活费，面向本科、硕士和博士，具体以各高校为准。请关注我们的Telegram频道，及时了解申请条件、截止日期和申请步骤。'),
   annTg: T('انضم لقناة التليجرام', 'Join our Telegram channel', '加入Telegram频道'),
   annGuide: T('دليل المنحة الصينية', 'CSC guide (Arabic)', '中国奖学金指南（阿语）'),
-  heroLabel: T('مؤسسة الشرق الأوسط التعليمية', 'Middle East Educational Platform', '中东教育平台'),
-  big1: T('الشرق الأوسط.. بوابتك', 'Your gateway', '你的留学之门，'), big2: T('نحو مستقبل أكاديمي عالمي.', 'to a global academic future.', '通向全球学术未来。'),
-  lead: T('منح دراسية موثقة من مصادرها الرسمية، وأكاديمية CSCA للتحضير، وأدلة تأخذك خطوة بخطوة حتى القبول.',
-    'Verified scholarships from their official sources, a CSCA prep academy, and step-by-step guides all the way to admission.',
-    '来自官方渠道的可靠奖学金信息、CSCA备考学院，以及一步步带你走到录取的申请指南。'),
-  cta: T('اكتشف الفرص', 'Prepare for CSCA', '开始CSCA备考'),
   catsT: T('تصفح حسب الفئة', 'Browse by category', '按类别浏览'),
   langNote: T('', 'Most service pages are in Arabic; the CSCA guide and the CSCA Academy are fully available in English.', '多数服务页面为阿拉伯语；CSCA指南和CSCA学院提供完整中文版。'),
   newB: T('جديد', 'New', '新'),
@@ -60,9 +64,6 @@ const CATS = [['explore/#/scholarships', 'grad', T('المنح', 'Scholarships',
 
 /* card: [id, icon, title, sub, more-link, more-label] */
 const C = {
-  sch: ['sch', 'grad', T('المنح الدراسية', 'Scholarships', '奖学金'),
-    T('منح موثقة من مصادرها الرسمية مع الشروط والمواعيد وطريقة التقديم، مرتبة حسب الدولة والمرحلة.', 'Verified scholarships from official sources, with requirements, deadlines and how to apply, organized by country and level.', '来自官方渠道的奖学金信息，含申请条件、截止日期与申请方式，按国家和学历分类。'),
-    'explore/#/scholarships', T('تصفح جميع المنح الدراسية', 'Browse all scholarships', '查看全部奖学金')],
   csca: ['csca-sec', 'flask', T('أكاديمية CSCA', 'CSCA Academy', 'CSCA学院'),
     T('كل ما تحتاجه لاختبار CSCA الصيني: شروحات وبنوك أسئلة واختبارات تجريبية بالحل وسبب الإجابة.', "Everything you need for China's CSCA exam: lessons, question banks and mock exams with solutions and the reason for every answer.", '备考中国CSCA考试所需的一切：课程讲解、题库和模拟考试，每道题都有解析和答案依据。'),
     'csca/', T('ادخل أكاديمية CSCA', 'Open the CSCA Academy', '进入CSCA学院')],
@@ -98,6 +99,72 @@ const C = {
     'guide.html', T('تصفح الخطوات', 'Browse the steps', '查看步骤')]
 };
 
+/* ---------- المنح الدراسية في أعلى الرئيسية ----------
+   البيانات: opportunities/scholarships-index.js (يولّده tools/build-scholarships-index.js من بذور الدليل بعد سياسة المحتوى).
+   الترتيب: الصين أولًا ثم بقية الدول بعدد منحها. بطاقة كبيرة بصورة لأول منحة في كل دولة، وبقية منحها صفوف مختصرة.
+   «كل الدول» يعرض أهم المنح الصينية فقط؛ اختيار دولة يعرض كل منحها (opportunities/home-ui.js). */
+const SCH_IMG = { CN: ['assets/lux/sch-cn.webp', 804, 446], TR: ['assets/lux/sch-tr.webp', 803, 423], MY: ['assets/lux/sch-my.webp', 840, 472], HU: ['assets/lux/sch-hu.webp', 900, 506] };
+const SCH_ZH = { CN: '中国', TR: '土耳其', MY: '马来西亚', HU: '匈牙利', RU: '俄罗斯', KZ: '哈萨克斯坦', SA: '沙特阿拉伯', DE: '德国', CU: '古巴', DZ: '阿尔及利亚', MA: '摩洛哥', TN: '突尼斯' };
+const LVL = { 'بكالوريوس': T('بكالوريوس', 'Bachelor', '本科'), 'ماجستير': T('ماجستير', "Master's", '硕士'), 'دكتوراه': T('دكتوراه', 'PhD', '博士') };
+const CN_TOP = 4;
+let SCH_CACHE = null;
+function schData() {
+  if (SCH_CACHE) return SCH_CACHE;
+  const w = {}; const c = { window: w }; require('vm').createContext(c);
+  require('vm').runInContext(fs.readFileSync(path.join(ROOT, 'opportunities/scholarships-index.js'), 'utf8'), c);
+  const rows = require('../policy').clean(w.MEP_SCHOLARSHIPS || []), names = {};
+  (w.MEP_SCH_COUNTRIES || []).forEach(x => { names[x.c] = x.n; });
+  if (!rows.length) throw new Error('scholarships index is empty');
+  return (SCH_CACHE = { rows, names });
+}
+function moreTxt(lg, n, cn) {
+  if (lg === 'en') return `+${n} more in ${cn}`;
+  if (lg === 'zh') return `${cn}还有${n}项奖学金`;
+  return n === 1 ? `منحة أخرى في ${cn}` : n === 2 ? `منحتان أخريان في ${cn}` : n <= 10 ? `${n} منح أخرى في ${cn}` : `${n} منحة أخرى في ${cn}`;
+}
+function schSection(lg, u, L) {
+  const D = schData(), ar = lg === 'ar';
+  const tt = o => (o ? (lg === 'ar' ? o.ar || o.en : o[lg] || o.en || o.ar) : '') || '';
+  const cname = c => (lg === 'zh' && SCH_ZH[c]) || (D.names[c] || [])[ar ? 0 : 1] || c;
+  const by = {};
+  D.rows.forEach(r => { (by[r.country] = by[r.country] || []).push(r); });
+  const cs = Object.keys(by).sort((a, b) => (b === 'CN') - (a === 'CN') || by[b].length - by[a].length || a.localeCompare(b));
+  cs.forEach(c => by[c].sort((a, b) => (a.position || 0) - (b.position || 0)));
+  const fl = c => fs.existsSync(path.join(ROOT, 'assets/flags/' + c.toLowerCase() + '.svg')) ? `<img class="lx-fl" src="${u('assets/flags/' + c.toLowerCase() + '.svg')}" alt="" width="22" height="16">` : '';
+  const lv = r => Object.keys(LVL).filter(k => (r.tags || []).indexOf(k) >= 0).map(k => esc(L(LVL[k]))).join(' • ');
+  const href = r => u('explore/#/scholarships/' + encodeURIComponent(r.slug));
+  const grp = (c, gi) => {
+    const list = by[c], f = list[0], img = SCH_IMG[c] || ['assets/scholar/graduate.webp', 800, 500];
+    const rest = list.slice(1), shown = c === 'CN' ? Math.min(CN_TOP, rest.length) : 0, more = rest.length - shown;
+    return `      <div class="lx-grp" data-c="${c}">
+        <article class="lx-card">
+          <a class="lx-ln" href="${esc(href(f))}">
+            <img class="lx-ph" src="${u(img[0])}" width="${img[1]}" height="${img[2]}" alt=""${gi ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>
+            <span class="lx-ct"><span>${esc(cname(c))}</span>${fl(c)}</span>
+            <span class="lx-cap"><b class="lx-t">${esc(tt(f.title))}</b>${lv(f) ? `<span class="lx-lv">${lv(f)}</span>` : ''}<span class="lx-more">${esc(L(S.details))}${ic(ar ? 'arrow-l' : 'arrow-r')}</span></span>
+          </a>
+          <button type="button" class="lx-bm" data-fav="scholarship:${esc(f.slug)}" aria-pressed="false" aria-label="${esc(L(S.save))}: ${esc(tt(f.title))}">${ic('bookmark')}</button>
+        </article>
+${rest.length ? `        <div class="lx-rows${shown ? '' : ' x'}">
+${rest.map((r, i) => `          <a class="lx-row${i < shown ? ' top' : ''}" href="${esc(href(r))}"><i>${ic('grad')}</i><span class="tx"><b>${esc(tt(r.title))}</b>${lv(r) ? `<small>${lv(r)}</small>` : ''}</span><span class="hx-chev">${ic(ar ? 'chev-l' : 'chev-r')}</span></a>`).join('\n')}
+        </div>
+` : ''}${more > 0 ? `        <a class="lx-gmore" href="${u('explore/#/scholarships?c=' + c)}" data-c="${c}"><span>${esc(moreTxt(lg, more, cname(c)))}</span>${ic(ar ? 'chev-l' : 'chev-r')}</a>
+` : ''}      </div>`;
+  };
+  const chips = [`<button type="button" class="lx-chip" data-c="" aria-pressed="true"><span>${esc(L(S.allC))}</span></button>`]
+    .concat(cs.map(c => `<button type="button" class="lx-chip" data-c="${c}" aria-pressed="false"><span>${esc(cname(c))}</span>${fl(c)}</button>`));
+  return `    <section class="lx-sch" id="sch" data-f="" aria-labelledby="schT">
+      <div class="lx-chips" role="group" aria-label="${esc(L(S.byC))}">
+        ${chips.join('\n        ')}
+      </div>
+      <h2 class="lx-h" id="schT"><span>${esc(L(S.schT))}</span></h2>
+      <div class="lx-grps">
+${cs.map(grp).join('\n')}
+      </div>
+      <a class="lx-all" href="${u('explore/#/scholarships')}"><span>${esc(L(S.allSch))}</span><span class="lx-n">${D.rows.length}</span>${ic(ar ? 'arrow-l' : 'arrow-r')}</a>
+    </section>`;
+}
+
 /* ---------- البناء ---------- */
 function cards(lg, opts) {
   const ar = lg === 'ar', B = ar ? '' : '/';                                  // روابط نسبية في العربية، مطلقة في /en/ و/zh/
@@ -118,11 +185,24 @@ ${body ? '      <div class="hx-body">' + body + '</div>\n' : ''}      ${more(mor
   const row = (href, iconOrImg, title, small, extra = '') => `<a class="hx-row" href="${esc(u(href))}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${iconOrImg}<span class="tx"><b>${title}</b>${small ? '<small>' + small + '</small>' : ''}</span><span class="hx-chev">${ic(chev)}</span></a>${extra}`;
   const out = [];
 
-  // البحث
-  out.push(`    <form class="hx-search" role="search" action="${u('explore/')}" id="hxSearch">
-      <label class="hx-sf"><span class="hx-sr">${esc(L(S.qLabel))}</span><input type="search" name="q" placeholder="${esc(L(S.q))}" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="${esc(L(S.search))}">${ic('search')}<span>${esc(L(S.search))}</span></button></label>
-      ${ar ? `<button type="button" class="hx-ai" data-adv="1">${ic('sparkles')}<span>${esc(L(S.ai))}</span></button>` : `<a class="hx-ai" href="${app()}">${ic('sparkles')}<span>${esc(L(S.ai))}</span></a>`}
+  // البانر الفاخر (مرجع التصميم: كحلي وذهبي)
+  out.push(`    <section class="lx-hero" aria-labelledby="lxT">
+      <img class="lx-art" src="${u('assets/lux/hero-pavilion.webp')}" width="512" height="293" alt="" fetchpriority="high" decoding="async">
+      <div class="lx-tx">
+        <h1 id="lxT">${esc(L(S.lxT))}</h1>
+        <p class="lx-lead">${esc(L(S.lxLead))}</p>
+        <a class="lx-cta" href="${u('explore/#/scholarships')}"${ar ? ' data-adv="1"' : ''}><span>${esc(L(S.lxCta))}</span></a>
+      </div>
+    </section>`);
+
+  // البحث + زر التصفية
+  out.push(`    <form class="lx-search" role="search" action="${u('explore/')}" id="hxSearch">
+      <label class="lx-sf"><span class="hx-sr">${esc(L(S.qLabel))}</span><input type="search" name="q" placeholder="${esc(L(S.lxQ))}" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="${esc(L(S.search))}">${ic('search')}</button></label>
+      <a class="lx-filter" href="${u('explore/#/scholarships')}" aria-label="${esc(L(S.lxFilter))}" title="${esc(L(S.lxFilter))}">${ic('sliders')}</a>
     </form>`);
+
+  // المنح الدراسية: الصين أولًا ثم بقية الدول (من opportunities/scholarships-index.js)
+  out.push(schSection(lg, u, L));
 
   // إعلان المنحة الصينية
   if (ANNOUNCE) out.push(`    <!--announce:csc-2027 — إعلان فتح المنحة الصينية. لإخفائه: ANNOUNCE = false في tools/seo/home-cards.js -->
@@ -142,17 +222,6 @@ ${body ? '      <div class="hx-body">' + body + '</div>\n' : ''}      ${more(mor
     </section>
     <!--/announce:csc-2027-->`);
 
-  // البانر
-  out.push(`    <section class="hx-hero" aria-label="${esc(L(S.heroLabel))}">
-      <div class="tx">
-        <h1>${esc(L(S.heroLabel))}</h1>
-        <p class="big">${esc(L(S.big1))}<span>${esc(L(S.big2))}</span></p>
-        <p class="lead">${esc(L(S.lead))}</p>
-        <a class="hx-cta" href="${ar ? 'opportunities/' : guideP()}"><span>${esc(L(S.cta))}</span>${ic(ar ? 'arrow-l' : 'arrow-r')}</a>
-      </div>
-      <div class="ph"><img src="${u('assets/brand/hero-globe.webp')}" srcset="${u('assets/brand/hero-globe-560.webp')} 560w, ${u('assets/brand/hero-globe.webp')} 1096w" sizes="(min-width: 761px) 44vw, 68vw" width="1096" height="660" alt="" fetchpriority="high"></div>
-    </section>`);
-
   // الفئات
   out.push(`    <section class="hx-card" id="cats" aria-labelledby="catsT">
       <h2 class="hx-cats-h" id="catsT">${esc(L(S.catsT))}</h2>
@@ -160,13 +229,6 @@ ${body ? '      <div class="hx-body">' + body + '</div>\n' : ''}      ${more(mor
 ${CATS.map(([h, i, t]) => `        <a class="hx-cat" href="${u(h)}"><i>${ic(i)}</i><span>${esc(L(t))}</span></a>`).join('\n')}
       </div>${ar ? '' : `\n      <p class="hx-note">${esc(L(S.langNote))}</p>`}
     </section>`);
-
-  // المنح: مستكشف الدول في العربية، وصور أشهر الوجهات في en/zh
-  const schBody = ar ? '<section class="mh-gx" id="mhGx" aria-label="مستكشف المنح"></section>'
-    : '<div class="hx-imgs">' + [['scholarships/china-comprehensive.html', 'cn', T('', 'China (CSC)', '中国（CSC）')], ['scholarships/turkiye-application.html', 'tr', T('', 'Türkiye (YTB)', '土耳其（YTB）')],
-      ['scholarships/russia-government.html', 'ru', T('', 'Russia', '俄罗斯')], ['opportunities/hungary.html', 'hu', T('', 'Hungary (Stipendium Hungaricum)', '匈牙利（Stipendium Hungaricum）')]]
-      .map(([h, c, t]) => `<a class="hx-img" href="${u(h)}"><img src="${u('assets/scholar/land/' + c + '.webp')}" alt="" loading="lazy" decoding="async"><span>${esc(L(t))}</span></a>`).join('') + '</div>';
-  out.push(card(C.sch, schBody));
 
   // CSCA
   const csca = [[app('#/mocks'), 'star', T('نماذج اختبار ديسمبر ٢٠٢٦ محلولة', 'December 2026 exam papers, solved', '2026年12月考试真题（附解析）'), T('الرياضيات والفيزياء والكيمياء مع سبب كل إجابة', 'Mathematics, physics and chemistry with the reason for each answer', '数学、物理、化学，每题附答案依据'), true],
