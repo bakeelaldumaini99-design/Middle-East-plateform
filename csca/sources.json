@@ -92,5 +92,7 @@
   "admin": [
     "js/admin.js"
   ],
-  "features": {}
+  "features": {
+    "concepts": ["js/concepts.js", "css/concepts.css"]
+  }
 }

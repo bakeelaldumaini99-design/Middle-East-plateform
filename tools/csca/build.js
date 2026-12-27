@@ -76,7 +76,11 @@ prune('data/q', keep);
 const idx = {};
 ALL.forEach(q => { (idx[q.l] = idx[q.l] || []).push([q.id, q.d || 2, q.src && q.src.k !== 'trial' ? 1 : 0]); });
 const idxBody = JSON.stringify(idx), idxRel = 'data/idx.' + hash(idxBody) + '.json';
-put(idxRel, idxBody); prune('data', new Set([idxRel]));
+put(idxRel, idxBody);
+/* concepts: which idea each question tests, repeated questions, frequency in the documented papers */
+const IQ = require('./concepts')(ALL, EXAMS, idx);
+const conBody = JSON.stringify(IQ.data), conRel = 'data/concepts.' + hash(conBody) + '.json';
+put(conRel, conBody); prune('data', new Set([idxRel, conRel]));
 
 /* ---------- 3. lazy script chunks ---------- */
 const chunks = {}, distKeep = new Set();
@@ -127,7 +131,9 @@ const N = {
   exam: ALL.filter(q => q.src && q.src.k !== 'trial').length, trial: ALL.filter(q => !q.src || q.src.k === 'trial').length,
   subj: sub, lesson, byExam, paper,
   lessons: Object.keys(unitOf).length, lessonContent: Object.keys(win.LESSONS || {}).length,
-  sims: Object.keys(win.SIMS || {}).length, words: wordCount, papers: Object.keys(EXAMS).filter(k => byExam[k]).length
+  sims: Object.keys(win.SIMS || {}).length, words: wordCount, papers: Object.keys(EXAMS).filter(k => byExam[k]).length,
+  concepts: IQ.stats.used, families: IQ.stats.families, dups: IQ.stats.dupExtra,
+  docs: new Set([].concat(...Object.values(IQ.data.papers))).size // dated past papers (recalled or official)
 };
 const simLesson = {}; CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { if (l.sim) (simLesson[l.sim] = simLesson[l.sim] || []).push(l.id); })));
 Object.keys(win.LESSONS || {}).forEach(lid => ((win.LESSONS[lid].sec) || []).forEach(x => { if (x.sim) (simLesson[x.sim] = simLesson[x.sim] || []).includes(lid) || simLesson[x.sim].push(lid); }));
@@ -136,7 +142,7 @@ const simTitle = k => { const m = String(win.SIMS[k].mount || '').match(/title:\
 const simMeta = {}; Object.keys(win.SIMS || {}).forEach(k => { const s = win.SIMS[k]; simMeta[k] = { t: s.title || simTitle(k), l: simLesson[k] || [] }; });
 
 /* ---------- 5. core bundle ---------- */
-const DATA = { units, idx: idxRel, chunks, deps: { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }, n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
+const DATA = { units, idx: idxRel, concepts: conRel, chunks, deps: { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }, n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
 const manifest = 'window.CSCA_DATA=' + JSON.stringify(DATA) + ';';
 put('data/manifest.json', JSON.stringify(DATA, null, 1) + '\n'); // for tools and the service worker; the app reads the copy inside core
 const coreFiles = SRC.core.concat(SRC.app);
@@ -176,6 +182,6 @@ repl('csca-js', '\n  <script>(function(){var d=document,done=0;function go(){if(
 }
 put(htmlPath, html);
 
-console.log((CHECK ? 'check: ' : '') + (written.length ? written.length + ' file(s) ' + (CHECK ? 'would change' : 'written') : 'up to date') + ' · ' + N.total + ' questions (' + N.curated + ' curated + ' + N.generated + ' generated) in ' + Object.keys(units).length + ' chapters · ' + N.lessons + ' lessons · ' + N.sims + ' simulations · ' + N.words + ' words');
+console.log((CHECK ? 'check: ' : '') + (written.length ? written.length + ' file(s) ' + (CHECK ? 'would change' : 'written') : 'up to date') + ' · ' + N.total + ' questions (' + N.curated + ' curated + ' + N.generated + ' generated) in ' + Object.keys(units).length + ' chapters · ' + N.lessons + ' lessons · ' + N.sims + ' simulations · ' + N.words + ' words · ' + N.concepts + ' concepts in use · ' + N.families + ' question families · ' + N.dups + ' repeated copies');
 if (process.env.CSCA_DEBUG) written.forEach(f => console.log('  ' + f));
 if (CHECK && written.length) process.exitCode = 1;

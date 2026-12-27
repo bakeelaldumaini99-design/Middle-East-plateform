@@ -486,6 +486,8 @@
       }
       case 'report': return { subj: s && SUBJ[s] ? [s] : 'all' };
       case 'studio': return { les: ['math'] };
+      case 'freq': case 'concepts': return { ch: ['concepts'] };
+      case 'concept': { const l = CUR.lessonById[(parts[1] || '').split('.')[0]]; return l ? { units: [l.u], ch: ['concepts'], words: true } : { ch: ['concepts'] }; }
       case 'subject': return SUBJ[parts[1]] ? { subj: [parts[1]], les: [parts[1]] } : null;
       case 'lesson': { const l = CUR.lessonById[parts[1]]; return l ? { units: [l.u], les: [l.s], sims: true } : null; }
       case 'bank': return { subj: one };

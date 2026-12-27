@@ -112,6 +112,7 @@
   }
  },
  "idx": "data/idx.9a2c659c76.json",
+ "concepts": "data/concepts.001c362d34.json",
  "chunks": {
   "les-math": "dist/les-math.dc3637ba57.js",
   "les-physics": "dist/les-physics.bd4b2df3b7.js",
@@ -120,6 +121,7 @@
   "sims": "dist/sims.74a4cb021d.js",
   "zh": "dist/zh.dc0ae1e320.js",
   "admin": "dist/admin.7c68c50832.js",
+  "concepts": "dist/concepts.8c80050fbb.js",
   "words": "dist/words.2e197b9570.js"
  },
  "deps": {
@@ -447,7 +449,11 @@
   "lessonContent": 57,
   "sims": 75,
   "words": 287,
-  "papers": 20
+  "papers": 20,
+  "concepts": 196,
+  "families": 347,
+  "dups": 49,
+  "docs": 8
  },
  "simMeta": {
   "venn": {
