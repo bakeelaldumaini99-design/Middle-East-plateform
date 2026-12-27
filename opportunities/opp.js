@@ -480,9 +480,13 @@
       '<div style="margin-top:18px"><button class="mep-btn" id="mepQuizGo">' + esc(t(T.quizBtn)) + "</button></div>" +
       '<div class="quiz-result mep-quiz-result" id="mepQuizOut"></div></section>';
 
+    /* مرجع التصميم (كحلي وذهبي): بانر وبحث ورقائق دول وبطاقات منح كبيرة (الصين أولًا) — opportunities/lux.js */
+    var LUX = window.MEPLUX;
     mount("hub",
-      banner({ ar: "أنواع المنح الدراسية", en: "Scholarship Types" }, { ar: "اختر برنامج المنح الدراسية الذي يناسب طموحاتك التعليمية", en: "Choose the scholarship program that fits your educational goals" }) +
-      '<div class="mep-wrap"><div class="mep-cats">' + catsHtml + '</div><div class="mep-cats">' + extra + "</div>" + quiz + "</div>");
+      (LUX ? LUX.top({ en: lang === "en" }) : banner({ ar: "أنواع المنح الدراسية", en: "Scholarship Types" }, { ar: "اختر برنامج المنح الدراسية الذي يناسب طموحاتك التعليمية", en: "Choose the scholarship program that fits your educational goals" })) +
+      '<div class="mep-wrap' + (LUX ? ' lx-types">' + LUX.title(t({ ar: "أنواع المنح والبرامج", en: "Scholarship types and programs" })) : '">') +
+      '<div class="mep-cats">' + catsHtml + '</div><div class="mep-cats">' + extra + "</div>" + quiz + "</div>");
+    if (LUX) LUX.bind();
 
     var ans = {};
     document.querySelectorAll(".mep-quiz .opts").forEach(function (g) {

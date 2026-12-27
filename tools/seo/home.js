@@ -206,15 +206,14 @@ ${alt}
 <meta property="og:image:alt" content="${lg === 'en' ? 'Middle East Educational Platform — CSCA exam prep and scholarships' : '中东教育平台 — CSCA备考与奖学金'}">
 <meta property="og:locale" content="${lg === 'en' ? 'en_US' : 'zh_CN'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#061127">
+<meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="/assets/brand/logo-96.png" type="image/png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
 <link rel="stylesheet" href="/csca/guide/guide.css?v=20261215c">
 <link rel="stylesheet" href="/csca/guide/home.css?v=20261214a">
-<link rel="stylesheet" href="/opportunities/home.css?v=20261227c">
-<link rel="preload" as="image" href="/assets/lux/hero-pavilion.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/lux/sch-cn.webp" fetchpriority="high">
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mep-theme')==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<link rel="stylesheet" href="/opportunities/home.css?v=20261226b">
+<link rel="preload" as="image" href="/assets/brand/hero-globe.webp" imagesrcset="/assets/brand/hero-globe-560.webp 560w, /assets/brand/hero-globe.webp 1096w" imagesizes="(min-width: 761px) 44vw, 68vw" fetchpriority="high">
+<script>try{document.documentElement.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="mh2 fx">
@@ -231,7 +230,7 @@ ${blockB(lg, n)}
 <div><a href="/csca/guide/${lg}/">CSCA Guide</a><br><a href="/csca/?lang=${lg}">CSCA Academy</a><br><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>
 </div></footer>
 ${require('./bbar')(lg, 'home')}
-<script src="/opportunities/home-ui.js?v=20261227b" defer></script>
+<script src="/opportunities/home-ui.js?v=20261227c" defer></script>
 ${COUNTER}
 </body>
 </html>

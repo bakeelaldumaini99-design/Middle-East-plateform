@@ -1,0 +1,161 @@
+/* الواجهة الفاخرة للصفحات الداخلية (مرجع التصميم: كحلي وذهبي) — صفحة «المنح» opportunities/.
+   البانر، البحث مع زر التصفية، رقائق الدول، و«المنح الدراسية» ببطاقات صور كبيرة (الصين أولًا).
+   البانر كحلي في السمتين؛ بقية العناصر تتبع السمة. يبنيها opportunities/lux.js (MEPLUX). */
+body.lx-page {
+  --lx-s: #FFFFFF; --lx-s2: #F8FAFC; --lx-sl: #E3E8F0; --lx-tx: #0B1F3A; --lx-mu: #64748B;
+  --lx-gt: #8A6416; --lx-h: #0B1F3A; --lx-gl: rgba(170, 130, 50, .55);
+  --lx-gold-grad: linear-gradient(180deg, #F5DC9B 0%, #E2BE74 45%, #C99E4F 100%);
+  --lx-navy: #061127;
+}
+html[data-theme="dark"] body.lx-page {
+  --lx-s: #0D1A33; --lx-s2: #0B1730; --lx-sl: rgba(148, 163, 184, .22); --lx-tx: #F3EEE4; --lx-mu: #9AA6BC;
+  --lx-gt: #E9C98A; --lx-h: #F4DBA5; --lx-gl: rgba(222, 186, 110, .8);
+}
+
+/* البانر: بعرض الشاشة كما في المرجع */
+.lx-wrap { width: calc(100% - 28px); max-width: 1152px; margin: 0 auto; }
+.lx-wrap .ic, .lx-hero .ic { width: 22px; height: 22px; }
+.lx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lx-hero { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; min-height: 214px; background: var(--lx-navy); color: #FBF6EA;
+  padding: 26px max(16px, calc((100% - 1152px) / 2)); box-sizing: border-box; }
+.lx-art { position: absolute; z-index: -2; top: 0; bottom: 0; inset-inline-end: 0; width: 74%; height: 100%; object-fit: cover; object-position: 0 50%; }
+html[dir="ltr"] .lx-art { transform: scaleX(-1); }
+.lx-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(270deg, var(--lx-navy) 26%, rgba(6, 17, 39, .78) 46%, rgba(6, 17, 39, .12) 70%, rgba(6, 17, 39, 0) 100%),
+    linear-gradient(180deg, rgba(6, 17, 39, .2) 0%, transparent 30%, transparent 72%, var(--lx-navy) 100%); }
+html[dir="ltr"] .lx-hero::before { background: linear-gradient(90deg, var(--lx-navy) 26%, rgba(6, 17, 39, .78) 46%, rgba(6, 17, 39, .12) 70%, rgba(6, 17, 39, 0) 100%),
+    linear-gradient(180deg, rgba(6, 17, 39, .2) 0%, transparent 30%, transparent 72%, var(--lx-navy) 100%); }
+.lx-tx { position: relative; width: 56%; min-width: 0; }
+.lx-hero h1 { margin: 0; font: 800 clamp(1.5rem, 6.6vw, 2.7rem)/1.4 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; color: #FBF6EA; letter-spacing: 0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .45); text-wrap: balance; }
+.lx-lead { display: none; margin: 10px 0 0; color: rgba(236, 231, 220, .86); font: 500 .98rem/1.8 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; max-width: 34em; }
+.lx-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 11px 22px; border-radius: 999px; background: var(--lx-gold-grad); color: #1E1606;
+  font: 800 .98rem var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; text-decoration: none; border: 1px solid rgba(255, 236, 190, .55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 10px 26px rgba(212, 175, 103, .28); transition: transform .2s, box-shadow .2s; }
+.lx-cta .ic { width: 19px !important; height: 19px !important; }
+.lx-cta:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 14px 32px rgba(212, 175, 103, .38); }
+.lx-cta:focus-visible, .lx-chip:focus-visible, .lx-filter:focus-visible, .lx-bm:focus-visible, .lx-ln:focus-visible, .lx-row:focus-visible, .lx-all:focus-visible, .lx-gmore:focus-visible { outline: 3px solid #F4DBA5; outline-offset: 2px; }
+@media (min-width: 600px) { .lx-lead { display: block; } }
+@media (min-width: 761px) { .lx-hero { min-height: 340px; } .lx-art { width: 58%; } .lx-tx { width: 46%; } }
+
+/* البحث + زر التصفية */
+.lx-search { display: flex; gap: 10px; margin: 14px 0 0; }
+.lx-sf { flex: 1; min-width: 0; display: flex; align-items: center; height: 56px; background: var(--lx-s); border: 1px solid var(--lx-sl); border-radius: 18px; overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 10px 26px rgba(4, 10, 24, .16); }
+.lx-sf:focus-within { border-color: rgba(222, 186, 110, .9); }
+.lx-sf input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; padding: 0 18px; color: var(--lx-tx); font: 600 1rem var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; }
+.lx-sf input::placeholder { color: var(--lx-mu); opacity: 1; }
+.lx-sf input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.lx-sf button { flex: none; width: 54px; height: 100%; display: grid; place-items: center; border: 0; background: transparent; color: var(--lx-tx); cursor: pointer; }
+.lx-filter { flex: none; width: 56px; height: 56px; box-sizing: border-box; display: grid; place-items: center; border-radius: 18px; background: var(--lx-s); color: var(--lx-gt);
+  border: 1.5px solid rgba(212, 175, 103, .85); box-shadow: 0 10px 26px rgba(4, 10, 24, .16); text-decoration: none; }
+
+/* المنح الدراسية */
+.lx-sch { margin-top: 14px; }
+.lx-chips { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 2px 14px 6px; scroll-padding-inline: 14px; }
+.lx-chips::-webkit-scrollbar { display: none; }
+.lx-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  background: var(--lx-s); border: 1px solid var(--lx-sl); color: var(--lx-tx); font: 700 .97rem var(--meep-font, "IBM Plex Sans Arabic"), sans-serif;
+  box-shadow: 0 6px 16px rgba(4, 10, 24, .1); transition: background .2s, color .2s, border-color .2s; -webkit-tap-highlight-color: transparent; }
+.lx-chip[aria-pressed="true"] { background: var(--lx-gold-grad); color: #1E1606; border-color: rgba(255, 236, 190, .6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 8px 20px rgba(212, 175, 103, .26); }
+.lx-fl { flex: none; width: 24px; height: 17px; border-radius: 4px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18), 0 1px 3px rgba(0, 0, 0, .3); }
+.lx-h { display: flex; align-items: center; gap: 14px; margin: 18px 0 14px; font: 800 clamp(1.2rem, 5vw, 1.5rem)/1.3 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; color: var(--lx-h); }
+.lx-h::before, .lx-h::after { content: ""; flex: 1; height: 1.5px; border-radius: 2px; background: linear-gradient(270deg, transparent, var(--lx-gl)); }
+.lx-h::after, html[dir="ltr"] .lx-h::before { background: linear-gradient(90deg, transparent, var(--lx-gl)); }
+html[dir="ltr"] .lx-h::after { background: linear-gradient(270deg, transparent, var(--lx-gl)); }
+.lx-h span { position: relative; padding: 0 4px; }
+.lx-grps { display: grid; gap: 18px; }
+.lx-grp[hidden] { display: none !important; }
+.lx-card { position: relative; border-radius: 22px; overflow: hidden; isolation: isolate; background: #0A1430; border: 1.5px solid rgba(226, 190, 116, .9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 16px 36px rgba(4, 10, 24, .32); }
+.lx-ln { position: relative; display: block; aspect-ratio: 16 / 9.4; color: #fff; text-decoration: none; }
+.lx-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.lx-ln::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 12, 30, .25) 0%, rgba(5, 12, 30, 0) 22%, rgba(5, 12, 30, 0) 40%, rgba(5, 12, 30, .62) 64%, rgba(5, 12, 30, .95) 100%); }
+.lx-card:hover .lx-ph { transform: scale(1.04); }
+.lx-cap { position: absolute; z-index: 1; inset-inline: 0; bottom: 0; display: grid; justify-items: start; gap: 5px; padding: 16px 18px 15px; }
+.lx-ct { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 1; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 12px; border-radius: 999px;
+  background: rgba(6, 14, 32, .62); border: 1px solid rgba(244, 219, 165, .4); color: #F4DBA5; font: 700 .82rem var(--meep-font, "IBM Plex Sans Arabic"), sans-serif;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.lx-ct .lx-fl { width: 20px; height: 14px; }
+.lx-t { font: 800 clamp(1.18rem, 5.4vw, 1.6rem)/1.35 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .55); }
+.lx-lv { color: rgba(232, 236, 243, .88); font: 600 .92rem/1.5 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; word-spacing: 2px; }
+.lx-more { display: inline-flex; align-items: center; gap: 7px; margin-top: 2px; color: #EFCF89; font: 800 .98rem var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; }
+.lx-more .ic { width: 19px !important; height: 19px !important; transition: transform .25s; }
+.lx-card:hover .lx-more .ic { transform: translateX(-4px); }
+html[dir="ltr"] .lx-card:hover .lx-more .ic { transform: translateX(4px); }
+.lx-bm { position: absolute; z-index: 2; top: 12px; inset-inline-end: 12px; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; border-radius: 15px; cursor: pointer;
+  background: rgba(10, 16, 32, .7); border: 1.5px solid rgba(226, 190, 116, .9); color: #F4DBA5; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35); transition: transform .2s; -webkit-tap-highlight-color: transparent; }
+.lx-bm .ic { width: 22px !important; height: 22px !important; }
+.lx-bm[aria-pressed="true"] .ic { fill: currentColor; }
+.lx-bm:active { transform: scale(.92); }
+.lx-rows { display: grid; gap: 8px; margin-top: 10px; }
+.lx-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; text-decoration: none; color: var(--lx-tx);
+  background: var(--lx-s); border: 1px solid var(--lx-sl); box-shadow: 0 6px 16px rgba(4, 10, 24, .08); transition: border-color .2s, transform .2s; }
+.lx-row:hover { border-color: rgba(212, 175, 103, .7); transform: translateY(-1px); }
+.lx-row i { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: var(--lx-gt); background: rgba(212, 175, 103, .1); border: 1px solid rgba(212, 175, 103, .5); }
+.lx-row i .ic { width: 21px !important; height: 21px !important; }
+.lx-row .tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.lx-row b { font: 700 .96rem/1.45 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; }
+.lx-row small { color: var(--lx-mu); font: 600 .8rem/1.4 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; }
+.lx-chev { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--lx-gt); border: 1px solid var(--lx-sl); }
+.lx-chev .ic { width: 17px !important; height: 17px !important; }
+.lx-gmore { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 11px 16px; border-radius: 14px; text-decoration: none;
+  color: var(--lx-gt); font: 700 .92rem var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; border: 1px dashed rgba(212, 175, 103, .6); background: rgba(212, 175, 103, .05); }
+.lx-gmore .ic { width: 18px !important; height: 18px !important; }
+.lx-sch[data-f=""] .lx-row:not(.top), .lx-sch[data-f=""] .lx-rows.x { display: none; }
+.lx-sch:not([data-f=""]) .lx-gmore { display: none; }
+.lx-all { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; margin-top: 18px; padding: 0 18px; border-radius: 16px; text-decoration: none;
+  color: var(--lx-gt); font: 800 1rem var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; border: 1.5px solid rgba(212, 175, 103, .85); background: rgba(212, 175, 103, .06); }
+.lx-all .ic { width: 20px !important; height: 20px !important; }
+.lx-n { min-width: 30px; height: 24px; padding: 0 8px; box-sizing: border-box; border-radius: 999px; background: rgba(212, 175, 103, .18); font: 800 .82rem/24px var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; text-align: center; }
+@media (min-width: 900px) {
+  .lx-chips { margin: 0; padding-inline: 0; flex-wrap: wrap; justify-content: center; }
+  .lx-grps { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .lx-grp[data-c="CN"], .lx-sch:not([data-f=""]) .lx-grp { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .lx-grp[data-c="CN"] > .lx-card, .lx-sch:not([data-f=""]) .lx-grp > .lx-card { grid-row: 1 / span 2; }
+  .lx-grp[data-c="CN"] > .lx-rows, .lx-sch:not([data-f=""]) .lx-grp > .lx-rows { margin-top: 0; }
+  .lx-all { max-width: 420px; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .lx-ph, .lx-cta, .lx-row, .lx-more .ic { transition: none; } .lx-card:hover .lx-ph { transform: none; } }
+
+/* الإعلان: كحلي وذهبي بدل العنابي */
+/* الجوال: نفس كثافة المرجع (بانر أقصر وعناصر أنحف حتى تظهر بطاقتان في الشاشة) */
+@media (max-width: 600px) {
+  .lx-hero { min-height: 168px; padding-block: 16px 18px; }
+  .lx-art { width: 70%; }
+  .lx-tx { width: 54%; }
+  .lx-hero h1 { font-size: clamp(1.3rem, 5.9vw, 1.6rem); line-height: 1.38; }
+  html[lang^="zh"] .lx-hero h1 { font-size: clamp(1.15rem, 5vw, 1.4rem); }
+  .lx-cta { margin-top: 11px; padding: 8px 18px; font-size: .9rem; }
+  .lx-search { margin-top: 6px; gap: 8px; }
+  .lx-sf { height: 50px; border-radius: 16px; }
+  .lx-sf button { width: 48px; }
+  .lx-filter { width: 50px; height: 50px; border-radius: 16px; }
+  .lx-sch { margin-top: 12px; }
+  .lx-chips { gap: 8px; }
+  .lx-chip { height: 40px; padding: 0 15px; font-size: .92rem; }
+  .lx-fl { width: 22px; height: 16px; }
+  .lx-h { margin: 12px 0 10px; font-size: 1.18rem; }
+  .lx-grps { gap: 12px; }
+  .lx-ln { aspect-ratio: 16 / 9; }
+  .lx-cap { padding: 12px 16px 12px; gap: 3px; }
+  .lx-t { font-size: clamp(1.08rem, 5.1vw, 1.3rem); }
+  .lx-lv { font-size: .86rem; }
+  .lx-more { font-size: .9rem; }
+  .lx-bm { width: 40px; height: 40px; border-radius: 13px; top: 10px; inset-inline-end: 10px; }
+  .lx-bm .ic { width: 20px !important; height: 20px !important; }
+  .lx-ct { top: 10px; inset-inline-start: 10px; padding: 4px 9px 4px 10px; font-size: .76rem; }
+  .lx-rows { margin-top: 8px; gap: 6px; }
+  .lx-row { padding: 8px 10px; }
+  .lx-row i { width: 38px; height: 38px; }
+}
+
+/* صفحة «المنح»: البحث داخل الصفحة يغني عن شريط البحث في الترويسة على الجوال، وبطاقات البرامج بإطار ذهبي */
+html[data-theme="dark"] body.lx-page, html[data-theme="dark"] body.lx-page #mepMain { background: #061127; }
+@media (max-width: 760px) { body.lx-page .mep-topbar .sr-trigger { display: none; } }
+body.lx-page .lx-types { margin-top: 26px; }
+html[data-theme="dark"] body.lx-page .mep-cat { border: 1.5px solid rgba(226, 190, 116, .85); box-shadow: 0 16px 36px rgba(4, 10, 24, .32); }
+html[data-theme="dark"] body.lx-page .mep-quiz { background: #0B1731; border: 1px solid rgba(212, 175, 103, .38); }
+@media (max-width: 760px) { body.lx-page .mep-topbar > .mep-wrap { min-height: 0; } }

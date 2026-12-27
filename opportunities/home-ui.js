@@ -25,41 +25,6 @@
     });
   });
 
-  /* «المنح الدراسية»: رقائق الدول تصفّي البطاقات («كل الدول» = أهم المنح الصينية ثم بطاقة لكل دولة) */
-  var sch = document.getElementById("sch");
-  if (sch && sch.classList.contains("lx-sch")) {
-    var chips = Array.prototype.slice.call(sch.querySelectorAll(".lx-chip")), grps = Array.prototype.slice.call(sch.querySelectorAll(".lx-grp"));
-    var allA = sch.querySelector(".lx-all"), allH = allA ? allA.getAttribute("href") : "";
-    var setF = function (c, scroll) {
-      sch.setAttribute("data-f", c);
-      chips.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-c") === c ? "true" : "false"); });
-      grps.forEach(function (g) { g.hidden = !!c && g.getAttribute("data-c") !== c; });
-      if (allA) allA.setAttribute("href", allH + (c ? "?c=" + c : ""));
-      var on = sch.querySelector('.lx-chip[aria-pressed="true"]');
-      if (on && on.scrollIntoView) try { on.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {}
-      if (scroll) { var h = sch.querySelector(".lx-h"); if (h && h.scrollIntoView) h.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
-    };
-    chips.forEach(function (b) { b.addEventListener("click", function () { setF(b.getAttribute("data-c") || ""); }); });
-    Array.prototype.forEach.call(sch.querySelectorAll(".lx-gmore"), function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); setF(a.getAttribute("data-c") || "", true); });
-    });
-    /* زر الحفظ: نفس «المفضلة» في الدليل (explore) — محفوظة على الجهاز */
-    var favKey = function () { var u = null; try { u = JSON.parse(localStorage.getItem("meep:session") || "null"); } catch (e) {} return "mep-ex-favs" + (u && u.sub ? ":" + u.sub : ""); };
-    var favs = function () { try { var f = JSON.parse(localStorage.getItem(favKey()) || "{}"); return f && typeof f === "object" ? f : {}; } catch (e) { return {}; } };
-    var bms = Array.prototype.slice.call(sch.querySelectorAll(".lx-bm"));
-    var paintBm = function () { var f = favs(); bms.forEach(function (b) { b.setAttribute("aria-pressed", f[b.getAttribute("data-fav")] ? "true" : "false"); }); };
-    bms.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var f = favs(), k = b.getAttribute("data-fav");
-        if (f[k]) delete f[k]; else f[k] = 1;
-        try { localStorage.setItem(favKey(), JSON.stringify(f)); } catch (e) {}
-        paintBm();
-      });
-    });
-    paintBm();
-    addEventListener("storage", function (e) { if (!e.key || e.key.indexOf("mep-ex-favs") === 0) paintBm(); });
-  }
-
   /* التبويبات (أسهم لوحة المفاتيح تتبع اتجاه الصفحة) */
   Array.prototype.forEach.call(document.querySelectorAll(".hx-tabs"), function (tl) {
     var tabs = Array.prototype.slice.call(tl.querySelectorAll('[role="tab"]'));

@@ -40,9 +40,17 @@
     if (v === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v === "dark" ? "#060D1C" : "#7a0d1e");
   }
-  /* بلا اختيار محفوظ: السمة الداكنة الفاخرة (كحلي وذهبي) هي الافتراضية؛ اختيار المستخدم (فاتح/داكن) يُحفظ ويتقدم دائمًا */
-  function pref() { var g = get(); return g === "dark" || g === "light" ? g : "dark"; }
+  /* بلا اختيار محفوظ: الواجهة الرئيسية تتبع إعداد الجهاز (فاتح/داكن) كما كانت، والصفحات الداخلية تبدأ بالسمة الكحلية الذهبية
+     (مرجع التصميم). اختيار المستخدم (فاتح/داكن) يُحفظ ويتقدم دائمًا في كل الصفحات. */
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  var HOME = (function () {
+    var r = "/"; try { r = new URL("../", document.currentScript.src).pathname; } catch (e) {}
+    var p = location.pathname; return p === r || p === r + "index.html";
+  })();
+  if (!HOME) root.classList.add("mep-lux");
+  function pref() { var g = get(); return g === "dark" || g === "light" ? g : HOME ? (mq && mq.matches ? "dark" : "light") : "dark"; }
   apply(pref());
+  if (mq && HOME) { var onOs = function () { if (!get()) { apply(pref()); var b = document.getElementById("mepTheme"); if (b) paint(b); } }; if (mq.addEventListener) mq.addEventListener("change", onOs); else if (mq.addListener) mq.addListener(onOs); }
   function isEn() { return /^(en|zh)/.test(root.getAttribute("lang") || ""); }
   function paint(b) {
     var dark = root.getAttribute("data-theme") === "dark";
