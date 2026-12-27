@@ -70,6 +70,7 @@
     "js/landing.js",
     "js/ui.js",
     "js/study.js",
+    "js/vocab.js",
     "js/cbt.js",
     "js/assistant.js",
     "js/features.js",

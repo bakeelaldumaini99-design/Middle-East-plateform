@@ -80,14 +80,32 @@ put(idxRel, idxBody); prune('data', new Set([idxRel]));
 
 /* ---------- 3. lazy script chunks ---------- */
 const chunks = {}, distKeep = new Set();
-function chunk(name, files) {
-  const body = files.map(f => '/* ' + f + ' */\n' + read(f)).join('\n;\n');
+function chunk(name, files, extra) {
+  const body = files.map(f => '/* ' + f + ' */\n' + read(f)).join('\n;\n') + (extra ? '\n;\n' + extra : '');
   const out = esbuild ? esbuild.transformSync(body, { minify: true, charset: 'utf8', target: 'es2019', legalComments: 'none' }).code : body;
   const rel = 'dist/' + name + '.' + hash(out) + '.js';
   put(rel, out); distKeep.add(rel); chunks[name] = rel;
 }
 for (const s of Object.keys(SRC.lessons)) chunk('les-' + s, SRC.lessons[s]);
-chunk('sims', SRC.sims); chunk('zh', SRC.zh); chunk('words', SRC.words);
+chunk('sims', SRC.sims); chunk('zh', SRC.zh);
+/* real example sentences for every Chinese term, taken from the question bank and the grammar drills
+   (exam and textbook questions first). simple: Chinese-language questions and drills; academic: mathematics,
+   physics and chemistry questions. Each is [sentence, question id or '']. Nothing is written by hand. */
+const wordEx = {};
+{
+  const terms = new Set(); Object.values(win.WORDBANK || {}).forEach(a => Array.isArray(a) && a.forEach(w => terms.add(w[2])));
+  ((win.ZH && win.ZH.words) || []).forEach(w => terms.add(w[0]));
+  const simple = [], acad = [];
+  const bal = x => { const o = (x.match(/[“「（(]/g) || []).length, c = (x.match(/[”」）)]/g) || []).length; return o === c ? x : x.replace(/^[“「（(]/, '').replace(/[”」）)]$/, ''); };
+  const meta = /怎么读|的意思|的拼音|拼音是|反义词|近义词|同义词|量词|声调|部首|笔画|汉字是|应填|填入|选出|下列|正确的是|哪个|哪一|什么意思/;
+  const cut = t => String(t || '').split(/(?<=[。！？；])|\n/).map(x => bal(x.replace(/\s{2,}/g, ' ').trim())).filter(x => /[\u4e00-\u9fff]/.test(x) && x.length >= 6 && x.length <= 40 && !/[{}\\$_＿]/.test(x) && !meta.test(x) && !/\(\s*\)|（\s*）/.test(x));
+  ((win.ZH && win.ZH.grammar) || []).forEach(g => { const o = String(g[1]).split('|'); simple.push([String(g[0]).replace(/_{2,}/, o[g[2]]), '']); });
+  ALL.slice().sort((a, b) => ((b.src && b.src.k !== 'trial') ? 1 : 0) - ((a.src && a.src.k !== 'trial') ? 1 : 0)).forEach(q => { cut(q.q && q.q.zh).forEach(x => (q.s === 'chinese' ? simple : acad).push([x, q.id])); });
+  Object.values(win.PASSAGES || {}).forEach(p => cut(p && p.zh).forEach(x => simple.push([x, ''])));
+  const find = (list, t) => { let best = null; for (const x of list) if (x[0].includes(t) && x[0] !== t) { if (!best || Math.abs(x[0].length - 16) < Math.abs(best[0].length - 16)) best = x; if (x[0].length >= 8 && x[0].length <= 24) break; } return best; };
+  terms.forEach(t => { const a = find(simple, t), b = find(acad, t); if (a || b) wordEx[t] = { s: a || undefined, a: b || undefined }; });
+}
+chunk('words', SRC.words, 'window.WORD_EX=' + JSON.stringify(wordEx) + ';');
 
 /* ---------- 4. counts (all real, computed from the content) ---------- */
 const sub = {}, lesson = {}, byExam = {}, paper = {};
@@ -98,7 +116,8 @@ ALL.forEach(q => {
   if (q.src && q.src.exam) { byExam[q.src.exam] = (byExam[q.src.exam] || 0) + 1; const k = q.src.exam + '|' + q.s; paper[k] = (paper[k] || 0) + 1; }
 });
 const W = win.WORDBANK || {}, zhWords = ((win.ZH && win.ZH.words) || []).length;
-const wordCount = Object.keys(W).reduce((n, k) => n + (Array.isArray(W[k]) ? W[k].length : 0), 0) + zhWords;
+/* distinct Chinese terms: a word in both the subject lists and the general list counts once */
+const wordCount = new Set([].concat(...Object.keys(W).map(k => Array.isArray(W[k]) ? W[k].map(w => w[2]) : []), ((win.ZH && win.ZH.words) || []).map(w => w[0]))).size;
 const N = {
   total: ALL.length, curated: curated.length, generated: generated.length,
   exam: ALL.filter(q => q.src && q.src.k !== 'trial').length, trial: ALL.filter(q => !q.src || q.src.k === 'trial').length,

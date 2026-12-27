@@ -254,7 +254,7 @@
       </div>
       <div class="dg dg-2">
         <section class="card dc-today"><div class="dc-h"><h2>${ic('calendar')} ${T('خطة اليوم', 'Today’s plan', '今日计划')}</h2><a href="#/plan">${T('الخطة كاملة', 'Full plan', '完整计划')}</a></div>
-          <div class="goals">${goalBar(T('أسئلة', 'Questions', '题目'), tday.q, goal.q)}${goalBar(T('دقائق دراسة', 'Study minutes', '学习分钟'), tday.m, goal.min)}</div>
+          <div class="goals">${goalBar(T('أسئلة', 'Questions', '题目'), tday.q, goal.q)}${goalBar(T('دقائق دراسة', 'Study minutes', '学习分钟'), tday.m, goal.min)}${subs.includes('chinese') || Object.keys(d.vocab || {}).length ? goalBar('<a href="#/words">' + T('كلمات صينية', 'Chinese words', '中文词汇') + '</a>', tday.w, goal.words || 10) : ''}</div>
           <div id="todayTasks"></div></section>
         <section class="card"><div class="dc-h"><h2>${ic('spark')} ${T('توصيات لك', 'Recommended for you', '为你推荐')}</h2></div>
           <div class="recs">${recs.map(r => '<a class="rec" href="' + r.href + '"><span class="rec-i">' + ic(r.ico) + '</span><span><b>' + esc(r.text) + '</b><small>' + esc(r.why) + '</small></span>' + ic('chevron', 'flip') + '</a>').join('') || '<p class="muted">' + T('حلّ بعض الأسئلة لتظهر توصياتك.', 'Answer a few questions to get recommendations.', '先做几道题。') + '</p>'}</div></section>
