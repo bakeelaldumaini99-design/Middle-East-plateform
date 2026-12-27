@@ -133,6 +133,7 @@
   "coach": "dist/coach.86f65d187a.js",
   "zhread": "dist/zhread.121bebc12c.js",
   "tools": "dist/tools.f0a1c75b03.js",
+  "unis": "dist/unis.19e61326b8.js",
   "words": "dist/words.2e197b9570.js"
  },
  "deps": {

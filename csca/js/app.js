@@ -480,6 +480,7 @@
       case 'adaptive': { const l = CUR.lessonById[params.get('l')]; if (l) return { units: [l.u], les: [l.s] }; return { subj: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all'), les: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all') }; }
       case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all', ch: gen(Object.keys(D.nb || {}).concat(Object.keys(D.sv || {}))) };
       case 'science-lab': return { ch: params.get('t') ? ['tools', 'plot', 'solve', 'concepts'] : ['tools'] };
+      case 'my-uni': return { ch: ['unis'] };
       case 'zh-phrases': return { ch: ['zhread'], words: true };
       case 'question-studio': return { ch: ['concepts', 'studio'] };
       case 'scan': return { ch: ['scan'] };
@@ -1225,6 +1226,7 @@
         <div class="card" style="background:var(--card-2);box-shadow:none">${MathR.renderMath('f(x)=\\frac{2x^2-3}{\\sqrt{x+1}}, \\ \\sin^2 \\theta+\\cos^2 \\theta=1', { lang: prefs.lang, digits: prefs.digits, ctx: 'math' })}<br>${MathR.renderMath('v=v_0+at, \\ F=ma=60\\u{N}', { lang: prefs.lang, digits: prefs.digits, ctx: 'phys' })}</div>
         <div><label class="row" style="gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="shr" ${prefs.share === false ? '' : 'checked'} style="width:auto;margin-top:4px"><span><b>${T3('شارك إحصاءات مجهولة الهوية', 'Share anonymous statistics', '分享匿名统计')}</b><br><small class="muted">${T3('نرسل إلى الأكاديمية رقم السؤال، وهل كانت الإجابة صحيحة، والوقت بالثواني، ورقم الدرس الذي فتحته؛ دون اسمك أو حسابك أو جهازك. نستعملها لمعرفة الأسئلة الأصعب وتحسين الشروح.', 'We send the question id, whether the answer was right, the seconds spent and the lesson you opened — never your name, account or device. It shows the academy which questions are hardest so the explanations can improve.', '只发送题号、对错、用时和打开的课程编号，不含姓名、账号或设备信息，用于找出最难的题并改进讲解。')}</small></span></label></div>
         <div id="offCard"></div>
+        ${MEEP_UI.tgCard()}
         <div><button class="btn ghost" id="rs" style="color:var(--bad)">${t('resetProgress')}</button></div>
       </div>`;
     if (window.MEEP_OFFLINE) MEEP_OFFLINE.card($('#offCard', v));

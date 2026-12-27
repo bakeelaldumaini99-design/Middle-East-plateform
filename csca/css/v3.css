@@ -70,3 +70,5 @@ html.focus-on .toc { display: none; } html.focus-on .lesson { display: block; }
 /* page hero used by every tool page */
 .hero::before, .hero::after { pointer-events: none; }
 .cx-hero { padding: 26px clamp(18px, 3vw, 32px); margin-bottom: 16px; } .cx-hero > * { position: relative; } .cx-hero h1 { margin: 12px 0 6px; } .cx-hero .sec-tag { background: rgba(212,175,55,.14); color: var(--gold-l); } .cx-hero .row { gap: 10px; margin-top: 14px; }
+.pill.off { white-space: normal; max-width: 100%; }
+.card { min-width: 0; }

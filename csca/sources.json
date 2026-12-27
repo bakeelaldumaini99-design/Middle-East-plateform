@@ -144,6 +144,10 @@
       "js/tools.js",
       "js/tools-lab.js",
       "css/tools.css"
+    ],
+    "unis": [
+      "js/unis.js",
+      "css/unis.css"
     ]
   },
   "featureDeps": {

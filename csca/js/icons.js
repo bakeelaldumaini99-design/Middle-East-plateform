@@ -4,6 +4,9 @@
 (function () {
   'use strict';
   const P = {
+    landmark: '<path d="M3 9.500 12 4l9 5.500z"/><path d="M5.500 9.500V17M10 9.500V17M14 9.500V17M18.500 9.500V17M3.500 20h17"/>',
+    link: '<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5H5V6h5"/>',
+    send: '<path d="M21 4 3 11.500l6.500 2.500L12 20.500z"/><path d="m21 4-11.500 10"/>',
     home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/>',
     grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
     textsize: '<path d="M3 19 8 6h1.5l5 13M4.8 14.5h8"/><path d="M15.5 19l2.8-7.5h1.2L22.3 19M16.5 16.4h4.8"/>',

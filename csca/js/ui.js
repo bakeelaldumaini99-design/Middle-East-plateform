@@ -129,7 +129,7 @@
       sec(T('تعلّم', 'Learn', '学习'), [['learn', 'route', T('مسارات التعلم', 'Learning paths', '学习路径')], ['subject/math', 'sigma', M().L(M().SUBJ.math.name), cnt('math')], ['subject/physics', 'atom', M().L(M().SUBJ.physics.name), cnt('physics')], ['subject/chemistry', 'flask', M().L(M().SUBJ.chemistry.name), cnt('chemistry')], ['subject/chinese', 'hanzi', M().L(M().SUBJ.chinese.name), cnt('chinese')], ['concepts', 'network', T('خريطة الأفكار', 'Concept map', '考点地图')], ['freq', 'flameq', T('الأفكار الأكثر تكرارًا', 'Most repeated concepts', '高频考点')]]) +
       sec(T('تدرّب', 'Practise', '练习'), [['adaptive', 'bolt', T('التدريب الذكي', 'Smart practice', '智能练习')], ['notebook', 'notebook', T('دفتر الأخطاء', 'Mistake notebook', '错题本'), due ? { n: due, hot: 1 } : null], ['bank', 'layers', T('بنك الأسئلة', 'Question bank', '题库')], ['question-studio', 'shuffle', MEEP_FOUNDER.sec('studio', lg())], ['scan', 'camera', T('صوّر وتعلّم', 'Scan and learn', '拍照学习')], ['mocks', 'timer', T('الاختبارات التجريبية', 'Mock exams', '模拟考试')], ['weekly', 'trophy', T('تحدّي الأسبوع', 'Weekly challenge', '每周挑战')]]) +
       sec(MEEP_FOUNDER.sec('series', lg()), [['bakeel-week', 'trophy', MEEP_FOUNDER.sec('weekly', lg())], ['excellence', 'medal', MEEP_FOUNDER.sec('excel', lg())], ['guide', 'book', MEEP_FOUNDER.sec('guide', lg())], ['final', 'flag', MEEP_FOUNDER.sec('final', lg())], ['award', 'award', MEEP_FOUNDER.sec('award', lg())]]) +
-      sec(T('خطّط وتابع', 'Plan & track', '计划与进度'), [['plan', 'calendar', T('خطة الدراسة', 'Study plan', '学习计划')], ['placement', 'target', T('تحديد المستوى', 'Placement test', '水平测试')], ['progress', 'chart', T('تقدّمي', 'My progress', '我的进度')], ['remedy', 'target', T('تحليل أخطائي', 'Mistake analysis', '错因分析')], ['week', 'trend', T('تقريري الأسبوعي', 'Weekly report', '每周报告')]]) +
+      sec(T('خطّط وتابع', 'Plan & track', '计划与进度'), [['plan', 'calendar', T('خطة الدراسة', 'Study plan', '学习计划')], ['my-uni', 'landmark', T('جامعتي وتخصصي', 'My university and major', '我的院校与专业')], ['placement', 'target', T('تحديد المستوى', 'Placement test', '水平测试')], ['progress', 'chart', T('تقدّمي', 'My progress', '我的进度')], ['remedy', 'target', T('تحليل أخطائي', 'Mistake analysis', '错因分析')], ['week', 'trend', T('تقريري الأسبوعي', 'Weekly report', '每周报告')]]) +
       sec(T('أدوات', 'Tools', '工具'), [['science-lab', 'flask', T('مختبر بكيل العلمي', 'Bakeel Science Lab', 'Bakeel 科学实验室')], ['lab', 'lab', T('التجارب التفاعلية', 'Interactive experiments', '互动实验')], ['words', 'cards', T('المصطلحات الصينية', 'Chinese terms', '中文术语')], ['zh-phrases', 'hanzi', T('صياغة الأسئلة الصينية', 'Chinese question patterns', '中文题目问法')], ['review', 'moon', T('مراجعة ليلة الاختبار', 'Exam-night review', '考前复习')], ['tri', 'globe', T('عربي + English', 'Arabic + English', '阿英对照')], ['certs', 'award', T('شهاداتي', 'Certificates', '我的证书')], ['courses', 'cap', T('الدورات المسجّلة', 'Video courses', '视频课程')]]) +
       sec(T('الأكاديمية', 'Academy', '学院'), [['settings', 'gear', T('الإعدادات', 'Settings', '设置')], ['about', 'info', T('عن الأكاديمية', 'About', '关于')]].concat(isAdmin() ? [['admin', 'shield', T('لوحة الإدارة', 'Admin', '管理')]] : []));
   }
@@ -234,7 +234,7 @@
     const allLessons = subs.flatMap(s => e.lessonsOf(s)), doneL = allLessons.filter(l => d.les[l.id]).length;
     const rd = subs.map(s => ({ s, r: e.readiness(s), lv: e.subjectLevel(s) }));
     const avgR = rd.length ? rd.reduce((a, x) => a + x.r.r, 0) / rd.length : null, n0 = rd.reduce((a, x) => a + x.r.n, 0);
-    const due = e.dueCount();
+    const due = e.dueCount(), sp = speedRate(d), pr = prof() || {};
     const mast = []; subs.forEach(s => e.lessonsOf(s).forEach(l => { const x = e.mastery(l.id); if (x.n >= 3) mast.push({ l, x }); }));
     const strong = mast.slice().sort((a, b) => b.x.m - a.x.m).slice(0, 3), weak = mast.slice().sort((a, b) => a.x.m - b.x.m).slice(0, 3);
     const unfinished = Object.keys(d.lo || {}).filter(id => !d.les[id] && M().CUR.lessonById[id]).sort((a, b) => d.lo[b].t - d.lo[a].t).slice(0, 4);
@@ -252,12 +252,14 @@
         </div>
       </section>
       <a class="fd-line dh-fd" href="..${MEEP_FOUNDER.page[lg()]}">${MEEP_FOUNDER.svg(22)}<span>${esc(MEEP_FOUNDER.motto[lg()])}</span><i>${esc(MEEP_FOUNDER.say('founder', lg()))}</i></a>
+      <a class="dh-uni" href="#/my-uni">${ic('landmark')}<span>${pr.uniL ? '<b>' + esc(M().L(pr.uniL)) + '</b><small>' + T('هدفي', 'My goal', '我的目标') + '</small>' : '<b>' + T('ما المواد التي يطلبها تخصصك؟', 'Which subjects does your major need?', '你的专业要考哪些科目？') + '</b><small>' + T('قوائم رسمية من الجامعات', 'Official university lists', '学校官方名单') + '</small>'}</span>${ic('chevron', 'flip')}</a>
       ${M().contHtml()}
-      <div class="dg dg-kpi">
+      <div class="dg dg-kpi dg-k6">
         ${kpi('check', T('نسبة الإنجاز', 'Completion', '完成度'), pct(allLessons.length ? doneL / allLessons.length : 0), N(doneL) + ' / ' + N(allLessons.length) + ' ' + T('درسًا', 'lessons', '课'))}
         ${kpi('clock', T('ساعات الدراسة', 'Study time', '学习时长'), N(Math.floor(mins / 60)) + T(' س ', 'h ', '小时') + N(mins % 60) + T(' د', 'm', '分'), T('وقت نشاط فعلي', 'active time', '实际学习时间'))}
         ${kpi('layers', T('أسئلة محلولة', 'Questions solved', '已做题数'), N(solved), N(tday.q) + ' ' + T('اليوم', 'today', '今天'))}
         ${kpi('target', T('معدل الإجابات الصحيحة', 'Accuracy', '正确率'), solved ? pct(correct / solved) : '—', T('من كل إجاباتك', 'across all answers', '全部作答'))}
+        ${kpi('bolt', T('معدل السرعة', 'Speed', '答题速度'), sp ? pct(1 / sp.r) : '—', sp ? (sp.r <= 1 ? T('أسرع من زمن الاختبار', 'within exam time', '快于考试用时') : T('أبطأ من زمن الاختبار', 'slower than exam time', '慢于考试用时')) : T('يظهر بعد ٥ أسئلة موقوتة', 'after 5 timed questions', '计时作答5题后显示'))}
         ${kpi('refresh', T('مستحقة للمراجعة', 'Due for review', '待复习'), N(due), due ? '<a href="#/review-due">' + T('راجعها الآن', 'Review now', '立即复习') + '</a>' : T('لا شيء الآن', 'nothing now', '暂无'), due ? 'hot' : '')}
       </div>
       <div class="dg dg-2">
@@ -274,7 +276,7 @@
           <div class="bar"><i style="width:${ls.length ? dn / ls.length * 100 : 0}%;background:${S.color}"></i></div>
           <small class="muted">${N(dn)} / ${N(ls.length)} ${T('درسًا مكتملًا', 'lessons done', '课已完成')} · ${N(r.n)} ${T('إجابة', 'answers', '次作答')}</small></a>`; }).join('')}</div>
       <div class="dg dg-2">
-        <section class="card"><div class="dc-h"><h2>${ic('trend')} ${T('تطور الأداء', 'Performance trend', '成绩走势')}</h2><a href="#/progress">${T('التفاصيل', 'Details', '详情')}</a></div>${trendSVG()}</section>
+        <section class="card"><div class="dc-h"><h2>${ic('trend')} ${T('تطور الأداء', 'Performance trend', '成绩走势')}</h2><a href="#/progress">${T('التفاصيل', 'Details', '详情')}</a></div>${trendSVG()}<p class="muted dh-pace">${ic('clock')} ${paceLine(d, left, allLessons.length, doneL)} ${T('تقدير غير مضمون.', 'An estimate, not a promise.', '仅为估算。')}</p></section>
         <section class="card"><div class="dc-h"><h2>${ic('calendar')} ${T('أيام الدراسة', 'Study days', '学习日历')}</h2><span class="muted">${T('آخر ١٨ أسبوعًا', 'last 18 weeks', '近18周')}</span></div>${M().heatmap()}</section>
       </div>
       <div class="dg dg-3">
@@ -314,6 +316,26 @@
   }
 
   /* ================================================================ export */
-  window.MEEP_UI = { landing, accountDialog, dialog, nav, tabbar, mySubjects, daysLeft, gauge, levelChip, loading, withIndex, kpi, prof };
+  /* Telegram is optional: links the student opens. Nothing is sent until they press send inside Telegram. */
+  const TG = () => (window.MEEP_CONFIG || {}).telegram || {};
+  const tgShare = (text, url) => 'https://t.me/share/url?url=' + encodeURIComponent(url || 'https://middleeast.stream/csca/') + '&text=' + encodeURIComponent(text);
+  function tgCard() {
+    const c = TG(); if (!c.bot && !c.channel) return '';
+    return '<div class="tgc"><b>' + ic('send') + ' ' + T('تيليجرام (اختياري)', 'Telegram (optional)', 'Telegram（可选）') + '</b><small class="muted">' + T('لا نرسل شيئًا إلى تيليجرام من تلقاء أنفسنا. أنت من يفتح الرابط ويضغط إرسال.', 'We never send anything to Telegram ourselves. You open the link and press send.', '平台不会自动向 Telegram 发送任何内容，须由你打开链接并点击发送。') + '</small><div class="row" style="gap:8px;flex-wrap:wrap">' +
+      (c.bot ? '<a class="btn ghost sm" href="https://t.me/' + c.bot + '" target="_blank" rel="noopener">' + T('افتح البوت', 'Open the bot', '打开机器人') + ' <span dir="ltr">@' + c.bot + '</span></a>' : '') + (c.channel ? '<a class="btn ghost sm" href="https://t.me/' + c.channel + '" target="_blank" rel="noopener">' + T('قناة المنصة', 'Our channel', '平台频道') + '</a>' : '') +
+      '<a class="btn ghost sm" href="' + tgShare(T('أكاديمية الشرق الأوسط للتحضير لاختبار CSCA: دروس وأسئلة واختبارات بالعربية والإنجليزية والصينية', 'Middle East CSCA Academy: lessons, questions and mock exams in Arabic, English and Chinese', '中东 CSCA 学院：阿英中三语课程、题库与模考')) + '" target="_blank" rel="noopener">' + T('ادعُ زميلًا', 'Invite a friend', '邀请同学') + '</a></div></div>';
+  }
+  /* speed: time taken against the time the exam gives, over the questions that were timed */
+  function speedRate(d) { let n = 0, t = 0; Object.keys(d.qt || {}).forEach(id => { const s = M().subjOfId(id), x = d.qt[id]; if (s && x && x[0]) { n++; t += x[0] / (E().EXPECT_MS[s] || 75000); } }); return n >= 5 ? { n, r: t / n } : null; }
+  /* pace forecast from the last 14 days; an estimate, never a promised result */
+  function paceLine(d, left, all, done) {
+    const w = (E().weekStats(0).l + E().weekStats(1).l) / 2, rest = all - done;
+    if (!rest) return T('أكملت كل دروس موادك. ركّز الآن على الاختبارات والأخطاء.', 'You have finished every lesson in your subjects. Focus on mocks and mistakes now.', '你已学完全部课程，接下来专注模考与错题。');
+    if (w < 1) return T('أكمل درسين على الأقل لنقدّر موعد انتهائك من الدروس.', 'Finish at least two lessons and we can estimate when you will finish them all.', '至少学完两课即可估算完成时间。');
+    const days = Math.ceil(rest / w * 7), dt = new Date(Date.now() + days * 864e5).toLocaleDateString(lg() === 'zh' ? 'zh-CN' : lg() === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const need = left > 0 ? Math.ceil(rest / left * 7) : 0;
+    return T('بوتيرتك في آخر أسبوعين تنهي الدروس المتبقية (' + N(rest) + ') نحو ' + dt + '.', 'At your pace over the last two weeks you will finish the remaining ' + rest + ' lessons around ' + dt + '.', '按最近两周的进度，剩余' + rest + '课约于' + dt + '完成。') + (left > 0 ? ' ' + (days <= left ? T('هذا قبل اختبارك.', 'That is before your exam.', '早于考试日期。') : T('هذا بعد اختبارك. لتلحق أكمل ' + N(need) + ' دروس في الأسبوع.', 'That is after your exam. To catch up, finish ' + need + ' lessons a week.', '晚于考试日期，每周需完成' + need + '课。')) : '');
+  }
+  window.MEEP_UI = { tgCard, tgShare, landing, accountDialog, dialog, nav, tabbar, mySubjects, daysLeft, gauge, levelChip, loading, withIndex, kpi, prof };
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { home: vDash, start: vStart, learn: vLearn });
 })();
