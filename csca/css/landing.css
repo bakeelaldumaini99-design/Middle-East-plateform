@@ -26,7 +26,8 @@ html[dir="rtl"] .lp-hero::before, .lp-hero[dir="rtl"]::before, [dir="rtl"] .lp-h
 .lp-eyebrow { display: inline-block; color: var(--gold-a); font-weight: 700; font-size: 13.5px; letter-spacing: .06em; padding: 6px 12px; border: 1px solid rgba(212,175,55,.35); border-radius: 999px; background: rgba(212,175,55,.06); }
 .lp-hero h1 { color: #fff; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.22; margin: 18px 0 14px; letter-spacing: -.015em; }
 .lp-hero p { color: #C9D4E5; font-size: clamp(16px, 1.6vw, 18.5px); line-height: 1.85; max-width: 640px; margin: 0; }
-.lp-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.lp-cta { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 30px; max-width: 640px; }
+.lp-cta > * { grid-column: span 2; white-space: nowrap; } .lp-cta > :nth-child(-n+2) { grid-column: span 3; }
 .lp-cta .btn { justify-content: center; }
 .lp-cd { background: rgba(255,255,255,.05); border: 1px solid rgba(212,175,55,.25); border-radius: 18px; padding: 22px; display: grid; gap: 12px; backdrop-filter: blur(4px); }
 .lp-cd-h { color: var(--gold-l); font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
@@ -109,6 +110,8 @@ html[dir="rtl"] .lp-go .i, [dir="rtl"] .lp-go .i { transform: scaleX(-1); }
   .lp-nav { display: none; }
   .lp-tools { margin-inline-start: auto; }
 }
+/* the hero keeps its height while the self-hosted fonts arrive, so nothing below it moves */
+@media (min-width: 861px) { .lp-hero-in { min-height: 660px; } html[lang="en"] .lp-hero h1 { min-height: 2.44em; } }
 @media (max-width: 860px) {
   .lp-hero-in { grid-template-columns: 1fr; }
   .lp-stats { grid-template-columns: repeat(2, 1fr); }
@@ -122,7 +125,7 @@ html[dir="rtl"] .lp-go .i, [dir="rtl"] .lp-go .i { transform: scaleX(-1); }
   .lp-brand small { display: none; }
   .lp-brand b { font-size: 14.5px; }
   .lp-top .btn.ghost span { display: none; }
-  .lp-cta { display: grid; grid-template-columns: 1fr 1fr; }
+  .lp-cta { grid-template-columns: 1fr 1fr; } .lp-cta > *, .lp-cta > :nth-child(-n+2) { grid-column: auto; white-space: normal; }
   .lp-cta .btn.gold { grid-column: 1 / -1; }
   .lp-cta .btn { padding: 12px 10px; font-size: 14.5px; }
   .lp-subj, .lp-feats { grid-template-columns: 1fr; }

@@ -171,7 +171,7 @@ const repl = (name, body) => {
   if (!re.test(html)) throw new Error('marker ' + name + ' missing in csca/index.html');
   html = html.replace(re, '<!--' + name + ':start-->' + body + '<!--' + name + ':end-->');
 };
-repl('csca-css', '\n  <link rel="preload" href="../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="../fonts/fonts.css">\n  <link rel="stylesheet" href="' + cssRel + '">\n  ');
+repl('csca-css', '\n  <link rel="preload" href="../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="preload" href="../fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="../fonts/fonts.css">\n  <link rel="stylesheet" href="' + cssRel + '">\n  ');
 // A first-time visitor sees the pre-rendered landing page; the app script starts right after its first frame so it does
 // not compete with the page's fonts and styles. A returning student (or a deep link) gets it at once.
 repl('csca-js', '\n  <script>(function(){var d=document,done=0;function go(){if(done)return;done=1;var s=d.createElement("script");s.src="' + coreRel + '";d.body.appendChild(s)}' +
