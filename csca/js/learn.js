@@ -118,6 +118,16 @@
     }
     checkBadges();
   }
+  /* Progress made before the notebook existed: questions whose last answer was wrong enter it once, newest first and
+     15 a day, so a long history does not all fall due on the same day. */
+  function carryOver() {
+    const d = ensure(), I = M().idx && M().idx(); if (!d || d.nbMig || !I) return 0;
+    const L = M().CUR.lessonById, old = [];
+    Object.keys(I).forEach(l => { if (L[l]) I[l].forEach(x => { const r = (d.ans || {})[x[0]]; if (r && !r[0] && !d.nb[x[0]]) old.push([x[0], l, r[1] || now()]); }); });
+    old.sort((x, y) => y[2] - x[2]).forEach((x, i) => { d.nb[x[0]] = { w: 1, st: 0, due: now() + Math.floor(i / 15) * DAY, add: x[2], last: x[2], sel: null, s: L[x[1]].s, l: x[1], tag: '', arch: 0, t: now() }; });
+    d.nbMig = now(); M().save();
+    return old.length;
+  }
   function nbList(opts) {
     const d = ensure(); opts = opts || {};
     return Object.keys(d.nb).map(id => Object.assign({ id }, d.nb[id])).filter(x => (opts.arch ? x.arch : !x.arch) && (!opts.s || x.s === opts.s) && (!opts.due || x.due <= now() + 3600000));
@@ -246,11 +256,13 @@
     a = a || {}; b = b || {};
     ['nb', 'sv', 'notes', 'lsv', 'vocab', 'place', 'wk', 'lo'].forEach(k => { o[k] = mergeMaps(a[k], b[k]); });
     o.qt = Object.assign({}, b.qt || {}); Object.keys(a.qt || {}).forEach(k => { if (!o.qt[k] || (a.qt[k][1] || 0) > (o.qt[k][1] || 0)) o.qt[k] = a.qt[k]; });
+    const done = x => !Object.keys(x.ans || {}).length || x.nbMig;           // a copy from the older version still has mistakes to carry over
+    o.nbMig = done(a) && done(b) ? Math.max(a.nbMig || 0, b.nbMig || 0) : 0;
     o.badges = Object.assign({}, b.badges || {}, a.badges || {});
     o.goal = newer(a.goal, b.goal) || { q: 20, min: 30, words: 10, t: 0 };
     o.prof = newer(a.prof, b.prof) || null;
     return o;
   }
 
-  window.MEEP_ENGINE = { SRS, LEVELS, LV_NAME, EXPECT_MS, ensure, mastery, readiness, subjectLevel, levelName, levelIndex, weightOf, lessonsOf, lessonItems, lessonOfId, diffOf, onAnswer, nbList, dueCount, nbSet, nbRemove, isSaved, toggleSave, savedIds, isLessonSaved, toggleLesson, note, setNote, next, recommendations, today, goal, setGoal, weekKey, weeklySet, weekStats, BADGES, checkBadges, merge, dayKey, hash };
+  window.MEEP_ENGINE = { SRS, LEVELS, LV_NAME, EXPECT_MS, ensure, mastery, readiness, subjectLevel, levelName, levelIndex, weightOf, lessonsOf, lessonItems, lessonOfId, diffOf, onAnswer, carryOver, nbList, dueCount, nbSet, nbRemove, isSaved, toggleSave, savedIds, isLessonSaved, toggleLesson, note, setNote, next, recommendations, today, goal, setGoal, weekKey, weeklySet, weekStats, BADGES, checkBadges, merge, dayKey, hash };
 })();

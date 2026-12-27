@@ -61,6 +61,7 @@
   /* ================================================================ mistake notebook */
   const CATS = [['', T0('كل الأخطاء', 'All', '全部')], ['concept', T0('خطأ في الفهم', 'Concept', '概念')], ['calc', T0('خطأ حسابي', 'Calculation', '计算')], ['read', T0('قراءة السؤال', 'Misread', '审题')], ['time', T0('ضيق الوقت', 'Time', '时间')], ['lang', T0('اللغة', 'Language', '语言')]];
   function T0(a, e, z) { return { ar: a, en: e, zh: z }; }
+  const vNb = (v, params) => U().withIndex(v, () => vNotebook(v, params));
   function vNotebook(v, params) {
     const st = { tab: params.get('tab') || (params.get('due') || location.hash.startsWith('#/review-due') ? 'due' : 'all'), s: params.get('s') || '', cat: '', q: '', d: '' };
     if (location.hash.startsWith('#/saved')) st.tab = 'saved';
@@ -417,6 +418,6 @@
 
   window.MEEP_PLAN = { create, adjust, TL };
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, {
-    adaptive: vAdaptive, notebook: vNotebook, 'review-due': vNotebook, saved: vNotebook, weekly: vWeekly, week: vWeek, lab: vLab, placement: vPlacement, plan: vPlan
+    adaptive: vAdaptive, notebook: vNb, 'review-due': vNb, saved: vNb, weekly: vWeekly, week: vWeek, lab: vLab, placement: vPlacement, plan: vPlan
   });
 })();

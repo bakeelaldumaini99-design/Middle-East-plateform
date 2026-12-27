@@ -18,8 +18,20 @@
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const L = o => !o ? '' : typeof o === 'string' ? o : o[lg()] || o.en || o.ar || o.zh || '';
 
+  /* Until supabase_csca_admin.sql has been run the tables do not exist and every call answers 404. One call finds out,
+     the rest wait for it, and after a 404 the app asks again only an hour later; what is queued stays on the device. */
+  const WAIT = 'meep:cloudWait', OK = 'meep:cloudOk';
+  const paused = () => Date.now() - (+get(WAIT) || 0) < 3600000;
+  let known = !!get(OK), gate = Promise.resolve();
   function rest(path, opt) {
     if (!on) return Promise.reject(new Error('not configured'));
+    if (paused()) return Promise.reject(new Error('paused'));
+    if (known) return send(path, opt);
+    const p = gate.then(() => { if (paused()) throw new Error('paused'); return send(path, opt); });
+    gate = p.then(() => { }, () => { });
+    return p;
+  }
+  function send(path, opt) {
     opt = opt || {};
     const ctl = typeof AbortController === 'function' ? new AbortController() : null;
     const tm = ctl ? setTimeout(() => ctl.abort(), opt.timeout || 8000) : 0;
@@ -28,7 +40,10 @@
       headers: Object.assign({ apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, opt.headers || {}),
       body: opt.body ? JSON.stringify(opt.body) : undefined
     }).then(r => {
-      clearTimeout(tm); if (!r.ok) throw new Error('HTTP ' + r.status);
+      clearTimeout(tm);
+      if (r.status === 404) { known = false; put(OK, 0); put(WAIT, Date.now()); }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      if (!known) { known = true; put(OK, 1); }
       if (r.status === 204) return null;
       // a body cut short (page leaving, connection dropped) is a failure for a read, never an empty answer
       return (opt.method || 'GET') === 'GET' ? r.json() : r.json().catch(() => null);

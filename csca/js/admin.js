@@ -33,9 +33,12 @@
     const r = await fetch(BASE + path, { method: opt.method || 'GET', headers: Object.assign({ apikey: KEY, Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json', Prefer: 'return=representation' }, opt.prefer ? { Prefer: opt.prefer } : {}), body: opt.body ? JSON.stringify(opt.body) : undefined });
     const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) { }
     if (!r.ok) { const m = (j && (j.message || j.hint)) || txt || ('HTTP ' + r.status); throw Object.assign(new Error(m), { status: r.status }); }
+    try { localStorage.removeItem('meep:cloudWait'); } catch (e) { }
     return j;
   }
-  const errText = e => /forbidden|permission|row-level|42501|401|403/i.test(String(e && (e.message || e.status))) ? T('هذا الحساب ليس حساب مشرف.', 'This account is not an admin account.', '该账号不是管理员。') : /content policy/i.test(e && e.message) ? T('رُفض المحتوى لأنه يخالف سياسة المحتوى في المنصة.', 'Rejected by the platform\'s content policy.', '内容违反平台政策，已拒绝。') : (e && e.message) || String(e);
+  const errText = e => (e && e.status === 404) || /PGRST20[25]|could not find the (table|function)/i.test(String(e && e.message))
+    ? T('جداول لوحة الإدارة غير موجودة بعد. شغّل ملف supabase_csca_admin.sql مرة واحدة في Supabase (SQL Editor) ثم حدّث الصفحة.', 'The admin tables do not exist yet. Run supabase_csca_admin.sql once in the Supabase SQL Editor, then reload.', '管理数据表尚未创建。请在 Supabase SQL Editor 中运行一次 supabase_csca_admin.sql，然后刷新。')
+    : /forbidden|permission|row-level|42501|401|403/i.test(String(e && (e.message || e.status))) ? T('هذا الحساب ليس حساب مشرف.', 'This account is not an admin account.', '该账号不是管理员。') : /content policy/i.test(e && e.message) ? T('رُفض المحتوى لأنه يخالف سياسة المحتوى في المنصة.', 'Rejected by the platform\'s content policy.', '内容违反平台政策，已拒绝。') : (e && e.message) || String(e);
 
   /* ---------------------------------------------------------------- page */
   const TABS = () => [['overview', 'chart', T('نظرة عامة', 'Overview', '概览')], ['reports', 'flag', T('بلاغات الأسئلة', 'Question reports', '题目报告')], ['questions', 'layers', T('أسئلة الأكاديمية', 'Academy questions', '学院题目')], ['exams', 'timer', T('الاختبارات', 'Exams', '考试')], ['ann', 'megaphone', T('الإعلانات', 'Announcements', '公告')], ['content', 'book', T('المحتوى', 'Content', '内容')]];

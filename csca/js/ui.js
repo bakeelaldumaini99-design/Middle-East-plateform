@@ -139,7 +139,10 @@
 
   /* ================================================================ helpers */
   function loading(v) { v.innerHTML = '<div class="ld" role="status"><span class="ld-ring" aria-hidden="true"></span><span>' + T('جارٍ التحميل…', 'Loading…', '加载中…') + '</span></div>'; }
-  function withIndex(v, fn) { if (M().idx()) return fn(); loading(v); M().loadIndex().then(() => fn()); }
+  function withIndex(v, fn) {
+    const go = () => { if (window.MEEP_ENGINE) MEEP_ENGINE.carryOver(); return fn(); };
+    if (M().idx()) return go(); loading(v); M().loadIndex().then(go);
+  }
   function greet() { const h = new Date().getHours(); return h < 5 ? T('مساء الخير', 'Good evening', '晚上好') : h < 12 ? T('صباح الخير', 'Good morning', '早上好') : h < 18 ? T('نهارك سعيد', 'Good afternoon', '下午好') : T('مساء الخير', 'Good evening', '晚上好'); }
   function levelChip(k) { return '<span class="lvl lvl-' + k + '">' + esc(E().levelName(k)) + '</span>'; }
   function gauge(v, label, sub, color) {
