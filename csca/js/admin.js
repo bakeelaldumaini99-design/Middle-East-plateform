@@ -1,6 +1,6 @@
 /* CSCA Academic Academy — admin panel (#/admin). Loaded only when an admin opens it.
    Everything here talks to Supabase with the admin's own session; the server checks the admin role on every
-   read and write (row level security in supabase_csca_admin.sql), so hiding this page is not what protects it.
+   read and write (row level security in supabase_run_once.sql), so hiding this page is not what protects it.
    Tabs: overview (anonymous counts), question reports, academy questions (form + CSV/Excel import),
    exams, announcements, content inventory. */
 (function () {
@@ -37,13 +37,16 @@
     return j;
   }
   const errText = e => (e && e.status === 404) || /PGRST20[25]|could not find the (table|function)/i.test(String(e && e.message))
-    ? T('جداول لوحة الإدارة غير موجودة بعد. شغّل ملف supabase_csca_admin.sql مرة واحدة في Supabase (SQL Editor) ثم حدّث الصفحة.', 'The admin tables do not exist yet. Run supabase_csca_admin.sql once in the Supabase SQL Editor, then reload.', '管理数据表尚未创建。请在 Supabase SQL Editor 中运行一次 supabase_csca_admin.sql，然后刷新。')
+    ? T('جداول لوحة الإدارة غير موجودة بعد. شغّل ملف supabase_run_once.sql مرة واحدة في Supabase (SQL Editor) ثم حدّث الصفحة.', 'The admin tables do not exist yet. Run supabase_run_once.sql once in the Supabase SQL Editor, then reload.', '管理数据表尚未创建。请在 Supabase SQL Editor 中运行一次 supabase_run_once.sql，然后刷新。')
     : /forbidden|permission|row-level|42501|401|403/i.test(String(e && (e.message || e.status))) ? T('هذا الحساب ليس حساب مشرف.', 'This account is not an admin account.', '该账号不是管理员。') : /content policy/i.test(e && e.message) ? T('رُفض المحتوى لأنه يخالف سياسة المحتوى في المنصة.', 'Rejected by the platform\'s content policy.', '内容违反平台政策，已拒绝。') : (e && e.message) || String(e);
 
   /* ---------------------------------------------------------------- page */
-  const TABS = () => [['overview', 'chart', T('نظرة عامة', 'Overview', '概览')], ['reports', 'flag', T('بلاغات الأسئلة', 'Question reports', '题目报告')], ['questions', 'layers', T('أسئلة الأكاديمية', 'Academy questions', '学院题目')], ['exams', 'timer', T('الاختبارات', 'Exams', '考试')], ['ann', 'megaphone', T('الإعلانات', 'Announcements', '公告')], ['content', 'book', T('المحتوى', 'Content', '内容')]];
+  const NEED = { reports: 'reports', questions: 'questions', 'import': 'questions', exams: 'exams', ann: 'announcements' };
+  let ME = null; // what the server says about this account; null until it answers, or when only the older tables exist
+  const TABS = () => (ME ? window.MEEP_CENTER.tabs(ME) : []).concat([['overview', 'chart', T('نظرة عامة', 'Overview', '概览')], ['reports', 'flag', T('بلاغات الأسئلة', 'Question reports', '题目报告')], ['questions', 'layers', T('أسئلة الأكاديمية', 'Academy questions', '学院题目')], ['import', 'upload', T('استيراد الأسئلة', 'Import centre', '批量导入')], ['exams', 'timer', T('الاختبارات', 'Exams', '考试')], ['ann', 'megaphone', T('الإعلانات', 'Announcements', '公告')], ['content', 'book', T('المحتوى', 'Content', '内容')]].filter(t => !ME || ME.founder || !NEED[t[0]] || ME.perms.includes(NEED[t[0]])));
   async function vAdmin(v, params) {
-    const tab = params.get('t') || 'overview';
+    if (!ME && CFG.supabaseUrl) { v.innerHTML = '<div class="ld"><span class="ld-ring"></span></div>'; try { if (await token()) { const m = await window.MEEP_CENTER.me(); if (m && m.admin) ME = m; else if (m) { v.innerHTML = '<div class="card ad-err">' + ic('shield') + ' ' + T('هذا الحساب ليس حساب مشرف.', 'This account is not an admin account.', '该账号不是管理员。') + '</div><p><a class="btn" href="#/home">' + T('لوحتي', 'Dashboard', '主页') + '</a></p>'; return; } } } catch (e) { } }
+    const tab = params.get('t') || (ME && ME.founder ? 'founder' : 'overview'), CT = window.MEEP_CENTER;
     v.innerHTML = '<div class="crumbs"><a href="#/home">' + T('لوحتي', 'Dashboard', '主页') + '</a> / ' + T('لوحة الإدارة', 'Admin', '管理') + '</div><h1>' + ic('shield') + ' ' + T('لوحة إدارة الأكاديمية', 'Academy admin', '学院管理') + '</h1>' +
       '<div class="seg vc-tabs" role="tablist">' + TABS().map(t => '<a role="tab" href="#/admin?t=' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '" aria-selected="' + (t[0] === tab) + '">' + ic(t[1]) + '<span>' + t[2] + '</span></a>').join('') + '</div><div id="adOut"><div class="ld"><span class="ld-ring"></span></div></div>';
     const out = v.querySelector('#adOut');
@@ -51,7 +54,7 @@
     try {
       const tk = await token();
       if (!tk) return signin(out, v, params);
-      await ({ overview, reports, questions, exams, ann, content }[tab] || overview)(out, params);
+      await ({ overview, reports, questions, 'import': bulk, exams, ann, content, founder: CT.founder, picks: CT.picks, gen: CT.gen, certs: CT.certs, team: CT.team, log: CT.log, backup: CT.backup }[tab] || overview)(out, params, ME || { admin: false, founder: false, perms: [] });
     } catch (e) {
       if (e && e.code === 'signin') return signin(out, v, params);
       out.innerHTML = '<div class="card ad-err">' + ic('alert') + ' ' + esc(errText(e)) + '</div>';
@@ -114,6 +117,7 @@
   }
 
   /* ---------------------------------------------------------------- academy questions */
+  async function bulk(out) { await CSCA.need({ ch: ['bulk'] }); await window.MEEP_CONCEPTS.load(); await window.MEEP_BULK.page(out); }
   async function questions(out, params) {
     const edit = params.get('e');
     const list = await api('csca_questions?select=*&order=updated_at.desc&limit=500');
@@ -198,23 +202,27 @@
     if (cell || row.length) { row.push(cell); rows.push(row); }
     return rows.filter(r => r.some(c => c.trim()));
   }
-  async function readXLSX(buf) {
+  async function unzip(buf) {
     const u8 = new Uint8Array(buf), dv = new DataView(buf);
     let eocd = -1; for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-    if (eocd < 0) throw new Error(T('ملف Excel غير صالح', 'Not a valid Excel file', '无效的 Excel 文件'));
+    if (eocd < 0) throw new Error(T('ملف غير صالح', 'Not a valid file', '无效文件'));
     const cnt = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true); const files = {};
     for (let k = 0; k < cnt; k++) {
       const meth = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
       const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl)); files[name] = { meth, csz, off }; p += 46 + nl + xl + cl;
     }
-    async function read(name) {
+    async function bytes(name) {
       const f = files[name]; if (!f) return null;
       const lo = f.off, start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), raw = u8.subarray(start, start + f.csz);
-      if (f.meth === 0) return new TextDecoder().decode(raw);
-      if (typeof DecompressionStream !== 'function') throw new Error(T('متصفحك لا يقرأ ملفات Excel؛ احفظ الملف بصيغة CSV.', 'Your browser cannot read Excel files; save the file as CSV.', '浏览器不支持读取 Excel，请另存为 CSV。'));
+      if (f.meth === 0) return raw;
+      if (typeof DecompressionStream !== 'function') throw new Error(T('متصفحك لا يقرأ ملفات Office؛ احفظ الملف بصيغة CSV أو PDF.', 'Your browser cannot read Excel files; save the file as CSV.', '浏览器不支持读取 Excel，请另存为 CSV。'));
       const s = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-      return new TextDecoder().decode(await new Response(s).arrayBuffer());
+      return new Uint8Array(await new Response(s).arrayBuffer());
     }
+    return { files, bytes, text: async n => { const b = await bytes(n); return b ? new TextDecoder().decode(b) : null; } };
+  }
+  async function readXLSX(buf) {
+    const z = await unzip(buf), files = z.files, read = z.text;
     const X = s => new DOMParser().parseFromString(s, 'application/xml');
     const ss = []; const sst = await read('xl/sharedStrings.xml'); if (sst) X(sst).querySelectorAll('si').forEach(si => ss.push([...si.getElementsByTagName('t')].map(t => t.textContent).join('')));
     const sheet = Object.keys(files).filter(n => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a, b) => parseInt(a.match(/\d+/)[0]) - parseInt(b.match(/\d+/)[0]))[0];
@@ -348,6 +356,6 @@
       '<li><b>' + T('الدروس وبنك الأسئلة الأساسي والتجارب', 'Lessons, the core bank and simulations', '课程、核心题库与实验') + '</b> — ' + T('جزء من شيفرة المنصة في المستودع، وتُعدَّل هناك ثم تُبنى بالأمر node tools/csca/build.js، حتى تبقى سريعة وتعمل دون اتصال.', 'part of the platform\'s code in the repository; they are edited there and built with node tools/csca/build.js, so they stay fast and work offline.', '属于仓库中的平台代码，在仓库中修改后用 node tools/csca/build.js 构建，以保持快速并支持离线。') + '</li></ul></section>';
   }
 
+  window.MEEP_ADMIN = { api, validate, newId, parseCSV, readXLSX, unzip, errText, table, token };
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { admin: vAdmin });
-  window.MEEP_ADMIN = { parseCSV, readXLSX, validate };
 })();

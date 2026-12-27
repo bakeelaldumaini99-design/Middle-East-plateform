@@ -13,6 +13,8 @@ window.MEEP_CONFIG = {
   founderPhone: '+967 716 621 214',
   founderWhatsApp: 'https://wa.me/967716621214',
   officialSite: 'https://www.csca.cn/',
+  // Telegram: only public names go here. A bot token must never be put in this file.
+  telegram: { bot: 'EastShadow_bot', channel: 'mideast99' },
   // رابط Google Apps Script لتسجيل الشهادات (راجع csca/certificates/SETUP-AR.md)
   // Certificates registry: Google Apps Script web-app URL (see csca/certificates/SETUP-AR.md)
   certEndpoint: '',

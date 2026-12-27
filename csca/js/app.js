@@ -1,6 +1,6 @@
 /* ==========================================================================
    Middle East Educational Platform — CSCA Academy (app core)
-   Design & development: Bakeel Shajea Al-Dumaini
+   Founder: BAKEEL SHAJEA SHAJEA ALDUMAINI (see csca/js/founder.js)
    ========================================================================== */
 (function () {
   'use strict';
@@ -191,7 +191,8 @@
     const h = document.documentElement;
     h.lang = prefs.lang; h.dir = prefs.lang === 'ar' ? 'rtl' : 'ltr';
     if (prefs.theme === 'auto') h.removeAttribute('data-theme'); else h.setAttribute('data-theme', prefs.theme);
-    document.title = t('brandSub') + ' | ' + t('brand');
+    document.title = t('brand') + ' | ' + t('brandSub');
+    h.style.setProperty('--fs', prefs.fs || 1); h.classList.toggle('focus-on', !!prefs.focus);
   }
   function langPills() {
     return '<div class="lang-pills" role="group" aria-label="Language">' +
@@ -250,7 +251,7 @@
           <p class="gate-note">${L('تقدمك يُحفظ على هذا الجهاز وتكمل منه متى شئت، ولو دخلت بحساب Google لاحقاً يُنقل كل تقدمك معك.', 'Your progress is kept on this device so you can continue any time — sign in with Google later and it all moves with you.', '进度保存在本设备，随时继续；之后用 Google 登录，进度会全部带走。')}</p>
         </div>
         <a class="btn ghost sm" href="../">${t('backHome')}</a>
-        <div class="gate-designer">${t('designer').replace(t('designerName'), '<b>' + t('designerName') + '</b>')}</div>
+        <div class="gate-designer">${MEEP_FOUNDER.svg(28)} <b>${t('designer')}</b></div>
         <div class="gate-note" style="max-width:420px;text-align:center">${t('disclaimer')}</div>
       </section>
     </div>`;
@@ -375,7 +376,7 @@
           ${window.MEEP_UI ? MEEP_UI.nav() : nav.slice(0, 1).map(navItem).join('') + '<div class="nav-cap">' + t('subjects') + '</div>' + nav.slice(1, 5).map(n => navItem(n, cnt(n[3]))).join('') + '<div class="nav-cap">CSCA</div>' + nav.slice(5).map(n => navItem(n)).join('')}
         </nav>
         <div class="side-foot">
-          <div class="des"><span class="av">ب</span><div><b>${t('designerName')}</b>${t('designerRole')}</div></div>
+          <a class="fd-side" href="..${MEEP_FOUNDER.page[prefs.lang]}">${MEEP_FOUNDER.svg(38)}<span><small>${t('designerRole')}</small><b>${t('designerName')}</b></span></a>
           <a href="${CFG.officialSite}" target="_blank" rel="noopener">${t('officialSite')} ↗</a><br>
           <a href="../">${t('backHome')}</a>
         </div>
@@ -388,16 +389,18 @@
             ${langPills()}
             <button type="button" class="user-chip" id="accChip" data-mep-acc style="cursor:pointer;font:inherit;color:inherit" title="${user.cloud ? esc(user.email) : (prefs.lang === 'ar' ? 'احفظ تقدمك في حساب ليظهر على كل الأجهزة' : prefs.lang === 'zh' ? '登录账户以同步进度' : 'Save your progress to an account')}">${user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ph">' + ICO(user.cloud ? 'cloud' : 'user') + '</span>'}<span>${esc(user.name)}${user.cloud ? '' : ' · ' + (prefs.lang === 'ar' ? 'احفظ تقدمك' : prefs.lang === 'zh' ? '保存进度' : 'Save progress')}</span></button>
             <button type="button" class="btn ghost sm asst-top" id="asstBtn" title="${prefs.lang === 'ar' ? 'المساعد' : prefs.lang === 'zh' ? '学习助手' : 'Assistant'}" aria-label="${prefs.lang === 'ar' ? 'المساعد' : prefs.lang === 'zh' ? '学习助手' : 'Assistant'}">${ICO('chat')}</button>
+            <button type="button" class="btn ghost sm" id="readBtn" title="${T3('حجم الخط ووضع التركيز', 'Text size and focus mode', '字号与专注模式')}" aria-label="${T3('حجم الخط ووضع التركيز', 'Text size and focus mode', '字号与专注模式')}" aria-expanded="false">${ICO('textsize')}</button>
             <button type="button" class="btn ghost sm" id="themeBtn" title="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}" aria-label="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}">${ICO(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}</button>
             <button type="button" class="btn ghost sm" id="viewBtn" title="${desk() ? (prefs.lang === 'ar' ? 'عرض الجوال' : prefs.lang === 'zh' ? '手机视图' : 'Phone view') : (prefs.lang === 'ar' ? 'عرض الكمبيوتر' : prefs.lang === 'zh' ? '电脑视图' : 'Computer view')}">${ICO(desk() ? 'phone' : 'desktop')}</button>
             <button class="btn ghost sm" id="outBtn" title="${t('signOut')}" aria-label="${t('signOut')}">${ICO('logout')}</button>
           </div>
         </header>
+        <div class="print-head"><img src="../assets/brand/logo-96.png" alt="" width="54" height="54"><div><b>${t('brand')}</b><span>${MEEP_FOUNDER.say('founder', prefs.lang)}</span></div><i>middleeast.stream/csca</i></div>
         <main class="view" id="view" tabindex="-1"></main>
         ${window.MEEP_UI ? MEEP_UI.tabbar() : ''}
         <footer class="foot">
-          <span>© ${new Date().getFullYear()} <b>${t('brand')}</b> — ${t('brandSub')}</span>
-          <span>${t('designer')}</span>
+          <span>© ${new Date().getFullYear()} <b>${t('brand')}</b></span>
+          <a class="fd-line" href="..${MEEP_FOUNDER.page[prefs.lang]}">${MEEP_FOUNDER.svg(20)}<span>${MEEP_FOUNDER.say('founder', prefs.lang)}</span></a>
           <span>${t('disclaimer')}</span>
         </footer>
       </div>
@@ -408,6 +411,8 @@
     $('#accChip').onclick = () => { if (window.MEEP_UI) MEEP_UI.accountDialog(false); else if (window.MEPAccount) MEPAccount.open(); };
     $('#asstBtn').onclick = () => { if (window.Assistant && Assistant.toggle) Assistant.toggle(); };
     $('#themeBtn').onclick = () => { const dark = document.documentElement.dataset.theme === 'dark'; prefs.theme = dark ? 'light' : 'dark'; savePrefs(); applyPrefs(); $('#themeBtn').innerHTML = ICO(dark ? 'moon' : 'sun'); };
+    $('#readBtn').onclick = e => { e.stopPropagation(); readMenu($('#readBtn')); };
+    if (prefs.focus) focusExit();
     $('#menuBtn').onclick = () => toggleSide(true);
     // أي اختيار من القائمة يغلقها فوراً، حتى لو كان الطالب في نفس الصفحة
     $('#side').addEventListener('click', e => {
@@ -417,11 +422,30 @@
     });
     setupSearch();
   }
+  /* text size and reading (focus) mode */
+  const SIZES = [0.9, 1, 1.12, 1.25, 1.4];
+  function setSize(d) { let i = SIZES.indexOf(prefs.fs || 1); if (i < 0) i = 1; i = d === 0 ? 1 : Math.max(0, Math.min(SIZES.length - 1, i + d)); prefs.fs = SIZES[i]; savePrefs(); applyPrefs(); return prefs.fs; }
+  function setFocus(on) { prefs.focus = !!on; savePrefs(); applyPrefs(); if (on) focusExit(); else { const b = $('#focusX'); if (b) b.remove(); } }
+  function focusExit() { if ($('#focusX')) return; const b = document.createElement('button'); b.id = 'focusX'; b.type = 'button'; b.className = 'btn sm'; b.innerHTML = ICO('x') + ' ' + T3('إنهاء وضع التركيز', 'Exit focus mode', '退出专注模式'); b.onclick = () => setFocus(false); document.body.appendChild(b); }
+  function readMenu(btn) {
+    const old = $('#readMenu'); if (old) { old.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
+    const m = document.createElement('div'); m.id = 'readMenu'; m.className = 'read-menu';
+    m.innerHTML = '<b>' + T3('حجم الخط', 'Text size', '字号') + '</b><div class="row"><button type="button" class="btn ghost sm" data-d="-1" aria-label="' + T3('تصغير الخط', 'Smaller text', '缩小') + '">A−</button><output class="num"></output><button type="button" class="btn ghost sm" data-d="1" aria-label="' + T3('تكبير الخط', 'Larger text', '放大') + '">A+</button><button type="button" class="btn ghost sm" data-d="0">' + T3('الأصلي', 'Reset', '默认') + '</button></div>' +
+      '<button type="button" class="btn sm" data-f>' + ICO('book') + ' ' + T3('وضع القراءة والتركيز', 'Reading and focus mode', '阅读专注模式') + '</button>' +
+      '<button type="button" class="btn ghost sm read-view">' + ICO(desk() ? 'phone' : 'desktop') + ' ' + (desk() ? T3('عرض الجوال', 'Phone view', '手机视图') : T3('عرض الكمبيوتر', 'Computer view', '电脑视图')) + '</button>';
+    $('.read-view', m).onclick = () => $('#viewBtn').click();
+    const show = () => { $('output', m).textContent = N(Math.round((prefs.fs || 1) * 100)) + '%'; };
+    $$('[data-d]', m).forEach(b => b.onclick = () => { setSize(+b.dataset.d); show(); });
+    $('[data-f]', m).onclick = () => { m.remove(); setFocus(true); };
+    btn.parentNode.appendChild(m); btn.setAttribute('aria-expanded', 'true'); show();
+    const off = e => { if (!m.contains(e.target) && e.target !== btn) { m.remove(); btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', off); } };
+    setTimeout(() => document.addEventListener('click', off), 0);
+  }
   function navItem(n, count) {
     const ic = window.ICO && ICO(n[1]);
     return '<a href="#/' + n[0] + '" data-r="' + n[0] + '"><span class="ico">' + (ic || n[1]) + '</span>' + n[2] + (count != null ? '<span class="cnt">' + count + '</span>' : '') + '</a>';
   }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSide(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { toggleSide(false); const m = $('#readMenu'); if (m) m.remove(); if (prefs.focus && !document.querySelector('.dlg-back')) setFocus(false); } });
   function desk() { try { return localStorage.getItem('mep-view') === 'desk'; } catch (e) { return false; } }
   function toggleSide(open) {
     const s = $('#side'); if (!s) return;
@@ -449,19 +473,29 @@
   let cleanup = null, routeSeq = 0;
   /* what each page needs from js/data.js before it can render */
   function needsFor(p0, parts, params) {
-    const s = params.get('s'), one = s && SUBJ[s] ? [s] : 'all';
+    const s = params.get('s'), one = s && SUBJ[s] ? [s] : 'all', gen = a => (a || []).some(x => /^S-/.test(x)) ? ['studio'] : [], rs = k => { const x = safeGet(rk(k)); return gen(x && x.ids); };
     switch (p0) {
       case 'home': case 'mocks': case 'plan': case 'settings': case 'about': case 'courses': case 'course': case 'watch': case 'start': case 'learn': case 'week': return null;
       case 'admin': return { admin: true };
       case 'adaptive': { const l = CUR.lessonById[params.get('l')]; if (l) return { units: [l.u], les: [l.s] }; return { subj: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all'), les: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all') }; }
-      case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all' };
+      case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all', ch: gen(Object.keys(D.nb || {}).concat(Object.keys(D.sv || {}))) };
+      case 'science-lab': return { ch: params.get('t') ? ['tools', 'plot', 'solve', 'concepts'] : ['tools'] };
+      case 'picks': { const it = ((window.MEEP_CLOUD && MEEP_CLOUD.setting('picks')) || {}).items || []; return { subj: [...new Set(it.filter(x => x.t === 'q').map(x => subjOfId(x.id)).filter(Boolean))], ch: ['coach', 'concepts'] }; }
+      case 'my-uni': return { ch: ['unis'] };
+      case 'zh-phrases': return { ch: ['zhread'], words: true };
+      case 'question-studio': return { ch: ['concepts', 'studio'] };
+      case 'scan': return { ch: ['scan'] };
+      case 'remedy': return { subj: 'all', ch: ['coach'] };
+      case 'exam-mode': case 'guide': case 'final': case 'excellence': case 'bakeel-week': case 'award': return { subj: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all'), ch: ['coach'], words: p0 === 'final' || p0 === 'guide' };
       case 'weekly': return { subj: s && SUBJ[s] ? [s] : 'all' };
       case 'lab': { // the list needs only the simulations; an open simulation also needs its subject's lessons (law, tip)
         const m = (DATA.simMeta || {})[params.get('sim')], l = m && (m.l || []).map(x => CUR.lessonById[x]).find(Boolean);
         return { sims: true, les: l ? [l.s] : [] };
       }
-      case 'report': return { subj: s && SUBJ[s] ? [s] : 'all' };
+      case 'report': return { subj: s && SUBJ[s] ? [s] : 'all', ch: gen([].concat(...(D.mocks || []).map(m => m.ids || []))) };
       case 'studio': return { les: ['math'] };
+      case 'freq': case 'concepts': return { ch: ['concepts'] };
+      case 'concept': { const l = CUR.lessonById[(parts[1] || '').split('.')[0]]; return l ? { units: [l.u], ch: ['concepts'], words: true } : { ch: ['concepts'] }; }
       case 'subject': return SUBJ[parts[1]] ? { subj: [parts[1]], les: [parts[1]] } : null;
       case 'lesson': { const l = CUR.lessonById[parts[1]]; return l ? { units: [l.u], les: [l.s], sims: true } : null; }
       case 'bank': return { subj: one };
@@ -469,10 +503,10 @@
         const l = CUR.lessonById[params.get('l')];
         if (l) return { units: [l.u] };
         if (params.get('ids') && sessionIds) return null;
-        return { subj: one };
+        return { subj: one, ch: rs('prac') };
       }
-      case 'mock': return SUBJ[parts[1]] ? { subj: [parts[1]] } : null;
-      case 'q': { const sj = subjOfId(parts[1]); return { subj: sj ? [sj] : 'all' }; }
+      case 'mock': return SUBJ[parts[1]] ? { subj: [parts[1]], ch: rs('mock') } : null;
+      case 'q': { if (/^S-/.test(parts[1] || '')) return { ch: ['concepts', 'studio'] }; const sj = subjOfId(parts[1]); return { subj: sj ? [sj] : 'all' }; }
       case 'progress': return { subj: 'all' };
       case 'words': return { words: true };
       case 'review': case 'tri': return { subj: one, les: one };
@@ -481,7 +515,7 @@
     }
   }
   function loaderHTML() {
-    return '<div class="ld" role="status" aria-live="polite"><span class="ld-ring" aria-hidden="true"></span><span>' + (prefs.lang === 'ar' ? 'جارٍ تحميل المحتوى…' : prefs.lang === 'zh' ? '正在加载内容…' : 'Loading content…') + '</span></div>';
+    return '<div class="ld" role="status" aria-live="polite"><span class="ld-ring" aria-hidden="true"></span><span>' + (prefs.lang === 'ar' ? 'جارٍ تحميل المحتوى…' : prefs.lang === 'zh' ? '正在加载内容…' : 'Loading content…') + '</span><small class="ld-fd">' + MEEP_FOUNDER.say('founded', prefs.lang) + '</small></div>';
   }
   function route() {
     if (!user) return;
@@ -499,6 +533,7 @@
     const seq = ++routeSeq;
     const render = () => {
       if (seq !== routeSeq) return;
+      if (window.MEEP_STUDIO && MEEP_STUDIO.adoptAll) MEEP_STUDIO.adoptAll();
       ((window.MEEP_VIEWS && MEEP_VIEWS[parts[0]]) || views[parts[0]] || vHome)(v, params);
       v.focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -547,6 +582,7 @@
       return h;
     }
     let h = R(L(q.q), ctx);
+    if (q.img) { const u = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(q.img) ? q.img : ''; h += '<img class="q-img" alt="' + (prefs.lang === 'ar' ? 'شكل السؤال' : prefs.lang === 'zh' ? '题目配图' : 'Figure for the question') + '"' + (u ? ' src="' + u + '"' : ' data-qimg="' + esc(q.id) + '" hidden') + '>'; if (!u) setTimeout(qImgs, 0); }
     if (q.fig) h += '<div style="margin:12px 0;max-width:420px">' + (window.FIGS && FIGS[q.fig] ? FIGS[q.fig](prefs.lang) : '') + '</div>';
     if (prefs.lang !== 'en' && q.q.en && q.src && q.src.k !== 'trial') h += '<details class="lang-orig"><summary>' + (prefs.lang === 'ar' ? 'النص الأصلي (English)' : 'Original (English)') + '</summary><div dir="ltr">' + MathR.renderText(q.q.en, { lang: 'en', ctx }) + '</div></details>';
     return h;
@@ -567,6 +603,7 @@
   }
 
   /* interactive question card. opts: {onAnswer, num, mock:{sel, onSelect}, review} */
+  function qImgs() { $$('img[data-qimg]').forEach(im => { const id = im.dataset.qimg; im.removeAttribute('data-qimg'); if (window.MEEP_CLOUD && MEEP_CLOUD.img) MEEP_CLOUD.img(id).then(u => { if (u && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)) { im.src = u; im.hidden = false; } }); }); }
   function questionCard(q, o) {
     o = o || {};
     const L8 = 'ABCDEFGH', t0 = Date.now(), E = window.MEEP_ENGINE;
@@ -597,9 +634,10 @@
       opts.forEach(b => b.disabled = true);
       opts[q.a].classList.add('ok');
       if (o.review.sel != null && o.review.sel !== q.a) opts[o.review.sel].classList.add('no');
-      foot.innerHTML = solHTML(q);
+      foot.innerHTML = solHTML(q); after(q, foot);
       return el;
     }
+    function after(q, foot) { if (q.gen && window.MEEP_STUDIO_EXTRA) { const s = $('.sol', foot); s && s.insertAdjacentHTML('beforeend', MEEP_STUDIO_EXTRA(q)); } if (window.MEEP_QX && !o.bare) MEEP_QX(el, q, foot, o); }
     let done = false;
     opts.forEach(b => b.onclick = () => {
       if (done) return; done = true;
@@ -607,7 +645,7 @@
       opts.forEach(x => x.disabled = true);
       b.classList.add(ok ? 'ok' : 'no', 'pick'); opts[q.a].classList.add('ok');
       recordAnswer(q, ok, { sel: i, ms: Date.now() - t0, review: !!o.srs });
-      foot.innerHTML = '<div style="margin-top:14px"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? ICO('check') + ' ' + t('correct') : ICO('x') + ' ' + t('wrong')) + '</span></div>' + solHTML(q);
+      foot.innerHTML = '<div style="margin-top:14px"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? ICO('check') + ' ' + t('correct') : ICO('x') + ' ' + t('wrong')) + '</span></div>' + solHTML(q); after(q, foot);
       if (o.onAnswer) o.onAnswer(ok);
     });
     return el;
@@ -800,7 +838,7 @@
       <div class="crumbs"><a href="#/home">${t('home')}</a> / <a href="#/subject/${s.id}">${L(s.name)}</a> / ${L(u.title)}</div>
       <div class="lesson">
         <div class="lesson-body">
-          <div class="row" style="gap:8px;margin-bottom:6px"><span class="pill" style="background:${s.color};color:#fff;border:0">${L(s.name)}</span><span class="pill">${L(u.title)}</span>${D.les[lid] ? '<span class="pill ok">✓ ' + t('done') + '</span>' : ''}<a class="pill" href="#/tri?s=${s.id}&m=l&l=${lid}" style="text-decoration:none;border-color:var(--gold);font-weight:700">🌐 ${prefs.lang === 'ar' ? 'عربي + English' : prefs.lang === 'zh' ? '阿英对照' : 'Arabic + English'}</a></div>
+          <div class="row" style="gap:8px;margin-bottom:6px"><span class="pill" style="background:${s.color};color:#fff;border:0">${L(s.name)}</span><span class="pill">${L(u.title)}</span><span class="sec-tag">${ICO('book')}${MEEP_FOUNDER.sec('series', prefs.lang)}</span>${D.les[lid] ? '<span class="pill ok">✓ ' + t('done') + '</span>' : ''}<a class="pill" href="#/tri?s=${s.id}&m=l&l=${lid}" style="text-decoration:none;border-color:var(--gold);font-weight:700">🌐 ${prefs.lang === 'ar' ? 'عربي + English' : prefs.lang === 'zh' ? '阿英对照' : 'Arabic + English'}</a></div>
           <h1>${L(l.title)}</h1>
           ${c.lead ? '<p class="lead">' + R(L(c.lead), ctx) + '</p>' : ''}
           ${list.length ? '<div class="card" id="s-ki"><h3>✦ ' + t('keyIdeas') + '</h3><ul class="ki">' + list.map(x => '<li>' + R(x, ctx) + '</li>').join('') + '</ul></div>' : ''}
@@ -941,6 +979,7 @@
   }
   function vSingle(id, v) {
     v = v || $('#view');
+    if (!QBY[id] && window.MEEP_STUDIO && MEEP_STUDIO.adopt) MEEP_STUDIO.adopt([id]);
     const q = QBY[id]; if (!q) return vBank(v, new URLSearchParams());
     v.innerHTML = '<div class="crumbs"><a href="#/home">' + t('home') + '</a> / <a href="#/bank?s=' + q.s + '">' + t('bank') + '</a> / ' + esc(q.id) + '</div>';
     v.appendChild(questionCard(q, { num: q.src && q.src.n ? q.src.n : '•' }));
@@ -1183,16 +1222,19 @@
       <div class="card" style="max-width:640px;display:grid;gap:18px">
         <div class="row" style="justify-content:space-between"><b>${t('language')}</b>${langPills()}</div>
         <div class="row" style="justify-content:space-between"><b>${t('digits')}</b><div class="seg" id="dg"><button data-v="ea" class="${prefs.digits === 'ea' ? 'on' : ''}">${t('digitsEA')}</button><button data-v="w" class="${prefs.digits === 'w' ? 'on' : ''}">${t('digitsW')}</button></div></div>
+        <div class="row" style="justify-content:space-between"><b>${T3('حجم الخط', 'Text size', '字号')}</b><div class="seg" id="fsz">${SIZES.map(k => '<button data-v="' + k + '" class="' + ((prefs.fs || 1) === k ? 'on' : '') + '">' + N(Math.round(k * 100)) + '%</button>').join('')}</div></div>
         <div class="row" style="justify-content:space-between"><b>${t('theme')}</b><div class="seg" id="th">${['auto', 'light', 'dark'].map(k => '<button data-v="' + k + '" class="' + (prefs.theme === k ? 'on' : '') + '">' + t(k) + '</button>').join('')}</div></div>
         <div class="card" style="background:var(--card-2);box-shadow:none">${MathR.renderMath('f(x)=\\frac{2x^2-3}{\\sqrt{x+1}}, \\ \\sin^2 \\theta+\\cos^2 \\theta=1', { lang: prefs.lang, digits: prefs.digits, ctx: 'math' })}<br>${MathR.renderMath('v=v_0+at, \\ F=ma=60\\u{N}', { lang: prefs.lang, digits: prefs.digits, ctx: 'phys' })}</div>
         <div><label class="row" style="gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="shr" ${prefs.share === false ? '' : 'checked'} style="width:auto;margin-top:4px"><span><b>${T3('شارك إحصاءات مجهولة الهوية', 'Share anonymous statistics', '分享匿名统计')}</b><br><small class="muted">${T3('نرسل إلى الأكاديمية رقم السؤال، وهل كانت الإجابة صحيحة، والوقت بالثواني، ورقم الدرس الذي فتحته؛ دون اسمك أو حسابك أو جهازك. نستعملها لمعرفة الأسئلة الأصعب وتحسين الشروح.', 'We send the question id, whether the answer was right, the seconds spent and the lesson you opened — never your name, account or device. It shows the academy which questions are hardest so the explanations can improve.', '只发送题号、对错、用时和打开的课程编号，不含姓名、账号或设备信息，用于找出最难的题并改进讲解。')}</small></span></label></div>
         <div id="offCard"></div>
+        ${MEEP_UI.tgCard()}
         <div><button class="btn ghost" id="rs" style="color:var(--bad)">${t('resetProgress')}</button></div>
       </div>`;
     if (window.MEEP_OFFLINE) MEEP_OFFLINE.card($('#offCard', v));
     bindLang(v);
     $$('#dg button', v).forEach(b => b.onclick = () => { prefs.digits = b.dataset.v; savePrefs(); vSettings(v); });
     $$('#th button', v).forEach(b => b.onclick = () => { prefs.theme = b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
+    $$('#fsz button', v).forEach(b => b.onclick = () => { prefs.fs = +b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
     $('#shr', v).onchange = e => { prefs.share = e.target.checked; savePrefs(); if (!prefs.share) safeSet('meep:tally', { q: [], l: [] }); toast('✓'); };
     $('#rs', v).onclick = () => { if (confirm(t('resetConfirm'))) { try { localStorage.removeItem(dataKey()); } catch (e) { } loadData(); saveData(); if (window.MEPAccount && user && user.cloud) MEPAccount.pushNow('csca'); toast('✓'); } };
   }
@@ -1202,7 +1244,7 @@
     v.innerHTML = `<div class="crumbs"><a href="#/home">${t('home')}</a> / ${t('about')}</div>
       <div class="hero"><div class="row" style="gap:18px"><img src="../assets/brand/meep-mark.webp" alt="MEEP" style="width:86px;height:86px;object-fit:contain;position:relative"><div><h1 style="margin:0">${t('brand')}</h1><div style="color:var(--gold-2);font-weight:800">${t('brandSub')}</div><p style="margin:6px 0 0">${t('tagline')}</p></div></div></div>
       <div class="grid g2" style="margin-top:18px">
-        <div class="card"><h3>${t('designerRole')}</h3><div class="row"><span class="qnum" style="width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),var(--gold));font-size:22px">ب</span><div><b style="font-size:18px">${t('designerName')}</b><div class="muted">${t('designer')}</div></div></div>
+        <div class="card"><h3>${t('designerRole')}</h3><a class="fd-card" href="..${MEEP_FOUNDER.page[prefs.lang]}">${MEEP_FOUNDER.svg(64)}<span><b>${MEEP_FOUNDER.name(prefs.lang)}</b><small>${prefs.lang === 'en' ? MEEP_FOUNDER.ar : MEEP_FOUNDER.en}</small><i>${L(MEEP_FOUNDER.title)}</i></span></a>
           <p class="muted" style="margin-top:12px">${t('founder')} · ${t('contact')}: <a href="tel:${CFG.founderPhone.replace(/\s/g, '')}" dir="ltr">${CFG.founderPhone}</a> · <a href="${CFG.founderWhatsApp}" target="_blank" rel="noopener">WhatsApp ↗</a></p>
 </div>
         <div class="card"><h3>❖ ${t('bank')}</h3><p><b>${N(c.total)}</b> ${t('totalQ')} — <b>${N(c.exam)}</b> ${t('examSourced')} · <b>${N(c.trial)}</b> ${t('trialMade')}</p>

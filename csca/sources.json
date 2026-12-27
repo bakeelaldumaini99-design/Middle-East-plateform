@@ -2,6 +2,7 @@
   "note": "Content files of the CSCA Academy, in load order. Read by tools/csca/build.js (which splits them into lazy chunks) and tools/seo/build.js. Not loaded by the browser directly.",
   "core": [
     "js/config.js",
+    "js/founder.js",
     "js/i18n.js",
     "js/mathr.js",
     "js/curriculum.js",
@@ -74,6 +75,7 @@
     "js/study.js",
     "js/vocab.js",
     "js/cbt.js",
+    "js/qx.js",
     "js/assistant.js",
     "js/features.js",
     "js/academy.js",
@@ -85,9 +87,99 @@
     "css/academy.css",
     "css/v2.css",
     "css/landing.css",
-    "css/ui.css"
+    "css/ui.css",
+    "css/v3.css"
   ],
   "admin": [
-    "js/admin.js"
-  ]
+    "js/admin.js",
+    "js/center.js"
+  ],
+  "features": {
+    "concepts": [
+      "js/concepts.js",
+      "css/concepts.css"
+    ],
+    "expr": [
+      "js/expr.js"
+    ],
+    "studio": [
+      "js/studio-core.js",
+      "js/studio-rel.js",
+      "js/studio-facts.js",
+      "js/studio-math.js",
+      "js/studio-zh.js",
+      "js/studio-ui.js",
+      "css/studio.css"
+    ],
+    "scan": [
+      "js/reader.js",
+      "js/scan.js",
+      "css/scan.css"
+    ],
+    "bulk": [
+      "js/bulk.js",
+      "css/bulk.css"
+    ],
+    "solve": [
+      "js/match.js",
+      "js/solve.js"
+    ],
+    "plot": [
+      "js/plot.js"
+    ],
+    "board": [
+      "js/board.js",
+      "css/board.css"
+    ],
+    "coach": [
+      "js/coach.js",
+      "css/coach.css"
+    ],
+    "zhread": [
+      "js/dict.js",
+      "js/zhread.js",
+      "css/zhread.css"
+    ],
+    "tools": [
+      "js/elements.js",
+      "js/tools.js",
+      "js/tools-lab.js",
+      "css/tools.css"
+    ],
+    "unis": [
+      "js/unis.js",
+      "css/unis.css"
+    ]
+  },
+  "featureDeps": {
+    "studio": [
+      "expr"
+    ],
+    "scan": [
+      "solve",
+      "concepts"
+    ],
+    "bulk": [
+      "scan",
+      "admin"
+    ],
+    "solve": [
+      "studio"
+    ],
+    "plot": [
+      "expr"
+    ],
+    "board": [
+      "solve",
+      "concepts",
+      "plot"
+    ],
+    "coach": [
+      "studio",
+      "concepts"
+    ],
+    "zhread": [
+      "words"
+    ]
+  }
 }

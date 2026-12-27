@@ -28,7 +28,7 @@
 
   function ensure() {
     const d = D(); if (!d) return null;
-    ['nb', 'sv', 'notes', 'lsv', 'qt', 'vocab', 'badges', 'wk', 'place', 'lo'].forEach(k => { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; });
+    ['nb', 'sv', 'notes', 'lsv', 'qt', 'vocab', 'badges', 'wk', 'place', 'lo', 'award'].forEach(k => { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; });
     if (!d.goal) d.goal = { q: 20, min: 30, words: 10, t: 0 };
     return d;
   }
@@ -96,6 +96,38 @@
     return r.r < 0.4 ? 'found' : r.r < 0.55 ? 'beg' : r.r < 0.7 ? 'int' : r.r < 0.85 ? 'adv' : 'ready';
   }
 
+  /* ------------------------------------------------------------ the likely reason of a wrong answer
+     Read from the evidence only: the chosen option against the right one, and the time taken. Always shown as "likely";
+     the student can correct it, and their choice is the one that counts. */
+  const CAUSES = ['concept', 'sign', 'calc', 'unit', 'law', 'lang', 'read', 'time'];
+  function numOf(x) {
+    let s = String(x && typeof x === 'object' ? x.en || x.ar || x.zh : x == null ? '' : x).replace(/\$|\\[,;! ]/g, ''); const um = s.match(/\\u\{([^}]*)\}/), u = um ? um[1] : ''; s = s.replace(/\\u\{[^}]*\}/g, '').replace(/^[A-Za-z_\\]+\s*=\s*/, '').replace(/−/g, '-').replace(/\^\{?\\circ\}?|°|%/g, '').trim();
+    let m = /^(-?)(\d*)\\d?frac\{(-?\d+)\}\{(\d+)\}$/.exec(s); if (m) return { v: (m[1] ? -1 : 1) * ((+m[2] || 0) + m[3] / m[4]), u };
+    m = /^(-?\d+(?:\.\d+)?)(?:\s*(?:\\times|×)\s*10\^\{?(-?\d+)\}?)?$/.exec(s); if (m) return { v: +m[1] * Math.pow(10, +(m[2] || 0)), u };
+    m = /^(-?)(\d*)\\sqrt\{(\d+)\}$/.exec(s); if (m) return { v: (m[1] ? -1 : 1) * (+m[2] || 1) * Math.sqrt(+m[3]), u }; return null;
+  }
+  const NEG = /错误|不正确|不属于|不是|不能|不可能|\bnot\b|\bexcept\b|incorrect|\bfalse\b|غير صحيح|خاطئ|ليس|لا يمكن|ما عدا/i;
+  function cause(q, sel, ms) {
+    if (!q || sel == null || sel === q.a) return '';
+    const lim = EXPECT_MS[q.s] || 75000; if (ms > 2 * lim) return 'time';
+    if (ms && ms < 7000 && q.s !== 'chinese') return 'read';
+    if (q.s === 'chinese') return 'lang';
+    const a = numOf(q.o[sel]), b = numOf(q.o[q.a]), raw = o => String(typeof o === 'object' ? o.en || o.ar : o).replace(/\s|\$/g, '');
+    if (a && b) {
+      if (a.u !== b.u && Math.abs(a.v - b.v) < 1e-9) return 'unit';
+      if (b.v && Math.abs(a.v + b.v) < 1e-9) return 'sign';
+      if (b.v && a.v) { const k = Math.abs(a.v / b.v), l = Math.log10(k), sci = Math.abs(l) > 0.5 && Math.abs(l - Math.round(l)) < 1e-6; if (sci || [3.6, 60, 3600].some(z => Math.abs(k / z - 1) < 0.01 || Math.abs(k * z - 1) < 0.01)) return 'unit'; }
+      const nums = String((q.q && (q.q.en || q.q.ar)) || '').match(/\d+(?:\.\d+)?/g) || []; if (nums.length > 1 && nums.some(n => +n === a.v)) return 'read';
+      if (b.v && a.v) { const k = Math.abs(a.v / b.v); if ([2, 0.5, 4, 0.25, 3, 1 / 3, Math.PI, 1 / Math.PI].some(z => Math.abs(k / z - 1) < 0.005) && q.s !== 'math') return 'law'; }
+      if (Math.abs(a.v - b.v) <= Math.max(2, 0.35 * Math.abs(b.v))) return 'calc';
+      return q.s === 'math' ? 'calc' : 'law';
+    }
+    const x = raw(q.o[sel]), y = raw(q.o[q.a]); if (/[+-]/.test(x + y) && x !== y && x.replace(/[+-]/g, '') === y.replace(/[+-]/g, '')) return 'sign';
+    if (NEG.test(String((q.q && (q.q.en || q.q.ar)) || ''))) return 'read';
+    return 'concept';
+  }
+  const causeOf = (q, e) => (e && e.tag) || (e && e.c) || (e && e.sel != null ? cause(q, e.sel, 0) : '') || (e && e.sk ? 'time' : 'concept');
+
   /* ------------------------------------------------------------ answers → notebook, timing */
   function onAnswer(q, ok, info) {
     const d = ensure(); if (!d) return;
@@ -104,15 +136,15 @@
     const e = d.nb[q.id];
     if (!ok) {
       const lv = mastery(q.l).lv;
-      if (!e) d.nb[q.id] = { w: 1, st: 0, due: now() + SRS[0] * DAY, add: now(), last: now(), sel: info.sel != null ? info.sel : null, s: q.s, l: q.l, tag: '', arch: 0, t: now() };
+      if (!e) d.nb[q.id] = { w: 1, st: 0, due: now() + SRS[0] * DAY, add: now(), last: now(), sel: info.sel != null ? info.sel : null, s: q.s, l: q.l, tag: '', c: cause(q, info.sel, info.ms), arch: 0, t: now() };
       else {
-        e.w = (e.w || 0) + 1; e.sel = info.sel != null ? info.sel : e.sel; e.last = now(); e.arch = 0;
+        e.w = (e.w || 0) + 1; e.sel = info.sel != null ? info.sel : e.sel; e.c = cause(q, info.sel, info.ms) || e.c; if (e.sk) delete e.sk; e.last = now(); e.arch = 0;
         e.st = levelIndex(lv) <= 1 || lv === 'none' ? 0 : Math.max(0, (e.st || 0) - 2);   // weak topic: back to day 1
         e.due = now() + SRS[e.st] * DAY; e.t = now();
       }
     } else if (e && !e.arch) {
       if (info.review || now() >= (e.due || 0) - 6 * 3600000) {          // only a review answer moves the schedule on
-        e.st = Math.min(SRS.length, (e.st || 0) + 1); e.last = now(); e.t = now();
+        e.st = Math.min(SRS.length, (e.st || 0) + 1); e.ok = (e.ok || 0) + 1; e.last = now(); e.t = now();
         if (e.st >= SRS.length) { e.arch = 1; e.mastered = now(); } else e.due = now() + SRS[e.st] * DAY;
       }
     }
@@ -128,6 +160,10 @@
     d.nbMig = now(); M().save();
     return old.length;
   }
+  /* a question left blank in an exam also enters the notebook, marked as skipped */
+  function onSkip(q) { const d = ensure(); if (!d || d.nb[q.id]) return; d.nb[q.id] = { w: 0, sk: 1, st: 0, due: now() + SRS[0] * DAY, add: now(), last: now(), sel: null, s: q.s, l: q.l, tag: '', c: 'time', arch: 0, t: now() }; }
+  /* how well corrected mistakes are remembered: right answers among all answers given at review time */
+  function retention() { const d = ensure(); let ok = 0, bad = 0; Object.values(d.nb).forEach(x => { ok += x.ok || 0; bad += Math.max(0, (x.w || 1) - 1); }); return { n: ok + bad, r: ok + bad ? ok / (ok + bad) : null }; }
   function nbList(opts) {
     const d = ensure(); opts = opts || {};
     return Object.keys(d.nb).map(id => Object.assign({ id }, d.nb[id])).filter(x => (opts.arch ? x.arch : !x.arch) && (!opts.s || x.s === opts.s) && (!opts.due || x.due <= now() + 3600000));
@@ -254,15 +290,15 @@
   function mergeMaps(a, b) { const o = Object.assign({}, b || {}); Object.keys(a || {}).forEach(k => { o[k] = newer(a[k], o[k]); }); return o; }
   function merge(o, a, b) {
     a = a || {}; b = b || {};
-    ['nb', 'sv', 'notes', 'lsv', 'vocab', 'place', 'wk', 'lo'].forEach(k => { o[k] = mergeMaps(a[k], b[k]); });
+    ['nb', 'sv', 'notes', 'lsv', 'vocab', 'place', 'wk', 'lo', 'award'].forEach(k => { o[k] = mergeMaps(a[k], b[k]); });
     o.qt = Object.assign({}, b.qt || {}); Object.keys(a.qt || {}).forEach(k => { if (!o.qt[k] || (a.qt[k][1] || 0) > (o.qt[k][1] || 0)) o.qt[k] = a.qt[k]; });
     const done = x => !Object.keys(x.ans || {}).length || x.nbMig;           // a copy from the older version still has mistakes to carry over
     o.nbMig = done(a) && done(b) ? Math.max(a.nbMig || 0, b.nbMig || 0) : 0;
     o.badges = Object.assign({}, b.badges || {}, a.badges || {});
     o.goal = newer(a.goal, b.goal) || { q: 20, min: 30, words: 10, t: 0 };
-    o.prof = newer(a.prof, b.prof) || null;
+    o.prof = newer(a.prof, b.prof) || null; o.fin = newer(a.fin, b.fin) || null;
     return o;
   }
 
-  window.MEEP_ENGINE = { SRS, LEVELS, LV_NAME, EXPECT_MS, ensure, mastery, readiness, subjectLevel, levelName, levelIndex, weightOf, lessonsOf, lessonItems, lessonOfId, diffOf, onAnswer, carryOver, nbList, dueCount, nbSet, nbRemove, isSaved, toggleSave, savedIds, isLessonSaved, toggleLesson, note, setNote, next, recommendations, today, goal, setGoal, weekKey, weeklySet, weekStats, BADGES, checkBadges, merge, dayKey, hash };
+  window.MEEP_ENGINE = { SRS, LEVELS, LV_NAME, EXPECT_MS, ensure, mastery, readiness, subjectLevel, levelName, levelIndex, weightOf, lessonsOf, lessonItems, lessonOfId, diffOf, CAUSES, cause, causeOf, onSkip, retention, onAnswer, carryOver, nbList, dueCount, nbSet, nbRemove, isSaved, toggleSave, savedIds, isLessonSaved, toggleLesson, note, setNote, next, recommendations, today, goal, setGoal, weekKey, weeklySet, weekStats, BADGES, checkBadges, merge, dayKey, hash };
 })();

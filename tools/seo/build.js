@@ -333,8 +333,8 @@ ${table([L(T('الميزة', 'Feature', '功能'), lg), L(T('التفاصيل', 
 ${table([L(UI.subject, lg), L(UI.count, lg)], SUBJECTS.map(s => [esc(L(SUBJ[s], lg)), fmt(S.bySubject[s] || 0)]))}
 <p class="meta">${esc(L(UI.dataUpdated, lg))}: ${dateTxt(DATA_DATE, lg)} · <a href="/csca/guide/stats.json">stats.json</a></p>
 <h2>${esc(L(T('من نحن', 'Who we are', '关于我们'), lg))}</h2>
-<p>${esc(L(T('مؤسسة الشرق الأوسط التعليمية منصة تعليمية مستقلة أسسها بكيل شاجع الدميني لمساعدة الطلاب العرب والدوليين على الدراسة في الصين وغيرها: التحضير لاختبار CSCA، وأدلة المنح، وأدوات التقديم.', 'Middle East Educational Platform is an independent educational platform founded by Bakeel Shajea Al-Dumaini to help Arab and international students study in China and beyond: CSCA preparation, scholarship guides and application tools.', '中东教育平台是由Bakeel Shajea Al-Dumaini创办的独立教育平台，帮助阿拉伯及国际学生赴华等地留学：CSCA备考、奖学金指南与申请工具。'), lg))}</p>
-<p><a href="/opportunities/about.html">${esc(L(UI.about, lg))}</a> · <a href="/opportunities/founder.html">${esc(L(UI.founder, lg))}</a> · <a href="/privacy.html">${esc(L(UI.privacy, lg))}</a> · <a href="/terms.html">${esc(L(UI.terms, lg))}</a> · <a href="/credits/">${esc(L(UI.credits, lg))}</a></p>`,
+<p>${esc(L(T('مؤسسة الشرق الأوسط التعليمية منصة تعليمية مستقلة أسسها ' + ORG.founder.ar + ' لمساعدة الطلاب العرب والدوليين على الدراسة في الصين وغيرها: التحضير لاختبار CSCA، وأدلة المنح، وأدوات التقديم.', 'Middle East Educational Platform is an independent educational platform founded by ' + ORG.founder.en + ' to help Arab and international students study in China and beyond: CSCA preparation, scholarship guides and application tools.', '中东教育平台是由 ' + ORG.founder.en + ' 创办的独立教育平台，帮助阿拉伯及国际学生赴华等地留学：CSCA备考、奖学金指南与申请工具。'), lg))}</p>
+<p><a href="/opportunities/about.html">${esc(L(UI.about, lg))}</a> · <a href="/founder/${lg === 'ar' ? '' : lg + '/'}">${esc(L(UI.founder, lg))}: ${esc(L(ORG.founder, lg))}</a> · <a href="/privacy.html">${esc(L(UI.privacy, lg))}</a> · <a href="/terms.html">${esc(L(UI.terms, lg))}</a> · <a href="/credits/">${esc(L(UI.credits, lg))}</a></p>`,
     ld: [{ '@type': 'AboutPage', name: L(PAGES['about-platform'].h1, lg), about: { '@id': SITE + '/#org' } }] };
 };
 
@@ -348,7 +348,7 @@ function vars(k) {
 /* ---------- layout ---------- */
 function orgLd() {
   return { '@type': ['Organization', 'EducationalOrganization'], '@id': SITE + '/#org', name: ORG.name.en, alternateName: [ORG.name.ar, 'منصة الشرق الأوسط التعليمية', ORG.name.zh, ORG.short],
-    url: SITE + '/', logo: SITE + '/meep-emblem.png', founder: { '@type': 'Person', name: ORG.founder.en, alternateName: ORG.founder.ar, url: SITE + '/opportunities/founder.html' }, sameAs: ORG.sameAs };
+    url: SITE + '/', logo: SITE + '/meep-emblem.png', founder: { '@type': 'Person', name: ORG.founder.en, alternateName: ORG.founder.ar, url: SITE + '/founder/' }, sameAs: ORG.sameAs };
 }
 function page(slug, lg) {
   const p = PAGES[slug], v = vars(slug), { body, ld } = BODY[slug](lg);
@@ -412,7 +412,7 @@ ${SHELL.foot(lg, `<a href="/csca/">${esc(L(T('أكاديمية CSCA', 'CSCA Acad
 }
 
 /* ---------- legacy public pages: head block ---------- */
-const EXCLUDE = /^(en|zh)\/index\.html$|^(404|offline)\.html$|(^|\/)(admin|verify)\.html$|^opportunities\/account\.html$|^templates\/|^csca\/guide\/|^articles\/|^tools\//;
+const EXCLUDE = /^(en|zh)\/index\.html$|^(404|offline)\.html$|(^|\/)(admin|verify)\.html$|^opportunities\/account\.html$|^templates\/|^csca\/guide\/|^articles\/|^tools\/|^founder\//;
 function publicPages() {
   const files = cp.execSync("git ls-files '*.html'", { cwd: ROOT }).toString().trim().split('\n');
   return files.filter(f => !EXCLUDE.test(f)).filter(f => {
@@ -470,7 +470,7 @@ function sitemap(pages) {
   const guide = NAV.flatMap(slug => LANGS.map(lg => `<url><loc>${abs(urlOf(slug, lg))}</loc><lastmod>${MODIFIED}</lastmod>${LANGS.map(l => `<xhtml:link rel="alternate" hreflang="${HREF[l]}" href="${abs(urlOf(slug, l))}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(urlOf(slug, 'ar'))}"/></url>`));
   const homeAlt = ['/', '/en/', '/zh/'].map((u, i) => `<xhtml:link rel="alternate" hreflang="${['ar', 'en', 'zh-Hans'][i]}" href="${SITE + u}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`;
   const legacy = pages.map(f => f === 'index.html' ? `<url><loc>${SITE}/</loc>${homeAlt}</url>` : `<url><loc>${SITE + pretty(f)}</loc></url>`)
-    .concat(['/en/', '/zh/'].map(u => `<url><loc>${SITE + u}</loc>${homeAlt}</url>`));
+    .concat(FOUNDER_PAGE.urls.map(u => `<url><loc>${SITE + u}</loc></url>`), ['/en/', '/zh/'].map(u => `<url><loc>${SITE + u}</loc>${homeAlt}</url>`));
   const arts = ARTS.urls.map(a => `<url><loc>${SITE + a.loc}</loc><lastmod>${a.lastmod}</lastmod></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${legacy.concat(arts, guide).join('\n')}\n</urlset>\n`;
 }
@@ -505,7 +505,7 @@ ${ARTS.list.map(a => `- [${a.h1}](${SITE + a.loc}): ${a.desc}`).join('\n')}
 - [Universities explorer](${SITE}/explore/)
 
 ## About and policies
-- [About](${SITE}/opportunities/about.html) · [Founder](${SITE}/opportunities/founder.html) · [Privacy](${SITE}/privacy.html) · [Terms](${SITE}/terms.html)
+- [About](${SITE}/opportunities/about.html) · [Founder: ${ORG.founder.en} (${ORG.founder.ar})](${SITE}/founder/) · [Privacy](${SITE}/privacy.html) · [Terms](${SITE}/terms.html)
 - Official channels: Telegram ${ORG.sameAs[0]} · WhatsApp ${ORG.sameAs[1]}
 
 ## Exam facts sources
@@ -532,6 +532,7 @@ if (CHECK) {
 write(path.join(ROOT, 'csca/guide/stats.json'), statsOut);
 for (const slug of NAV) for (const lg of LANGS) write(path.join(ROOT, urlOf(slug, lg).slice(1), 'index.html'), page(slug, lg));
 require('./home').run(write);
+const FOUNDER_PAGE = require('./founder'); FOUNDER_PAGE.run(write);
 const ARTS = require('./articles').run(write);
 const pre = require('./prerender').run(write);
 const pubs = publicPages();

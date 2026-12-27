@@ -18,15 +18,19 @@
   let WL = null;
   const CATS = () => [
     ['math', 'sigma', M().L(M().SUBJ.math.name)], ['physics', 'atom', M().L(M().SUBJ.physics.name)], ['chemistry', 'flask', M().L(M().SUBJ.chemistry.name)],
-    ['exam', 'file', T('لغة الاختبار', 'Exam language', '考试用语')], ['c', 'users', T('الحياة الجامعية', 'Campus life', '校园生活')], ['s', 'book', T('الدراسة والعلوم', 'Study and science', '学习与科学')], ['h', 'globe', T('الثقافة', 'Culture', '文化')]
+    ['exam', 'file', T('لغة الاختبار', 'Exam language', '考试用语')], ['c', 'users', T('الحياة الجامعية', 'Campus life', '校园生活')], ['s', 'book', T('الدراسة والعلوم', 'Study and science', '学习与科学')], ['h', 'globe', T('الثقافة', 'Culture', '文化')], ['my', 'bookmark', T('كلمات حفظتها من الأسئلة', 'Saved from questions', '题中收藏')]
   ];
   function words() {
     if (WL) return WL;
     const W = window.WORDBANK || {}, seen = new Set(), out = [];
     ['math', 'physics', 'chemistry', 'exam'].forEach(c => (W[c] || []).forEach(w => { if (seen.has(w[2])) return; seen.add(w[2]); out.push({ zh: w[2], py: w[3], ar: w[0], en: w[1], c }); }));
     ((window.ZH && ZH.words) || []).forEach(w => { if (seen.has(w[0])) return; seen.add(w[0]); out.push({ zh: w[0], py: w[1], en: w[2], ar: w[3], c: w[4] || 'c' }); });
+    const V = M().data().vocab || {}; Object.keys(V).forEach(k => { const x = V[k] && V[k].x; if (!x || seen.has(k) || !/^[\u4e00-\u9fff]{1,12}$/.test(k)) return; seen.add(k); out.push({ zh: k, py: String(x[0]), ar: String(x[1]), en: String(x[2]), c: 'my' }); });
     return (WL = out);
   }
+  /* a word saved while reading: due at once; words that are not in the trainer keep their meaning in the record */
+  function add(w) { const D = M().data(); D.vocab = D.vocab || {}; if (D.vocab[w.zh]) return; const now = Date.now(), r = { st: 0, due: now, n: 0, ok: 0, w: 0, hard: 0, t: now }; if (!words().some(x => x.zh === w.zh)) r.x = [w.py, w.ar, w.en]; D.vocab[w.zh] = r; WL = null; M().save(); }
+  const VAPI = { words, add, sayBtn: (t, id) => sayBtn(t, id), bindSay: el => bindSay(el), say: (t, r) => say(t, r), canSpeak: () => canSpeak() };
   const mean = w => lg() === 'ar' ? w.ar : w.en;
   const other = w => lg() === 'ar' ? w.en : w.ar;
   const rec = w => (M().data().vocab || {})[w.zh];
@@ -229,6 +233,6 @@
     draw('');
   }
 
-  window.MEEP_VOCAB = { words, grade, counts: () => counts(words()), due: () => counts(words()).due };
+  window.MEEP_VOCAB = Object.assign(VAPI, { words, grade, counts: () => counts(words()), due: () => counts(words()).due });
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { words: vWords });
 })();

@@ -17,10 +17,11 @@ const SRC = {
   dates: 'https://cas.moe/site/news/csca-exam-china-entrance-test-international-students'
 };
 
+const FOUNDER = require('../../csca/js/founder.js'); // the official names live there only
 const ORG = {
   name: T('مؤسسة الشرق الأوسط التعليمية', 'Middle East Educational Platform', '中东教育平台'),
   short: 'MEEP',
-  founder: T('بكيل شاجع الدميني', 'Bakeel Shajea Al-Dumaini', 'Bakeel Shajea Al-Dumaini'),
+  founder: T(FOUNDER.ar, FOUNDER.en, FOUNDER.en),
   url: 'https://middleeast.stream/',
   sameAs: [
     'https://t.me/mideast99',

@@ -1,0 +1,1079 @@
+# Academy dictionary of the general and exam words that occur in the question bank: word=Arabic=English. Written by the academy. Pinyin is added by tools/csca/dict/build.py.
+的=أداة ربط (الـ / ـه)=particle linking a word to its noun
+选=يختار=choose
+为=يكون / يساوي / من أجل=is; equals; for
+是=يكون / هو=to be
+在=في / عند=in; at
+与=و / مع=and; with
+中=في / وسط=in; middle
+点=نقطة=point
+象限=ربع (في المستوى)=quadrant
+得=نحصل على=get; obtain
+取=نأخذ (قيمة)=take (a value)
+解=يحل / حل=solve; solution
+不=لا / غير=not
+去=يذهب / يزيل=go; remove
+分母=المقام=denominator
+下列=التالية / مما يلي=the following
+且=و أيضًا (شرطان معًا)=and (both conditions)
+很=جدًا=very
+意思=معنى=meaning
+设=نفرض=let; suppose
+个=وحدة عدّ عامة=general measure word
+解集=مجموعة الحل=solution set
+两个=اثنان=two
+到=إلى / يصل=to; reach
+时=عندما / زمن=when; time
+由=من / بواسطة=from; by
+方向=اتجاه=direction
+也=أيضًا=also
+直接=مباشرة=directly
+向=نحو=towards
+都=كلهم / جميعًا=all; both
+所以=لذلك=therefore
+量=كمية / مقدار=quantity
+上=على / فوق=on; above
+从=من=from
+表示=يمثّل / يعبّر عن=represent; express
+公共=مشترك=common
+正=موجب=positive
+有=يوجد / لديه=have; there is
+他=هو=he
+分别=على الترتيب / كلًّا على حدة=respectively
+物体=جسم=object
+第一=الأول=first
+第二=الثاني=second
+第三=الثالث=third
+第四=الرابع=fourth
+大小=مقدار / حجم=magnitude; size
+关于=بالنسبة إلى / حول=about; with respect to
+圆心=مركز الدائرة=centre of a circle
+词=كلمة=word
+条件=شرط=condition
+号=رقم / علامة=number; sign
+距离=مسافة=distance
+后=بعد=after
+完=ينتهي=finish
+垂直=عمودي=perpendicular
+垂直于=عمودي على=perpendicular to
+出=يخرج=out; come out
+问=يسأل=ask
+用=يستعمل=use
+含=يحتوي=contain
+解得=بالحل نحصل على=solving gives
+怎么=كيف=how
+物质=مادة=substance
+再=مرة أخرى / ثم=again; then
+终边=الضلع النهائي للزاوية=terminal side
+注意=انتبه=note; pay attention
+每天=كل يوم=every day
+变化=تغيّر=change
+原文=النص الأصلي=original text
+同一=نفس=the same
+吃=يأكل=eat
+同=نفس / مع=same; with
+以后=بعد ذلك=after; later
+相同=متساوٍ / متماثل=the same
+端点=طرف / نقطة نهاية=endpoint
+觉得=يشعر / يرى أن=feel; think
+数轴=خط الأعداد=number line
+水平=أفقي / مستوى=horizontal; level
+若=إذا=if
+早上=الصباح=morning
+起床=يستيقظ=get up
+早饭=الفطور=breakfast
+这样=هكذا=like this
+给出=يعطي=give
+做=يعمل=do
+以=بواسطة / بـ=with; by
+不能=لا يستطيع=cannot
+属于=ينتمي إلى=belong to
+移动=يتحرك=move
+走路=يمشي=walk
+部分=جزء=part
+坐=يجلس / يركب=sit; take (transport)
+所有=كل=all
+平行=موازٍ=parallel
+最小=الأصغر=smallest
+最小值=أصغر قيمة=minimum value
+最大=الأكبر=largest
+最大值=أكبر قيمة=maximum value
+不变=ثابت لا يتغير=unchanged
+自行车=دراجة هوائية=bicycle
+公共汽车=حافلة=bus
+骑=يركب (دراجة)=ride
+能=يستطيع=can
+代入=يعوّض=substitute
+向上=إلى أعلى=upward
+向下=إلى أسفل=downward
+变为=يصبح=become
+一=واحد=one
+之间=بين=between
+了=أداة تدل على تمام الفعل=particle: completed action
+列出=يكتب / يسرد=list; write out
+个数=عدد العناصر=number of items
+是否=هل=whether
+减小=ينقص=decrease
+坐地铁=يركب المترو=take the metro
+就=عندئذٍ=then
+轴=محور=axis
+值=قيمة=value
+学校=مدرسة=school
+下=تحت=under; down
+真数=العدد داخل اللوغاريتم=argument of a logarithm
+平移=إزاحة (انسحاب)=translation (shift)
+生成=ينتج / يتكوّن=form; produce
+无法=لا يمكن=unable to
+说法=قول / عبارة=statement
+拉力=قوة الشد=tension; pull
+根式=مقدار جذري=radical
+静止=ساكن=at rest
+准线=الدليل (في القطع المكافئ)=directrix
+坐标=إحداثيات=coordinates
+组=مجموعة / زوج=group; set
+偶次=من درجة زوجية=of even degree
+被开方数=ما تحت الجذر=radicand
+此处=هنا=here
+极性=قطبية=polarity
+哪个=أيّ=which
+符号=رمز / إشارة=symbol; sign
+或=أو=or
+负=سالب=negative
+左=يسار=left
+右=يمين=right
+开口=فتحة / اتجاه الفتح=opening
+内=داخل=inside
+原式=المقدار الأصلي=original expression
+负极=القطب السالب=negative electrode
+正极=القطب الموجب=positive electrode
+拼音=بينيين=pinyin
+真=صحيح / حقيقي=true
+多少=كم=how much; how many
+实验室=مختبر=laboratory
+零=صفر=zero
+导线=سلك موصل=wire
+先=أولًا=first
+比较=يقارن=compare
+两边=الطرفان=both sides
+判断=يحكم / يحدّد=judge; determine
+参考=مرجع=reference
+相等=متساويان=equal
+去掉=يحذف=remove
+关系=علاقة=relation
+增大=يزداد=increase
+数=عدد=number
+非=ليس / غير=non-; not
+之外=خارج / ما عدا=outside; except
+范围=مدى / نطاق=range
+取值范围=مجموعة القيم الممكنة=range of values
+汉字=الحرف الصيني=Chinese character
+一定=حتمًا / معيّن=certainly; a certain
+不一定=ليس بالضرورة=not necessarily
+经过=يمر بـ=pass through
+移项=نقل الحد إلى الطرف الآخر=move a term
+渐近线=خط مقارب=asymptote
+强度=شدة=intensity
+读=يقرأ=read
+对=صحيح / بالنسبة إلى=correct; for
+空气=هواء=air
+重复=يكرر=repeat
+确定=يحدّد=determine
+放热=طارد للحرارة=release heat
+吸热=ماص للحرارة=absorb heat
+稀释=تخفيف (محلول)=dilute
+充分=كافٍ=sufficient
+两点=نقطتان / الساعة الثانية=two points; two o'clock
+水=ماء=water
+等于=يساوي=equals
+通=يمر / موصول=through; connected
+介质=وسط (مادي)=medium
+定律=قانون=law
+入射角=زاوية السقوط=angle of incidence
+折射角=زاوية الانكسار=angle of refraction
+反射角=زاوية الانعكاس=angle of reflection
+分式=كسر جبري=fraction
+安培力=قوة أمبير=Ampère force
+洛伦兹力=قوة لورنتز=Lorentz force
+光=ضوء=light
+内能=الطاقة الداخلية=internal energy
+间=بين=between
+限定=يقيّد=restrict
+场强=شدة المجال=field strength
+匀强=منتظم (مجال)=uniform (field)
+词语=لفظ / تعبير=words and phrases
+公式=صيغة / قانون=formula
+二=اثنان=two
+三=ثلاثة=three
+四=أربعة=four
+五=خمسة=five
+六=ستة=six
+七=سبعة=seven
+八=ثمانية=eight
+九=تسعة=nine
+十=عشرة=ten
+整数=عدد صحيح=integer
+正整数=عدد صحيح موجب=positive integer
+运算=عملية حسابية=operation
+但是=لكن=but
+但=لكن=but
+次=مرة / أُس=times; power
+可以=يمكن=can
+可=يمكن=can; may
+相近=متقارب=close; similar
+小明=شياو مينغ (اسم)=Xiao Ming (a name)
+不但=ليس فقط=not only
+而且=بل أيضًا=but also
+化为=يحوّل إلى=change into
+大=كبير=big
+沿=على طول=along
+磁通量=التدفق المغناطيسي=magnetic flux
+虽然=على الرغم من=although
+其余=الباقي=the rest
+过=يمر / سبق أن=pass; past
+使=يجعل=make
+全部=كل=all
+时间=زمن=time
+原点=نقطة الأصل=origin
+递减=متناقص=decreasing
+递增=متزايد=increasing
+交点=نقطة التقاطع=intersection point
+均=كلها / متساوٍ=all; equal
+截距=الجزء المقطوع من المحور=intercept
+零点=صفر الدالة=zero of a function
+平衡=توازن=equilibrium; balance
+除以=يقسم على=divided by
+初=ابتدائي=initial
+线圈=ملف=coil
+我=أنا=I
+我们=نحن=we
+你=أنت=you
+她=هي=she
+它=هو (لغير العاقل)=it
+它们=هي (لغير العاقل)=they
+不是=ليس=is not
+两=اثنان=two
+离=يبعد عن=away from
+合力=محصلة القوى=resultant force
+波速=سرعة الموجة=wave speed
+加速=يتسارع=accelerate
+减速=يتباطأ=decelerate
+作=يعمل / يرسم=make; draw
+部首=جذر الحرف الصيني=radical of a character
+相反=معاكس=opposite
+组成=يتكوّن من=consist of
+几=كم / بضع=how many; several
+第几=أي ترتيب=which (ordinal)
+令=نضع / ليكن=let
+各=كل واحد=each
+其中=حيث / منها=where; among them
+增加=يزيد=increase
+减少=يقلل=reduce
+间距=المسافة بين=spacing
+分解=يحلل / يتفكك=decompose; factorise
+乙酸=حمض الإيثانويك (الخليك)=acetic acid
+又=أيضًا / مرة أخرى=also; again
+大于=أكبر من=greater than
+小于=أصغر من=less than
+大于等于=أكبر من أو يساوي=greater than or equal to
+合并=يجمع / يدمج=combine
+原来=في الأصل=original
+速率=مقدار السرعة / معدل=speed; rate
+做功=يبذل شغلًا=do work
+标况=الظروف القياسية=standard conditions
+标准状况=الظروف القياسية=standard conditions
+即使=حتى لو=even if
+因为=لأن=because
+第=بادئة العدد الترتيبي=ordinal prefix
+把=أداة تقديم المفعول به=marks the object before the verb
+被=أداة المبني للمجهول=marks the passive
+倾斜角=زاوية الميل=angle of inclination
+成=يصبح=become
+总=كلي=total
+带=يحمل / مشحون=carry; charged
+长=طويل / طول=long; length
+比=أداة المقارنة / نسبة=than; ratio
+配方=إكمال المربع=completing the square
+需=يحتاج=need
+需要=يحتاج=need
+检验=يتحقق=check
+倍=ضعف (مرات)=times (multiple)
+下落=يسقط=fall
+作用=تأثير=action; effect
+相距=يبعد أحدهما عن الآخر=be apart
+小球=كرة صغيرة=small ball
+酸性=حمضي=acidic
+碱性=قاعدي=alkaline
+中性=متعادل=neutral
+只=فقط=only
+如果=إذا=if
+处=موضع=place
+化简=يبسّط=simplify
+改变=يغيّر=change
+类型=نوع=type
+线=خط=line
+受=يتأثر بـ=be acted on by
+受到=يتعرض لـ=receive; be subject to
+受力=القوى المؤثرة=forces acting
+守恒=حفظ (مقدار)=conservation
+弹簧=نابض=spring
+弹力=قوة المرونة=elastic force
+电势差=فرق الجهد=potential difference
+条纹=أهداب (التداخل)=fringes
+活泼=نشيط (كيميائيًا)=reactive
+量词=كلمة عدّ=measure word
+近义词=مرادف=synonym
+反义词=ضد=antonym
+只要=ما دام=as long as
+只有=فقط إذا=only if
+选择=يختار=choose
+满足=يحقق (شرطًا)=satisfy
+负数=عدد سالب=negative number
+正数=عدد موجب=positive number
+完全=تمامًا=completely
+加=زائد / يضيف=plus; add
+减=ناقص / يطرح=minus; subtract
+乘=يضرب=multiply
+展开=ينشر (قوسًا)=expand
+射入=يدخل (شعاع)=enter (a ray)
+发生=يحدث=happen
+盐酸=حمض الهيدروكلوريك=hydrochloric acid
+硫酸=حمض الكبريتيك=sulfuric acid
+浓硫酸=حمض الكبريتيك المركز=concentrated sulfuric acid
+稀硫酸=حمض الكبريتيك المخفف=dilute sulfuric acid
+稀盐酸=حمض الهيدروكلوريك المخفف=dilute hydrochloric acid
+硝酸=حمض النيتريك=nitric acid
+无=لا يوجد=without; none
+得到=يحصل على=obtain
+斜面=مستوى مائل=inclined plane
+路程=المسافة المقطوعة=distance travelled
+光滑=أملس=smooth
+粗糙=خشن=rough
+物块=كتلة / قالب=block
+木块=قطعة خشب=wooden block
+木箱=صندوق خشبي=wooden box
+既=كلاهما (…و…)=both (… and …)
+题=سؤال=question
+式=مقدار / صيغة=expression
+对应=يقابل=correspond
+相加=يجمع=add together
+相减=يطرح أحدهما من الآخر=subtract
+及=و=and
+位于=يقع في=located at
+不必要=غير لازم=not necessary
+必要=لازم=necessary
+光线=شعاع ضوئي=light ray
+线速度=السرعة الخطية=linear speed
+点电荷=شحنة نقطية=point charge
+接触=يلامس=contact
+导体=موصل=conductor
+克=غرام=gram
+千克=كيلوغرام=kilogram
+乙醇=إيثانول=ethanol
+排布=ترتيب=arrangement
+双缝=الشقّان=double slit
+对称轴=محور التماثل=axis of symmetry
+对称=تماثل=symmetry
+先求=نوجد أولًا=first find
+按=حسب=according to
+电源=مصدر كهربائي=power source
+分子式=الصيغة الجزيئية=molecular formula
+化学式=الصيغة الكيميائية=chemical formula
+照射=يضيء / يسلط الضوء=shine on
+逸出功=دالة الشغل=work function
+不同=مختلف=different
+有关=متعلق بـ=related to
+无关=غير متعلق بـ=unrelated to
+等=إلخ / متساوٍ=etc.; equal
+区间=فترة (مجال)=interval
+于=في / عند=at; in
+并=و / في الوقت نفسه=and
+两种=نوعان=two kinds
+夹角=الزاوية المحصورة=included angle
+钠=صوديوم=sodium
+谁=من=who
+通过=يمر عبر / بواسطة=through; by
+不等号=علامة المتباينة=inequality sign
+非空=غير خالٍ=non-empty
+等温=ثابت درجة الحرارة=isothermal
+等压=ثابت الضغط=isobaric
+等容=ثابت الحجم=isochoric
+绝热=كظوم (بلا تبادل حراري)=adiabatic
+玻璃=زجاج=glass
+常温下=في درجة حرارة الغرفة=at room temperature
+配成=يحضّر (محلولًا)=make up (a solution)
+成语=مثل صيني من أربعة أحرف=idiom
+还=أيضًا / ما زال=also; still
+汉语=اللغة الصينية=Chinese language
+将=سوف / أداة تقديم المفعول=will; marks the object
+看=ينظر=look
+每个=كل واحد=each
+每=كل=every
+其=ـه / ـها (ضمير)=its; their
+中点=نقطة المنتصف=midpoint
+本身=نفسه=itself
+某=معيّن=a certain
+竖直=رأسي=vertical
+进入=يدخل=enter
+升高=يرتفع=rise
+降低=ينخفض=lower
+同种=من النوع نفسه=of the same kind
+法线=العمود المقام=normal line
+乙烯=إيثين=ethene
+乙炔=إيثاين=ethyne
+乙烷=إيثان=ethane
+丙烷=بروبان=propane
+甲烷=ميثان=methane
+苯=بنزين (عطري)=benzene
+甲苯=تولوين=toluene
+乙醛=إيثانال=ethanal
+乙酸乙酯=إيثانوات الإيثيل=ethyl acetate
+醛=ألدهيد=aldehyde
+取出=يُخرج=take out
+水解=تحلل مائي=hydrolysis
+人=شخص=person
+填入=يملأ=fill in
+填=يملأ=fill in
+分=يقسم / دقيقة=divide; minute
+如何=كيف=how
+汽车=سيارة=car
+车=مركبة=vehicle
+火车=قطار=train
+传播=ينتشر=propagate
+共=معًا / الإجمالي=together; in total
+几个=عدة / كم=several; how many
+变号=يغيّر الإشارة=change sign
+交换=يبدّل=exchange
+余弦定理=قانون جيوب التمام=law of cosines
+正弦定理=قانون الجيوب=law of sines
+平均=متوسط=average
+匀速=بسرعة ثابتة=at constant speed
+匀速直线=بسرعة ثابتة في خط مستقيم=uniform straight-line
+匀加速=بتسارع ثابت=uniformly accelerated
+焰色=لون اللهب=flame colour
+化学键=رابطة كيميائية=chemical bond
+极性键=رابطة قطبية=polar bond
+氢气=غاز الهيدروجين=hydrogen gas
+氧气=غاز الأكسجين=oxygen gas
+氯气=غاز الكلور=chlorine gas
+二氧化碳=ثاني أكسيد الكربون=carbon dioxide
+法=طريقة=method
+方法=طريقة=method
+保存=يحفظ=store; keep
+保持=يحافظ على=maintain
+会=سوف / يستطيع=will; can
+虚部=الجزء التخيلي=imaginary part
+实部=الجزء الحقيقي=real part
+虚数=عدد تخيلي=imaginary number
+实数=عدد حقيقي=real number
+共轭复数=المرافق المركب=complex conjugate
+差=فرق=difference
+和=و / مجموع=and; sum
+积=حاصل الضرب=product
+商=ناتج القسمة=quotient
+斜=مائل=oblique
+临界角=الزاوية الحرجة=critical angle
+选项=خيار=option
+地面=سطح الأرض=ground
+之比=النسبة بين=ratio of
+之比为=النسبة بينها=the ratio is
+呈=يظهر (لونًا)=show; appear
+能级=مستوى طاقة=energy level
+白=أبيض=white
+白色=أبيض=white
+黄色=أصفر=yellow
+绿色=أخضر=green
+红色=أحمر=red
+紫色=بنفسجي=purple
+无色=عديم اللون=colourless
+颜色=لون=colour
+让=يجعل / يدع=let; make
+空格=فراغ=blank space
+多=كثير / أكثر=many; more
+少=قليل=few
+轴对称=متماثل حول محور=symmetric about an axis
+静摩擦力=قوة الاحتكاك الساكن=static friction
+摩擦=احتكاك=friction
+摩擦力=قوة الاحتكاك=friction force
+全反射=الانعكاس الكلي=total internal reflection
+产生=ينتج=produce
+热力学温度=درجة الحرارة المطلقة=absolute temperature
+切割=يقطع (خطوط المجال)=cut (field lines)
+正向=الاتجاه الموجب=positive direction
+反向=الاتجاه المعاكس=opposite direction
+同向=في الاتجاه نفسه=same direction
+逆向=عكسي=reverse
+开尔文=كلفن=kelvin
+衰变=اضمحلال=decay
+要=يجب / يريد=must; want
+搭配=تركيب لفظي مناسب=collocation
+中国=الصين=China
+没有=لا يوجد=not have
+前=قبل / أمام=before; first
+地=أداة الحال / أرض=adverb particle; ground
+小=صغير=small
+可能=ممكن=possible
+不可能=مستحيل=impossible
+项=حد=term
+当=عندما=when
+取值=قيمة المتغير=value taken
+滑动=ينزلق=slide
+正电荷=شحنة موجبة=positive charge
+负电荷=شحنة سالبة=negative charge
+绳=حبل=rope
+开始=يبدأ=begin
+振子=هزاز=oscillator
+振动=اهتزاز=vibration
+匝=لفّة=turn (of a coil)
+水中=في الماء=in water
+该=هذا المذكور=this; the said
+外界=المحيط الخارجي=surroundings
+反应物=مادة متفاعلة=reactant
+生成物=مادة ناتجة=product
+溶于=يذوب في=dissolve in
+溶解=يذوب=dissolve
+浓=مركّز=concentrated
+稀=مخفف=dilute
+失=يفقد=lose
+代数和=المجموع الجبري=algebraic sum
+还是=أم / ما زال=or; still
+固定=ثابت=fixed
+说=يقول=say
+单调=رتيب (دالة)=monotonic
+种=نوع=kind
+一种=نوع من=a kind of
+之=أداة ملكية فصحى=of (literary)
+恒=دائمًا / ثابت=always; constant
+恒定=ثابت=constant
+定点=نقطة ثابتة=fixed point
+逐项=حدًّا حدًّا=term by term
+递推=تكراري=recursive
+库仑=كولوم=coulomb
+示数=قراءة الجهاز=reading
+感应电流=تيار مستحث=induced current
+感应=حث=induction
+拉=يسحب=pull
+推=يدفع=push
+原=أصلي=original
+长度=طول=length
+直=مستقيم=straight
+置换=إحلال=displacement (reaction)
+石灰水=ماء الجير=limewater
+条=وحدة عدّ للأشياء الطويلة=measure word for long things
+刹车=يكبح=brake
+能否=هل يمكن=whether it can
+停止=يتوقف=stop
+气味=رائحة=smell
+加成=إضافة (تفاعل)=addition
+取代=استبدال (تفاعل)=substitution
+张=وحدة عدّ للأشياء المسطحة=measure word for flat things
+顺序=ترتيب=order
+数据=بيانات=data
+合适=مناسب=suitable
+大量=كمية كبيرة=a large amount
+成立=صحيح / متحقق=hold true
+平方=مربع (تربيع)=square
+红=أحمر=red
+平面=مستوى=plane
+相切=مماس=tangent
+相交=يتقاطع=intersect
+相离=منفصلان=separate
+位置=موضع=position
+高度=ارتفاع=height
+外力=قوة خارجية=external force
+落地=يصل إلى الأرض=land
+入射光=الضوء الساقط=incident light
+共同=مشترك=common
+伸长=يستطيل=stretch
+两端=الطرفان=both ends
+滑=ينزلق=slide
+自由=حر=free
+最=الأكثر=most
+结构=بنية=structure
+混合物=خليط=mixture
+混合=يخلط=mix
+升温=يرفع الحرارة=heat up
+降温=يخفض الحرارة=cool down
+光照=الإضاءة=illumination
+加热=يسخّن=heat
+圆锥=مخروط=cone
+圆柱=أسطوانة=cylinder
+球=كرة=sphere; ball
+正方体=مكعب=cube
+长方体=متوازي مستطيلات=cuboid
+棱长=طول الحرف=edge length
+表面积=مساحة السطح=surface area
+向心=نحو المركز=centripetal
+双=مزدوج=double
+这=هذا=this
+这些=هذه=these
+才=عندئذ فقط=only then
+工作=عمل=work
+哪=أي=which
+奇偶性=الزوجية والفردية=parity
+偶=زوجي=even
+奇=فردي=odd
+互异=مختلفة بعضها عن بعض=distinct
+唯一=وحيد=unique
+式子=مقدار=expression
+提出=يُخرج (عاملًا) / يطرح=take out; put forward
+所=ما / الذي=that which
+弦=وتر / جيب=chord
+接=يوصل=connect
+作用力=قوة الفعل=acting force
+反作用力=قوة رد الفعل=reaction force
+一根=واحد (لشيء طويل)=one (long thing)
+写=يكتب=write
+剩余=متبقٍ=remaining
+过量=زائد=excess
+足量=كمية كافية=sufficient amount
+充要=لازم وكافٍ=necessary and sufficient
+充要条件=شرط لازم وكافٍ=necessary and sufficient condition
+好=جيد=good
+要求=يتطلب=require
+标准=معيار=standard
+冷=بارد=cold
+热=حار=hot
+新=جديد=new
+更=أكثر=more
+状态=حالة=state
+而=و / لكن=and; but
+主要=رئيسي=main
+重合=منطبق=coincide
+故=لذلك=hence
+存在=يوجد=exist
+因=بسبب=because of
+共线=على استقامة واحدة=collinear
+图=شكل=figure
+越=كلما=the more
+镜面=سطح المرآة=mirror surface
+劲度系数=ثابت النابض=spring constant
+光密介质=وسط أكبر كثافة ضوئية=optically denser medium
+光疏介质=وسط أقل كثافة ضوئية=optically rarer medium
+整体=ككل=as a whole
+体=جسم=body
+氧化物=أكسيد=oxide
+加入=يضيف=add
+变=يتغير=change
+官能团=مجموعة وظيفية=functional group
+褪色=يزول لونه=fade
+常见=شائع=common
+幂=قوة (أُس)=power
+价电子=إلكترونات التكافؤ=valence electrons
+吗=أداة سؤال=question particle
+必须=يجب=must
+放在=يوضع في=put in
+已=قد=already
+已知=معلوم / معطى=given
+纯=نقي=pure
+依次=بالترتيب=in turn
+定理=نظرية=theorem
+基本=أساسي=basic
+自变量=المتغير المستقل=independent variable
+底数=الأساس=base
+坐标轴=محور الإحداثيات=coordinate axis
+排除=يستبعد=eliminate
+情形=حالة=case
+情况=حالة=situation
+下标=دليل سفلي=subscript
+过程=عملية=process
+颗粒=جسيمات=particles
+磁感线=خطوط المجال المغناطيسي=magnetic field lines
+运行=يعمل / يدور=run; orbit
+布朗运动=الحركة البراونية=Brownian motion
+互为=كل منهما للآخر=mutually
+化合=اتحاد كيميائي=combination
+通入=يمرر (غازًا) في=pass (gas) into
+加压=يزيد الضغط=increase the pressure
+相连=متصل=connected
+隔离法=طريقة العزل=isolation method
+电梯=مصعد=lift
+台秤=ميزان=scale
+起=ابتداءً من / يرتفع=from; rise
+天=يوم=day
+满=ممتلئ=full
+充满=يملأ=fill
+重=ثقيل / وزن=heavy; weight
+真实=حقيقي=real
+着=أداة استمرار الفعل=particle: continuing action
+达到=يصل إلى=reach
+现在=الآن=now
+跑步=يجري=run
+跑=يجري=run
+中间=في الوسط=middle
+站=يقف / محطة=stand; station
+一直=دائمًا / باستمرار=always; all along
+特别=خاصة / جدًا=especially
+分开=يفصل=separate
+顶点=رأس=vertex
+通项=الحد العام=general term
+括号=قوس=bracket
+指向=يشير إلى=point to
+火星=المريخ=Mars
+牛顿=نيوتن=newton
+质点=جسيم نقطي=particle (point mass)
+压缩=يضغط=compress
+机械能=الطاقة الميكانيكية=mechanical energy
+等效=مكافئ=equivalent
+至=إلى=to
+至少=على الأقل=at least
+至多=على الأكثر=at most
+真空=فراغ (تفريغ)=vacuum
+高=عالٍ / ارتفاع=high; height
+低=منخفض=low
+根据=وفقًا لـ=according to
+加倍=يتضاعف=double
+决定=يحدّد / يقرر=decide; determine
+外=خارج=outside
+现象=ظاهرة=phenomenon
+电解质=إلكتروليت=electrolyte
+干燥=جاف=dry
+浑浊=عكر=cloudy
+澄清=صافٍ=clear
+溴水=ماء البروم=bromine water
+溴=بروم=bromine
+种类=أنواع=kinds
+掷=يرمي (نردًا)=throw
+骰子=نرد=dice
+点数=عدد النقاط=number of points
+换算=يحوّل (وحدات)=convert
+牵引力=قوة الجر=traction force
+反弹=يرتد=rebound
+理想=مثالي=ideal
+理想气体=غاز مثالي=ideal gas
+称为=يسمى=is called
+碳原子=ذرة كربون=carbon atom
+通式=صيغة عامة=general formula
+首=أول=first
+首项=الحد الأول=first term
+末=أخير=last
+座=وحدة عدّ للجبال والمباني=measure word for buildings
+想=يفكر / يريد=think; want
+压力=قوة ضاغطة=pressing force
+足够=كافٍ=enough
+书籍=كتب=books
+书=كتاب=book
+美好=جميل=beautiful
+发现=يكتشف=discover
+屏幕=شاشة=screen
+任何=أي=any
+观众=جمهور=audience
+表演=عرض=performance
+认识=يعرف=know
+注重=يهتم بـ=attach importance to
+诗人=شاعر=poet
+本书=هذا الكتاب=this book
+找=يبحث عن=look for
+简单=بسيط=simple
+包含=يحتوي على=contain
+年=سنة=year
+以上=أعلاه / فأكثر=above; or more
+即=أي=that is
+仍=ما زال=still
+对角线=قطر (في مضلع)=diagonal
+同时=في الوقت نفسه=at the same time
+定义=تعريف=definition
+特斯拉=تسلا=tesla
+韦伯=ويبر=weber
+伏特=فولت=volt
+焦耳=جول=joule
+安培=أمبير=ampere
+欧姆=أوم=ohm
+穿过=يعبر=pass through
+释放=يطلق=release
+边缘=حافة=edge
+处于=يكون في (حالة)=be in (a state)
+曲线=منحنى=curve
+轨迹=مسار / محل هندسي=path; locus
+轨道=مدار=orbit
+强=قوي=strong
+弱=ضعيف=weak
+放置=يوضع=place
+定则=قاعدة=rule
+左手定则=قاعدة اليد اليسرى=left-hand rule
+右手定则=قاعدة اليد اليمنى=right-hand rule
+段=قطعة / مرحلة=segment
+通电=يمر فيه تيار=carrying current
+引力=قوة الجاذبية=gravitational attraction
+同系物=متماثلات (سلسلة متجانسة)=homologues
+单质=عنصر حر=elementary substance
+无味=بلا رائحة=odourless
+制=يصنع=make
+难溶物=مادة شحيحة الذوبان=poorly soluble substance
+氢氧化钠=هيدروكسيد الصوديوم=sodium hydroxide
+超重=زيادة الوزن الظاهري=apparent overweight
+失重=انعدام الوزن=weightlessness
+内阻=المقاومة الداخلية=internal resistance
+双键=رابطة ثنائية=double bond
+三键=رابطة ثلاثية=triple bond
+才能=عندئذ يستطيع=only then can
+支=وحدة عدّ للأقلام=measure word for pens
+件=وحدة عدّ للملابس والأشياء=measure word for clothes, items
+本=وحدة عدّ للكتب=measure word for books
+朵=وحدة عدّ للأزهار=measure word for flowers
+台=وحدة عدّ للأجهزة=measure word for machines
+棵=وحدة عدّ للأشجار=measure word for trees
+匹=وحدة عدّ للخيل=measure word for horses
+练习=تدريب=exercise; practise
+下雨=تمطر=rain
+天气=طقس=weather
+总之=باختصار=in short
+好处=فائدة=benefit
+网上=على الإنترنت=online
+购物=تسوّق=shopping
+理科=المواد العلمية=science subjects
+句=جملة=sentence
+句子=جملة=sentence
+推=يدفع / يستنتج=push; deduce
+非常=جدًا=very
+很多=كثير=many
+空间=فضاء / مساحة=space
+跳舞=يرقص=dance
+方式=أسلوب=way
+英雄=بطل=hero
+古典=كلاسيكي=classical
+效果=أثر / نتيجة=effect
+记录=يسجل=record
+丰富=غني=rich
+内容=محتوى=content
+喜欢=يحب=like
+姑娘=فتاة=girl
+里=داخل=in
+什么=ماذا=what
+提供=يوفر=provide
+带来=يجلب=bring
+纵坐标=الإحداثي الصادي=y-coordinate
+横坐标=الإحداثي السيني=x-coordinate
+交=يقطع=intersect
+一点=نقطة / قليلًا=a point; a little
+一点儿=قليلًا=a little
+随=مع / تبعًا لـ=along with
+起点=نقطة البداية=starting point
+终点=نقطة النهاية=end point
+闭合=مغلق=closed
+物理量=كمية فيزيائية=physical quantity
+月球=القمر=the Moon
+行驶=يسير (مركبة)=travel (vehicle)
+声波=موجة صوتية=sound wave
+横波=موجة مستعرضة=transverse wave
+纵波=موجة طولية=longitudinal wave
+发热=ينتج حرارة=give off heat
+面=وجه / سطح=face; surface
+粒子=جسيم=particle
+铁=حديد=iron
+铜=نحاس=copper
+银=فضة=silver
+带电=مشحون=charged
+不计=يُهمل=neglect
+忽略=يُهمل=ignore
+带电粒子=جسيم مشحون=charged particle
+节=وحدة عدّ للحصص=measure word for lessons
+最终=في النهاية=finally
+酒精=كحول=alcohol
+液体=سائل=liquid
+固体=صلب=solid
+气体=غاز=gas
+发出=يصدر=emit
+化学变化=تغير كيميائي=chemical change
+物理变化=تغير فيزيائي=physical change
+化学性质=خاصية كيميائية=chemical property
+同主族=من المجموعة الرئيسية نفسها=same main group
+同周期=من الدورة نفسها=same period
+共存=يوجدان معًا=coexist
+粉末=مسحوق=powder
+外层=الطبقة الخارجية=outer shell
+羧基=مجموعة الكربوكسيل=carboxyl group
+羟基=مجموعة الهيدروكسيل=hydroxyl group
+鉴别=يميز بين=distinguish
+透过=يمر خلال=pass through
+还原性=خاصية الاختزال=reducing property
+氧化性=خاصية الأكسدة=oxidising property
+强酸=حمض قوي=strong acid
+弱酸=حمض ضعيف=weak acid
+核=نواة=nucleus
+湿润=رطب=moist
+石蕊试纸=ورق عباد الشمس=litmus paper
+液面=سطح السائل=liquid surface
+食物=طعام=food
+阳离子=أيون موجب=cation
+阴离子=أيون سالب=anion
+早=مبكر=early
+生活=حياة=life
+安静=هادئ=quiet
+给=يعطي / لأجل=give; to
+忙=مشغول=busy
+公园=حديقة=park
+因果关系=علاقة سببية=cause and effect
+明天=غدًا=tomorrow
+假设=يفترض=suppose
+月饼=كعكة القمر=mooncake
+春秋=عصر الربيع والخريف=Spring and Autumn period
+思想家=مفكر=thinker
+唐朝=أسرة تانغ=Tang dynasty
+清朝=أسرة تشينغ=Qing dynasty
+现代=حديث=modern
+红楼梦=حلم الجناح الأحمر (رواية)=Dream of the Red Chamber
+作者=مؤلف=author
+爱好=هواية=hobby
+回=يعود / مرة=return; time
+难=صعب=difficult
+学=يتعلم=learn
+学习=يدرس=study
+学生=طالب=student
+同学=زميل دراسة=classmate
+老师=معلّم=teacher
+大学=جامعة=university
+字=حرف / كلمة=character
+请=من فضلك=please
+意义=مغزى=significance
+积极=إيجابي / نشيط=active; positive
+司机=سائق=driver
+事故=حادث=accident
+活动=نشاط=activity
+措施=إجراء=measure (step)
+开心=سعيد=happy
+重新=من جديد=again
+务必=لا بد=be sure to
+困难=صعوبة=difficulty
+优秀=ممتاز=excellent
+错=خطأ=wrong
+微笑=ابتسامة=smile
+有趣=ممتع=interesting
+像=يشبه=resemble
+李白=لي باي (شاعر)=Li Bai (poet)
+休息=يستريح=rest
+人们=الناس=people
+文字=نص مكتوب=written text
+主旨=الفكرة الرئيسية=main idea
+尤其=خاصة=especially
+集=مجموعة=set
+全=كل=whole
+中心=مركز=centre
+一次=مرة واحدة / من الدرجة الأولى=once; first-degree
+极端=متطرف=extreme
+韦达定理=علاقة فييتا (مجموع الجذور وحاصل ضربها)=Vieta's formulas
+解析=شرح الحل=explanation
+所求=المطلوب=what is asked
+圈=دورة / دائرة=lap; circle
+边=ضلع=side
+直角三角形=مثلث قائم الزاوية=right triangle
+等边三角形=مثلث متساوي الأضلاع=equilateral triangle
+直径=قطر الدائرة=diameter
+外切=تماس خارجي=externally tangent
+内切=تماس داخلي=internally tangent
+连线=الخط الواصل=line joining
+价格=سعر=price
+抛=يقذف=throw
+放=يضع=put
+转动=يدور=rotate
+均匀=منتظم=uniform
+射=يطلق=shoot
+平面镜=مرآة مستوية=plane mirror
+距=يبعد=be at a distance from
+空气阻力=مقاومة الهواء=air resistance
+阻力=مقاومة (قوة معيقة)=resistance force
+标量=كمية قياسية=scalar
+矢量=كمية متجهة=vector quantity
+作用点=نقطة التأثير=point of action
+性质=خاصية=property
+倾角=زاوية الميل=angle of slope
+乘客=راكب=passenger
+只能=لا يمكن إلا=can only
+总是=دائمًا=always
+引起=يسبب=cause
+描述=يصف=describe
+相邻=متجاور=adjacent
+消耗=يستهلك=consume
+一列=صف / موجة واحدة=one row; one wave
+恰好=بالضبط=exactly
+打=يضرب=hit
+纸=ورق=paper
+就是=هو بالضبط=is exactly
+蒸发=يتبخر=evaporate
+斥力=قوة تنافر=repulsion
+物=شيء=thing
+饱和=مشبع=saturated
+同素异形体=متآصلات=allotropes
+同位素=نظائر=isotopes
+同分异构体=متزامرات (أيزومرات)=isomers
+蔗糖=سكروز=sucrose
+石墨=غرافيت=graphite
+正确=صحيح=correct
+不正确=غير صحيح=incorrect
+正确的是=الصحيح هو=the correct one is
+错误的是=الخطأ هو=the wrong one is
+下列说法正确的是=أي العبارات التالية صحيحة=which of the following statements is correct
+使得=بحيث=such that
+有意义=له معنى (معرّف)=is defined
+任意=أي (اختياري)=any; arbitrary
+对任意=لكل=for any
+互相=بعضهم بعضًا=each other
+相互=متبادل=mutual
+之和=مجموع=sum of
+之差=الفرق بين=difference between
+之积=حاصل ضرب=product of
+由此=من هذا=from this
+因此=لذلك=therefore
+然后=ثم=then
+首先=أولًا=first of all
+如下=كما يلي=as follows
+如图所示=كما في الشكل=as shown in the figure
+下图=الشكل التالي=the figure below
+结果=نتيجة=result
+答案=جواب=answer
+计算=يحسب=calculate
+求出=أوجد=find
+等差=متتابع حسابيًا=arithmetic (sequence)
+等比=متتابع هندسيًا=geometric (sequence)
+公差=أساس المتتابعة الحسابية=common difference
+公比=أساس المتتابعة الهندسية=common ratio
+斜率=ميل=slope
+周长=محيط=perimeter
+面积=مساحة=area
+体积=حجم=volume
+底面=القاعدة=base (face)
+侧面=وجه جانبي=lateral face
+角=زاوية=angle
+锐角=زاوية حادة=acute angle
+钝角=زاوية منفرجة=obtuse angle
+直角=زاوية قائمة=right angle
+边长=طول الضلع=side length
+袋=كيس=bag
+概率=احتمال=probability
+随机=عشوائي=random
+一共=المجموع=altogether
+每次=كل مرة=each time
+质量=كتلة=mass
+溶质=مذاب=solute
+生=ينتج / يولد=produce; be born
+熔点=درجة الانصهار=melting point
+沸点=درجة الغليان=boiling point
+密度=كثافة=density
+燃烧=يحترق=burn
+沉淀=راسب=precipitate
+气泡=فقاعات=bubbles
+试管=أنبوب اختبار=test tube
+烧杯=كأس زجاجي=beaker
+量筒=مخبار مدرج=measuring cylinder
+天平=ميزان=balance
+过滤=ترشيح=filtration
+搅拌=يحرّك=stir
+实验=تجربة=experiment
+反应=تفاعل=reaction
+主族=مجموعة رئيسية=main group
+原子核=نواة الذرة=atomic nucleus
+电荷=شحنة كهربائية=electric charge
+速度=سرعة متجهة=velocity
+力=قوة=force
+运动=حركة=motion
+直线=خط مستقيم=straight line
+圆=دائرة=circle
+圆周运动=حركة دائرية=circular motion
+半径=نصف قطر=radius
+周期=دورة / زمن دوري=period
+函数=دالة=function
+方程=معادلة=equation
+不等式=متباينة=inequality
+奇函数=دالة فردية=odd function
+偶函数=دالة زوجية=even function
+减函数=دالة متناقصة=decreasing function
+集合=مجموعة=set

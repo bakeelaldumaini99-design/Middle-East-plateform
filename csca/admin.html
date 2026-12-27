@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>سجل الشهادات | منصة الشرق الأوسط التعليمية</title>
   <link rel="icon" href="../assets/brand/logo-96.png" type="image/png">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../fonts/fonts.css">
   <style>
     :root { --wine: #7a0d1e; --navy: #14204a; --gold: #c39a3c; --bg: #f6f4fa; --card: #fff; --line: #e7e2ee; --muted: #6f6880; --ink: #2a2430; }
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #13141b; --card: #1d1f2a; --line: #2c2f3d; --muted: #a39db3; --ink: #ece9f3; } }
@@ -66,7 +66,7 @@
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function img(id, w) { return id ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 800) : ''; }
     function fmt(d) { try { return new Date(d).toLocaleString('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return d; } }
-    if (!EP) { $('#msg').innerHTML = '⚠️ لم يُضبط رابط السجل بعد: ضع رابط Google Apps Script في <code>csca/js/config.js</code> (certEndpoint). راجع <code>csca/certificates/SETUP-AR.md</code>.'; $('#go').disabled = true; return; }
+    if (!EP) { $('#msg').innerHTML = 'انتقل سجل الشهادات إلى لوحة الإدارة: <a href="./#/admin?t=certs">الشهادات</a>.'; $('#go').disabled = true; return; }
     function load(key) {
       $('#msg').textContent = '⏳ جارٍ التحميل…';
       fetch(EP + '?action=list&key=' + encodeURIComponent(key)).then(function (r) { return r.json(); }).then(function (j) {

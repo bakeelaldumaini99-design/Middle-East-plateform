@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>التحقق من الشهادة | منصة الشرق الأوسط التعليمية</title>
+  <title>التحقق من الشهادة | أكاديمية الشرق الأوسط لاختبار CSCA</title>
+  <meta name="author" content="BAKEEL SHAJEA SHAJEA ALDUMAINI — بكيل شاجع شاجع الدميني">
   <link rel="icon" href="../assets/brand/logo-96.png" type="image/png">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&family=Noto+Sans+SC:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&family=Noto+Sans+SC:wght@500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../fonts/fonts.css">
   <style>
-    :root { --wine: #7a0d1e; --navy: #14204a; --gold: #c39a3c; --bg: #f6f4fa; --card: #fff; --line: #e7e2ee; --muted: #6f6880; --ink: #2a2430; }
+    :root { --wine: #102C4C; --navy: #07182E; --gold: #D4AF37; --bg: #F7F9FC; --card: #fff; --line: #e7e2ee; --muted: #6f6880; --ink: #2a2430; }
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #13141b; --card: #1d1f2a; --line: #2c2f3d; --muted: #a39db3; --ink: #ece9f3; } }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Tajawal, Tahoma, sans-serif; background: var(--bg); color: var(--ink); }
@@ -17,7 +18,7 @@
     main { max-width: 760px; margin: 22px auto; padding: 0 16px 40px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(20,20,60,.07); }
     input { font: inherit; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); flex: 1; min-width: 220px; text-transform: uppercase; }
-    button { font: 700 .95rem Tajawal, sans-serif; border: 0; border-radius: 10px; padding: 11px 20px; background: linear-gradient(90deg, var(--wine), #2b3a8f); color: #fff; cursor: pointer; }
+    button { font: 700 .95rem Tajawal, sans-serif; border: 0; border-radius: 10px; padding: 11px 20px; background: linear-gradient(90deg, #07182E, #102C4C); color: #fff; cursor: pointer; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; }
     .ok { border: 2px solid #1f9d55; } .bad { border: 2px solid #d64545; }
     .res h2 { margin: 0 0 8px; font-family: Cairo, sans-serif; }
@@ -28,35 +29,44 @@
   </style>
 </head>
 <body>
-  <header><img src="../assets/brand/logo-96.png" alt=""><h1>التحقق من شهادة · Verify a certificate · 证书核验</h1><div style="opacity:.85">منصة الشرق الأوسط التعليمية — أكاديمية CSCA</div></header>
+  <header><img src="../assets/brand/logo-96.png" alt=""><h1>التحقق من شهادة · Verify a certificate · 证书核验</h1><div style="opacity:.9">أكاديمية الشرق الأوسط لاختبار CSCA · MIDDLE EAST CSCA ACADEMY</div><div id="vfd" style="opacity:.85;font-size:.9rem"></div></header>
   <main>
     <div class="card">
       <label for="id"><b>رقم الشهادة · Certificate No. · 证书编号</b></label>
-      <div class="row" style="margin-top:8px"><input id="id" dir="ltr" placeholder="MEP-MAT-XXXXXXX"><button id="go">تحقق · Verify</button></div>
+      <div class="row" style="margin-top:8px"><input id="id" dir="ltr" placeholder="MEP-MAT-XXXXXXXXXX"><button id="go">تحقق · Verify</button></div>
     </div>
-    <div id="res" style="margin-top:16px"></div>
+    <div id="res" style="margin-top:16px" role="status"></div>
   </main>
   <script src="js/config.js"></script>
+  <script src="js/founder.js"></script>
+  <script>document.getElementById("vfd").textContent = MEEP_FOUNDER.say("founder", "ar") + " · " + MEEP_FOUNDER.en;</script>
   <script>
   (function () {
-    var EP = (window.MEEP_CONFIG || {}).certEndpoint, $ = function (s) { return document.querySelector(s); };
+    var C = window.MEEP_CONFIG || {}, FD = window.MEEP_FOUNDER, $ = function (s) { return document.querySelector(s); }, box = $('#res');
+    var SUB = { math: ['الرياضيات', 'Mathematics', '数学'], physics: ['الفيزياء', 'Physics', '物理'], chemistry: ['الكيمياء', 'Chemistry', '化学'], chinese: ['اللغة الصينية الأكاديمية', 'Academic Chinese', '专业汉语'], all: ['البرنامج الكامل', 'Complete programme', '全科课程'] };
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function say(cls, h, p) { box.innerHTML = '<div class="card res ' + cls + '"><h2>' + h + '</h2>' + (p ? '<p class="muted">' + p + '</p>' : '') + '</div>'; }
+    function row(k, v) { return '<dt>' + k + '</dt><dd>' + v + '</dd>'; }
     function check() {
       var id = $('#id').value.trim().toUpperCase(); if (!id) return;
       history.replaceState(null, '', '?id=' + encodeURIComponent(id));
-      if (!EP) { $('#res').innerHTML = '<div class="card muted">خدمة التحقق غير مفعّلة بعد · Verification is not enabled yet.</div>'; return; }
-      $('#res').innerHTML = '<div class="card muted">⏳ …</div>';
-      fetch(EP + '?action=verify&id=' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (j) {
-        if (!j.ok) { $('#res').innerHTML = '<div class="card bad res"><h2>❌ غير موجودة · Not found · 未找到</h2><p class="muted">تأكد من كتابة الرقم كما هو على الشهادة. · Check the number as printed on the certificate.</p></div>'; return; }
-        var c = j.cert;
-        $('#res').innerHTML = '<div class="card ok res"><h2>✅ شهادة صحيحة · Valid certificate · 证书有效</h2><dl>' +
-          '<dt>الاسم · Name</dt><dd>' + esc(c.nameAr) + '<br>' + esc(c.nameEn) + (c.nameZh ? ' · ' + esc(c.nameZh) : '') + '</dd>' +
-          '<dt>المادة · Subject</dt><dd>' + esc(c.subjectAr) + '<br>' + esc(c.subjectEn) + ' · <span style="font-family:Noto Sans SC">' + esc(c.subjectZh) + '</span></dd>' +
-          '<dt>نسبة الصواب · Accuracy</dt><dd>' + esc(c.accuracy) + '%</dd>' +
-          '<dt>تاريخ الإصدار · Issued</dt><dd dir="ltr" style="text-align:right">' + esc(String(c.issuedAt).slice(0, 10)) + '</dd>' +
-          '<dt>الرقم · No.</dt><dd dir="ltr" style="text-align:right">' + esc(c.certId) + '</dd></dl>' +
-          (c.certFileId ? '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(c.certFileId) + '&sz=w1200" alt="certificate">' : '') + '</div>';
-      }).catch(function () { $('#res').innerHTML = '<div class="card bad muted">تعذر الاتصال · Connection failed.</div>'; });
+      if (!C.supabaseUrl) return say('', 'التحقق غير متاح · Verification is not available · 暂不可核验');
+      say('', '… جارٍ التحقق · Checking · 核验中');
+      fetch(C.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/csca_cert_verify', { method: 'POST', headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: id }) }).then(function (r) {
+        if (r.status === 404) { say('', 'سجل الشهادات لم يُفعَّل بعد · The register is not switched on yet · 登记尚未启用'); return; }
+        if (!r.ok) throw new Error(r.status);
+        return r.json().then(function (c) {
+          if (!c || !c.code) return say('bad', 'غير موجودة في السجل · Not in the register · 登记册中未找到', 'تأكد من كتابة الرقم كما هو على الشهادة. · Check the number as printed on the certificate. · 请核对证书上的编号。');
+          if (c.revoked) return say('bad', 'شهادة مسحوبة · Withdrawn certificate · 已撤销', 'سحبت الأكاديمية هذه الشهادة. · The academy withdrew this certificate. · 学院已撤销此证书。');
+          var aw = /^award-/.test(c.kind), t = SUB[c.kind.replace('award-', '')] || ['', '', ''];
+          box.innerHTML = '<div class="card ok res"><h2>شهادة مسجلة · Recorded certificate · 已登记证书</h2><dl>' +
+            row('الاسم · Name · 姓名', esc(c.name_ar) + '<br><bdi>' + esc(c.name_en) + '</bdi>' + (c.name_zh ? ' · <bdi lang="zh">' + esc(c.name_zh) + '</bdi>' : '')) +
+            row('المادة · Subject · 科目', (aw ? esc(FD.sec('award', 'ar')) + ' — ' : '') + t[0] + '<br><bdi>' + t[1] + '</bdi> · <bdi lang="zh">' + t[2] + '</bdi>') +
+            row('الدرجة · Score · 成绩', '<bdi>' + (+c.score) + ' / ' + (+c.total) + '</bdi>') + row('التاريخ · Date · 日期', '<bdi>' + esc(c.date) + '</bdi>') + row('الرقم · No. · 编号', '<bdi>' + esc(c.code) + '</bdi>') +
+            row('المؤسس · Founder · 创始人', esc(FD.ar) + '<br><bdi>' + esc(FD.en) + '</bdi>') +
+            '</dl><p class="muted">شهادة إنجاز من الأكاديمية، وليست شهادة CSCA رسمية ولا اعتمادًا حكوميًا. · An academy achievement certificate, not an official CSCA certificate or government accreditation. · 学院成就证书，非CSCA官方证书或政府认证。</p></div>';
+        });
+      }).catch(function () { say('bad', 'تعذر الاتصال · Connection failed · 连接失败', 'حاول مرة أخرى بعد قليل. · Please try again shortly. · 请稍后再试。'); });
     }
     $('#go').onclick = check; $('#id').onkeydown = function (e) { if (e.key === 'Enter') check(); };
     var q = new URLSearchParams(location.search).get('id'); if (q) { $('#id').value = q; check(); }

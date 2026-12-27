@@ -76,11 +76,23 @@ prune('data/q', keep);
 const idx = {};
 ALL.forEach(q => { (idx[q.l] = idx[q.l] || []).push([q.id, q.d || 2, q.src && q.src.k !== 'trial' ? 1 : 0]); });
 const idxBody = JSON.stringify(idx), idxRel = 'data/idx.' + hash(idxBody) + '.json';
-put(idxRel, idxBody); prune('data', new Set([idxRel]));
+put(idxRel, idxBody);
+/* concepts: which idea each question tests, repeated questions, frequency in the documented papers */
+const IQ = require('./concepts')(ALL, EXAMS, idx);
+const conBody = JSON.stringify(IQ.data), conRel = 'data/concepts.' + hash(conBody) + '.json';
+put(conRel, conBody);
+
+/* the word model that finds the concept of a typed or scanned question (js/match.js), learned from the classified bank */
+const MT = require(path.join(ROOT, 'js/match.js')), IDXC = {}; IQ.data.c.forEach((c, i) => { IDXC[c.id] = i; });
+const mdocs = []; ALL.forEach(q => { const c = IQ.cid[q.id]; if (c == null) return; ['ar', 'en', 'zh'].forEach(l => { if (q.q[l]) mdocs.push({ c: IDXC[c], t: q.q[l] + ' ' + q.o.map(o => typeof o === 'object' ? o[l] || '' : o).join(' ; ') }); }); });
+IQ.data.c.forEach((c, i) => ['ar', 'en', 'zh'].forEach(l => mdocs.push({ c: i, t: [c.n[l], c.r[l], c.f.join(' ')].join(' '), w: 2 })));
+const matchStr = JSON.stringify(MT.train(mdocs, IQ.data.c.length, 200)), matchRel = 'data/match.' + hash(matchStr) + '.json'; put(matchRel, matchStr); prune('data', new Set([idxRel, conRel, matchRel]));
 
 /* ---------- 3. lazy script chunks ---------- */
 const chunks = {}, distKeep = new Set();
-function chunk(name, files, extra) {
+function chunk(name, files, extra) { // .css files of a chunk are added to the page when the chunk loads
+  const css = files.filter(f => /\.css$/.test(f)); files = files.filter(f => !/\.css$/.test(f));
+  if (css.length) { const c = css.map(read).join('\n'); extra = (extra ? extra + '\n;\n' : '') + '(function(){var s=document.createElement("style");s.textContent=' + JSON.stringify(esbuild ? esbuild.transformSync(c, { loader: 'css', minify: true, charset: 'utf8' }).code : c) + ';document.head.appendChild(s)})();'; }
   const body = files.map(f => '/* ' + f + ' */\n' + read(f)).join('\n;\n') + (extra ? '\n;\n' + extra : '');
   const out = esbuild ? esbuild.transformSync(body, { minify: true, charset: 'utf8', target: 'es2019', legalComments: 'none' }).code : body;
   const rel = 'dist/' + name + '.' + hash(out) + '.js';
@@ -89,6 +101,7 @@ function chunk(name, files, extra) {
 for (const s of Object.keys(SRC.lessons)) chunk('les-' + s, SRC.lessons[s]);
 chunk('sims', SRC.sims); chunk('zh', SRC.zh);
 if (SRC.admin) chunk('admin', SRC.admin);
+Object.keys(SRC.features || {}).forEach(k => chunk(k, SRC.features[k]));
 /* real example sentences for every Chinese term, taken from the question bank and the grammar drills
    (exam and textbook questions first). simple: Chinese-language questions and drills; academic: mathematics,
    physics and chemistry questions. Each is [sentence, question id or '']. Nothing is written by hand. */
@@ -124,7 +137,9 @@ const N = {
   exam: ALL.filter(q => q.src && q.src.k !== 'trial').length, trial: ALL.filter(q => !q.src || q.src.k === 'trial').length,
   subj: sub, lesson, byExam, paper,
   lessons: Object.keys(unitOf).length, lessonContent: Object.keys(win.LESSONS || {}).length,
-  sims: Object.keys(win.SIMS || {}).length, words: wordCount, papers: Object.keys(EXAMS).filter(k => byExam[k]).length
+  sims: Object.keys(win.SIMS || {}).length, words: wordCount, papers: Object.keys(EXAMS).filter(k => byExam[k]).length,
+  concepts: IQ.stats.used, families: IQ.stats.families, dups: IQ.stats.dupExtra,
+  docs: new Set([].concat(...Object.values(IQ.data.papers))).size // dated past papers (recalled or official)
 };
 const simLesson = {}; CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { if (l.sim) (simLesson[l.sim] = simLesson[l.sim] || []).push(l.id); })));
 Object.keys(win.LESSONS || {}).forEach(lid => ((win.LESSONS[lid].sec) || []).forEach(x => { if (x.sim) (simLesson[x.sim] = simLesson[x.sim] || []).includes(lid) || simLesson[x.sim].push(lid); }));
@@ -133,7 +148,7 @@ const simTitle = k => { const m = String(win.SIMS[k].mount || '').match(/title:\
 const simMeta = {}; Object.keys(win.SIMS || {}).forEach(k => { const s = win.SIMS[k]; simMeta[k] = { t: s.title || simTitle(k), l: simLesson[k] || [] }; });
 
 /* ---------- 5. core bundle ---------- */
-const DATA = { units, idx: idxRel, chunks, deps: { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }, n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
+const DATA = { units, idx: idxRel, concepts: conRel, match: matchRel, chunks, deps: Object.assign({}, SRC.featureDeps, { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }), n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
 const manifest = 'window.CSCA_DATA=' + JSON.stringify(DATA) + ';';
 put('data/manifest.json', JSON.stringify(DATA, null, 1) + '\n'); // for tools and the service worker; the app reads the copy inside core
 const coreFiles = SRC.core.concat(SRC.app);
@@ -163,7 +178,7 @@ repl('csca-js', '\n  <script>(function(){var d=document,done=0;function go(){if(
   'if(/\\b(has-ses|lp-x)\\b/.test(d.documentElement.className)||location.hash.length>2)go();else{requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})});setTimeout(go,600)}})()</script>\n  ');
 // the public landing page, rendered now in Arabic so a visitor sees it before any script runs
 {
-  const lw = {}; vm.runInNewContext(read('js/landing.js'), { window: lw, Number, String });
+  const lw = {}; vm.runInNewContext(read('js/landing.js'), { window: Object.assign(lw, { MEEP_FOUNDER: win.MEEP_FOUNDER }), Number, String });
   const lessonsBy = {}; CUR.subjects.forEach(s => { lessonsBy[s.id] = s.units.reduce((a, u) => a + u.lessons.length, 0); });
   const page = lw.MEEP_LANDING.html('ar', N, { lessonsBy, official: (win.MEEP_CONFIG || {}).officialSite });
   const used = [...new Set((page.match(/#i-[a-z0-9]+/g) || []).map(x => x.slice(3)))];
@@ -173,6 +188,6 @@ repl('csca-js', '\n  <script>(function(){var d=document,done=0;function go(){if(
 }
 put(htmlPath, html);
 
-console.log((CHECK ? 'check: ' : '') + (written.length ? written.length + ' file(s) ' + (CHECK ? 'would change' : 'written') : 'up to date') + ' · ' + N.total + ' questions (' + N.curated + ' curated + ' + N.generated + ' generated) in ' + Object.keys(units).length + ' chapters · ' + N.lessons + ' lessons · ' + N.sims + ' simulations · ' + N.words + ' words');
+console.log((CHECK ? 'check: ' : '') + (written.length ? written.length + ' file(s) ' + (CHECK ? 'would change' : 'written') : 'up to date') + ' · ' + N.total + ' questions (' + N.curated + ' curated + ' + N.generated + ' generated) in ' + Object.keys(units).length + ' chapters · ' + N.lessons + ' lessons · ' + N.sims + ' simulations · ' + N.words + ' words · ' + N.concepts + ' concepts in use · ' + N.families + ' question families · ' + N.dups + ' repeated copies');
 if (process.env.CSCA_DEBUG) written.forEach(f => console.log('  ' + f));
 if (CHECK && written.length) process.exitCode = 1;

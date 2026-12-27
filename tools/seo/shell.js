@@ -62,7 +62,7 @@ function foot(lg, extra) {
       <a href="${ORG.sameAs[0]}" target="_blank" rel="noopener">${f.tg}</a>
       <a href="${ORG.sameAs[1]}" target="_blank" rel="noopener">${f.waCh}</a>
     </div>
-    <p class="pg-foot-links">${extra ? extra + ' · ' : ''}<a href="/opportunities/about">${f.about}</a> · <a href="/opportunities/founder">${f.founder}: ${lg === 'ar' ? ORG.founder.ar : ORG.founder.en}</a> · <a href="/privacy.html">${f.privacy}</a> · <a href="/terms.html">${f.terms}</a> · <a href="/credits/">${f.credits}</a></p>
+    <p class="pg-foot-links">${extra ? extra + ' · ' : ''}<a href="/opportunities/about">${f.about}</a> · <a href="${lg === 'ar' ? '/founder/' : '/founder/' + lg + '/'}">${f.founder}: ${lg === 'ar' ? ORG.founder.ar : ORG.founder.en}</a> · <a href="/privacy.html">${f.privacy}</a> · <a href="/terms.html">${f.terms}</a> · <a href="/credits/">${f.credits}</a></p>
     <div class="copy">${f.copy}</div>
   </div>
 </footer>`;

@@ -1,9 +1,9 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261227h";
+var VERSION = "mep-20261228a";
 /* CSCA content files carry a hash in their name, so a file never changes: they live in their own cache, kept across
    versions (the academy page removes files that are no longer used) — a chapter opened once stays available offline */
 var CSCA_DATA = "mep-data-csca";
-var CSCA_FILE = /\/csca\/(dist\/|data\/q\/|data\/idx\.|vendor\/)/;
+var CSCA_FILE = /\/csca\/(dist\/|data\/(?:q\/|idx\.|concepts\.|match\.)|vendor\/)/;
 var CORE = [
   "./", "index.html", "guide.html", "assets/brand/logo-96.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/brand.css?v=20261214v", "fonts/fonts.css?v=20261211m", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261226a", "opportunities/opp.js?v=20261227d",
@@ -74,5 +74,26 @@ self.addEventListener("notificationclick", function (e) {
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
     for (var i = 0; i < list.length; i++) if (list[i].url === url && "focus" in list[i]) return list[i].focus();
     return self.clients.openWindow(url);
+  }));
+});
+
+/* رسائل انتظرت الاتصال (بلاغات الأسئلة والأعداد المجهولة): تُرسل عند عودة الإنترنت حتى لو أُغلقت الصفحة */
+self.addEventListener("sync", function (e) {
+  if (e.tag !== "meep-out") return;
+  e.waitUntil(new Promise(function (ok, no) {
+    var r = indexedDB.open("meep-out", 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore("q", { autoIncrement: true }); };
+    r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); };
+  }).then(function (db) {
+    var all = function () { return new Promise(function (ok, no) { var a = [], c = db.transaction("q").objectStore("q").openCursor(); c.onsuccess = function () { var x = c.result; if (!x) return ok(a); a.push([x.key, x.value]); x.continue(); }; c.onerror = function () { no(c.error); }; }); };
+    var del = function (k) { return new Promise(function (ok, no) { var x = db.transaction("q", "readwrite"); x.objectStore("q").delete(k); x.oncomplete = ok; x.onerror = function () { no(x.error); }; }); };
+    return all().then(function (a) {
+      return a.reduce(function (p, it) {
+        return p.then(function () {
+          return fetch(it[1].url, { method: "POST", headers: { apikey: it[1].key, Authorization: "Bearer " + it[1].key, "Content-Type": "application/json" }, body: it[1].body })
+            .then(function (res) { if (res.status >= 500 || res.status === 429) throw new Error("retry"); return del(it[0]); });
+        });
+      }, Promise.resolve());
+    }).then(function () { db.close(); }, function (x) { db.close(); throw x; });
   }));
 });
