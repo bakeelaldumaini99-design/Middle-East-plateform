@@ -49,7 +49,7 @@
 
   const OPS = {
     le: '≤', ge: '≥', ne: '≠', neq: '≠', approx: '≈', pm: '±', mp: '∓', times: '×', cdot: '·', div: '÷', infty: '∞',
-    in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', supset: '⊃', cup: '∪', cap: '∩', emptyset: '∅', varnothing: '∅',
+    in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', supset: '⊃', subsetneq: '⊊', nsubseteq: '⊈', nsubset: '⊄', ll: '≪', gg: '≫', Leftarrow: '⇐', cup: '∪', cap: '∩', emptyset: '∅', varnothing: '∅',
     to: '→', rightarrow: '→', Rightarrow: '⇒', Leftrightarrow: '⇔', leftrightarrow: '↔', iff: '⇔', perp: '⊥', parallel: '∥',
     angle: '∠', triangle: '△', deg: '°', circ: '°', forall: '∀', exists: '∃', therefore: '∴', because: '∵', sim: '∼',
     equiv: '≡', cong: '≅', propto: '∝', partial: '∂', nabla: '∇', ldots: '…', cdots: '⋯', dots: '…', quad: ' ', ',': ' ',
@@ -67,6 +67,7 @@
   const TEXT_ZH = { 'or': '或', 'and': '且', 'if': '若', 'for': '对', 'where': '其中', 'otherwise': '否则' };
   /* ---------- tokenizer ---------- */
   function tokenize(src) {
+    src = src.replace(/\\not\s*\\(subseteq|subset|in|equiv)(?![a-zA-Z])/g, (m, x) => ({ subseteq: '\\nsubseteq', subset: '\\nsubset', 'in': '\\notin', equiv: '\\ne' })[x]);
     const t = []; let i = 0;
     while (i < src.length) {
       const ch = src[i];

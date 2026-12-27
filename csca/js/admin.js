@@ -41,9 +41,12 @@
     : /forbidden|permission|row-level|42501|401|403/i.test(String(e && (e.message || e.status))) ? T('هذا الحساب ليس حساب مشرف.', 'This account is not an admin account.', '该账号不是管理员。') : /content policy/i.test(e && e.message) ? T('رُفض المحتوى لأنه يخالف سياسة المحتوى في المنصة.', 'Rejected by the platform\'s content policy.', '内容违反平台政策，已拒绝。') : (e && e.message) || String(e);
 
   /* ---------------------------------------------------------------- page */
-  const TABS = () => [['overview', 'chart', T('نظرة عامة', 'Overview', '概览')], ['reports', 'flag', T('بلاغات الأسئلة', 'Question reports', '题目报告')], ['questions', 'layers', T('أسئلة الأكاديمية', 'Academy questions', '学院题目')], ['import', 'upload', T('استيراد الأسئلة', 'Import centre', '批量导入')], ['exams', 'timer', T('الاختبارات', 'Exams', '考试')], ['ann', 'megaphone', T('الإعلانات', 'Announcements', '公告')], ['content', 'book', T('المحتوى', 'Content', '内容')]];
+  const NEED = { reports: 'reports', questions: 'questions', 'import': 'questions', exams: 'exams', ann: 'announcements' };
+  let ME = null; // what the server says about this account; null until it answers, or when only the older tables exist
+  const TABS = () => (ME ? window.MEEP_CENTER.tabs(ME) : []).concat([['overview', 'chart', T('نظرة عامة', 'Overview', '概览')], ['reports', 'flag', T('بلاغات الأسئلة', 'Question reports', '题目报告')], ['questions', 'layers', T('أسئلة الأكاديمية', 'Academy questions', '学院题目')], ['import', 'upload', T('استيراد الأسئلة', 'Import centre', '批量导入')], ['exams', 'timer', T('الاختبارات', 'Exams', '考试')], ['ann', 'megaphone', T('الإعلانات', 'Announcements', '公告')], ['content', 'book', T('المحتوى', 'Content', '内容')]].filter(t => !ME || ME.founder || !NEED[t[0]] || ME.perms.includes(NEED[t[0]])));
   async function vAdmin(v, params) {
-    const tab = params.get('t') || 'overview';
+    if (!ME && CFG.supabaseUrl) { v.innerHTML = '<div class="ld"><span class="ld-ring"></span></div>'; try { if (await token()) { const m = await window.MEEP_CENTER.me(); if (m && m.admin) ME = m; else if (m) { v.innerHTML = '<div class="card ad-err">' + ic('shield') + ' ' + T('هذا الحساب ليس حساب مشرف.', 'This account is not an admin account.', '该账号不是管理员。') + '</div><p><a class="btn" href="#/home">' + T('لوحتي', 'Dashboard', '主页') + '</a></p>'; return; } } } catch (e) { } }
+    const tab = params.get('t') || (ME && ME.founder ? 'founder' : 'overview'), CT = window.MEEP_CENTER;
     v.innerHTML = '<div class="crumbs"><a href="#/home">' + T('لوحتي', 'Dashboard', '主页') + '</a> / ' + T('لوحة الإدارة', 'Admin', '管理') + '</div><h1>' + ic('shield') + ' ' + T('لوحة إدارة الأكاديمية', 'Academy admin', '学院管理') + '</h1>' +
       '<div class="seg vc-tabs" role="tablist">' + TABS().map(t => '<a role="tab" href="#/admin?t=' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '" aria-selected="' + (t[0] === tab) + '">' + ic(t[1]) + '<span>' + t[2] + '</span></a>').join('') + '</div><div id="adOut"><div class="ld"><span class="ld-ring"></span></div></div>';
     const out = v.querySelector('#adOut');
@@ -51,7 +54,7 @@
     try {
       const tk = await token();
       if (!tk) return signin(out, v, params);
-      await ({ overview, reports, questions, 'import': bulk, exams, ann, content }[tab] || overview)(out, params);
+      await ({ overview, reports, questions, 'import': bulk, exams, ann, content, founder: CT.founder, picks: CT.picks, gen: CT.gen, certs: CT.certs, team: CT.team, log: CT.log, backup: CT.backup }[tab] || overview)(out, params, ME || { admin: false, founder: false, perms: [] });
     } catch (e) {
       if (e && e.code === 'signin') return signin(out, v, params);
       out.innerHTML = '<div class="card ad-err">' + ic('alert') + ' ' + esc(errText(e)) + '</div>';

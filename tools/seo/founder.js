@@ -88,15 +88,15 @@ ${SHELL.top(lg, 'csca')}
 </section>
 <section class="pg-card" id="fdBio" hidden><h2>${esc(L(S.bio))}</h2><p data-x></p></section>
 <section class="pg-card fdp-msg" id="fdMsg" hidden><h2>${esc(L(S.msg))}</h2><blockquote data-x></blockquote><p class="fdp-sign"><span data-sign></span><b>${esc(name)}</b></p></section>
-<section class="pg-card"><h2>${esc(L(S.vis))}</h2><p class="fdp-v">${esc(L(S.visP))}</p></section>
+<section class="pg-card"><h2>${esc(L(S.vis))}</h2><p class="fdp-v" id="fdVis">${esc(L(S.visP))}</p></section>
 <section class="pg-card"><h2>${esc(L(S.goal))}</h2><ol class="fdp-goals">${S.goals.map((g, i) => `<li><span>${num(i + 1, lg)}</span>${esc(L(g))}</li>`).join('')}</ol></section>
 <section class="pg-card"><h2>${esc(L(S.init))}</h2><div class="fdp-init">${INIT.map(([k, d, h]) => `<a href="/csca/${h}"><b>${esc(F.sec(k, lg))}</b><span>${esc(L(d))}</span></a>`).join('')}</div></section>
 <section class="pg-card"><h2>${esc(L(S.stat))}</h2><div class="fdp-stats">${S.stats.map(([k, l]) => `<div><b>${num(n[k], lg)}</b><span>${esc(L(l))}</span></div>`).join('')}</div><p class="meta">${esc(L(S.statN))}</p></section>
 <section class="pg-card"><h2>${esc(L(S.proj))}</h2><ul>${PROJ.map(p => `<li><a href="${p[0]}">${esc(L(p[1]))}</a></li>`).join('')}</ul>
-<h2>${esc(L(S.links))}</h2><ul><li><a href="${ORG.sameAs[0]}" rel="noopener" target="_blank">Telegram — @mideast99</a></li><li><a href="${ORG.sameAs[1]}" rel="noopener" target="_blank">WhatsApp</a></li></ul></section>
+<h2>${esc(L(S.links))}</h2><ul id="fdLinks"><li><a href="${ORG.sameAs[0]}" rel="noopener" target="_blank">Telegram — @mideast99</a></li><li><a href="${ORG.sameAs[1]}" rel="noopener" target="_blank">WhatsApp</a></li></ul></section>
 </main>
 ${SHELL.foot(lg, `<a href="/csca/">${esc(L(F.academy))}</a>`)}
-<script src="/founder/live.js?v=20261227a" defer></script>
+<script src="/founder/live.js?v=20261227b" defer></script>
 </body>
 </html>
 `;
@@ -120,14 +120,17 @@ const LIVE = `/* Founder's page: shows the biography, message, photo and signatu
   var s = document.createElement('script'); s.src = '/csca/js/config.js';
   s.onload = function () {
     var C = window.MEEP_CONFIG || {}; if (!C.supabaseUrl || !C.supabaseAnonKey) return;
-    var lg = document.body.dataset.lang, pick = function (o) { return !o ? '' : typeof o === 'string' ? o : (o[lg] || ''); };
-    fetch(C.supabaseUrl.replace(/\\/$/, '') + '/rest/v1/csca_settings?select=key,value&key=eq.founder', { headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey } })
+    var lg = document.body.dataset.lang, $ = function (q) { return document.querySelector(q); }, pick = function (o) { return !o ? '' : typeof o === 'string' ? o : (o[lg] || ''); };
+    fetch(C.supabaseUrl.replace(/\\/$/, '') + '/rest/v1/csca_settings?select=key,value&published=is.true&key=like.founder_*', { headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey } })
       .then(function (r) { return r.ok ? r.json() : []; }).then(function (a) {
-        var v = (a[0] || {}).value || {}, img = function (u) { return /^(https:\\/\\/|data:image\\/(png|jpeg|webp);base64,)/.test(u || ''); };
+        var v = {}; a.forEach(function (r) { v[r.key] = r.value || {}; });
+        var pg = v.founder_page || {}, img = function (o) { var u = (o || {}).img || ''; return /^data:image\\/(png|jpeg|webp);base64,/.test(u) ? u : ''; };
         function show(id, t) { if (!t) return; var e = document.getElementById(id); e.querySelector('[data-x]').textContent = t; e.hidden = false; }
-        show('fdBio', pick(v.bio)); show('fdMsg', pick(v.message));
-        if (img(v.photo)) { var i = new Image(); i.alt = document.querySelector('h1').textContent; i.src = v.photo; i.onload = function () { var p = document.getElementById('fdPic'); p.textContent = ''; p.appendChild(i); }; }
-        if (img(v.signature)) { var g = new Image(); g.alt = ''; g.src = v.signature; document.querySelector('[data-sign]').appendChild(g); }
+        show('fdBio', pick(pg.bio)); show('fdMsg', pick((v.founder_message || {}).text));
+        if (pick(pg.vision)) $('#fdVis').textContent = pick(pg.vision);
+        (Array.isArray(pg.links) ? pg.links : []).forEach(function (x) { if (!/^https:\\/\\//.test(x[1] || '')) return; var l = document.createElement('li'), k = document.createElement('a'); k.href = x[1]; k.textContent = x[0]; k.rel = 'noopener'; k.target = '_blank'; l.appendChild(k); $('#fdLinks').appendChild(l); });
+        if (img(v.founder_photo)) { var i = new Image(); i.alt = $('h1').textContent; i.src = img(v.founder_photo); i.onload = function () { var p = $('#fdPic'); p.textContent = ''; p.appendChild(i); }; }
+        if (img(v.founder_signature)) { var g = new Image(); g.alt = ''; g.src = img(v.founder_signature); $('[data-sign]').appendChild(g); }
       }).catch(function () {});
   };
   document.head.appendChild(s);

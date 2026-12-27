@@ -12,3 +12,4 @@
 .gd-w { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px; } .gd-w span { padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; } .gd-w i { font-style: normal; color: var(--muted); font-size: 13px; }
 .cz-bar { margin-bottom: 14px; } .cz-bar .chips { margin-top: 10px; }
 @media print { .gd-cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-after: page; padding: 220px 20px; } .gd-c, .fin { break-inside: avoid; } .gd-g { grid-template-columns: 1fr 1fr; } .sec-tag { display: none; } }
+.pk { margin-bottom: 10px; } .pk a { display: flex; gap: 12px; align-items: center; color: var(--ink); text-decoration: none; } .pk small { display: block; color: var(--muted); } .pk blockquote, .qcard > blockquote { border-inline-start: 3px solid var(--gold-a); padding-inline-start: 12px; }

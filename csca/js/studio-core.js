@@ -246,6 +246,9 @@
     addTpl(cid, { R, name: o.name, ctx: o.sym }); return R;
   }
   /* table of facts: which item has a property (studio-facts.js) and free constructions (studio-math.js) register themselves with tpl() */
-  const API = { K, rel, links, tpl: addTpl, TPL, make, build, change, can, many, story, byId, tell, T, tr, map, WHY, why, RNG, hash, cfg, stat, dec, show, U, pairs, X, near, BAKEEL, has: c => !!TPL[c], concepts: () => Object.keys(TPL), templates: () => Object.values(TPL).reduce((a, t) => a + t.length, 0) };
+  /* the founder's choices from the control center; anything malformed is ignored */
+  const off = new Set();
+  function configure(v) { if (!v) return; if (typeof v.share === 'number' && v.share >= 0 && v.share <= 1) cfg.share = v.share; if (Array.isArray(v.people)) { const p = PEOPLE.filter(x => v.people.includes(x[1])); cfg.people = p; } off.clear(); (Array.isArray(v.off) ? v.off : []).forEach(c => off.add(c)); }
+  const API = { K, rel, links, tpl: addTpl, TPL, make, build, change, can, many, story, byId, tell, T, tr, map, WHY, why, RNG, hash, cfg, stat, dec, show, U, pairs, X, near, BAKEEL, PEOPLE, has: c => !!TPL[c] && !off.has(c), concepts: () => Object.keys(TPL).filter(c => !off.has(c)), configure, templates: () => Object.values(TPL).reduce((a, t) => a + t.length, 0) };
   if (typeof module === 'object' && module.exports) module.exports = API; g.MEEP_STUDIO = API;
 })(typeof window === 'object' ? window : globalThis);

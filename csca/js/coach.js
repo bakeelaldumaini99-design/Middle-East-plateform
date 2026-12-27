@@ -171,6 +171,17 @@
   }
 
   const wrap = f => (v, p) => { U().loading(v); C().load().then(() => { if (v.isConnected) f(v, p); }).catch(e => { console.error(e); v.innerHTML = '<div class="card"><p>' + T('تعذّر تحميل الصفحة. تحقق من الاتصال ثم أعد المحاولة.', 'The page could not load. Check the connection and try again.', '加载失败，请检查网络后重试。') + '</p></div>'; }); };
+  /* ================================================================ Founder's Picks: chosen and approved in the control center */
+  function vPicks(v) {
+    const it = ((window.MEEP_CLOUD && MEEP_CLOUD.setting('picks')) || {}).items || [], nt = x => { const t = x.note && L(x.note); return t ? '<blockquote>' + esc(t) + '</blockquote>' : ''; };
+    const les = it.filter(x => x.t === 'l' && M().CUR.lessonById[x.id]), con = it.filter(x => x.t === 'c' && C().byId(x.id)), qs = it.filter(x => x.t === 'q' && M().QBY[x.id]);
+    v.innerHTML = crumbs(FD.sec('picks', lg())) + hero('picks', 'star', esc(FD.sec('picks', lg())), T('دروس وأفكار وأسئلة اختارها مؤسس الأكاديمية.', 'Lessons, concepts and questions chosen by the academy’s founder.', '由学院创始人挑选的课程、考点与题目。')) +
+      (!les.length && !con.length && !qs.length ? '<div class="card empty">' + ic('star') + '<p>' + T('لا اختيارات منشورة الآن.', 'No picks are published right now.', '目前没有已发布的精选。') + '</p><a class="btn" href="#/home">' + T('لوحتي', 'Dashboard', '主页') + '</a></div>' : '') +
+      les.concat(con).map(x => { const o = x.t === 'l' ? M().CUR.lessonById[x.id] : C().byId(x.id); return '<div class="card pk"><a href="#/' + (x.t === 'l' ? 'lesson/' : 'concept/') + x.id + '">' + ic(x.t === 'l' ? 'book' : 'network') + '<span><b>' + esc(L(x.t === 'l' ? o.title : o.n)) + '</b><small>' + esc(name(o.s)) + '</small></span></a>' + nt(x) + '</div>'; }).join('') +
+      (qs.length ? '<div class="row" style="justify-content:space-between"><h2>' + T('أسئلة مختارة', 'Chosen questions', '精选题目') + '</h2><button type="button" class="btn gold sm" id="pkG">' + ic('play') + ' ' + T('حلّها كلها', 'Practise them all', '全部练习') + '</button></div>' : '') + '<div id="pkQ"></div>' + cred();
+    const box = v.querySelector('#pkQ'); qs.forEach((x, i) => { const c = M().questionCard(M().QBY[x.id], { num: i + 1 }); if (nt(x)) c.insertAdjacentHTML('afterbegin', nt(x)); box.appendChild(c); });
+    const g = v.querySelector('#pkG'); if (g) g.onclick = () => { M().setSession(qs.map(x => x.id)); location.hash = '#/practice?ids=1&n=' + qs.length + '&t=' + encodeURIComponent(FD.sec('picks', lg())) + '&back=' + encodeURIComponent('#/picks'); };
+  }
   window.MEEP_COACH = { train, weekSet, excelSet, awardState, freqIds, finalPlan, TIPS };
-  window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { remedy: wrap(vRemedy), 'exam-mode': wrap(vMode), 'bakeel-week': wrap(vWeekB), excellence: wrap(vExcel), award: wrap(vAward), guide: wrap(vGuide), final: wrap(vFinal) });
+  window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { picks: wrap(vPicks), remedy: wrap(vRemedy), 'exam-mode': wrap(vMode), 'bakeel-week': wrap(vWeekB), excellence: wrap(vExcel), award: wrap(vAward), guide: wrap(vGuide), final: wrap(vFinal) });
 })();

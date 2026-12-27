@@ -9,7 +9,7 @@
   /* questions of the student's notebook, saved list and exams are built again from their ids */
   function adopt(ids) { (ids || []).forEach(id => { if (/^S-/.test(id) && !M().QBY[id]) reg(S.byId(id)); }); }
   function adoptAll() { const d = M().data(); if (!d) return; adopt(Object.keys(d.nb || {})); adopt(Object.keys(d.sv || {})); (d.mocks || []).forEach(m => adopt(m.ids)); const mk = M().safeGet(M().rk('mock')); if (mk) adopt(mk.ids); const p = M().safeGet(M().rk('prac')); if (p) adopt(p.ids); }
-  S.adopt = adopt; S.adoptAll = adoptAll; try { const st = M().safeGet('meep:studio'); if (st && st.share != null) S.cfg.share = st.share; if (st && Array.isArray(st.people) && st.people.length) S.cfg.people = st.people; } catch (e) { } adoptAll();
+  S.adopt = adopt; S.adoptAll = adoptAll; if (window.MEEP_CLOUD && MEEP_CLOUD.setting) S.configure(MEEP_CLOUD.setting('studio')); adoptAll();
 
   /* the template closest to a bank question: same law, then same words */
   const norm = s => String(s || '').replace(/\\(left|right|,|;|!)/g, '').replace(/[\s{}$]/g, '').toLowerCase();
@@ -18,7 +18,7 @@
     ts.forEach((t, i) => { let s = 0; if (t.R) { if (txt.includes(norm(t.R.tex))) s += 6; const rhs = norm(t.R.tex.split('=').slice(-1)[0]); if (rhs.length > 2 && txt.includes(rhs)) s += 3; } if (t.name && t.name.en) t.name.en.toLowerCase().split(/\W+/).forEach(w => { if (w.length > 4 && txt.includes(w)) s++; }); if (s > bs) { bs = s; best = i; } });
     return best;
   }
-  function baseOf(q) { if (q.gen) return q; const c = C().of(q); if (!c || !S.TPL[c.id]) return null; const t = nearest(q, c.id); for (let i = 0; i < 40; i++) { const x = S.build(c.id, t, { seed: S.hash(q.id) + i * 7919, ask: 0, word: 0, unit: 0, story: 0, merge: 0, lv: 0 }); if (x) return x; } return S.make(c.id); }
+  function baseOf(q) { if (q.gen) return q; const c = C().of(q); if (!c || !S.has(c.id)) return null; const t = nearest(q, c.id); for (let i = 0; i < 40; i++) { const x = S.build(c.id, t, { seed: S.hash(q.id) + i * 7919, ask: 0, word: 0, unit: 0, story: 0, merge: 0, lv: 0 }); if (x) return x; } return S.make(c.id); }
 
   const OPS = [
     ['sim', 'cards', () => T('سؤال مشابه', 'Similar question', '相似题')], ['num', 'refresh', () => T('غيّر الأرقام', 'Change the numbers', '换数字')], ['ask', 'target', () => T('غيّر المطلوب', 'Change what is asked', '换所求')], ['rev', 'replay', () => T('اعكس المعطيات', 'Reverse the givens', '逆向提问')], ['word', 'pencil', () => T('غيّر الصياغة', 'Change the wording', '换说法')], ['unit', 'convert', () => T('غيّر الوحدات', 'Change the units', '换单位')],

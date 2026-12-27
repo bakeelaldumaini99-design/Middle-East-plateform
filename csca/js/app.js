@@ -480,6 +480,7 @@
       case 'adaptive': { const l = CUR.lessonById[params.get('l')]; if (l) return { units: [l.u], les: [l.s] }; return { subj: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all'), les: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all') }; }
       case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all', ch: gen(Object.keys(D.nb || {}).concat(Object.keys(D.sv || {}))) };
       case 'science-lab': return { ch: params.get('t') ? ['tools', 'plot', 'solve', 'concepts'] : ['tools'] };
+      case 'picks': { const it = ((window.MEEP_CLOUD && MEEP_CLOUD.setting('picks')) || {}).items || []; return { subj: [...new Set(it.filter(x => x.t === 'q').map(x => subjOfId(x.id)).filter(Boolean))], ch: ['coach', 'concepts'] }; }
       case 'my-uni': return { ch: ['unis'] };
       case 'zh-phrases': return { ch: ['zhread'], words: true };
       case 'question-studio': return { ch: ['concepts', 'studio'] };

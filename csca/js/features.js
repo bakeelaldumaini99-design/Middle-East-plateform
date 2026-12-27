@@ -171,7 +171,7 @@
       if (finished) return; finished = true; clearInterval(iv);
       let score = 0; qs.forEach((q, i) => { if (run.sel[i] != null) { const ok = run.sel[i] === q.a; if (ok) score++; M.record(q, ok); } });
       const ok = score >= CERT_PASS, cp = certPass(), sel = run.sel.slice();
-      if (ok && (!cp[sid] || score > cp[sid].score)) { cp[sid] = { score, total, date: Date.now() }; D.certSent = D.certSent || {}; delete D.certSent[sid]; delete D.certSent.all; }
+      if (ok && (!cp[sid] || score > cp[sid].score)) { cp[sid] = { score, total, date: Date.now() }; ['all', sid].forEach(k => { const r = (D.certNo || {})[k]; if (r) r.sig = ''; }); }
       D.certTries = D.certTries || {}; D.certTries[sid] = (D.certTries[sid] || 0) + 1;
       delete D.certRun[sid]; M.save();
       let rc = 0;
@@ -188,7 +188,10 @@
     }
     draw();
   }
+  /* the number comes from the academy's register; until a certificate is recorded there it has only a local number, no QR and no claim that it can be verified */
+  const certRec = kind => (M.data().certNo || {})[kind] || null;
   function certId(kind) {
+    const rec = certRec(kind); if (rec) return rec.code;
     let h = 2166136261; const str = (M.user().sub || '') + ':' + kind;
     for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     const code = { math: 'MAT', physics: 'PHY', chemistry: 'CHE', chinese: 'CHN', all: 'ALL' }[kind] || 'EX' + kind[6].toUpperCase() + kind[7].toUpperCase();
@@ -249,7 +252,7 @@
           '<div class="bar"><i style="width:' + Math.min(100, pr.pct * 100) + '%"></i></div>' +
           (ok ? '<button class="btn gold sm" data-cert="' + k + '" style="margin-top:10px">' + (ready ? X('إصدار / عرض الشهادة', 'Issue / view certificate', '生成 / 查看证书') : X('أكمل بياناتك أولًا', 'Complete your details first', '请先完善信息')) + '</button>'
             : (k === 'all' ? '' : '<a class="btn sm" style="margin-top:10px" href="#/certexam?s=' + k + '">' + (runs[k] ? '↩ ' + X('كمّل الاختبار', 'Continue the exam', '继续考试') : '🏅 ' + X('ابدأ اختبار الشهادة', 'Start the certificate exam', '开始证书考试')) + '</a>')) +
-          (D.certSent && D.certSent[k] ? '<div class="muted" style="font-size:12px;margin-top:6px">✓ ' + X('مسجلة لدى إدارة المنصة', 'Recorded with the platform', '已在平台登记') + '</div>' : '') + '</div>';
+          (D.certNo && D.certNo[k] ? '<div class="muted" style="font-size:12px;margin-top:6px">✓ ' + X('مسجلة لدى إدارة المنصة', 'Recorded with the platform', '已在平台登记') + '</div>' : '') + '</div>';
       }).join('') + '</div><div id="certOut" style="margin-top:18px"></div>';
 
     $('#pfFile', v).onchange = async e => {
@@ -260,7 +263,7 @@
       const val = id => $('#' + id, v).value.trim();
       const np = { nameAr: val('pfAr'), nameEn: val('pfEn'), nameZh: val('pfZh'), nationality: val('pfNat'), dob: val('pfDob'), email: val('pfMail'), phone: val('pfTel'), photo: $('#pfPh', v).dataset.photo || p.photo || '', consent: $('#pfOk', v).checked, updated: Date.now() };
       if (np.nameEn && /[؀-ۿ]/.test(np.nameEn)) { $('#pfMsg', v).textContent = '⚠️ ' + X('الاسم الإنجليزي يُكتب بأحرف لاتينية', 'The English name must use Latin letters', '英文名须使用拉丁字母'); return; }
-      D.profile = np; D.certSent = {}; M.save();
+      D.profile = np; Object.values(D.certNo || {}).forEach(r => { r.sig = ''; }); M.save();
       if (!profileComplete(np)) { $('#pfMsg', v).textContent = '⚠️ ' + X('أكمل الحقول المطلوبة والصورة والموافقة', 'Complete the required fields, photo and consent', '请填写必填项、上传照片并勾选同意'); return; }
       toastMsg('✓ ' + X('تم حفظ البيانات', 'Details saved', '信息已保存'));
       vCerts(v, params);
@@ -285,7 +288,7 @@
   function loadCertFonts() {
     if (fontsReady) return fontsReady;
     if (!document.getElementById('certFonts')) { const l = document.createElement('link'); l.id = 'certFonts'; l.rel = 'stylesheet'; l.href = '../fonts/cert.css'; document.head.appendChild(l); }
-    const want = [['700 60px Amiri', 'شهادة'], ['700 40px "Playfair Display"', 'CERTIFICATE'], ['700 40px "Noto Serif SC"', '证书'], ['700 40px "IBM Plex Sans Arabic"', 'منصة'], ['800 40px Manrope', 'MEP 0123']];
+    const want = [['700 60px Amiri', 'شهادة'], ['700 40px "Playfair Display"', 'CERTIFICATE'], ['700 40px "Noto Serif SC"', '证书'], ['700 40px "MEP Sans"', 'منصة'], ['700 40px "MEP Sans"', 'MEP 0123'], ['500 16px "MEP Sans"', 'شهادة A']];
     const css = new Promise(r => { const l = document.getElementById('certFonts'); if (l.sheet) return r(); l.onload = l.onerror = r; });
     fontsReady = Promise.race([
       css.then(() => Promise.all(want.map(([f, s]) => document.fonts.load(f, s).catch(() => null)))),
@@ -294,7 +297,7 @@
     return fontsReady;
   }
   const loadImg = src => new Promise(res => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
-  const F = { ar: '"IBM Plex Sans Arabic", sans-serif', arD: 'Amiri, "IBM Plex Sans Arabic", serif', en: 'Manrope, sans-serif', enD: '"Playfair Display", Georgia, serif', zh: '"Noto Sans SC", sans-serif', zhD: '"Noto Serif SC", "Noto Sans SC", serif' };
+  const F = { ar: '"MEP Sans", "IBM Plex Sans Arabic", sans-serif', arD: 'Amiri, "MEP Sans", serif', en: '"MEP Sans", sans-serif', enD: '"Playfair Display", Georgia, serif', zh: '"Noto Sans SC", sans-serif', zhD: '"Noto Serif SC", "Noto Sans SC", serif' };
   const NAVY = '#07182E', WINE = '#8F6B12', GOLD = '#D4AF37', GOLD2 = '#E8D39A', INK = '#3A4760';
   const FD = window.MEEP_FOUNDER;
 
@@ -434,7 +437,7 @@
     c.save(); c.font = '600 17px ' + F.en + ', ' + F.zh + ', ' + F.ar; c.fillStyle = INK; c.textAlign = 'center'; c.fillText('Date · 日期 · التاريخ', 650, bY + 46); c.restore();
 
     // founder: the signature space stays empty until the founder uploads and approves a real one
-    const fs0 = (window.MEEP_CLOUD && MEEP_CLOUD.founder && MEEP_CLOUD.founder()) || {}, sig = fs0.signature ? await loadImg(fs0.signature) : null, fx = W - 372;
+    const sig = window.MEEP_CLOUD && MEEP_CLOUD.on ? await loadImg(await Promise.race([MEEP_CLOUD.signature(), new Promise(r => setTimeout(r, 4000))])) : null, fx = W - 372;
     if (sig) { const k = Math.min(300 / sig.width, 96 / sig.height); c.drawImage(sig, fx - sig.width * k / 2, bY - 58 - sig.height * k, sig.width * k, sig.height * k); }
     text('Founder · 创始人 · المؤسس', fx, bY - 66, F.ar + ', ' + F.zh, 17, WINE, { w: 700 });
     c.strokeStyle = GOLD; c.lineWidth = 1.5; c.beginPath(); c.moveTo(fx - 190, bY - 48); c.lineTo(fx + 190, bY - 48); c.stroke();
@@ -444,10 +447,12 @@
 
     text(id, W / 2, bY + 6, F.en, 28, WINE, { w: 800, ls: 2 });
     c.save(); c.font = '600 16px ' + F.en + ', ' + F.zh + ', ' + F.ar; c.fillStyle = INK; c.textAlign = 'center'; c.fillText('Certificate No. · 证书编号 · رقم الشهادة', W / 2, bY + 32); c.restore();
-    text('Verify · 核验 · تحقق:  middleeast.stream/csca/verify.html?id=' + id, W / 2, bY + 84, F.en, 15, '#6b6478', { w: 600 });
+    const rec = certRec(kind);
+    if (rec) text('Verify · 核验 · تحقق:  middleeast.stream/csca/verify.html?id=' + id, W / 2, bY + 84, F.en, 15, '#6b6478', { w: 600 });
+    else row([{ t: 'Not recorded yet', f: F.en, size: 15, color: '#6b6478', w: 600 }, { t: '尚未登记', f: F.zh, size: 15, color: '#6b6478', w: 600 }, { t: 'غير مسجلة بعد', f: F.ar, size: 16, color: '#6b6478', w: 600, dir: 'rtl' }], bY + 84, 24, 560);
 
     // QR code: scanning it opens the verification page with this certificate number
-    try {
+    if (rec) try {
       await loadQr();
       const qm = window.MEEP_QR.matrix(VERIFY_BASE + encodeURIComponent(id)), qn = qm.length, qs = Math.floor(190 / (qn + 2)), qw = qs * (qn + 2);
       const qx = 330 - Math.round(qw / 2), qy = 1040;
@@ -471,6 +476,7 @@
   async function showCert(kind, P) {
     const out = $('#certOut');
     out.innerHTML = '<div class="card"><p class="muted">⏳ ' + X('جارٍ إنشاء الشهادة…', 'Creating the certificate…', '正在生成证书…') + '</p></div>';
+    const note = await recordCert(kind);
     const { cv, id, st, p } = await renderCert(kind, P);
     cv.className = 'cert-canvas';
     const png = cv.toDataURL('image/png');
@@ -479,28 +485,28 @@
     $('#certDl').href = png;
     $('#certPr').onclick = () => { const w = window.open(''); if (!w) return; w.document.write('<title>' + id + '</title><style>@page{size:A4 landscape;margin:0}body{margin:0}img{width:100%;display:block}</style><img src="' + png + '" onload="setTimeout(function(){print()},300)">'); w.document.close(); };
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    syncCert(kind, id, st, p, cv);
+    const nb = $('#certSync'); if (nb) nb.innerHTML = note;
   }
 
-  async function syncCert(kind, id, st, p, cv) {
-    const box = $('#certSync'), url = cfg().certEndpoint;
-    if (!url) { if (box) box.textContent = X('ملاحظة: تسجيل الشهادات لدى إدارة المنصة غير مفعّل بعد — الشهادة محفوظة على جهازك.', 'Note: recording certificates with the platform is not enabled yet — the certificate is kept on your device.', '提示：平台证书登记尚未启用，证书保存在你的设备上。'); return; }
-    const D = M.data(); D.certSent = D.certSent || {};
-    const sig = id + ':' + (p.updated || 0) + ':' + st.total + ':' + st.acc;
-    if (D.certSent[kind] === sig) { if (box) box.textContent = '✓ ' + X('هذه الشهادة مسجلة لدى إدارة المنصة.', 'This certificate is recorded with the platform.', '此证书已在平台登记。'); return; }
-    if (box) box.textContent = '⏳ ' + X('جارٍ تسجيل الشهادة لدى إدارة المنصة…', 'Recording the certificate with the platform…', '正在向平台登记证书…');
-    const payload = {
-      action: 'issue', certId: id, kind, subjectAr: CERT_TITLE[kind].ar, subjectEn: CERT_TITLE[kind].en, subjectZh: CERT_TITLE[kind].zh,
-      nameAr: p.nameAr, nameEn: p.nameEn, nameZh: p.nameZh || '', nationality: p.nationality, dob: p.dob || '', email: p.email || '', phone: p.phone || '',
-      questions: st.total, accuracy: st.acc, account: M.user().sub || '', accountEmail: M.user().email || '', issuedAt: new Date().toISOString(),
-      photo: p.photo, image: cv.toDataURL('image/jpeg', 0.82)
+  /* the register: a signed-in student's certificate gets its number from the server, and anyone can check that number */
+  async function recordCert(kind) {
+    const C = window.MEEP_CLOUD, D = M.data(), p = profile(), i = n => ICO(n) + ' ';
+    if (!C || !C.on) return X('هذه الشهادة محفوظة على جهازك فقط.', 'This certificate is kept on your device only.', '此证书仅保存在你的设备上。');
+    const issue = async k => {
+      const st = certStats(k), sig = [p.nameAr, p.nameEn, p.nameZh, st.score, st.total].join('|'), no = D.certNo = D.certNo || {};
+      if (no[k] && no[k].sig === sig) return;
+      const r = await C.own('rpc/csca_cert_issue', { method: 'POST', body: { p_kind: k, p_ar: p.nameAr, p_en: p.nameEn, p_zh: p.nameZh || '', p_score: st.score, p_total: st.total } });
+      if (r && r.code) { no[k] = { code: r.code, sig, off: r.revoked ? 1 : 0 }; M.save(); }
     };
     try {
-      await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-      D.certSent[kind] = sig; M.save();
-      if (box) box.textContent = '✓ ' + X('تم تسجيل الشهادة لدى إدارة المنصة. يمكن التحقق منها برقمها.', 'Certificate recorded with the platform. It can be verified by its number.', '证书已在平台登记，可凭编号核验。');
+      if (kind === 'all') for (const s of CERT_SUBS) await issue(s);
+      await issue(kind);
+      if (certRec(kind).off) return i('alert') + X('سحبت إدارة الأكاديمية هذه الشهادة من السجل. تواصل معنا إن كان ذلك خطأ.', 'The academy withdrew this certificate from the register. Contact us if this is a mistake.', '学院已从登记册撤销此证书。如有误请联系我们。');
+      return i('check') + X('مسجلة في سجل الأكاديمية، ويمكن لأي شخص التحقق منها برقمها أو بالرمز المطبوع.', 'Recorded in the academy register. Anyone can check it by its number or the printed code.', '已在学院登记，任何人都可凭编号或二维码核验。');
     } catch (e) {
-      if (box) box.textContent = '⚠️ ' + X('تعذر الاتصال الآن — سنعيد المحاولة عند فتح الشهادة مرة أخرى.', 'Could not connect now — we will retry next time you open the certificate.', '暂时无法连接，下次打开证书时会重试。');
+      if (certRec(kind)) return i('check') + X('مسجلة في سجل الأكاديمية. تعذر تحديثها الآن وسنحاول عند فتحها مرة أخرى.', 'Recorded in the academy register. It could not be updated now; we will try again next time.', '已登记，暂时无法更新，下次打开时重试。');
+      if (e.code === 'signin') return i('info') + X('لتحصل على رقم موثّق ورمز تحقق، سجّل الدخول ببريدك ثم افتح الشهادة مرة أخرى.', 'To get a verified number and a QR code, sign in with your e-mail and open the certificate again.', '如需可核验编号和二维码，请用邮箱登录后重新打开证书。');
+      return i('info') + (/404/.test(e.message) ? X('سجل الشهادات لم يُفعَّل بعد. الشهادة محفوظة على جهازك.', 'The certificate register is not switched on yet. The certificate is kept on your device.', '证书登记尚未启用，证书保存在你的设备上。') : X('تعذر الوصول إلى السجل الآن. الشهادة محفوظة على جهازك وسنسجلها عند فتحها مرة أخرى.', 'The register cannot be reached now. The certificate is kept on your device and will be recorded next time you open it.', '暂时无法连接登记册，证书已保存在设备上，下次打开时登记。'));
     }
   }
 

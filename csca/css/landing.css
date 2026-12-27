@@ -37,10 +37,10 @@ html[dir="rtl"] .lp-hero::before, .lp-hero[dir="rtl"]::before, [dir="rtl"] .lp-h
 .lp-cd-mini { display: flex; gap: 8px; flex-wrap: wrap; }
 .lp-cd-mini span { font-size: 12.5px; color: #C9D4E5; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 4px 10px; }
 
-.lp-stats { max-width: 1200px; margin: -34px auto 0; position: relative; z-index: 2; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lg); padding: 8px; margin-inline: clamp(16px, 4vw, 48px); }
+.lp-stats { max-width: 1200px; margin: -34px auto 0; position: relative; z-index: 2; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lg); padding: 8px; margin-inline: clamp(16px, 4vw, 48px); }
 @media (min-width: 1296px) { .lp-stats { margin-inline: auto; } }
-.lp-stats > div { padding: 18px 14px; text-align: center; border-inline-end: 1px solid var(--line-2); }
-.lp-stats > div:nth-child(5) { border: 0; }
+.lp-stats > div { padding: 18px 8px; text-align: center; border-inline-end: 1px solid var(--line-2); }
+.lp-stats > div:nth-child(7) { border: 0; }
 .lp-stats b { display: block; font-size: clamp(24px, 2.8vw, 32px); color: var(--navy-2); font-weight: 800; line-height: 1.1; }
 html[data-theme="dark"] .lp-stats b { color: var(--gold-a); }
 .lp-stats span { display: block; color: var(--muted); font-size: 13.5px; margin-top: 6px; }
@@ -113,7 +113,7 @@ html[dir="rtl"] .lp-go .i, [dir="rtl"] .lp-go .i { transform: scaleX(-1); }
   .lp-hero-in { grid-template-columns: 1fr; }
   .lp-stats { grid-template-columns: repeat(2, 1fr); }
   .lp-stats > div { border-inline-end: 0; border-bottom: 1px solid var(--line-2); }
-  .lp-stats > div:nth-child(5) { grid-column: 1 / -1; border-bottom: 0; }
+  .lp-stats > div:nth-child(7) { grid-column: 1 / -1; border-bottom: 0; }
   .lp-how ol { grid-template-columns: 1fr; }
   .lp-foot-in { grid-template-columns: 1fr; }
 }

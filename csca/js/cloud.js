@@ -41,7 +41,7 @@
       body: opt.body ? JSON.stringify(opt.body) : undefined
     }).then(r => {
       clearTimeout(tm);
-      if (r.status === 404) { known = false; put(OK, 0); put(WAIT, Date.now()); }
+      if (r.status === 404 && !opt.soft) { known = false; put(OK, 0); put(WAIT, Date.now()); }
       if (!r.ok) throw new Error('HTTP ' + r.status);
       if (!known) { known = true; put(OK, 1); }
       if (r.status === 204) return null;
@@ -86,12 +86,30 @@
   addEventListener('pagehide', () => flush(true));
   addEventListener('online', () => { flush(); flushReports(); });
 
+  /* While offline, waiting messages can be handed to the service worker, which sends them when the connection is back even if
+     the page is closed (Background Sync). Browsers without it keep them here and send them at the next visit. */
+  async function handOver() {
+    if (!on || !known || paused() || navigator.onLine || !('SyncManager' in window) || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+    const t = queue(), rep = get('meep:reports') || [], out = [];
+    if (sharing() && (t.q.length || t.l.length)) out.push(['rpc/csca_tally_add', { p: { q: t.q.slice(0, 100), l: t.l.slice(0, 40) } }]);
+    rep.forEach(r => out.push(['rpc/csca_report', { p_qid: r.id, p_reason: REASONS[r.kind] || 'other', p_note: r.text || null, p_lang: r.lang || null }]));
+    if (!out.length) return;
+    const db = await new Promise((ok, no) => { const r = indexedDB.open('meep-out', 1); r.onupgradeneeded = () => r.result.createObjectStore('q', { autoIncrement: true }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    const reg = await navigator.serviceWorker.ready; await reg.sync.register('meep-out');
+    await new Promise((ok, no) => { const x = db.transaction('q', 'readwrite'); out.forEach(o => x.objectStore('q').add({ url: BASE + '/rest/v1/' + o[0], key: KEY, body: JSON.stringify(o[1]) })); x.oncomplete = ok; x.onerror = () => no(x.error); });
+    db.close();
+    if (sharing()) put(TK, { q: t.q.slice(100), l: t.l.slice(40) }); if (rep.length) put('meep:reports', []);
+    await reg.sync.register('meep-out');
+  }
+  addEventListener('offline', () => handOver().catch(() => { }));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') handOver().catch(() => { }); });
+
   /* ---------- what the admins publish (cached) ---------- */
-  function cached(key, path, maxAge) {
+  function cached(key, path, maxAge, soft) {
     const c = get(key);
     const fresh = c && Date.now() - c.t < maxAge;
     // only a complete list is kept: a failed or partial reply leaves the earlier copy (or nothing) in place
-    const p = fresh || !on ? Promise.resolve(c ? c.v : []) : rest(path).then(v => { if (!Array.isArray(v)) throw new Error('bad reply'); put(key, { t: Date.now(), v }); return v; }).catch(() => (c ? c.v : []));
+    const p = fresh || !on ? Promise.resolve(c ? c.v : []) : rest(path, { soft }).catch(e => { if (soft && e.message === 'HTTP 404') return []; throw e; }).then(v => { if (!Array.isArray(v)) throw new Error('bad reply'); put(key, { t: Date.now(), v }); return v; }).catch(() => (c ? c.v : []));
     return { now: c ? c.v : [], later: p };
   }
 
@@ -139,7 +157,20 @@
     draw(r.now); r.later.then(list => { if (el.isConnected) draw(list); });
   }
 
-  function start() { startQuestions(); setTimeout(() => { flush(); flushReports(); }, 4000); }
-  window.MEEP_CLOUD = { on, rest, img, report, answer, lesson, flush, exams, announcements, start, extraCount: () => extra.length };
+  /* what the founder approved in the control center. Pictures are asked for only where they are printed. */
+  const settings = () => cached('meep:fs', 'csca_settings?select=key,value&published=is.true&key=in.(founder_message,picks,studio)', 6 * 3600000, true);
+  const setting = k => ((get('meep:fs') || { v: [] }).v.find(x => x.key === k) || {}).value || null;
+  const signature = () => cached('meep:fsig', 'csca_settings?select=value&published=is.true&key=eq.founder_signature', 86400000, true).later.then(v => (v && v[0] && v[0].value.img) || null).catch(() => null);
+  function startSettings() { settings().later.then(() => { const s = setting('studio'); if (s && window.MEEP_STUDIO) MEEP_STUDIO.configure(s); }); }
+  /* calls that need the student's own account (certificates) */
+  async function own(path, opt) {
+    let tk = null;
+    if (typeof window.MEEP_ADMIN_TOKEN === 'function') tk = window.MEEP_ADMIN_TOKEN();
+    else if (window.MEEP_ACADEMY) { const c = await MEEP_ACADEMY.client(); const r = c && await c.auth.getSession(); tk = r && r.data && r.data.session && r.data.session.access_token; }
+    if (!tk) throw Object.assign(new Error('signin'), { code: 'signin' });
+    return rest(path, Object.assign({ soft: true }, opt, { headers: { Authorization: 'Bearer ' + tk } }));
+  }
+  function start() { startQuestions(); startSettings(); setTimeout(() => { flush(); flushReports(); }, 4000); }
+  window.MEEP_CLOUD = { on, rest, own, settings, setting, signature, img, report, answer, lesson, flush, exams, announcements, start, extraCount: () => extra.length };
   window.MEEP_ADMIN_API = Object.assign(window.MEEP_ADMIN_API || {}, { report });
 })();

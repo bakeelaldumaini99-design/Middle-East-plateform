@@ -252,6 +252,7 @@
         </div>
       </section>
       <a class="fd-line dh-fd" href="..${MEEP_FOUNDER.page[lg()]}">${MEEP_FOUNDER.svg(22)}<span>${esc(MEEP_FOUNDER.motto[lg()])}</span><i>${esc(MEEP_FOUNDER.say('founder', lg()))}</i></a>
+      ${founderNote()}
       <a class="dh-uni" href="#/my-uni">${ic('landmark')}<span>${pr.uniL ? '<b>' + esc(M().L(pr.uniL)) + '</b><small>' + T('هدفي', 'My goal', '我的目标') + '</small>' : '<b>' + T('ما المواد التي يطلبها تخصصك؟', 'Which subjects does your major need?', '你的专业要考哪些科目？') + '</b><small>' + T('قوائم رسمية من الجامعات', 'Official university lists', '学校官方名单') + '</small>'}</span>${ic('chevron', 'flip')}</a>
       ${M().contHtml()}
       <div class="dg dg-kpi dg-k6">
@@ -335,6 +336,11 @@
     const days = Math.ceil(rest / w * 7), dt = new Date(Date.now() + days * 864e5).toLocaleDateString(lg() === 'zh' ? 'zh-CN' : lg() === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const need = left > 0 ? Math.ceil(rest / left * 7) : 0;
     return T('بوتيرتك في آخر أسبوعين تنهي الدروس المتبقية (' + N(rest) + ') نحو ' + dt + '.', 'At your pace over the last two weeks you will finish the remaining ' + rest + ' lessons around ' + dt + '.', '按最近两周的进度，剩余' + rest + '课约于' + dt + '完成。') + (left > 0 ? ' ' + (days <= left ? T('هذا قبل اختبارك.', 'That is before your exam.', '早于考试日期。') : T('هذا بعد اختبارك. لتلحق أكمل ' + N(need) + ' دروس في الأسبوع.', 'That is after your exam. To catch up, finish ' + need + ' lessons a week.', '晚于考试日期，每周需完成' + need + '课。')) : '');
+  }
+  /* the founder's message, only after it was written and approved in the control center */
+  function founderNote() {
+    const c = window.MEEP_CLOUD, F = MEEP_FOUNDER, m = c && c.setting('founder_message'), p = c && c.setting('picks'), t = m && m.text && M().L(m.text);
+    return (t ? '<section class="card dh-msg"><small>' + esc(F.sec('message', lg())) + '</small><blockquote>' + esc(t) + '</blockquote><b>' + esc(F.name(lg())) + '</b></section>' : '') + (p && (p.items || []).length ? '<a class="dh-uni" href="#/picks">' + ic('star') + '<span><b>' + esc(F.sec('picks', lg())) + '</b><small>' + N(p.items.length) + ' ' + T('اختيارات', 'picks', '项精选') + '</small></span>' + ic('chevron', 'flip') + '</a>' : '');
   }
   window.MEEP_UI = { tgCard, tgShare, landing, accountDialog, dialog, nav, tabbar, mySubjects, daysLeft, gauge, levelChip, loading, withIndex, kpi, prof };
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { home: vDash, start: vStart, learn: vLearn });

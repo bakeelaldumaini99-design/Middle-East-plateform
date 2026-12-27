@@ -47,6 +47,7 @@
     flag: '<path d="M5.5 21V3.5"/><path d="M5.5 4h11.5l-2.4 4.5 2.4 4.5H5.5"/>',
     check: '<path d="m4.5 12.5 5 5L20 7"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
+    crown: '<path d="M4 18h16M4.500 15 3 7l5 3.500L12 5l4 5.500L21 7l-1.500 8z"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     chevron: '<path d="m9 5 7 7-7 7"/>',
     chevdown: '<path d="m5 9 7 7 7-7"/>',
