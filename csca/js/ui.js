@@ -40,7 +40,7 @@
     }
     document.documentElement.classList.remove('has-ses', 'lp-x');
     const sp = document.getElementById('lp-ico'); if (sp && document.getElementById('meep-ico')) sp.remove();
-    document.title = (lang === 'ar' ? 'أكاديمية الشرق الأوسط للتحضير لاختبار CSCA' : lang === 'zh' ? '中东学院 · CSCA 考试备考' : 'CSCA Academic Academy — Middle East Academy');
+    document.title = MEEP_FOUNDER.academy[lang] + ' | ' + MEEP_FOUNDER.motto[lang];
     const y = el.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
     // countdown
     const inp = el.querySelector('[data-cd-in]'), nb = el.querySelector('[data-cd-n]'), nl = el.querySelector('[data-cd-l]');
@@ -62,6 +62,8 @@
       if (a === 'subject') return go('#/subject/' + b.dataset.s);
       if (a === 'lab') return go('#/lab?sim=' + b.dataset.sim);
       if (a === 'labs') return go('#/lab');
+      if (a === 'explore') return go('#/learn');
+      if (a === 'upload') return go('#/scan');
     });
     return true;
   }
@@ -99,6 +101,7 @@
         (window.MEPAccount && MEPAccount.configured && MEPAccount.configured() ? '<div class="dlg-sep">' + T('أو', 'or', '或') + '</div><button type="button" class="btn ghost" data-a="google">' + ic('globe') + ' ' + T('المتابعة بحساب Google', 'Continue with Google', '使用 Google 继续') + '</button><p class="dlg-note">' + T('قد لا يعمل Google داخل الصين؛ استخدم البريد الإلكتروني هناك.', 'Google may not work inside China; use email there.', '在中国境内 Google 可能无法使用，请使用邮箱。') + '</p>' : '') +
         (fromLanding ? '<div class="dlg-sep">' + T('أو', 'or', '或') + '</div><button type="button" class="btn ghost" data-a="guest">' + T('ابدأ بدون حساب', 'Start without an account', '不注册直接开始') + '</button>' : '');
     }
+    html += '<p class="fd-foot">' + MEEP_FOUNDER.svg(24) + '<span>' + esc(MEEP_FOUNDER.academy[lg()]) + '<br>' + esc(MEEP_FOUNDER.say('founded', lg())) + '</span></p>';
     const d = dialog(html);
     const q = s => d.el.querySelector(s);
     if (q('[data-a="out"]')) q('[data-a="out"]').onclick = () => { d.close(); M().signOut(); };
@@ -167,7 +170,7 @@
         () => '<h2>' + T('كيف تقيّم مستواك الحالي؟', 'How would you rate your current level?', '你如何评价自己目前的水平？') + '</h2><p class="muted">' + T('تقدير أوّلي فقط؛ اختبار تحديد المستوى وإجاباتك ستصحّحه تلقائيًا.', 'A first guess only; the placement test and your answers correct it automatically.', '仅为初步估计，水平测试和作答会自动修正。') + '</p>' +
           p.subjects.map(s => '<div class="ob-self"><b>' + esc(M().L(M().SUBJ[s].name)) + '</b><div class="seg" data-s="' + s + '">' + [['beg', T('مبتدئ', 'Beginner', '入门')], ['int', T('متوسط', 'Intermediate', '中级')], ['adv', T('متقدم', 'Advanced', '高级')]].map(o => '<button type="button" data-v="' + o[0] + '" class="' + ((p.self[s] || 'beg') === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</div></div>').join('')
       ][step]();
-      v.innerHTML = '<div class="ob"><div class="ob-head"><span class="lp-eyebrow ob-eb">' + T('خطوة ', 'Step ', '第 ') + N(step + 1) + T(' من ', ' of ', ' / ') + N(steps) + '</span><div class="bar"><i style="width:' + ((step + 1) / steps * 100) + '%"></i></div></div><div class="card ob-card">' + body +
+      v.innerHTML = '<div class="ob">' + (step ? '' : '<div class="ob-wel">' + MEEP_FOUNDER.svg(54) + '<div><b>' + esc(T('أهلًا بك في أكاديمية الشرق الأوسط لاختبار CSCA', 'Welcome to the Middle East CSCA Academy', '欢迎来到中东 CSCA 学院')) + '</b><span>' + esc(MEEP_FOUNDER.motto[lg()]) + '</span><small>' + esc(MEEP_FOUNDER.say('initiative', lg())) + '</small></div></div>') + '<div class="ob-head"><span class="lp-eyebrow ob-eb">' + T('خطوة ', 'Step ', '第 ') + N(step + 1) + T(' من ', ' of ', ' / ') + N(steps) + '</span><div class="bar"><i style="width:' + ((step + 1) / steps * 100) + '%"></i></div></div><div class="card ob-card">' + body +
         '<div class="ob-nav"><button type="button" class="btn ghost" id="obB"' + (step ? '' : ' disabled') + '>' + T('السابق', 'Back', '上一步') + '</button><button type="button" class="btn ' + (step === steps - 1 ? 'gold' : '') + '" id="obN">' + (step === steps - 1 ? T('أنشئ خطتي', 'Create my plan', '生成我的计划') : T('التالي', 'Next', '下一步')) + '</button></div></div>' +
         '<p class="muted ob-skip"><a href="#/home" id="obSkip">' + T('تخطَّ الآن وابدأ مباشرة', 'Skip for now', '先跳过') + '</a></p></div>';
       const $ = s => v.querySelector(s);
@@ -247,6 +250,7 @@
           ${n0 < 20 ? gauge(null, T('جاهزية تقديرية', 'est. readiness', '预估准备度'), T('تظهر بعد ٢٠ إجابة على الأقل', 'Shown after at least 20 answers', '作答20题后显示')) : gauge(avgR, T('جاهزية تقديرية', 'est. readiness', '预估准备度'), '±' + N(Math.round(rd.reduce((a, x) => a + x.r.margin, 0) / rd.length)) + ' · ' + T('تقدير غير رسمي', 'unofficial estimate', '非官方估算'))}
         </div>
       </section>
+      <a class="fd-line dh-fd" href="..${MEEP_FOUNDER.page[lg()]}">${MEEP_FOUNDER.svg(22)}<span>${esc(MEEP_FOUNDER.motto[lg()])}</span><i>${esc(MEEP_FOUNDER.say('founder', lg()))}</i></a>
       ${M().contHtml()}
       <div class="dg dg-kpi">
         ${kpi('check', T('نسبة الإنجاز', 'Completion', '完成度'), pct(allLessons.length ? doneL / allLessons.length : 0), N(doneL) + ' / ' + N(allLessons.length) + ' ' + T('درسًا', 'lessons', '课'))}

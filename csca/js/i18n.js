@@ -1,9 +1,10 @@
 /* UI strings — Arabic / English / Chinese */
+(function (FD) {
 window.I18N = {
   ar: {
-    brand: 'أكاديمية الشرق الأوسط', askAssistant: 'اسأل المساعد', backHome: '→ العودة إلى الرئيسية', brandSub: 'للتحضير لاختبار CSCA', brandEn: 'Middle East Educational Platform',
+    brand: FD.academy.ar, askAssistant: 'اسأل المساعد', backHome: '→ العودة إلى الرئيسية', brandSub: FD.motto.ar, brandEn: 'Middle East Educational Platform',
     tagline: 'بوابتك المنهجية لاختبار CSCA — رياضيات · فيزياء · كيمياء · لغة صينية',
-    designer: 'تصميم وتطوير: بكيل شاجع الدميني', designerName: 'بكيل شاجع الدميني', designerRole: 'المصمم والمطوّر',
+    designer: FD.say('founded', 'ar'), designerName: FD.name('ar'), designerRole: 'المؤسس',
     signInGoogle: 'الدخول بحساب Google', signInNote: 'تسجيل الدخول إجراء روتيني لحفظ تقدّمك وخطتك الدراسية على هذا الجهاز.',
     previewEnter: 'دخول تجريبي (بدون Google)', previewNote: 'لم يُضبط معرّف Google بعد — يمكن المعاينة مؤقتًا.',
     signOut: 'تسجيل الخروج', home: 'لوحتي', subjects: 'المواد', bank: 'بنك الأسئلة', mocks: 'اختبارات تجريبية', plan: 'خطتي الدراسية',
@@ -38,9 +39,9 @@ window.I18N = {
     level1: 'مبتدئ', level2: 'متقدّم', level3: 'متمكّن', level4: 'خبير', level5: 'جاهز للاختبار', xp: 'نقاط', questionsToday: 'أسئلة اليوم'
   },
   en: {
-    brand: 'Middle East Academy', askAssistant: 'Ask the assistant', backHome: '← Back to main platform', brandSub: 'CSCA Academic Academy', brandEn: 'Middle East Educational Platform',
+    brand: FD.academy.en, askAssistant: 'Ask the assistant', backHome: '← Back to main platform', brandSub: FD.motto.en, brandEn: 'Middle East Educational Platform',
     tagline: 'Your syllabus‑based gateway to the CSCA — Mathematics · Physics · Chemistry · Chinese',
-    designer: 'Designed & developed by Bakeel Shajea Al‑Dumaini', designerName: 'Bakeel Shajea Al‑Dumaini', designerRole: 'Designer & Developer',
+    designer: FD.say('founded', 'en'), designerName: FD.name('en'), designerRole: 'Founder',
     signInGoogle: 'Sign in with Google', signInNote: 'Signing in is a quick routine step that keeps your progress and study plan on this device.',
     previewEnter: 'Preview entry (no Google)', previewNote: 'Google Client ID is not configured yet — temporary preview is available.',
     signOut: 'Sign out', home: 'Dashboard', subjects: 'Subjects', bank: 'Question bank', mocks: 'Mock exams', plan: 'Study plan',
@@ -75,9 +76,9 @@ window.I18N = {
     level1: 'Beginner', level2: 'Developing', level3: 'Proficient', level4: 'Expert', level5: 'Exam‑ready', xp: 'XP', questionsToday: 'Questions today'
   },
   zh: {
-    brand: '中东学院', askAssistant: '问助手', backHome: '← 返回平台首页', brandSub: 'CSCA 考试备考', brandEn: 'Middle East Educational Platform',
+    brand: FD.academy.zh, askAssistant: '问助手', backHome: '← 返回平台首页', brandSub: FD.motto.zh, brandEn: 'Middle East Educational Platform',
     tagline: '按大纲备考 CSCA —— 数学 · 物理 · 化学 · 中文',
-    designer: '设计与开发：巴基勒·沙杰·杜迈尼', designerName: '巴基勒·沙杰·杜迈尼 (Bakeel Al‑Dumaini)', designerRole: '设计与开发',
+    designer: FD.say('founded', 'zh'), designerName: FD.name('zh'), designerRole: '创始人',
     signInGoogle: '使用 Google 登录', signInNote: '登录只是一个简单步骤，用于在本设备保存你的学习进度和计划。',
     previewEnter: '预览进入（无需 Google）', previewNote: '尚未配置 Google 客户端 ID —— 可临时预览。',
     signOut: '退出登录', home: '我的主页', subjects: '科目', bank: '题库', mocks: '模拟考试', plan: '学习计划',
@@ -112,3 +113,4 @@ window.I18N = {
     level1: '入门', level2: '进阶', level3: '熟练', level4: '精通', level5: '可以应考', xp: '积分', questionsToday: '今日题数'
   }
 };
+})(window.MEEP_FOUNDER);

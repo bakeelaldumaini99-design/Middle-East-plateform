@@ -1,7 +1,7 @@
 {
   "name": "منصة الشرق الأوسط التعليمية",
   "short_name": "منصة الشرق الأوسط",
-  "description": "فرص ومنح دراسية موثقة، أكاديمية CSCA، ومكتبة أدلة — مجانًا.",
+  "description": "فرص ومنح دراسية موثقة، أكاديمية الشرق الأوسط لاختبار CSCA، ومكتبة أدلة — مجانًا. تأسيس بكيل شاجع شاجع الدميني.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./?source=app",
@@ -9,7 +9,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f6f4fa",
-  "theme_color": "#7a0d1e",
+  "theme_color": "#07182E",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

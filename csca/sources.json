@@ -2,6 +2,7 @@
   "note": "Content files of the CSCA Academy, in load order. Read by tools/csca/build.js (which splits them into lazy chunks) and tools/seo/build.js. Not loaded by the browser directly.",
   "core": [
     "js/config.js",
+    "js/founder.js",
     "js/i18n.js",
     "js/mathr.js",
     "js/curriculum.js",
@@ -85,9 +86,11 @@
     "css/academy.css",
     "css/v2.css",
     "css/landing.css",
-    "css/ui.css"
+    "css/ui.css",
+    "css/v3.css"
   ],
   "admin": [
     "js/admin.js"
-  ]
+  ],
+  "features": {}
 }

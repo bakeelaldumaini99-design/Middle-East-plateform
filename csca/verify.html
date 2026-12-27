@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>التحقق من الشهادة | منصة الشرق الأوسط التعليمية</title>
+  <title>التحقق من الشهادة | أكاديمية الشرق الأوسط لاختبار CSCA</title>
+  <meta name="author" content="BAKEEL SHAJEA SHAJEA ALDUMAINI — بكيل شاجع شاجع الدميني">
   <link rel="icon" href="../assets/brand/logo-96.png" type="image/png">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&family=Noto+Sans+SC:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&family=Noto+Sans+SC:wght@500&display=swap" rel="stylesheet"></noscript>
   <style>
-    :root { --wine: #7a0d1e; --navy: #14204a; --gold: #c39a3c; --bg: #f6f4fa; --card: #fff; --line: #e7e2ee; --muted: #6f6880; --ink: #2a2430; }
+    :root { --wine: #102C4C; --navy: #07182E; --gold: #D4AF37; --bg: #F7F9FC; --card: #fff; --line: #e7e2ee; --muted: #6f6880; --ink: #2a2430; }
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #13141b; --card: #1d1f2a; --line: #2c2f3d; --muted: #a39db3; --ink: #ece9f3; } }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Tajawal, Tahoma, sans-serif; background: var(--bg); color: var(--ink); }
@@ -17,7 +18,7 @@
     main { max-width: 760px; margin: 22px auto; padding: 0 16px 40px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(20,20,60,.07); }
     input { font: inherit; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); flex: 1; min-width: 220px; text-transform: uppercase; }
-    button { font: 700 .95rem Tajawal, sans-serif; border: 0; border-radius: 10px; padding: 11px 20px; background: linear-gradient(90deg, var(--wine), #2b3a8f); color: #fff; cursor: pointer; }
+    button { font: 700 .95rem Tajawal, sans-serif; border: 0; border-radius: 10px; padding: 11px 20px; background: linear-gradient(90deg, #07182E, #102C4C); color: #fff; cursor: pointer; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; }
     .ok { border: 2px solid #1f9d55; } .bad { border: 2px solid #d64545; }
     .res h2 { margin: 0 0 8px; font-family: Cairo, sans-serif; }
@@ -28,7 +29,7 @@
   </style>
 </head>
 <body>
-  <header><img src="../assets/brand/logo-96.png" alt=""><h1>التحقق من شهادة · Verify a certificate · 证书核验</h1><div style="opacity:.85">منصة الشرق الأوسط التعليمية — أكاديمية CSCA</div></header>
+  <header><img src="../assets/brand/logo-96.png" alt=""><h1>التحقق من شهادة · Verify a certificate · 证书核验</h1><div style="opacity:.9">أكاديمية الشرق الأوسط لاختبار CSCA · MIDDLE EAST CSCA ACADEMY</div><div id="vfd" style="opacity:.85;font-size:.9rem"></div></header>
   <main>
     <div class="card">
       <label for="id"><b>رقم الشهادة · Certificate No. · 证书编号</b></label>
@@ -37,6 +38,8 @@
     <div id="res" style="margin-top:16px"></div>
   </main>
   <script src="js/config.js"></script>
+  <script src="js/founder.js"></script>
+  <script>document.getElementById("vfd").textContent = MEEP_FOUNDER.say("founder", "ar") + " · " + MEEP_FOUNDER.en;</script>
   <script>
   (function () {
     var EP = (window.MEEP_CONFIG || {}).certEndpoint, $ = function (s) { return document.querySelector(s); };

@@ -2,7 +2,7 @@
 
 > Free trilingual (Arabic, English, Chinese) preparation for the CSCA (China Scholastic Competency Assessment, 来华留学本科入学学业水平测试) — the admission test for international undergraduate applicants to Chinese universities — plus guides to scholarships and study abroad. Independent platform; not affiliated with the CSCA organizer (China Scholarship Council).
 
-Live numbers (computed from the platform's question bank, updated 2026-12-26): 4340 questions with explanations (Mathematics 2200, Physics 900, Chemistry 680, Professional Chinese 560), 21 past-session and official mock papers, 57 syllabus lessons in 22 units, 75 interactive simulations, 200 trilingual science terms. Machine-readable: https://middleeast.stream/csca/guide/stats.json
+Live numbers (computed from the platform's question bank, updated 2026-12-27): 4340 questions with explanations (Mathematics 2200, Physics 900, Chemistry 680, Professional Chinese 560), 21 past-session and official mock papers, 57 syllabus lessons in 22 units, 75 interactive simulations, 200 trilingual science terms. Machine-readable: https://middleeast.stream/csca/guide/stats.json
 
 ## CSCA guide (English)
 - [The complete CSCA exam guide](https://middleeast.stream/csca/guide/en/): Everything about the CSCA (China Scholastic Competency Assessment): subjects, format, registration, plus a free bank of 4,340 solved questions and mock exams in English, Arabic and Chinese.
@@ -80,7 +80,7 @@ Live numbers (computed from the platform's question bank, updated 2026-12-26): 4
 - [Universities explorer](https://middleeast.stream/explore/)
 
 ## About and policies
-- [About](https://middleeast.stream/opportunities/about.html) · [Founder](https://middleeast.stream/opportunities/founder.html) · [Privacy](https://middleeast.stream/privacy.html) · [Terms](https://middleeast.stream/terms.html)
+- [About](https://middleeast.stream/opportunities/about.html) · [Founder: BAKEEL SHAJEA SHAJEA ALDUMAINI (بكيل شاجع شاجع الدميني)](https://middleeast.stream/founder/) · [Privacy](https://middleeast.stream/privacy.html) · [Terms](https://middleeast.stream/terms.html)
 - Official channels: Telegram https://t.me/mideast99 · WhatsApp https://whatsapp.com/channel/0029Vb9AeZJ4Crfb0EbrLQ0u
 
 ## Exam facts sources

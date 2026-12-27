@@ -188,6 +188,7 @@
   }
 
   /* ================================================================ virtual lab */
+  const FD = window.MEEP_FOUNDER;
   function vLab(v, params) {
     const meta = (M().DATA.simMeta || {}), sims = window.SIMS || {};
     const keys = Object.keys(sims);
@@ -198,7 +199,7 @@
     function draw() {
       if (cur) return open(cur);
       const list = keys.filter(k => (!filt || subjOfSim(k) === filt) && (!q || (title(k) + ' ' + k + ' ' + ((meta[k] || {}).l || []).map(l => M().L((M().CUR.lessonById[l] || {}).title || '')).join(' ')).toLowerCase().includes(q.toLowerCase())));
-      v.innerHTML = crumbs(T('المختبر العلمي الافتراضي', 'Virtual science lab', '虚拟科学实验室')) + '<h1>' + ic('lab') + ' ' + T('المختبر العلمي الافتراضي', 'Virtual science lab', '虚拟科学实验室') + '</h1>' +
+      v.innerHTML = crumbs(FD.sec('lab', lg())) + '<h1>' + ic('lab') + ' ' + FD.sec('lab', lg()) + ' <small class="h1-s">' + T('التجارب التفاعلية', 'Interactive experiments', '互动实验') + '</small></h1>' +
         '<p class="muted">' + N(keys.length) + ' ' + T('تجربة تفاعلية. غيّر القيم وشاهد النتيجة والرسم مباشرة، ثم افتح الدرس المرتبط وحل أسئلته.', 'interactive experiments. Change the values and watch the result and graph live, then open the linked lesson and practise.', '个互动实验。调节参数，实时观察结果与图像，再打开相关课程练习。') + '</p>' +
         '<div class="nbk-tools"><input type="search" id="lbQ" value="' + esc(q) + '" placeholder="' + esc(T('ابحث عن تجربة…', 'Search experiments…', '搜索实验…')) + '" aria-label="' + esc(T('بحث', 'Search', '搜索')) + '"><div class="chips">' + [['', T('الكل', 'All', '全部')]].concat(SUBS.map(x => [x, subjName(x)])).map(c => '<button type="button" class="chip' + (filt === c[0] ? ' on' : '') + '" data-f="' + c[0] + '">' + esc(c[1]) + '</button>').join('') + '</div></div>' +
         '<div class="grid g3">' + list.map(k => { const s = subjOfSim(k), ls = (meta[k] || {}).l || []; return '<a class="card lab-c" href="#/lab?sim=' + k + '" style="--c:' + M().SUBJ[s].color + '"><span class="dsj-ic" style="background:' + M().SUBJ[s].color + '">' + ic(M().SUBJ[s].ico) + '</span><b>' + esc(title(k)) + '</b><small class="muted">' + (ls.length ? esc(M().L((M().CUR.lessonById[ls[0]] || {}).title || '')) : esc(subjName(s))) + '</small></a>'; }).join('') + '</div>';

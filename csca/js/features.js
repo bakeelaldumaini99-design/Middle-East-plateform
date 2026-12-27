@@ -296,7 +296,8 @@
   }
   const loadImg = src => new Promise(res => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
   const F = { ar: '"IBM Plex Sans Arabic", sans-serif', arD: 'Amiri, "IBM Plex Sans Arabic", serif', en: 'Manrope, sans-serif', enD: '"Playfair Display", Georgia, serif', zh: '"Noto Sans SC", sans-serif', zhD: '"Noto Serif SC", "Noto Sans SC", serif', sig: '"Great Vibes", "Playfair Display", cursive' };
-  const NAVY = '#14204a', WINE = '#7a0d1e', GOLD = '#c39a3c', GOLD2 = '#e8cf8a', INK = '#4a4458';
+  const NAVY = '#07182E', WINE = '#8F6B12', GOLD = '#D4AF37', GOLD2 = '#E8D39A', INK = '#3A4760';
+  const FD = window.MEEP_FOUNDER;
 
   const VERIFY_BASE = 'https://middleeast.stream/csca/verify.html?id=';
   let qrReady = null;
@@ -363,8 +364,8 @@
     // header
     if (logo) { c.save(); c.beginPath(); c.arc(W / 2, 160, 58, 0, Math.PI * 2); c.clip(); c.fillStyle = '#fff'; c.fill(); c.drawImage(logo, W / 2 - 58, 102, 116, 116); c.restore(); }
     c.strokeStyle = GOLD; c.lineWidth = 5; c.beginPath(); c.arc(W / 2, 160, 62, 0, Math.PI * 2); c.stroke();
-    text('منصة الشرق الأوسط التعليمية', W / 2, 268, F.ar, 40, NAVY, { dir: 'rtl' });
-    row([{ t: 'MIDDLE EAST EDUCATIONAL PLATFORM', f: F.enD, size: 24, color: NAVY, ls: 4 }, { t: '中东教育平台', f: F.zhD, size: 24, color: NAVY, ls: 6 }], 308, 40);
+    text(FD.academy.ar, W / 2, 268, F.ar, 40, NAVY, { dir: 'rtl' });
+    row([{ t: FD.academy.en, f: F.enD, size: 24, color: NAVY, ls: 4 }, { t: FD.academy.zh, f: F.zhD, size: 24, color: NAVY, ls: 6 }], 308, 40);
     const orn = y => { c.strokeStyle = GOLD; c.lineWidth = 2; c.beginPath(); c.moveTo(W / 2 - 330, y); c.lineTo(W / 2 - 22, y); c.moveTo(W / 2 + 22, y); c.lineTo(W / 2 + 330, y); c.stroke(); c.fillStyle = GOLD; c.beginPath(); c.moveTo(W / 2, y - 11); c.lineTo(W / 2 + 11, y); c.lineTo(W / 2, y + 11); c.lineTo(W / 2 - 11, y); c.closePath(); c.fill(); };
     orn(336);
 
@@ -383,7 +384,7 @@
     for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, r = i % 2 ? 128 : 138; c.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); }
     c.closePath(); c.fill();
     c.strokeStyle = '#fff6dc'; c.lineWidth = 2; c.beginPath(); c.arc(sx, sy, 112, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.arc(sx, sy, 78, 0, Math.PI * 2); c.stroke();
-    const ring = 'MIDDLE EAST EDUCATIONAL PLATFORM ★ 中东教育平台 ★ ';
+    const ring = FD.academy.en + ' ★ ' + FD.academy.zh + ' ★ ';
     c.save(); c.translate(sx, sy); c.fillStyle = '#4b3608'; c.font = '700 15px ' + F.en + ', ' + F.zh; c.textAlign = 'center';
     const chars = Array.from(ring); chars.forEach((ch, i) => { c.save(); c.rotate(i / chars.length * Math.PI * 2); c.fillText(ch, 0, -90); c.restore(); });
     c.restore();
@@ -432,9 +433,14 @@
     c.strokeStyle = NAVY; c.lineWidth = 1.5; c.beginPath(); c.moveTo(510, bY + 18); c.lineTo(790, bY + 18); c.stroke();
     c.save(); c.font = '600 17px ' + F.en + ', ' + F.zh + ', ' + F.ar; c.fillStyle = INK; c.textAlign = 'center'; c.fillText('Date of issue · 颁发日期 · تاريخ الإصدار', 650, bY + 46); c.restore();
 
-    text('Middle East Educational Platform', W - 360, bY - 4, F.sig, fit('Middle East Educational Platform', F.sig, 46, 400, 330), NAVY, { w: 400 });
-    c.strokeStyle = NAVY; c.lineWidth = 1.5; c.beginPath(); c.moveTo(W - 520, bY + 18); c.lineTo(W - 200, bY + 18); c.stroke();
-    c.save(); c.font = '600 17px ' + F.en + ', ' + F.zh + ', ' + F.ar; c.fillStyle = INK; c.textAlign = 'center'; c.fillText('Platform Administration · 平台管理处 · إدارة المنصة', W - 360, bY + 46); c.restore();
+    // founder: the signature space stays empty until the founder uploads and approves a real one
+    const fs0 = (window.MEEP_CLOUD && MEEP_CLOUD.founder && MEEP_CLOUD.founder()) || {}, sig = fs0.signature ? await loadImg(fs0.signature) : null, fx = W - 372;
+    if (sig) { const k = Math.min(300 / sig.width, 96 / sig.height); c.drawImage(sig, fx - sig.width * k / 2, bY - 58 - sig.height * k, sig.width * k, sig.height * k); }
+    text('Founder · 创始人 · المؤسس', fx, bY - 66, F.ar + ', ' + F.zh, 17, WINE, { w: 700 });
+    c.strokeStyle = GOLD; c.lineWidth = 1.5; c.beginPath(); c.moveTo(fx - 190, bY - 48); c.lineTo(fx + 190, bY - 48); c.stroke();
+    text(FD.en, fx, bY - 18, F.enD, fit(FD.en, F.enD, 25, 700, 400), NAVY, { ls: .5 });
+    text(FD.ar, fx, bY + 18, F.ar, 26, NAVY, { dir: 'rtl', w: 700 });
+    text(FD.title.ar, fx, bY + 46, F.ar, 17, INK, { dir: 'rtl', w: 600 });
 
     text(id, W / 2, bY + 6, F.en, 28, WINE, { w: 800, ls: 2 });
     c.save(); c.font = '600 16px ' + F.en + ', ' + F.zh + ', ' + F.ar; c.fillStyle = INK; c.textAlign = 'center'; c.fillText('Certificate No. · 证书编号 · رقم الشهادة', W / 2, bY + 32); c.restore();

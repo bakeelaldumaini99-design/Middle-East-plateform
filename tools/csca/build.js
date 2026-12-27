@@ -80,7 +80,9 @@ put(idxRel, idxBody); prune('data', new Set([idxRel]));
 
 /* ---------- 3. lazy script chunks ---------- */
 const chunks = {}, distKeep = new Set();
-function chunk(name, files, extra) {
+function chunk(name, files, extra) { // .css files of a chunk are added to the page when the chunk loads
+  const css = files.filter(f => /\.css$/.test(f)); files = files.filter(f => !/\.css$/.test(f));
+  if (css.length) { const c = css.map(read).join('\n'); extra = (extra ? extra + '\n;\n' : '') + '(function(){var s=document.createElement("style");s.textContent=' + JSON.stringify(esbuild ? esbuild.transformSync(c, { loader: 'css', minify: true, charset: 'utf8' }).code : c) + ';document.head.appendChild(s)})();'; }
   const body = files.map(f => '/* ' + f + ' */\n' + read(f)).join('\n;\n') + (extra ? '\n;\n' + extra : '');
   const out = esbuild ? esbuild.transformSync(body, { minify: true, charset: 'utf8', target: 'es2019', legalComments: 'none' }).code : body;
   const rel = 'dist/' + name + '.' + hash(out) + '.js';
@@ -89,6 +91,7 @@ function chunk(name, files, extra) {
 for (const s of Object.keys(SRC.lessons)) chunk('les-' + s, SRC.lessons[s]);
 chunk('sims', SRC.sims); chunk('zh', SRC.zh);
 if (SRC.admin) chunk('admin', SRC.admin);
+Object.keys(SRC.features || {}).forEach(k => chunk(k, SRC.features[k]));
 /* real example sentences for every Chinese term, taken from the question bank and the grammar drills
    (exam and textbook questions first). simple: Chinese-language questions and drills; academic: mathematics,
    physics and chemistry questions. Each is [sentence, question id or '']. Nothing is written by hand. */
@@ -163,7 +166,7 @@ repl('csca-js', '\n  <script>(function(){var d=document,done=0;function go(){if(
   'if(/\\b(has-ses|lp-x)\\b/.test(d.documentElement.className)||location.hash.length>2)go();else{requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})});setTimeout(go,600)}})()</script>\n  ');
 // the public landing page, rendered now in Arabic so a visitor sees it before any script runs
 {
-  const lw = {}; vm.runInNewContext(read('js/landing.js'), { window: lw, Number, String });
+  const lw = {}; vm.runInNewContext(read('js/landing.js'), { window: Object.assign(lw, { MEEP_FOUNDER: win.MEEP_FOUNDER }), Number, String });
   const lessonsBy = {}; CUR.subjects.forEach(s => { lessonsBy[s.id] = s.units.reduce((a, u) => a + u.lessons.length, 0); });
   const page = lw.MEEP_LANDING.html('ar', N, { lessonsBy, official: (win.MEEP_CONFIG || {}).officialSite });
   const used = [...new Set((page.match(/#i-[a-z0-9]+/g) || []).map(x => x.slice(3)))];

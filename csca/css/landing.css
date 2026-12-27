@@ -2,7 +2,7 @@
 .has-ses #landing, .lp-x #landing { display: none; }
 .ld-page { background: var(--paper); color: var(--ink); min-height: 100vh; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.lp-top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 18px; padding: 12px clamp(16px, 4vw, 48px); background: rgba(8,27,51,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212,175,55,.18); }
+.lp-top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 18px; padding: 12px clamp(16px, 4vw, 48px); background: rgba(7,24,46,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212,175,55,.18); }
 .lp-brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
 .lp-brand img { width: 40px; height: 40px; object-fit: contain; }
 .lp-brand b { display: block; font-size: 16px; line-height: 1.25; color: #fff; }
