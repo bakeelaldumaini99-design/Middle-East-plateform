@@ -3,7 +3,7 @@ var VERSION = "mep-20261227h";
 /* CSCA content files carry a hash in their name, so a file never changes: they live in their own cache, kept across
    versions (the academy page removes files that are no longer used) — a chapter opened once stays available offline */
 var CSCA_DATA = "mep-data-csca";
-var CSCA_FILE = /\/csca\/(dist\/|data\/q\/|data\/idx\.|vendor\/)/;
+var CSCA_FILE = /\/csca\/(dist\/|data\/(?:q\/|idx\.|concepts\.|match\.)|vendor\/)/;
 var CORE = [
   "./", "index.html", "guide.html", "assets/brand/logo-96.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/brand.css?v=20261214v", "fonts/fonts.css?v=20261211m", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261226a", "opportunities/opp.js?v=20261227d",

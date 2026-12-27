@@ -109,11 +109,22 @@
       "js/studio-zh.js",
       "js/studio-ui.js",
       "css/studio.css"
+    ],
+    "scan": [
+      "js/match.js",
+      "js/solve.js",
+      "js/reader.js",
+      "js/scan.js",
+      "css/scan.css"
     ]
   },
   "featureDeps": {
     "studio": [
       "expr"
+    ],
+    "scan": [
+      "studio",
+      "concepts"
     ]
   }
 }

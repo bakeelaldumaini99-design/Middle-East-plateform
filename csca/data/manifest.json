@@ -113,6 +113,7 @@
  },
  "idx": "data/idx.9a2c659c76.json",
  "concepts": "data/concepts.001c362d34.json",
+ "match": "data/match.42a062d5ae.json",
  "chunks": {
   "les-math": "dist/les-math.dc3637ba57.js",
   "les-physics": "dist/les-physics.bd4b2df3b7.js",
@@ -124,11 +125,16 @@
   "concepts": "dist/concepts.d51d580ab8.js",
   "expr": "dist/expr.055d81449a.js",
   "studio": "dist/studio.a804bd62c1.js",
+  "scan": "dist/scan.b810817aa3.js",
   "words": "dist/words.2e197b9570.js"
  },
  "deps": {
   "studio": [
    "expr"
+  ],
+  "scan": [
+   "studio",
+   "concepts"
   ],
   "les-chinese": [
    "zh"

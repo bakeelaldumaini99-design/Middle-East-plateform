@@ -80,7 +80,13 @@ put(idxRel, idxBody);
 /* concepts: which idea each question tests, repeated questions, frequency in the documented papers */
 const IQ = require('./concepts')(ALL, EXAMS, idx);
 const conBody = JSON.stringify(IQ.data), conRel = 'data/concepts.' + hash(conBody) + '.json';
-put(conRel, conBody); prune('data', new Set([idxRel, conRel]));
+put(conRel, conBody);
+
+/* the word model that finds the concept of a typed or scanned question (js/match.js), learned from the classified bank */
+const MT = require(path.join(ROOT, 'js/match.js')), IDXC = {}; IQ.data.c.forEach((c, i) => { IDXC[c.id] = i; });
+const mdocs = []; ALL.forEach(q => { const c = IQ.cid[q.id]; if (c == null) return; ['ar', 'en', 'zh'].forEach(l => { if (q.q[l]) mdocs.push({ c: IDXC[c], t: q.q[l] + ' ' + q.o.map(o => typeof o === 'object' ? o[l] || '' : o).join(' ; ') }); }); });
+IQ.data.c.forEach((c, i) => ['ar', 'en', 'zh'].forEach(l => mdocs.push({ c: i, t: [c.n[l], c.r[l], c.f.join(' ')].join(' '), w: 2 })));
+const matchStr = JSON.stringify(MT.train(mdocs, IQ.data.c.length, 200)), matchRel = 'data/match.' + hash(matchStr) + '.json'; put(matchRel, matchStr); prune('data', new Set([idxRel, conRel, matchRel]));
 
 /* ---------- 3. lazy script chunks ---------- */
 const chunks = {}, distKeep = new Set();
@@ -142,7 +148,7 @@ const simTitle = k => { const m = String(win.SIMS[k].mount || '').match(/title:\
 const simMeta = {}; Object.keys(win.SIMS || {}).forEach(k => { const s = win.SIMS[k]; simMeta[k] = { t: s.title || simTitle(k), l: simLesson[k] || [] }; });
 
 /* ---------- 5. core bundle ---------- */
-const DATA = { units, idx: idxRel, concepts: conRel, chunks, deps: Object.assign({}, SRC.featureDeps, { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }), n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
+const DATA = { units, idx: idxRel, concepts: conRel, match: matchRel, chunks, deps: Object.assign({}, SRC.featureDeps, { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }), n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
 const manifest = 'window.CSCA_DATA=' + JSON.stringify(DATA) + ';';
 put('data/manifest.json', JSON.stringify(DATA, null, 1) + '\n'); // for tools and the service worker; the app reads the copy inside core
 const coreFiles = SRC.core.concat(SRC.app);
