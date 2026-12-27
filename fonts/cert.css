@@ -1,0 +1,4 @@
+/* fonts of the academy certificates; loaded only when a certificate is drawn */
+@font-face { font-family: "Amiri"; font-weight: 700; font-display: swap; src: url("amiri-arabic-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 600 700; font-display: swap; src: url("playfair-display-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif SC"; font-weight: 600 700; font-display: swap; src: url("noto-serif-sc-cert-700.woff2") format("woff2"); }
