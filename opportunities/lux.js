@@ -26,8 +26,8 @@
   var ARROW = { l: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>', r: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>' };
   function arrow() { return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ARROW[EN ? "r" : "l"] + "</svg>"; }
   function chev() { return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (EN ? "m9 18 6-6-6-6" : "m15 18-6-6 6-6") + '"/></svg>'; }
-  var FLAGS = { CN: 1, CU: 1, DE: 1, DZ: 1, HU: 1, KZ: 1, MA: 1, MY: 1, PS: 1, RU: 1, SA: 1, TN: 1, TR: 1 };
-  function flag(c) { return FLAGS[c] ? '<img class="lx-fl" src="' + BASE + "assets/flags/" + c.toLowerCase() + '.svg" alt="" width="22" height="16">' : ""; }
+  /* أعلام نقطية صغيرة لكل الدول (assets/flags/r/، من flag-icons) */
+  function flag(c) { return /^[A-Z]{2}$/.test(c || "") ? '<img class="lx-fl" src="' + BASE + "assets/flags/r/" + c.toLowerCase() + '.webp" alt="" width="22" height="16" decoding="async">' : ""; }
   function names() { var n = {}; (window.MEP_SCH_COUNTRIES || []).forEach(function (c) { n[c.c] = c.n; }); return n; }
   function cname(c, N) { return (N[c] || [])[EN ? 1 : 0] || c; }
   function levels(r) { return LV.filter(function (l) { return (r.tags || []).indexOf(l[0]) > -1; }).map(function (l) { return esc(l[EN ? 1 : 0]); }).join(" • "); }
@@ -48,10 +48,12 @@
   }
   function grpHtml(G, c, gi) {
     var list = G.by[c], f = list[0], img = IMG[c] || ["assets/scholar/graduate.webp", 800, 500], name = cname(c, G.N);
+    /* نسخة الصورة بعلامة المنصة المائية (assets/ph/) إن وُجدت، ثم صورة الدولة */
+    var PH = window.MEPPH, wm = PH && (PH.sch(c) || (!IMG[c] && PH.country(c)));
     var rest = list.slice(1), shown = c === "CN" ? Math.min(CN_TOP, rest.length) : 0, n = rest.length - shown, lv = levels(f);
     return '<div class="lx-grp" data-c="' + esc(c) + '">' +
       '<article class="lx-card"><a class="lx-ln" href="' + esc(href(f)) + '">' +
-        '<img class="lx-ph" src="' + BASE + img[0] + '" width="' + img[1] + '" height="' + img[2] + '" alt=""' + (gi ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"') + ">" +
+        '<img class="lx-ph" src="' + (wm || BASE + img[0]) + '" width="' + img[1] + '" height="' + img[2] + '" alt=""' + (gi ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"') + ">" +
         '<span class="lx-ct"><span>' + esc(name) + "</span>" + flag(c) + "</span>" +
         '<span class="lx-cap"><b class="lx-t">' + esc(lo(f.title)) + "</b>" + (lv ? '<span class="lx-lv">' + lv + "</span>" : "") +
         '<span class="lx-more">' + esc(tx(S.details)) + arrow() + "</span></span></a>" +

@@ -4,7 +4,7 @@
    المحتوى نفسه يبقى HTML ثابتًا تقرؤه محركات البحث، وشكله من /assets/css/pages.css. */
 const { ORG } = require('./content');
 
-const V = { opp: '20261204b', brand: '20261214v', meep: '20261227c', pages: '20261227a', theme: '20261227c', fonts: '20261211m' };
+const V = { opp: '20261204b', brand: '20261214v', meep: '20261227d', pages: '20261227d', theme: '20261227d', fonts: '20261211m' };
 const BRAND = {
   ar: { name: 'الشرق الأوسط', sub: 'المنصة التعليمية', logoAlt: 'شعار منصة الشرق الأوسط التعليمية MEEP' },
   en: { name: 'Middle East', sub: 'Educational Platform', logoAlt: 'MEEP — Middle East Educational Platform logo' },
@@ -16,9 +16,9 @@ const NAVL = {
   zh: [['/zh/', '首页'], ['/opportunities/', '奖学金'], ['/csca/', 'CSCA学院'], ['/csca/guide/zh/', 'CSCA指南']]
 };
 const FOOT = {
-  ar: { contact: 'تواصل معنا', wa: 'واتساب', tg: 'تيليجرام', waCh: 'قناة واتساب', about: 'عن المنصة', founder: 'المؤسس', privacy: 'الخصوصية', terms: 'الشروط', copy: '© منصة الشرق الأوسط التعليمية — جميع الحقوق محفوظة' },
-  en: { contact: 'Contact us', wa: 'WhatsApp', tg: 'Telegram', waCh: 'WhatsApp channel', about: 'About', founder: 'Founder', privacy: 'Privacy', terms: 'Terms', copy: '© Middle East Educational Platform — All rights reserved' },
-  zh: { contact: '联系我们', wa: 'WhatsApp', tg: 'Telegram', waCh: 'WhatsApp频道', about: '关于我们', founder: '创始人', privacy: '隐私', terms: '条款', copy: '© 中东教育平台 — 保留所有权利' }
+  ar: { contact: 'تواصل معنا', wa: 'واتساب', tg: 'تيليجرام', waCh: 'قناة واتساب', about: 'عن المنصة', founder: 'المؤسس', privacy: 'الخصوصية', terms: 'الشروط', credits: 'حقوق الصور', copy: '© منصة الشرق الأوسط التعليمية — جميع الحقوق محفوظة' },
+  en: { contact: 'Contact us', wa: 'WhatsApp', tg: 'Telegram', waCh: 'WhatsApp channel', about: 'About', founder: 'Founder', privacy: 'Privacy', terms: 'Terms', credits: 'Photo credits', copy: '© Middle East Educational Platform — All rights reserved' },
+  zh: { contact: '联系我们', wa: 'WhatsApp', tg: 'Telegram', waCh: 'WhatsApp频道', about: '关于我们', founder: '创始人', privacy: '隐私', terms: '条款', credits: '图片版权', copy: '© 中东教育平台 — 保留所有权利' }
 };
 
 /* ما يوضع في <head> بعد الوسوم الوصفية */
@@ -62,7 +62,7 @@ function foot(lg, extra) {
       <a href="${ORG.sameAs[0]}" target="_blank" rel="noopener">${f.tg}</a>
       <a href="${ORG.sameAs[1]}" target="_blank" rel="noopener">${f.waCh}</a>
     </div>
-    <p class="pg-foot-links">${extra ? extra + ' · ' : ''}<a href="/opportunities/about">${f.about}</a> · <a href="/opportunities/founder">${f.founder}: ${lg === 'ar' ? ORG.founder.ar : ORG.founder.en}</a> · <a href="/privacy.html">${f.privacy}</a> · <a href="/terms.html">${f.terms}</a></p>
+    <p class="pg-foot-links">${extra ? extra + ' · ' : ''}<a href="/opportunities/about">${f.about}</a> · <a href="/opportunities/founder">${f.founder}: ${lg === 'ar' ? ORG.founder.ar : ORG.founder.en}</a> · <a href="/privacy.html">${f.privacy}</a> · <a href="/terms.html">${f.terms}</a> · <a href="/credits/">${f.credits}</a></p>
     <div class="copy">${f.copy}</div>
   </div>
 </footer>`;

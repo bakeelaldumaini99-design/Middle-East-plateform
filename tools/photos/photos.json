@@ -1,0 +1,414 @@
+[
+ {
+  "id": "t-campus",
+  "oi": "e8a01cc0c97755d0",
+  "subset": "test",
+  "landing": "https://www.flickr.com/photos/ravedelay/2927407351",
+  "author": "Kelly DeLay",
+  "label": "A university campus"
+ },
+ {
+  "id": "t-china",
+  "label": "Hall of Prayer for Good Harvests, Temple of Heaven, Beijing",
+  "page": "https://commons.wikimedia.org/wiki/File:Hall_of_Prayer_for_Good_Harvest_full_exterior_view.jpg",
+  "author": "Daniel Case",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Hall_of_Prayer_for_Good_Harvest_full_exterior_view.jpg/1280px-Hall_of_Prayer_for_Good_Harvest_full_exterior_view.jpg"
+ },
+ {
+  "id": "t-exam",
+  "oi": "a7d4b3652b3d9fa4",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/70268842@N00/6761931669",
+  "author": "Colleen Taugher",
+  "label": "Students at their desks"
+ },
+ {
+  "id": "t-exchange",
+  "oi": "b8cdf39a7f31e953",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/26958633@N02/15594501991",
+  "author": "Junpei Abe",
+  "label": "A Boeing 787 at Haneda Airport, Tokyo"
+ },
+ {
+  "id": "t-grad",
+  "oi": "6169793f10accfac",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/68943672@N00/17891851336",
+  "author": "Jason Raia",
+  "label": "Graduates on campus"
+ },
+ {
+  "id": "t-lab",
+  "oi": "b3ec1b2cb2d09cc5",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/rdecom/6990230472",
+  "author": "U.S. Army RDECOM",
+  "label": "A chemistry laboratory"
+ },
+ {
+  "id": "t-library",
+  "oi": "90aa08913319c354",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/billdamon/10892060624",
+  "author": "Bill  Damon",
+  "label": "A library reading room"
+ },
+ {
+  "id": "t-stories",
+  "oi": "1a889b96a48353aa",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/highlander411/8280068328",
+  "author": "Don Richards",
+  "label": "A graduate on commencement day",
+  "focus": [
+   0.5,
+   0.35
+  ]
+ },
+ {
+  "id": "t-study",
+  "oi": "c7d233c933c5bd8d",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/alumroot/5872421166",
+  "author": "Alan Wolf",
+  "label": "Students in a computer classroom"
+ },
+ {
+  "id": "t-world",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/1280px-The_Earth_seen_from_Apollo_17.jpg",
+  "label": "The Earth seen from Apollo 17",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+  "author": "NASA / Apollo 17 crew",
+  "license": "Public domain",
+  "license_url": "",
+  "focus": [
+   0.5,
+   0.26
+  ]
+ },
+ {
+  "id": "c-ae",
+  "oi": "6722746c81ef0fa9",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/fran001/8718465860",
+  "author": "Francisco Anzola",
+  "label": "Dubai at night"
+ },
+ {
+  "id": "c-au",
+  "oi": "5666b635157a7dbb",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/29585346@N07/9317952197",
+  "author": "Stefan Karpiniec",
+  "label": "Sydney Opera House and Harbour Bridge"
+ },
+ {
+  "id": "c-cn",
+  "oi": "0d7f5b00cd014160",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/transtek/15366718002",
+  "author": "Abdulsalam Haykal",
+  "label": "The Great Wall of China"
+ },
+ {
+  "id": "c-cu",
+  "label": "Morro Castle, Havana",
+  "page": "https://commons.wikimedia.org/wiki/File:Castillo_del_Morro_-_Havana%2C_Cuba.jpg",
+  "author": "Kate Perez",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "local": "assets/scholar/land/cu.webp"
+ },
+ {
+  "id": "c-cz",
+  "oi": "cb9509713607adaf",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/jaysmark/11057813323",
+  "author": "Jaysmark",
+  "label": "Prague Castle above the Vltava"
+ },
+ {
+  "id": "c-de",
+  "oi": "6eddaf3f512da789",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/69294170@N06/15429317856",
+  "author": "Clematis Wilt",
+  "label": "Brandenburg Gate, Berlin"
+ },
+ {
+  "id": "c-dz",
+  "label": "Maqam Echahid, Algiers",
+  "page": "https://commons.wikimedia.org/wiki/File:Makam_chahid.jpg",
+  "author": "Abderrahmane boudjenane",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "local": "assets/scholar/land/dz.webp"
+ },
+ {
+  "id": "c-eg",
+  "oi": "680a720ca9a5dd06",
+  "subset": "test",
+  "landing": "https://www.flickr.com/photos/rodeime/8121412716",
+  "author": "Roderick Eime",
+  "label": "The Sphinx and the pyramids of Giza"
+ },
+ {
+  "id": "c-es",
+  "oi": "6d99545d193e3d60",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/berlinrider/15381913145",
+  "author": "Chris",
+  "label": "The Alhambra, Granada"
+ },
+ {
+  "id": "c-fr",
+  "oi": "41fcc7a12f923754",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/zigazou76/11385262264/",
+  "author": "Frédéric BISSON",
+  "label": "Eiffel Tower, Paris"
+ },
+ {
+  "id": "c-gb",
+  "oi": "6f4813473c34f441",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/sdhansay/7566567162",
+  "author": "Saadick Dhansay",
+  "label": "Big Ben and the River Thames, London"
+ },
+ {
+  "id": "c-hu",
+  "oi": "84041582268adda2",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/tuxmaniac/6762077777",
+  "author": "Aanjhan Ranganathan",
+  "label": "Hungarian Parliament on the Danube, Budapest"
+ },
+ {
+  "id": "c-id",
+  "oi": "0739a07be65b33e7",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/null0/2971145869",
+  "author": "null0",
+  "label": "Borobudur"
+ },
+ {
+  "id": "c-in",
+  "oi": "840b421fdebd434f",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/priyamn/7702967110",
+  "author": "Priyambada Nath",
+  "label": "Taj Mahal, Agra"
+ },
+ {
+  "id": "c-it",
+  "oi": "add78b664bd57942",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/60721972@N00/4988021018",
+  "author": "Francisco Antunes",
+  "label": "The Colosseum, Rome"
+ },
+ {
+  "id": "c-jo",
+  "oi": "d127c92bddafa309",
+  "subset": "test",
+  "landing": "https://www.flickr.com/photos/yoshimai/5118105866",
+  "author": "JamieMBrown",
+  "label": "The colonnaded street of Jerash"
+ },
+ {
+  "id": "c-jp",
+  "oi": "1abfab68fd6a34c7",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/o_0/10863000084",
+  "author": "Guilhem Vellut",
+  "label": "Mount Fuji from Lake Kawaguchi"
+ },
+ {
+  "id": "c-kz",
+  "label": "Esil district at night, Astana",
+  "page": "https://commons.wikimedia.org/wiki/File:Night_at_Esil_District%2C_Astana_%28P1190721%29.jpg",
+  "author": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+  "local": "assets/scholar/land/kz.webp"
+ },
+ {
+  "id": "c-ma",
+  "oi": "01d70c6a7d13d808",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/pamas/16835627122",
+  "author": "Esin Üstün",
+  "label": "Bou Inania Madrasa, Fez"
+ },
+ {
+  "id": "c-my",
+  "label": "Petronas Twin Towers, Kuala Lumpur",
+  "page": "https://commons.wikimedia.org/wiki/File:Petronas_Towers_at_sunset_%2824971479426%29.jpg",
+  "author": "cloud.shepherd",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "local": "assets/scholar/land/my.webp"
+ },
+ {
+  "id": "c-nl",
+  "oi": "c11fb99d8d20ffb2",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/wm_archiv/13932105766",
+  "author": "Allie_Caulfield",
+  "label": "Canal houses, Amsterdam"
+ },
+ {
+  "id": "c-pk",
+  "oi": "ace3e140fe89be58",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/o_0/15472577322",
+  "author": "Guilhem Vellut",
+  "label": "Badshahi Mosque gate, Lahore"
+ },
+ {
+  "id": "c-ps",
+  "oi": "eb518a1806386bfd",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/dborman2/5394206602",
+  "author": "Daniel Borman",
+  "label": "Dome of the Rock, Jerusalem"
+ },
+ {
+  "id": "c-qa",
+  "oi": "e6b52a2703ac3e0d",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/stil_epsilon/6660300907",
+  "author": "Still ePsiLoN",
+  "label": "Museum of Islamic Art, Doha"
+ },
+ {
+  "id": "c-ru",
+  "oi": "788db8656d8e5014",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/bpprice/15350436138",
+  "author": "brando.n",
+  "label": "Red Square and St Basil's Cathedral, Moscow"
+ },
+ {
+  "id": "c-sa",
+  "label": "Kingdom Centre, Riyadh",
+  "page": "https://commons.wikimedia.org/wiki/File:Kingdom_Tower_%286423345787%29.jpg",
+  "author": "Sammy Six",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "local": "assets/scholar/land/sa.webp"
+ },
+ {
+  "id": "c-tn",
+  "label": "El Jem amphitheatre",
+  "page": "https://commons.wikimedia.org/wiki/File:External_view_of_the_El_Jem_Amphitheatre.jpg",
+  "author": "Skiki",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "local": "assets/scholar/land/tn.webp"
+ },
+ {
+  "id": "c-tr",
+  "label": "The Blue Mosque at sunset, Istanbul",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Blue_Mosque_at_sunset.jpg",
+  "author": "Constantin Barbu",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/The_Blue_Mosque_at_sunset.jpg/1280px-The_Blue_Mosque_at_sunset.jpg"
+ },
+ {
+  "id": "y-beijing",
+  "oi": "0327de53cf2741b3",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/ronmacphotos/4934789533",
+  "author": "Ronnie Macdonald",
+  "label": "The Forbidden City, Beijing",
+  "city": "CN:Beijing"
+ },
+ {
+  "id": "y-hangzhou",
+  "oi": "decaee60ad68cecc",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/yulucs/5890008319",
+  "author": "Lu Yu",
+  "label": "West Lake, Hangzhou",
+  "city": "CN:Hangzhou"
+ },
+ {
+  "id": "y-istanbul",
+  "oi": "93cb119dadfa29a6",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/turkeyvision/7165710681",
+  "author": "Turkey Vision",
+  "label": "Hagia Sophia, Istanbul",
+  "city": "TR:Istanbul"
+ },
+ {
+  "id": "y-shanghai",
+  "oi": "e66dc89d3cadc93a",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/troshy/2564658672/",
+  "author": "James Trosh",
+  "label": "The Bund at night, Shanghai",
+  "city": "CN:Shanghai"
+ },
+ {
+  "id": "u-bogazici",
+  "local": "assets/lux/sch-tr.webp",
+  "label": "Boğaziçi University"
+ },
+ {
+  "id": "u-harvard",
+  "oi": "c301c5cf92ccc52f",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/rp72/7260738436",
+  "author": "rp72",
+  "label": "Harvard University"
+ },
+ {
+  "id": "u-mit",
+  "oi": "5784d2b97daf5ee5",
+  "subset": "train",
+  "landing": "https://www.flickr.com/photos/bjaglin/4679648780",
+  "author": "bjaglin",
+  "label": "MIT Great Dome, Cambridge (Massachusetts)"
+ },
+ {
+  "id": "u-pku",
+  "local": "assets/lux/sch-cn.webp",
+  "label": "Peking University"
+ },
+ {
+  "id": "u-um",
+  "local": "assets/lux/sch-my.webp",
+  "label": "University of Malaya"
+ },
+ {
+  "id": "s-cn",
+  "local": "assets/lux/sch-cn.webp",
+  "label": "Scholarship card CN",
+  "enhance": false
+ },
+ {
+  "id": "s-hu",
+  "local": "assets/lux/sch-hu.webp",
+  "label": "Scholarship card HU",
+  "enhance": false
+ },
+ {
+  "id": "s-my",
+  "local": "assets/lux/sch-my.webp",
+  "label": "Scholarship card MY",
+  "enhance": false
+ },
+ {
+  "id": "s-tr",
+  "local": "assets/lux/sch-tr.webp",
+  "label": "Scholarship card TR",
+  "enhance": false
+ }
+]

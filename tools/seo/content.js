@@ -50,6 +50,7 @@ const UI = {
   waGroup: T('مجموعة واتساب', 'WhatsApp group', 'WhatsApp 群组'),
   privacy: T('سياسة الخصوصية', 'Privacy policy', '隐私政策'),
   terms: T('شروط الاستخدام', 'Terms of use', '使用条款'),
+  credits: T('حقوق الصور', 'Photo credits', '图片版权'),
   about: T('عن المؤسسة', 'About us', '关于我们'),
   founder: T('المؤسس', 'Founder', '创始人'),
   questions: T('سؤال', 'questions', '题'),

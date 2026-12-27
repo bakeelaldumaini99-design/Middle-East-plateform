@@ -48,6 +48,36 @@
     var p = location.pathname; return p === r || p === r + "index.html";
   })();
   if (!HOME) root.classList.add("mep-lux");
+
+  /* صور حقيقية بعلامة المنصة المائية (assets/ph/، مصادرها وتراخيصها في assets/ph/CREDITS.md وصفحة «حقوق الصور»).
+     t: صور البانرات حسب القسم، c: صورة لكل دولة، y: صور المدن، u: صور الجامعات. تولّدها tools/photos/build.py. */
+  /*ph:start*/var PHM = {"v": "20261227a", "t": ["campus", "china", "exam", "exchange", "grad", "lab", "library", "stories", "study", "world"], "c": ["AE", "AU", "CN", "CU", "CZ", "DE", "DZ", "EG", "ES", "FR", "GB", "HU", "ID", "IN", "IT", "JO", "JP", "KZ", "MA", "MY", "NL", "PK", "PS", "QA", "RU", "SA", "TN", "TR"], "y": {"CN:Beijing": "beijing", "CN:Hangzhou": "hangzhou", "TR:Istanbul": "istanbul", "CN:Shanghai": "shanghai"}, "u": ["bogazici", "harvard", "mit", "pku", "um"], "s": ["cn", "hu", "my", "tr"]};/*ph:end*/
+  var PHB = (function () { try { return new URL("../", document.currentScript.src).href; } catch (e) { return "/"; } })();
+  function phUrl(f) { return PHB + "assets/ph/" + f + ".webp?v=" + PHM.v; }
+  function phIn(a, k) { return a.indexOf(k) > -1; }
+  var PH = {
+    topic: function (k) { return k && phIn(PHM.t, k) ? phUrl("t-" + k) : ""; },
+    country: function (c) { return c && phIn(PHM.c, c) ? phUrl("c-" + c.toLowerCase()) : ""; },
+    city: function (c, city) { var k = PHM.y[c + ":" + city]; return k ? phUrl("y-" + k) : ""; },
+    uni: function (slug) { return slug && phIn(PHM.u, slug) ? phUrl("u-" + slug) : ""; },
+    sch: function (c) { c = String(c || "").toLowerCase(); return c && PHM.s && phIn(PHM.s, c) ? phUrl("s-" + c) : ""; },
+    /* أفضل صورة لعنصر: صورة الجامعة، ثم مدينتها، ثم دولتها، ثم صورة القسم */
+    best: function (it, topic) { return (it && (PH.uni(it.slug) || PH.city(it.country, it.city) || PH.country(it.country))) || PH.topic(topic || "campus"); },
+    /* صورة بانر الصفحة: متغير CSS ‎--mep-ph‎ على <html> مع الصنف mep-ph */
+    set: function (u) {
+      if (u) { root.style.setProperty("--mep-ph", 'url("' + u + '")'); root.classList.add("mep-ph"); }
+      else { root.style.removeProperty("--mep-ph"); root.classList.remove("mep-ph"); }
+    }
+  };
+  window.MEPPH = PH;
+  if (!HOME) (function () {
+    var p = location.pathname.replace(/^\/+/, "/"), k = "";
+    var R = [[/\/scholarships\//, "grad"], [/\/(bachelor|graduate)(\.html)?$/, "grad"], [/\/china-language/, "china"], [/\/exchange(\.html)?$/, "exchange"],
+      [/\/(file-prep|templates|compress|compare|calendar|account)(\.html)?$/, "study"], [/\/map(\.html)?$/, "world"], [/\/(about|founder|channels)(\.html)?$/, "campus"],
+      [/\/articles\//, "library"], [/\/credits\//, "world"], [/\/academy\//, "study"], [/\/(privacy|terms|guide)(\.html)?$/, "library"], [/\/csca\/guide\//, "exam"], [/\/exchange-exam\//, "exam"], [/\/majors\//, "lab"], [/\/stories\//, "stories"]];
+    for (var i = 0; i < R.length; i++) if (R[i][0].test(p)) { k = R[i][1]; break; }
+    if (/\/hungary(\.html)?$/.test(p)) PH.set(PH.country("HU")); else if (/\/kazakhstan(\.html)?$/.test(p)) PH.set(PH.country("KZ")); else if (k) PH.set(PH.topic(k));
+  })();
   function pref() { var g = get(); return g === "dark" || g === "light" ? g : HOME ? (mq && mq.matches ? "dark" : "light") : "dark"; }
   apply(pref());
   if (mq && HOME) { var onOs = function () { if (!get()) { apply(pref()); var b = document.getElementById("mepTheme"); if (b) paint(b); } }; if (mq.addEventListener) mq.addEventListener("change", onOs); else if (mq.addListener) mq.addListener(onOs); }

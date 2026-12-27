@@ -159,3 +159,102 @@ body.lx-page .lx-types { margin-top: 26px; }
 html[data-theme="dark"] body.lx-page .mep-cat { border: 1.5px solid rgba(226, 190, 116, .85); box-shadow: 0 16px 36px rgba(4, 10, 24, .32); }
 html[data-theme="dark"] body.lx-page .mep-quiz { background: #0B1731; border: 1px solid rgba(212, 175, 103, .38); }
 @media (max-width: 760px) { body.lx-page .mep-topbar > .mep-wrap { min-height: 0; } }
+
+/* ===== الجامعات والدول (explore/) بنفس واجهة المرجع ===== */
+html[dir="ltr"] .lx-art.lx-nf { transform: none; }
+.ex-lx [hidden] { display: none !important; }
+.ex-lxh .lx-tx h1 .lx-fl { width: 34px; height: 25px; vertical-align: -3px; border-radius: 5px; }
+.ex-lx .ex-crumbs { margin: 14px 0 0; }
+.ex-lx .lx-chips { margin-top: 12px; }
+.lx-chips.wrap { flex-wrap: wrap; margin: 12px 0 0; padding: 0; overflow: visible; }
+.lx-chips.wrap .lx-chip { height: 40px; padding: 0 14px; font-size: .9rem; }
+.lx-hn { font-size: .78em; color: var(--lx-mu); font-weight: 700; }
+.ex-fp { margin-top: 12px; padding: 14px; border-radius: 18px; background: var(--lx-s); border: 1px solid rgba(212, 175, 103, .45); box-shadow: 0 10px 26px rgba(4, 10, 24, .14); }
+.ex-fp-r { display: flex; flex-wrap: wrap; gap: 10px; }
+.ex-fp select { flex: 1 1 200px; min-width: 0; height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--lx-sl); background: var(--lx-s2); color: var(--lx-tx);
+  font: 600 .95rem var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; }
+.ex-fp-note { margin: 0; color: var(--lx-mu); font: 600 .9rem/1.7 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; }
+.ex-lx .ex-count { margin: -4px 0 10px; color: var(--lx-mu); font-weight: 600; text-align: center; }
+.ex-lx .mep-note { margin-top: 12px; }
+
+/* بطاقات الصور الكبيرة: جامعات ودول */
+.lx-ugrid, .lx-cgrid { display: grid; gap: 16px; }
+.lx-ugrid + .lx-urows { margin-top: 14px; }
+.lx-uc .lx-t { font-size: clamp(1.1rem, 4.8vw, 1.4rem); }
+.lx-cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lx-cc .lx-ln { aspect-ratio: 4 / 4.4; }
+.lx-cc .lx-cap { padding: 12px 12px 12px; gap: 3px; }
+.lx-cc .lx-t { font-size: clamp(1.02rem, 4.6vw, 1.3rem); }
+.lx-cc .lx-lv { font-size: .78rem; line-height: 1.45; }
+.lx-cc .lx-more { display: none; }
+.lx-cc .lx-ct { top: 10px; inset-inline-start: 10px; padding: 4px 8px; }
+.lx-cc .lx-ct > span { display: none; }
+
+/* صفوف الجامعات: صورة مصغّرة، الاسم، المدينة والدولة والرسوم، وحفظ */
+.lx-urows { display: grid; gap: 10px; }
+.lx-ur { position: relative; }
+.lx-ur-a { display: flex; align-items: center; gap: 12px; padding: 10px; padding-inline-end: 58px; border-radius: 18px; text-decoration: none; color: var(--lx-tx);
+  background: var(--lx-s); border: 1px solid var(--lx-sl); box-shadow: 0 6px 16px rgba(4, 10, 24, .08); transition: border-color .2s, transform .2s; }
+.lx-ur-a:hover { border-color: rgba(212, 175, 103, .75); transform: translateY(-1px); }
+.lx-ur-a:focus-visible, .lx-ctile:focus-visible { outline: 3px solid #F4DBA5; outline-offset: 2px; }
+.lx-ur-ph { flex: none; width: 76px; height: 76px; border-radius: 14px; object-fit: cover; border: 1px solid rgba(212, 175, 103, .55); background: #0A1430; }
+.lx-ur .tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.lx-ur b { font: 800 .98rem/1.45 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; }
+.lx-ur small { color: var(--lx-mu); font: 600 .8rem/1.45 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lx-ur small.mt { display: flex; align-items: center; gap: 6px; color: var(--lx-tx); opacity: .9; }
+.lx-ur small.mt .lx-fl { width: 18px; height: 13px; border-radius: 3px; }
+.lx-ur small.fee { color: var(--lx-gt); }
+.lx-ur .lx-chev { display: none; }
+.lx-bm.sm { top: 50%; inset-inline-end: 10px; width: 40px; height: 40px; margin-top: -20px; border-radius: 13px; }
+.lx-bm.sm .ic { width: 19px !important; height: 19px !important; }
+html:not([data-theme="dark"]) body.lx-page .lx-bm.sm { background: #fff; }
+.lx-morebtn { display: block; width: 100%; max-width: 420px; margin: 16px auto 0; min-height: 52px; border-radius: 16px !important; }
+
+/* بقية الدول: بلاطات بعلمها وعدد الجامعات والمنح */
+.lx-ctiles { display: grid; gap: 10px; }
+.lx-ctile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; text-decoration: none; color: var(--lx-tx);
+  background: var(--lx-s); border: 1px solid var(--lx-sl); box-shadow: 0 6px 16px rgba(4, 10, 24, .08); transition: border-color .2s; }
+.lx-ctile:hover { border-color: rgba(212, 175, 103, .75); }
+.lx-ctile .lx-fl { width: 36px; height: 27px; border-radius: 5px; }
+.lx-ctile .tx { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.lx-ctile b { font: 800 .97rem/1.4 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; }
+.lx-ctile small { color: var(--lx-mu); font: 600 .8rem/1.4 var(--meep-font, "IBM Plex Sans Arabic"), sans-serif; }
+.lx-ctile .lx-chev { width: 28px; height: 28px; }
+
+/* صفحة الدولة: بلاطات الأقسام */
+.lx-tiles { margin-top: 14px; }
+html[data-theme="dark"] body.lx-page .lx-tiles .ex-tile { background: #0D1A33; border-color: rgba(148, 163, 184, .22); }
+
+/* صفحة الجامعة: صورة أعلى بطاقة التعريف */
+.mep-hero-card.has-ph { padding: 0 20px 22px; overflow: hidden; border: 1.5px solid rgba(226, 190, 116, .7); }
+.ex-hfig { position: relative; margin: 0 -20px 16px; aspect-ratio: 16 / 8; overflow: hidden; }
+.ex-hfig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ex-hfig::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 17, 39, 0) 55%, rgba(6, 17, 39, .55) 100%); }
+
+@media (min-width: 700px) {
+  .lx-ugrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lx-urows, .lx-ctiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lx-cgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .lx-cc .lx-ln { aspect-ratio: 16 / 12; }
+  .lx-cc .lx-ct > span { display: inline; }
+}
+@media (min-width: 1100px) {
+  .lx-ugrid, .lx-urows, .lx-ctiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lx-cgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* علامة المنصة المائية أسفل يسار الصورة: تبقى ظاهرة في البطاقات (العنوان في الجهة اليمنى بالعربية) */
+html[dir="rtl"] .lx-ln::after { -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .4) 0%, #000 46%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, .4) 0%, #000 46%); }
+.lx-ur small.en { direction: ltr; text-align: right; }
+html[dir="ltr"] .lx-ur small.en { text-align: left; }
+.lx-tiles .ex-tile .ico, .lx-tiles .ex-tile:nth-child(n) .ico { background: rgba(212, 175, 103, .12); border: 1px solid rgba(212, 175, 103, .6); color: #E9C98A; box-shadow: none; }
+html:not([data-theme="dark"]) body.lx-page .lx-tiles .ex-tile .ico { color: #8A6416; }
+@media (max-width: 699px) {
+  .lx-ctiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lx-ctile { padding: 10px; gap: 9px; border-radius: 14px; }
+  .lx-ctile .lx-chev { display: none; }
+  .lx-ctile .lx-fl { width: 30px; height: 22px; }
+  .lx-ctile b { font-size: .9rem; }
+  .lx-ctile small { font-size: .72rem; }
+}
+html.mep-lux .ex-tile .ico, html.mep-lux .ex-tile:nth-child(n) .ico { background: rgba(212, 175, 103, .12); border: 1px solid rgba(212, 175, 103, .6); color: #E9C98A; box-shadow: none; }
+html.mep-lux:not([data-theme="dark"]) .ex-tile .ico { color: #8A6416; }

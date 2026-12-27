@@ -1,0 +1,189 @@
+# assets/ph — real photos with the MEEP watermark
+
+Built by `tools/photos/build.py` from `tools/photos/photos.json`. The photos come from Wikimedia Commons and from the Open Images dataset (Flickr photos under CC BY 2.0); a few are the platform's own images.
+Changes made to every photo: cropped to 16:9, resized to at most 1200×675, light contrast/colour adjustment, and the MEEP watermark added (bottom-left).
+The watermark marks where the image is used; it does not change who owns the photo. Each file keeps its original licence; files under CC BY-SA are shared under the same licence.
+
+- `t-campus.webp` — A university campus
+  - Source: https://www.flickr.com/photos/ravedelay/2927407351
+  - Author: Kelly DeLay
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `t-china.webp` — Hall of Prayer for Good Harvests, Temple of Heaven, Beijing
+  - Source: https://commons.wikimedia.org/wiki/File:Hall_of_Prayer_for_Good_Harvest_full_exterior_view.jpg
+  - Author: Daniel Case
+  - Licence: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+- `t-exam.webp` — Students at their desks
+  - Source: https://www.flickr.com/photos/70268842@N00/6761931669
+  - Author: Colleen Taugher
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `t-exchange.webp` — A Boeing 787 at Haneda Airport, Tokyo
+  - Source: https://www.flickr.com/photos/26958633@N02/15594501991
+  - Author: Junpei Abe
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `t-grad.webp` — Graduates on campus
+  - Source: https://www.flickr.com/photos/68943672@N00/17891851336
+  - Author: Jason Raia
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `t-lab.webp` — A chemistry laboratory
+  - Source: https://www.flickr.com/photos/rdecom/6990230472
+  - Author: U.S. Army RDECOM
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `t-library.webp` — A library reading room
+  - Source: https://www.flickr.com/photos/billdamon/10892060624
+  - Author: Bill  Damon
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `t-stories.webp` — A graduate on commencement day
+  - Source: https://www.flickr.com/photos/highlander411/8280068328
+  - Author: Don Richards
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `t-study.webp` — Students in a computer classroom
+  - Source: https://www.flickr.com/photos/alumroot/5872421166
+  - Author: Alan Wolf
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `t-world.webp` — The Earth seen from Apollo 17
+  - Source: https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg
+  - Author: NASA / Apollo 17 crew
+  - Licence: Public domain
+- `c-ae.webp` — Dubai at night
+  - Source: https://www.flickr.com/photos/fran001/8718465860
+  - Author: Francisco Anzola
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-au.webp` — Sydney Opera House and Harbour Bridge
+  - Source: https://www.flickr.com/photos/29585346@N07/9317952197
+  - Author: Stefan Karpiniec
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-cn.webp` — The Great Wall of China
+  - Source: https://www.flickr.com/photos/transtek/15366718002
+  - Author: Abdulsalam Haykal
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-cu.webp` — Morro Castle, Havana
+  - Source: https://commons.wikimedia.org/wiki/File:Castillo_del_Morro_-_Havana%2C_Cuba.jpg
+  - Author: Kate Perez
+  - Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- `c-cz.webp` — Prague Castle above the Vltava
+  - Source: https://www.flickr.com/photos/jaysmark/11057813323
+  - Author: Jaysmark
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-de.webp` — Brandenburg Gate, Berlin
+  - Source: https://www.flickr.com/photos/69294170@N06/15429317856
+  - Author: Clematis Wilt
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-dz.webp` — Maqam Echahid, Algiers
+  - Source: https://commons.wikimedia.org/wiki/File:Makam_chahid.jpg
+  - Author: Abderrahmane boudjenane
+  - Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- `c-eg.webp` — The Sphinx and the pyramids of Giza
+  - Source: https://www.flickr.com/photos/rodeime/8121412716
+  - Author: Roderick Eime
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-es.webp` — The Alhambra, Granada
+  - Source: https://www.flickr.com/photos/berlinrider/15381913145
+  - Author: Chris
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-fr.webp` — Eiffel Tower, Paris
+  - Source: https://www.flickr.com/photos/zigazou76/11385262264/
+  - Author: Frédéric BISSON
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-gb.webp` — Big Ben and the River Thames, London
+  - Source: https://www.flickr.com/photos/sdhansay/7566567162
+  - Author: Saadick Dhansay
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-hu.webp` — Hungarian Parliament on the Danube, Budapest
+  - Source: https://www.flickr.com/photos/tuxmaniac/6762077777
+  - Author: Aanjhan Ranganathan
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-id.webp` — Borobudur
+  - Source: https://www.flickr.com/photos/null0/2971145869
+  - Author: null0
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-in.webp` — Taj Mahal, Agra
+  - Source: https://www.flickr.com/photos/priyamn/7702967110
+  - Author: Priyambada Nath
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-it.webp` — The Colosseum, Rome
+  - Source: https://www.flickr.com/photos/60721972@N00/4988021018
+  - Author: Francisco Antunes
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-jo.webp` — The colonnaded street of Jerash
+  - Source: https://www.flickr.com/photos/yoshimai/5118105866
+  - Author: JamieMBrown
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-jp.webp` — Mount Fuji from Lake Kawaguchi
+  - Source: https://www.flickr.com/photos/o_0/10863000084
+  - Author: Guilhem Vellut
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-kz.webp` — Esil district at night, Astana
+  - Source: https://commons.wikimedia.org/wiki/File:Night_at_Esil_District%2C_Astana_%28P1190721%29.jpg
+  - Author: Matti Blume
+  - Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.en)
+- `c-ma.webp` — Bou Inania Madrasa, Fez
+  - Source: https://www.flickr.com/photos/pamas/16835627122
+  - Author: Esin Üstün
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-my.webp` — Petronas Twin Towers, Kuala Lumpur
+  - Source: https://commons.wikimedia.org/wiki/File:Petronas_Towers_at_sunset_%2824971479426%29.jpg
+  - Author: cloud.shepherd
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- `c-nl.webp` — Canal houses, Amsterdam
+  - Source: https://www.flickr.com/photos/wm_archiv/13932105766
+  - Author: Allie_Caulfield
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-pk.webp` — Badshahi Mosque gate, Lahore
+  - Source: https://www.flickr.com/photos/o_0/15472577322
+  - Author: Guilhem Vellut
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-ps.webp` — Dome of the Rock, Jerusalem
+  - Source: https://www.flickr.com/photos/dborman2/5394206602
+  - Author: Daniel Borman
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-qa.webp` — Museum of Islamic Art, Doha
+  - Source: https://www.flickr.com/photos/stil_epsilon/6660300907
+  - Author: Still ePsiLoN
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-ru.webp` — Red Square and St Basil's Cathedral, Moscow
+  - Source: https://www.flickr.com/photos/bpprice/15350436138
+  - Author: brando.n
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `c-sa.webp` — Kingdom Centre, Riyadh
+  - Source: https://commons.wikimedia.org/wiki/File:Kingdom_Tower_%286423345787%29.jpg
+  - Author: Sammy Six
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- `c-tn.webp` — El Jem amphitheatre
+  - Source: https://commons.wikimedia.org/wiki/File:External_view_of_the_El_Jem_Amphitheatre.jpg
+  - Author: Skiki
+  - Licence: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+- `c-tr.webp` — The Blue Mosque at sunset, Istanbul
+  - Source: https://commons.wikimedia.org/wiki/File:The_Blue_Mosque_at_sunset.jpg
+  - Author: Constantin Barbu
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- `y-beijing.webp` — The Forbidden City, Beijing
+  - Source: https://www.flickr.com/photos/ronmacphotos/4934789533
+  - Author: Ronnie Macdonald
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `y-hangzhou.webp` — West Lake, Hangzhou
+  - Source: https://www.flickr.com/photos/yulucs/5890008319
+  - Author: Lu Yu
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `y-istanbul.webp` — Hagia Sophia, Istanbul
+  - Source: https://www.flickr.com/photos/turkeyvision/7165710681
+  - Author: Turkey Vision
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `y-shanghai.webp` — The Bund at night, Shanghai
+  - Source: https://www.flickr.com/photos/troshy/2564658672/
+  - Author: James Trosh
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `u-bogazici.webp` — Boğaziçi University (the platform's own image)
+- `u-harvard.webp` — Harvard University
+  - Source: https://www.flickr.com/photos/rp72/7260738436
+  - Author: rp72
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `u-mit.webp` — MIT Great Dome, Cambridge (Massachusetts)
+  - Source: https://www.flickr.com/photos/bjaglin/4679648780
+  - Author: bjaglin
+  - Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- `u-pku.webp` — Peking University (the platform's own image)
+- `u-um.webp` — University of Malaya (the platform's own image)
+- `s-cn.webp` — Scholarship card CN (the platform's own image)
+- `s-hu.webp` — Scholarship card HU (the platform's own image)
+- `s-my.webp` — Scholarship card MY (the platform's own image)
+- `s-tr.webp` — Scholarship card TR (the platform's own image)

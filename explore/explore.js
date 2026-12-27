@@ -117,6 +117,85 @@
   })();
   function cName(c) { return COUNTRIES[c] ? pick(COUNTRIES[c].name) : (c || ""); }
 
+  /* ---------- واجهة المرجع (كحلي وذهبي) بصور حقيقية: الجامعات والدول ----------
+     البانر بصورة، البحث مع زر التصفية، رقائق الدول بأعلامها، بطاقات صور كبيرة بإطار ذهبي وصفوف مختصرة.
+     الصور من theme.js (MEPPH) وأنماطها في opportunities/lux.css. */
+  var PH = window.MEPPH || { topic: function () { return ""; }, country: function () { return ""; }, city: function () { return ""; }, uni: function () { return ""; }, best: function () { return ""; }, set: function () {} };
+  var TOPIC = { universities: "campus", countries: "world", country: "world", destinations: "world", scholarships: "grad", tests: "exam", majors: "lab", articles: "library",
+    languages: "library", learn: "library", courses: "library", tools: "study", services: "study", ai: "study", favs: "study" };
+  var REG = [
+    ["arab", { ar: "العالم العربي", en: "Arab world" }, "DZ BH KM DJ EG IQ JO KW LB LY MR MA OM PS QA SA SO SD SY TN AE YE"],
+    ["asia", { ar: "آسيا", en: "Asia" }, "AF AM AZ BD BT BN KH CN GE HK IN ID IR JP KZ KG LA MO MY MV MN MM NP KP PK PH SG KR LK TW TJ TH TL TM TR UZ VN"],
+    ["europe", { ar: "أوروبا", en: "Europe" }, "AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SE CH UA GB VA"],
+    ["americas", { ar: "الأمريكتان", en: "Americas" }, "AG AR BS BB BZ BO BR CA CL CO CR CU DM DO EC SV GD GT GY HT HN JM MX NI PA PY PE KN LC VC SR TT US UY VE"],
+    ["africa", { ar: "أفريقيا", en: "Africa" }, "AO BJ BW BF BI CV CM CF TD CD CG CI GQ ER SZ ET GA GM GH GN GW KE LS LR MG MW ML MU MZ NA NE NG RW ST SN SC SL ZA SS TZ TG UG ZM ZW"],
+    ["oceania", { ar: "أوقيانوسيا", en: "Oceania" }, "AU FJ KI MH FM NR NZ PW PG WS SB TO TV VU"]
+  ];
+  function regOf(c) { for (var i = 0; i < REG.length; i++) if ((" " + REG[i][2] + " ").indexOf(" " + c + " ") > -1) return REG[i][0]; return ""; }
+  function ico(n) { return window.MEPICON ? MEPICON.svg(n) : ""; }
+  function fImg(c, w) { return /^[A-Z]{2}$/.test(c || "") ? '<img class="lx-fl" src="../assets/flags/r/' + c.toLowerCase() + '.webp" alt="" width="' + (w || 22) + '" height="' + Math.round((w || 22) * .75) + '" loading="lazy" decoding="async">' : ""; }
+  var ARR = { l: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>', r: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>' };
+  function arr() { return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ARR[lang === "en" ? "r" : "l"] + "</svg>"; }
+  function chv() { return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (lang === "en" ? "m9 18 6-6-6-6" : "m15 18-6-6 6-6") + '"/></svg>'; }
+  /* البانر: صورة حقيقية في جهة، والعنوان والوصف وزر ذهبي في الجهة الأخرى */
+  function lxHero(o) {
+    return '<section class="lx-hero ex-lxh" aria-labelledby="exT">' +
+      (o.img ? '<img class="lx-art lx-nf" src="' + esc(o.img) + '" width="1200" height="675" alt="" fetchpriority="high" decoding="async">' : "") +
+      '<div class="lx-tx"><h1 id="exT">' + (o.flag ? fImg(o.flag, 30) + " " : "") + esc(o.h1) + "</h1>" + (o.lead ? '<p class="lx-lead">' + esc(o.lead) + "</p>" : "") +
+      (o.cta ? '<a class="lx-cta" href="' + esc(o.cta[0]) + '"><span>' + esc(o.cta[1]) + "</span></a>" : "") + "</div></section>";
+  }
+  function lxSearch(id, val, ph, open) {
+    return '<form class="lx-search" role="search" id="' + id + 'f"><label class="lx-sf"><span class="lx-sr">' + esc(ph) + '</span><input type="search" id="' + id + '" placeholder="' + esc(ph) + '" value="' + esc(val || "") + '" autocomplete="off" enterkeyhint="search">' +
+      '<button type="submit" aria-label="' + esc(X("بحث", "Search")) + '">' + ico("search") + "</button></label>" +
+      '<button type="button" class="lx-filter" id="' + id + 'flt" aria-controls="' + id + 'fp" aria-expanded="' + (open ? "true" : "false") + '" aria-label="' + esc(X("خيارات التصفية", "Filter options")) + '" title="' + esc(X("خيارات التصفية", "Filter options")) + '">' + ico("sliders") + "</button></form>";
+  }
+  function wireLxSearch(root, id, onInput) {
+    var f = $("#" + id + "f", root), q = $("#" + id, root), b = $("#" + id + "flt", root), fp = $("#" + id + "fp", root);
+    if (f) f.addEventListener("submit", function (e) { e.preventDefault(); if (q) q.blur(); });
+    if (q && onInput) q.addEventListener("input", function (e) { onInput(e.target.value); });
+    if (b && fp) b.addEventListener("click", function () { fp.hidden = !fp.hidden; b.setAttribute("aria-expanded", fp.hidden ? "false" : "true"); if (!fp.hidden) { var x = fp.querySelector("select,button"); if (x) x.focus(); } });
+  }
+  function lxChip(val, label, on, flag, attr) {
+    return '<button type="button" class="lx-chip" ' + (attr || "data-c") + '="' + esc(val) + '" aria-pressed="' + (on ? "true" : "false") + '"><span>' + esc(label) + "</span>" + (flag ? fImg(flag) : "") + "</button>";
+  }
+  function lxH(t, n) { return '<h2 class="lx-h"><span>' + esc(t) + (n != null ? ' <small class="lx-hn">' + esc(num(n)) + "</small>" : "") + "</span></h2>"; }
+  /* بطاقة صورة كبيرة (جامعة لها صورتها أو دولة) */
+  function lxBig(o) {
+    return '<article class="lx-card ' + (o.cls || "") + '"><a class="lx-ln" href="' + esc(o.href) + '">' +
+      '<img class="lx-ph" src="' + esc(o.img) + '" width="1200" height="675" alt="" loading="lazy" decoding="async">' +
+      (o.c ? '<span class="lx-ct"><span>' + esc(cName(o.c)) + "</span>" + fImg(o.c) + "</span>" : "") +
+      '<span class="lx-cap"><b class="lx-t">' + esc(o.t) + "</b>" + (o.sub ? '<span class="lx-lv">' + esc(o.sub) + "</span>" : "") +
+      '<span class="lx-more">' + esc(o.more || X("عرض التفاصيل", "View details")) + arr() + "</span></span></a>" +
+      (o.fav ? '<button type="button" class="lx-bm" data-fav="' + esc(o.fav) + '" aria-pressed="' + (favs()[o.fav] ? "true" : "false") + '" aria-label="' + esc(X("احفظ", "Save") + ": " + o.t) + '">' + ico("bookmark") + "</button>" : "") +
+      "</article>";
+  }
+  /* صف جامعة مختصر: صورة مدينتها أو دولتها، الاسم، المدينة والدولة والرسوم */
+  function uniMeta(it) {
+    var m = it.meta || {}, p = [];
+    if (it.city) p.push(cityLabel(it));
+    if (COUNTRIES[it.country]) p.push(cName(it.country));
+    return p.join(" · ");
+  }
+  function uniRow(it) {
+    var m = it.meta || {}, href = itemHref(it), k = fkey(it), on = !!favs()[k], sub = subTitle(it), fee = m.tuition ? clip(pick(m.tuition), 70) : "";
+    return '<article class="lx-ur"><a class="lx-ur-a" href="' + esc(href) + '">' +
+      '<img class="lx-ur-ph" src="' + esc(PH.best(it, "campus")) + '" width="160" height="160" alt="" loading="lazy" decoding="async">' +
+      '<span class="tx"><b>' + esc(pick(it.title)) + "</b>" + (sub ? '<small class="en">' + esc(sub) + "</small>" : "") +
+      '<small class="mt">' + fImg(it.country, 18) + esc(uniMeta(it)) + "</small>" + (fee ? '<small class="fee">' + esc(fee) + "</small>" : "") + "</span>" +
+      '<span class="lx-chev">' + chv() + "</span></a>" +
+      '<button type="button" class="lx-bm sm" data-fav="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(X("احفظ", "Save") + ": " + pick(it.title)) + '">' + ico("bookmark") + "</button></article>";
+  }
+  function uniBig(it) {
+    var t = (it.tags || []).slice(0, 3).map(tagLabel).join(" • ");
+    return lxBig({ href: itemHref(it), img: PH.uni(it.slug), c: it.country, t: pick(it.title), sub: (it.city ? cityLabel(it) + (t ? " • " : "") : "") + t, fav: fkey(it), cls: "lx-uc" });
+  }
+  /* قائمة جامعات: ذوات الصور أولًا ببطاقات كبيرة، ثم البقية صفوفًا */
+  function uniList(rows) {
+    /* حتى ثلاث بطاقات كبيرة للجامعات التي لها صورة، والباقي صفوف مختصرة */
+    var big = rows.filter(function (i) { return PH.uni(i.slug); }).slice(0, 3), small = rows.filter(function (i) { return big.indexOf(i) < 0; });
+    return (big.length ? '<div class="lx-ugrid">' + big.map(uniBig).join("") + "</div>" : "") + (small.length ? '<div class="lx-urows">' + small.map(uniRow).join("") + "</div>" : "");
+  }
+
   /* الوسوم مخزّنة بالعربية؛ هذا القاموس لعرضها بالإنجليزية */
   var TAGS_EN = {
     "هندسة وتقنية": "Engineering & technology", "طب وصحة": "Medicine & health", "تربية": "Education", "زراعة": "Agriculture",
@@ -402,7 +481,8 @@
     $$("[data-fav]", root).forEach(function (b) {
       b.addEventListener("click", function () {
         var on = toggleFav(b.getAttribute("data-fav"));
-        b.classList.toggle("on", on); b.textContent = on ? "❤" : "♡"; b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (!b.classList.contains("lx-bm")) { b.classList.toggle("on", on); b.textContent = on ? "❤" : "♡"; }
         if (onChange) onChange();
       });
     });
@@ -420,6 +500,8 @@
     if (tok !== TOKEN) return;
     var main = document.getElementById("mepMain");
     main.innerHTML = o.html;
+    document.body.classList.toggle("lx-page", !!o.lux);
+    PH.set(o.ph !== undefined ? o.ph : PH.topic(TOPIC[parse().a] || "campus"));
     document.title = o.title + " | " + SITE;
     setActive(o.nav || "");
     if (o.wire) o.wire(main);
@@ -583,7 +665,29 @@
       all.forEach(function (i) { if (i.country) cnt[i.country] = (cnt[i.country] || 0) + 1; });
       var showCity = cities.length > 8 && (!manyC || !!st.c);
       var showTools = all.length > 6;
-      var html = banner(pick(sec.name), pick(sec.sub)) + '<div class="mep-wrap ex-wrap">' + crumbs(esc(pick(sec.name))) +
+      /* الجامعات: واجهة المرجع (بانر بصورة، بحث وتصفية، رقائق الدول بأعلامها، بطاقات صور وصفوف) */
+      var LX = kind === "university";
+      if (LX) {
+        var topC = countries.slice().sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 14);
+        if (st.c && topC.indexOf(st.c) < 0) topC.unshift(st.c);
+        var fOpen = !!(st.city || st.tag);
+        var lxHtml = lxHero({ img: (st.c && PH.country(st.c)) || PH.topic("campus"), flag: st.c || "", h1: st.c ? X("جامعات ", "Universities in ") + cName(st.c) : pick(sec.name),
+            lead: X(num(all.length) + " جامعة في " + num(countries.length) + " دولة: المدينة والنوع والرسوم الموثقة وروابط المواقع الرسمية.", num(all.length) + " universities in " + num(countries.length) + " countries: city, type, documented fees and official links."),
+            cta: ["#/countries", X("تصفح حسب الدولة", "Browse by country")] }) +
+          '<div class="lx-wrap ex-lx">' + crumbs(esc(pick(sec.name))) +
+          lxSearch("exq", st.q, X("ابحث عن جامعة أو مدينة", "Search universities or cities"), fOpen) +
+          '<div class="lx-chips" id="exctry" role="group" aria-label="' + esc(X("الدولة", "Country")) + '">' + lxChip("", X("كل الدول", "All countries"), !st.c) +
+            topC.map(function (c) { return lxChip(c, cName(c), st.c === c, c); }).join("") + "</div>" +
+          '<div class="ex-fp" id="exqfp"' + (fOpen ? "" : " hidden") + '><div class="ex-fp-r">' +
+            '<select id="exctrysel" aria-label="' + esc(X("الدولة", "Country")) + '"><option value="">' + X("كل الدول", "All countries") + " (" + num(all.length) + ")</option>" + countries.map(function (c) { return '<option value="' + c + '"' + (st.c === c ? " selected" : "") + ">" + esc(cName(c)) + " (" + num(cnt[c]) + ")</option>"; }).join("") + "</select>" +
+            (st.c && cities.length > 1 ? '<select id="excity" aria-label="' + esc(X("المدينة", "City")) + '"><option value="">' + X("كل المدن", "All cities") + "</option>" + cities.map(function (c) { return '<option value="' + esc(c) + '"' + (st.city === c ? " selected" : "") + ">" + esc(cityOpt(c)) + "</option>"; }).join("") + "</select>" : "") + "</div>" +
+            (tags.length > 1 ? '<div class="lx-chips wrap" id="extags">' + lxChip("", X("كل الأنواع", "All types"), !st.tag, "", "data-t") + tags.map(function (t) { return lxChip(t, tagLabel(t), st.tag === t, "", "data-t"); }).join("") + "</div>" : "") + "</div>" +
+          notesHtml(kind, st.c) +
+          lxH(st.c ? X("جامعات ", "Universities in ") + cName(st.c) : pick(sec.name)) +
+          '<p class="ex-count" id="excount"></p><div id="exlist" class="lx-ulist"></div><div class="ex-more"><button type="button" class="mep-btn ghost lx-morebtn" id="exmore" hidden></button></div>' +
+          (extraBottom(kind) ? lxH(X("روابط مفيدة", "Useful links")) + extraBottom(kind) : "") + "</div>";
+      }
+      var html = LX ? lxHtml : banner(pick(sec.name), pick(sec.sub)) + '<div class="mep-wrap ex-wrap">' + crumbs(esc(pick(sec.name))) +
         extraTop(kind) +
         (showTools ? '<div class="mep-tools"><input type="search" id="exq" placeholder="' + esc(X("ابحث…", "Search…")) + '" value="' + esc(st.q) + '" autocomplete="off">' +
           (manyC ? '<select id="exctrysel" aria-label="' + esc(X("الدولة", "Country")) + '"><option value="">' + X("كل الدول", "All countries") + " (" + num(all.length) + ")</option>" + countries.map(function (c) { return '<option value="' + c + '"' + (st.c === c ? " selected" : "") + ">" + COUNTRIES[c].flag + " " + esc(cName(c)) + " (" + num(cnt[c]) + ")</option>"; }).join("") + "</select>" : "") +
@@ -593,12 +697,15 @@
         (kind === "university" || kind === "scholarship" ? notesHtml(kind, st.c) : "") +
         '<p class="ex-count" id="excount"></p><div id="exlist" class="ex-grid"></div><div class="ex-more"><button type="button" class="mep-btn ghost" id="exmore" hidden></button></div>' +
         (kind === "course" ? courseBottom() : (extraBottom(kind) ? '<h2 class="ex-h">' + X("روابط مفيدة", "Useful links") + "</h2>" + extraBottom(kind) : "")) + "</div>";
-      paint(tok, { nav: navKey(sec), title: pick(sec.name), html: html, wire: function (root) {
+      paint(tok, { nav: navKey(sec), title: pick(sec.name), html: html, lux: LX, wire: function (root) {
         var lh = $("#labhub", root); if (lh && window.MEEP_LAB) window.MEEP_LAB.hub(lh);
+        if (LX) wireLxSearch(root, "exq");
         function draw() {
           var q = norm(st.q.trim());
           var rows = inC.filter(function (i) { return (!st.tag || (i.tags || []).indexOf(st.tag) > -1) && (!st.city || i.city === st.city) && (!q || searchText(i).indexOf(q) > -1); });
-          $("#exlist", root).innerHTML = rows.length ? rows.slice(0, st.n).map(function (i) { return cardHtml(i); }).join("") : "";
+          /* الجامعات ذوات الصور الخاصة تتصدّر القائمة ببطاقات كبيرة */
+          if (LX) rows = rows.filter(function (i) { return PH.uni(i.slug); }).concat(rows.filter(function (i) { return !PH.uni(i.slug); }));
+          $("#exlist", root).innerHTML = rows.length ? (LX ? uniList(rows.slice(0, st.n)) : rows.slice(0, st.n).map(function (i) { return cardHtml(i); }).join("")) : "";
           if (!rows.length) $("#exlist", root).innerHTML = '<div style="grid-column:1/-1">' + emptyList(sec, all.length > 0) + "</div>";
           $("#excount", root).textContent = rows.length ? X("يعرض ", "Showing ") + num(Math.min(st.n, rows.length)) + X(" من ", " of ") + num(rows.length) : "";
           var more = $("#exmore", root), left = rows.length - st.n;
@@ -755,8 +862,10 @@
       }).slice(0, 3);
       var l = linkOf(it);
       var needForm = it.kind === "service" && (it.url === "wa" || !it.url);
+      /* صورة حقيقية للجامعة (أو مدينتها أو دولتها) أعلى بطاقة التعريف */
+      var hph = it.kind === "university" || it.kind === "destination" ? PH.best(it, "campus") : "";
       var html = it.kind === "test" ? testPage(it, sec, on, related) : banner(pick(sec.name), "") + '<div class="mep-wrap ex-wrap">' + crumbs(secLink(sec), esc(clip(pick(it.title), 60))) +
-        '<section class="mep-hero-card"><span class="badge2">' + sec.ico + " " + esc(pick(sec.name)) + (it.city ? " · " + esc(cityLabel(it)) : "") + (c ? " · " + c.flag + " " + esc(cName(it.country)) : "") + (it.kind === "course" && certOf(it) ? " · " + esc(certLine(it)) : "") + (aiType(it) ? " · " + aiType(it).ico + " " + esc(pick(aiType(it).name)) : "") + "</span>" +
+        '<section class="mep-hero-card' + (hph ? " has-ph" : "") + '">' + (hph ? '<figure class="ex-hfig"><img src="' + esc(hph) + '" width="1200" height="675" alt="" fetchpriority="high" decoding="async"></figure>' : "") + '<span class="badge2">' + sec.ico + " " + esc(pick(sec.name)) + (it.city ? " · " + esc(cityLabel(it)) : "") + (c ? " · " + c.flag + " " + esc(cName(it.country)) : "") + (it.kind === "course" && certOf(it) ? " · " + esc(certLine(it)) : "") + (aiType(it) ? " · " + aiType(it).ico + " " + esc(pick(aiType(it).name)) : "") + "</span>" +
         "<h2>" + esc(pick(it.title)) + "</h2>" + (sub ? '<p class="ex-hero-sub">' + esc(sub) + "</p>" : "") + "<p>" + esc(pick(it.summary)) + "</p></section>" +
         '<div class="ex-detail">' + (it.kind === "ai" && it.meta && (it.meta.type === "tool" || it.meta.type === "prompt") ? '<section class="mep-section ai-box"><h3>' + X("استخدم الأداة", "Use the tool") + '</h3><div id="aibox"></div></section>' : "") + factsHtml(it) + (it.kind === "course" ? '<section class="mep-section">' + platformCerts() + "</section>" : "") +
         (it.body ? '<section class="mep-section ex-body">' + bodyHtml(pick(it.body)) + srcOnly(it) + "</section>" : "") +
@@ -768,7 +877,7 @@
         '<p class="mep-note">' + esc(X("المعلومات تعريفية وقد تتغير؛ تحقّق من الموقع الرسمي قبل أي قرار أو دفع. لا تَعِد المنصة بقبول مضمون.", "The information is introductory and may change; check the official site before any decision or payment. The platform does not promise guaranteed admission.")) + "</p>" +
         (related.length ? '<h2 class="ex-h">' + X("المزيد", "More") + '</h2><div class="ex-grid">' + related.map(function (i) { return cardHtml(i); }).join("") + "</div>" : "") +
         "</div></div>";
-      paint(tok, { nav: navKey(sec), title: pick(it.title), html: html, wire: function (root) {
+      paint(tok, { nav: navKey(sec), title: pick(it.title), html: html, ph: hph ? PH.city(it.country, it.city) || PH.country(it.country) || PH.topic("campus") : undefined, wire: function (root) {
         $("#exfav", root).addEventListener("click", function () { toggleFav(fkey(it)); vItem(TOKEN, sec, slug); });
         wireFavs(root);
         wireRequest(root, it);
@@ -778,30 +887,64 @@
     });
   }
 
-  /* ---------- الدول ---------- */
+  /* ---------- الدول (واجهة المرجع: بانر بصورة، بحث، رقائق المناطق، بطاقات صور للوجهات الكبرى ثم كل الدول بأعلامها) ---------- */
+  var CST = { q: "", r: "" };
   function vCountries(tok) {
     return load().then(function (items) {
       if (tok !== TOKEN) return;
       var lv = live(items);
       var cn = {}; lv.forEach(function (i) { if (i.country) cn[i.country + "|" + i.kind] = (cn[i.country + "|" + i.kind] || 0) + 1; });
       function n(c, k) { return cn[c + "|" + k] || 0; }
-      var cards = CORDER.filter(function (c) { return SECTIONS.some(function (s) { return s.kind && n(c, s.kind); }); }).map(function (c) {
-        var links = SECTIONS.filter(function (s) { return s.kind && n(c, s.kind); }).map(function (s) {
-          return '<a href="#/' + s.r + "?c=" + c + '">' + s.ico + " " + esc(pick(s.name)) + " (" + num(n(c, s.kind)) + ")</a>";
-        }).join("");
-        return '<article class="mep-card ex-card"><div class="mep-card-head"><div><h3><a href="#/country/' + c + '">' + COUNTRIES[c].flag + " " + esc(cName(c)) + '</a><span class="en">' + esc(lang === "en" ? COUNTRIES[c].name.ar : COUNTRIES[c].name.en) + "</span></h3></div></div>" +
-          '<div class="mep-card-body"><p class="ex-sum" style="-webkit-line-clamp:6">' + esc(pick(COUNTRIES[c].blurb)) + '</p><div class="ex-country-links">' + links + "</div>" +
-          '<div class="mep-card-foot"><a class="mep-btn" href="#/country/' + c + '">' + X("افتح الدولة", "Open country") + " ←</a></div></div></article>";
+      var list = CORDER.filter(function (c) { return SECTIONS.some(function (s) { return s.kind && n(c, s.kind); }); });
+      function line(c) {
+        var p = [], u = n(c, "university"), sc = n(c, "scholarship"), te = n(c, "test");
+        if (u) p.push(num(u) + " " + X(u === 1 ? "جامعة" : u === 2 ? "جامعتان" : u <= 10 ? "جامعات" : "جامعة", u === 1 ? "university" : "universities"));
+        if (sc) p.push(num(sc) + " " + X(sc === 1 ? "منحة" : sc === 2 ? "منحتان" : sc <= 10 ? "منح" : "منحة", sc === 1 ? "scholarship" : "scholarships"));
+        if (te) p.push(num(te) + " " + X(te === 1 ? "اختبار" : te === 2 ? "اختباران" : te <= 10 ? "اختبارات" : "اختبارًا", te === 1 ? "test" : "tests"));
+        return p.join(" • ");
+      }
+      function sText(c) { return norm(vals(COUNTRIES[c].name) + " " + c); }
+      var big = list.filter(function (c) { return PH.country(c); }), rest = list.filter(function (c) { return !PH.country(c); });
+      var cards = big.map(function (c) {
+        return '<div class="lx-cw" data-c="' + c + '" data-r="' + regOf(c) + '" data-s="' + esc(sText(c)) + '">' + lxBig({ href: "#/country/" + c, img: PH.country(c), c: c, t: cName(c), sub: line(c), cls: "lx-cc" }) + "</div>";
+      }).join("");
+      var tiles = rest.map(function (c) {
+        return '<a class="lx-ctile" href="#/country/' + c + '" data-c="' + c + '" data-r="' + regOf(c) + '" data-s="' + esc(sText(c)) + '">' + fImg(c, 32) +
+          '<span class="tx"><b>' + esc(cName(c)) + "</b><small>" + esc(line(c)) + '</small></span><span class="lx-chev">' + chv() + "</span></a>";
       }).join("");
       var dest = lv.filter(function (i) { return i.kind === "destination"; });
       var sec = secByR("countries");
-      var html = banner(pick(sec.name), pick(sec.sub)) + '<div class="mep-wrap ex-wrap">' + crumbs(esc(pick(sec.name))) +
-        '<div class="ex-grid">' + cards + "</div>" +
-        (dest.length ? '<h2 class="ex-h">' + X("المدن والوجهات", "Cities and destinations") + '</h2><div class="ex-grid">' + dest.map(function (i) { return cardHtml(i); }).join("") + "</div>" : "") +
+      var html = lxHero({ img: PH.topic("world"), h1: pick(sec.name),
+          lead: X(num(list.length) + " دولة: الجامعات والمنح والاختبارات في كل وجهة دراسية، مع روابط المصادر الرسمية.", num(list.length) + " countries: the universities, scholarships and tests in every study destination, with official sources."),
+          cta: ["../opportunities/map.html", X("خريطة الجامعات", "Universities map")] }) +
+        '<div class="lx-wrap ex-lx">' + crumbs(esc(pick(sec.name))) +
+        lxSearch("excq", CST.q, X("ابحث عن دولة", "Search countries"), false) +
+        '<div class="ex-fp" id="excqfp" hidden><p class="ex-fp-note">' + esc(X("اختر منطقة لعرض دولها، أو ابحث بالاسم العربي أو الإنجليزي.", "Pick a region to see its countries, or search by Arabic or English name.")) + "</p></div>" +
+        '<div class="lx-chips" id="exreg" role="group" aria-label="' + esc(X("المنطقة", "Region")) + '">' + lxChip("", X("كل المناطق", "All regions"), !CST.r, "", "data-r") +
+          REG.map(function (r) { return lxChip(r[0], pick(r[1]), CST.r === r[0], "", "data-r"); }).join("") + "</div>" +
+        '<section id="exbig">' + lxH(X("أبرز الوجهات الدراسية", "Top study destinations")) + '<div class="lx-cgrid">' + cards + "</div></section>" +
+        '<section id="exall">' + lxH(X("كل الدول", "All countries")) + '<div class="lx-ctiles">' + tiles + "</div></section>" +
+        '<div class="mep-empty ex-empty" id="exnone" hidden><p>' + esc(X("لا توجد دولة بهذا الاسم.", "No country matches.")) + "</p></div>" +
+        (dest.length ? lxH(X("المدن والوجهات", "Cities and destinations")) + '<div class="ex-grid">' + dest.map(function (i) { return cardHtml(i); }).join("") + "</div>" : "") +
         infoLinks([["🗺️", { ar: "خريطة الجامعات التفاعلية", en: "Interactive universities map" }, "../opportunities/map.html", { ar: "اضغط على مدينة لترى جامعاتها ومنحها", en: "Tap a city to see its universities and scholarships" }],
           ["🇭🇺", { ar: "المنحة المجرية", en: "Hungary scholarship" }, "../opportunities/hungary.html", { ar: "Stipendium Hungaricum بالتفصيل", en: "Stipendium Hungaricum in detail" }],
           ["🇰🇿", { ar: "المنحة الكازاخستانية", en: "Kazakhstan scholarship" }, "../opportunities/kazakhstan.html", { ar: "550 مقعدًا سنويًا", en: "550 seats a year" }]]) + "</div>";
-      paint(tok, { nav: "ex-countries", title: pick(sec.name), html: html, wire: function (root) { wireFavs(root); } });
+      paint(tok, { nav: "ex-countries", title: pick(sec.name), html: html, lux: true, wire: function (root) {
+        wireFavs(root);
+        var els = $$("[data-s]", root);
+        function apply() {
+          var q = norm(CST.q.trim()), seen = { b: 0, a: 0 };
+          els.forEach(function (e) {
+            var ok = (!CST.r || e.getAttribute("data-r") === CST.r) && (!q || e.getAttribute("data-s").indexOf(q) > -1);
+            e.hidden = !ok; if (ok) seen[e.classList.contains("lx-cw") ? "b" : "a"]++;
+          });
+          $("#exbig", root).hidden = !seen.b; $("#exall", root).hidden = !seen.a; $("#exnone", root).hidden = !!(seen.a || seen.b);
+          $$("#exreg [data-r]", root).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-r") === CST.r ? "true" : "false"); });
+        }
+        wireLxSearch(root, "excq", function (v) { CST.q = v; apply(); });
+        $$("#exreg [data-r]", root).forEach(function (b) { b.addEventListener("click", function () { CST.r = b.getAttribute("data-r") || ""; apply(); }); });
+        apply();
+      } });
     });
   }
   function vCountry(tok, code) {
@@ -814,10 +957,17 @@
         var n = lv.filter(function (i) { return i.kind === s.kind; }).length;
         return n ? '<a class="ex-tile" href="#/' + s.r + "?c=" + code + '"><span class="ico">' + s.ico + '</span><span class="tx"><b>' + esc(pick(s.name)) + "</b><small>" + esc(num(n)) + "</small></span></a>" : "";
       }).join("");
-      var sec = secByR("countries");
-      var html = banner(c.flag + " " + cName(code), pick(c.blurb)) + '<div class="mep-wrap ex-wrap">' + crumbs(secLink(sec), esc(cName(code))) +
-        (tiles ? '<div class="ex-tiles">' + tiles + "</div>" : '<div class="mep-empty ex-empty"><p>' + esc(X("لا يوجد محتوى منشور لهذه الدولة بعد.", "Nothing is published for this country yet.")) + "</p></div>") + "</div>";
-      paint(tok, { nav: "ex-countries", title: cName(code), html: html });
+      var unis = lv.filter(function (i) { return i.kind === "university"; });
+      unis = unis.filter(function (i) { return PH.uni(i.slug); }).concat(unis.filter(function (i) { return !PH.uni(i.slug); }));
+      var sec = secByR("countries"), cn = cName(code);
+      var html = lxHero({ img: PH.country(code) || PH.topic("world"), flag: code, h1: cn, lead: pick(c.blurb),
+          cta: unis.length ? ["#/universities?c=" + code, X("جامعات ", "Universities in ") + cn] : null }) +
+        '<div class="lx-wrap ex-lx">' + crumbs(secLink(sec), esc(cn)) +
+        (tiles ? '<div class="ex-tiles lx-tiles">' + tiles + "</div>" : '<div class="mep-empty ex-empty"><p>' + esc(X("لا يوجد محتوى منشور لهذه الدولة بعد.", "Nothing is published for this country yet.")) + "</p></div>") +
+        (unis.length ? lxH(X("جامعات ", "Universities in ") + cn) + '<div class="lx-ulist">' + uniList(unis.slice(0, 8)) + "</div>" +
+          (unis.length > 8 ? '<a class="lx-all" href="#/universities?c=' + code + '"><span>' + esc(X("كل جامعات ", "All universities in ") + cn) + '</span><span class="lx-n">' + num(unis.length) + "</span>" + arr() + "</a>" : "") : "") +
+        "</div>";
+      paint(tok, { nav: "ex-countries", title: cn, html: html, lux: true, wire: function (root) { wireFavs(root); } });
     });
   }
 

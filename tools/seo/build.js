@@ -333,7 +333,7 @@ ${table([L(UI.subject, lg), L(UI.count, lg)], SUBJECTS.map(s => [esc(L(SUBJ[s], 
 <p class="meta">${esc(L(UI.dataUpdated, lg))}: ${dateTxt(DATA_DATE, lg)} · <a href="/csca/guide/stats.json">stats.json</a></p>
 <h2>${esc(L(T('من نحن', 'Who we are', '关于我们'), lg))}</h2>
 <p>${esc(L(T('مؤسسة الشرق الأوسط التعليمية منصة تعليمية مستقلة أسسها بكيل شاجع الدميني لمساعدة الطلاب العرب والدوليين على الدراسة في الصين وغيرها: التحضير لاختبار CSCA، وأدلة المنح، وأدوات التقديم.', 'Middle East Educational Platform is an independent educational platform founded by Bakeel Shajea Al-Dumaini to help Arab and international students study in China and beyond: CSCA preparation, scholarship guides and application tools.', '中东教育平台是由Bakeel Shajea Al-Dumaini创办的独立教育平台，帮助阿拉伯及国际学生赴华等地留学：CSCA备考、奖学金指南与申请工具。'), lg))}</p>
-<p><a href="/opportunities/about.html">${esc(L(UI.about, lg))}</a> · <a href="/opportunities/founder.html">${esc(L(UI.founder, lg))}</a> · <a href="/privacy.html">${esc(L(UI.privacy, lg))}</a> · <a href="/terms.html">${esc(L(UI.terms, lg))}</a></p>`,
+<p><a href="/opportunities/about.html">${esc(L(UI.about, lg))}</a> · <a href="/opportunities/founder.html">${esc(L(UI.founder, lg))}</a> · <a href="/privacy.html">${esc(L(UI.privacy, lg))}</a> · <a href="/terms.html">${esc(L(UI.terms, lg))}</a> · <a href="/credits/">${esc(L(UI.credits, lg))}</a></p>`,
     ld: [{ '@type': 'AboutPage', name: L(PAGES['about-platform'].h1, lg), about: { '@id': SITE + '/#org' } }] };
 };
 
@@ -411,7 +411,7 @@ ${SHELL.foot(lg, `<a href="/csca/">${esc(L(T('أكاديمية CSCA', 'CSCA Acad
 }
 
 /* ---------- legacy public pages: head block ---------- */
-const EXCLUDE = /^(en|zh)\/index\.html$|^(404|offline)\.html$|(^|\/)(admin|verify)\.html$|^opportunities\/account\.html$|^templates\/|^csca\/guide\/|^articles\//;
+const EXCLUDE = /^(en|zh)\/index\.html$|^(404|offline)\.html$|(^|\/)(admin|verify)\.html$|^opportunities\/account\.html$|^templates\/|^csca\/guide\/|^articles\/|^tools\//;
 function publicPages() {
   const files = cp.execSync("git ls-files '*.html'", { cwd: ROOT }).toString().trim().split('\n');
   return files.filter(f => !EXCLUDE.test(f)).filter(f => {

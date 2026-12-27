@@ -220,3 +220,8 @@ body.pg .pg-card > header h2 { margin-bottom: 12px; }
 body.pg main > .foundation-button { margin-top: 18px; }
 body.pg .guide-note strong { color: var(--pg-ink); }
 body.pg main > .guide-note { margin-top: 16px; }
+/* البانر بصورة حقيقية للقسم (‎--mep-ph‎ من theme.js) بدل النقش المرسوم */
+html.mep-ph body.pg .pg-hero { background: linear-gradient(180deg, rgba(6, 17, 39, .5) 0%, rgba(6, 17, 39, .8) 55%, rgba(6, 17, 39, .94) 100%), var(--mep-ph) 0 100% / cover no-repeat, #0B1F3A;
+  border: 1.5px solid rgba(226, 190, 116, .55); }
+html.mep-ph body.pg .pg-hero::before { display: none; }
+html.mep-ph body.pg .pg-hero h1, html.mep-ph body.pg .pg-hero .lead { text-shadow: 0 2px 14px rgba(0, 0, 0, .5); }

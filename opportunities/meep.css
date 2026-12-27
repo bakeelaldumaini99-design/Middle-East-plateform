@@ -886,3 +886,17 @@ html.mep-lux[data-theme="dark"] body .mep-sch-sec .sch-hd h2 { color: #F4DBA5; }
 @media (max-width: 640px) {
   html.mep-lux[data-theme="dark"] body .mx-hi::after, html.mep-lux[data-theme="dark"][dir="ltr"] body .mx-hi::after { background: linear-gradient(180deg, rgba(10, 24, 52, .6), rgba(10, 24, 52, .94) 62%); }
 }
+/* بانرات الصفحات الداخلية بصور حقيقية (‎--mep-ph‎ وصنف mep-ph من theme.js) بدل النقش المرسوم بالكود */
+html.mep-ph body .mep-banner { display: flex; flex-direction: column; justify-content: center; min-height: 210px; box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(6, 17, 39, .45) 0%, rgba(6, 17, 39, .72) 52%, rgba(6, 17, 39, .9) 100%), var(--mep-ph) 0 100% / cover no-repeat, #061127; }
+html.mep-ph body .mep-banner::before { display: none; }
+html.mep-ph body .mep-banner h2, html.mep-ph body .mep-banner p { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .55); }
+@media (min-width: 761px) { html.mep-ph body .mep-banner { min-height: 280px; } }
+/* صورة حقيقية (بعلامة المنصة المائية) أعلى بطاقات العناوين: تفاصيل المنح، التخصصات، القصص، امتحان المفاضلة، الأكاديمية */
+html.mep-ph body .mep-hero-card:not(.has-ph),
+html.mep-ph body .rl-hero,
+html.mep-ph body .exx-hero,
+html.mep-ph body .mx-hero {
+  background: linear-gradient(180deg, rgba(6, 17, 39, .34) 0, rgba(6, 17, 39, .8) 170px, rgba(8, 20, 44, .97) 290px, #0A1833 100%), var(--mep-ph) 50% 0 / 100% auto no-repeat, #0A1833 !important;
+}
+html.mep-ph body .mep-hero-card:not(.has-ph) h2, html.mep-ph body .rl-hero h2, html.mep-ph body .exx-hero h1, html.mep-ph body .mx-hero h1 { text-shadow: 0 2px 14px rgba(0, 0, 0, .6); }
