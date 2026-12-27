@@ -1,0 +1,945 @@
+{
+ "units": {
+  "mu1": {
+   "s": "math",
+   "f": "data/q/mu1.b197eafd11.json",
+   "n": 497
+  },
+  "mu2": {
+   "s": "math",
+   "f": "data/q/mu2.c2885bb6b8.json",
+   "n": 320
+  },
+  "mu3": {
+   "s": "math",
+   "f": "data/q/mu3.200622ac76.json",
+   "n": 458
+  },
+  "mu4": {
+   "s": "math",
+   "f": "data/q/mu4.724b04ab26.json",
+   "n": 419
+  },
+  "mu5": {
+   "s": "math",
+   "f": "data/q/mu5.439dc6bb04.json",
+   "n": 430
+  },
+  "mu6": {
+   "s": "math",
+   "f": "data/q/mu6.6af684dd39.json",
+   "n": 76
+  },
+  "pu1": {
+   "s": "physics",
+   "f": "data/q/pu1.a49330a808.json",
+   "n": 393
+  },
+  "pu2": {
+   "s": "physics",
+   "f": "data/q/pu2.3b3b05a44f.json",
+   "n": 271
+  },
+  "pu3": {
+   "s": "physics",
+   "f": "data/q/pu3.5ca4ad518a.json",
+   "n": 106
+  },
+  "pu4": {
+   "s": "physics",
+   "f": "data/q/pu4.b8ad5cf9df.json",
+   "n": 80
+  },
+  "pu5": {
+   "s": "physics",
+   "f": "data/q/pu5.81d1c7a938.json",
+   "n": 50
+  },
+  "cu1": {
+   "s": "chemistry",
+   "f": "data/q/cu1.18d643adbb.json",
+   "n": 172
+  },
+  "cu2": {
+   "s": "chemistry",
+   "f": "data/q/cu2.f1a864cea6.json",
+   "n": 123
+  },
+  "cu3": {
+   "s": "chemistry",
+   "f": "data/q/cu3.5855aa2de3.json",
+   "n": 218
+  },
+  "cu4": {
+   "s": "chemistry",
+   "f": "data/q/cu4.5af61a7f4b.json",
+   "n": 71
+  },
+  "cu5": {
+   "s": "chemistry",
+   "f": "data/q/cu5.6b3d7c3ef1.json",
+   "n": 96
+  },
+  "zu1": {
+   "s": "chinese",
+   "f": "data/q/zu1.d6245a76f0.json",
+   "n": 116
+  },
+  "zu2": {
+   "s": "chinese",
+   "f": "data/q/zu2.d7ddc2f219.json",
+   "n": 153
+  },
+  "zu3": {
+   "s": "chinese",
+   "f": "data/q/zu3.5ce9e493b6.json",
+   "n": 73
+  },
+  "zu4": {
+   "s": "chinese",
+   "f": "data/q/zu4.1560b49fe6.json",
+   "n": 104
+  },
+  "zu5": {
+   "s": "chinese",
+   "f": "data/q/zu5.3561e1c26f.json",
+   "n": 33
+  },
+  "zu6": {
+   "s": "chinese",
+   "f": "data/q/zu6.dc8e359e3c.json",
+   "n": 81
+  }
+ },
+ "idx": "data/idx.9a2c659c76.json",
+ "chunks": {
+  "les-math": "dist/les-math.dc3637ba57.js",
+  "les-physics": "dist/les-physics.bd4b2df3b7.js",
+  "les-chemistry": "dist/les-chemistry.0586566ce6.js",
+  "les-chinese": "dist/les-chinese.9067ed4ed4.js",
+  "sims": "dist/sims.74a4cb021d.js",
+  "zh": "dist/zh.dc0ae1e320.js",
+  "words": "dist/words.b324bbef87.js"
+ },
+ "deps": {
+  "les-chinese": [
+   "zh"
+  ],
+  "sims": [
+   "zh"
+  ],
+  "words": [
+   "zh"
+  ]
+ },
+ "n": {
+  "total": 4340,
+  "curated": 2541,
+  "generated": 1799,
+  "exam": {
+   "2026-03-zh-h": 79,
+   "2025-12": 138,
+   "2026-01": 133,
+   "2026-03": 139,
+   "2026-03-math-mock": 48,
+   "2026-06": 115,
+   "2026-11": 144,
+   "2026-12": 126,
+   "math-hw": 87,
+   "math-bank": 454,
+   "math-book": 170,
+   "2026-04-phys": 48,
+   "phys-book-U6": 27,
+   "phys-book-E": 5,
+   "phys-book-U7": 23,
+   "phys-book-U8": 21,
+   "phys-book-U9": 15,
+   "phys-book-U10": 15,
+   "phys-book-U11": 20,
+   "phys-book-U12": 23
+  },
+  "trial": 2510,
+  "subj": {
+   "chinese": {
+    "t": 560,
+    "e": 79,
+    "tr": 481
+   },
+   "math": {
+    "t": 2200,
+    "e": 1046,
+    "tr": 1154
+   },
+   "physics": {
+    "t": 900,
+    "e": 460,
+    "tr": 440
+   },
+   "chemistry": {
+    "t": 680,
+    "e": 245,
+    "tr": 435
+   }
+  },
+  "lesson": {
+   "z-pinyin": {
+    "t": 86,
+    "e": 4
+   },
+   "z-char": {
+    "t": 30,
+    "e": 5
+   },
+   "z-vocab": {
+    "t": 100,
+    "e": 19
+   },
+   "z-hum": {
+    "t": 33,
+    "e": 7
+   },
+   "z-syn": {
+    "t": 53,
+    "e": 8
+   },
+   "z-read": {
+    "t": 104,
+    "e": 24
+   },
+   "z-gram": {
+    "t": 34,
+    "e": 9
+   },
+   "z-order": {
+    "t": 39,
+    "e": 3
+   },
+   "m-sets": {
+    "t": 221,
+    "e": 101
+   },
+   "m-ineq": {
+    "t": 276,
+    "e": 132
+   },
+   "m-func": {
+    "t": 201,
+    "e": 101
+   },
+   "m-seq": {
+    "t": 227,
+    "e": 119
+   },
+   "m-line": {
+    "t": 309,
+    "e": 170
+   },
+   "m-trig": {
+    "t": 293,
+    "e": 153
+   },
+   "m-explog": {
+    "t": 119,
+    "e": 55
+   },
+   "m-trigid": {
+    "t": 165,
+    "e": 81
+   },
+   "m-conic": {
+    "t": 121,
+    "e": 57
+   },
+   "m-vec": {
+    "t": 105,
+    "e": 40
+   },
+   "m-cplx": {
+    "t": 87,
+    "e": 30
+   },
+   "m-prob": {
+    "t": 41,
+    "e": 7
+   },
+   "p-kin": {
+    "t": 71,
+    "e": 46
+   },
+   "p-newton": {
+    "t": 56,
+    "e": 31
+   },
+   "p-force": {
+    "t": 62,
+    "e": 37
+   },
+   "p-mag": {
+    "t": 58,
+    "e": 34
+   },
+   "p-circ": {
+    "t": 44,
+    "e": 18
+   },
+   "p-mom": {
+    "t": 40,
+    "e": 15
+   },
+   "p-energy": {
+    "t": 68,
+    "e": 43
+   },
+   "p-geo": {
+    "t": 55,
+    "e": 36
+   },
+   "p-wave": {
+    "t": 52,
+    "e": 28
+   },
+   "p-estat": {
+    "t": 96,
+    "e": 72
+   },
+   "p-circuit": {
+    "t": 65,
+    "e": 41
+   },
+   "p-gas": {
+    "t": 42,
+    "e": 17
+   },
+   "p-induct": {
+    "t": 52,
+    "e": 28
+   },
+   "p-first": {
+    "t": 35,
+    "e": 10
+   },
+   "p-kinetic": {
+    "t": 29,
+    "e": 4
+   },
+   "c-matter": {
+    "t": 40,
+    "e": 30
+   },
+   "c-func": {
+    "t": 50,
+    "e": 16
+   },
+   "c-redox": {
+    "t": 34,
+    "e": 15
+   },
+   "c-sol": {
+    "t": 68,
+    "e": 19
+   },
+   "c-metal": {
+    "t": 34,
+    "e": 17
+   },
+   "c-ionic": {
+    "t": 71,
+    "e": 23
+   },
+   "c-acid": {
+    "t": 32,
+    "e": 14
+   },
+   "c-nonmetal": {
+    "t": 37,
+    "e": 23
+   },
+   "c-period": {
+    "t": 63,
+    "e": 15
+   },
+   "c-org": {
+    "t": 46,
+    "e": 21
+   },
+   "c-rate": {
+    "t": 35,
+    "e": 20
+   },
+   "c-bond": {
+    "t": 28,
+    "e": 4
+   },
+   "c-mole": {
+    "t": 64,
+    "e": 15
+   },
+   "c-atom": {
+    "t": 32,
+    "e": 12
+   },
+   "c-electro": {
+    "t": 28,
+    "e": 1
+   },
+   "m-solid": {
+    "t": 35,
+    "e": 0
+   },
+   "p-phys": {
+    "t": 25,
+    "e": 0
+   },
+   "p-photo": {
+    "t": 25,
+    "e": 0
+   },
+   "p-atom": {
+    "t": 25,
+    "e": 0
+   },
+   "c-thermo": {
+    "t": 18,
+    "e": 0
+   },
+   "z-sci": {
+    "t": 81,
+    "e": 0
+   }
+  },
+  "paper": {
+   "2026-03-zh-h|chinese": 79,
+   "2025-12|math": 48,
+   "2026-01|math": 47,
+   "2026-03|math": 48,
+   "2026-03-math-mock|math": 48,
+   "2026-06|math": 48,
+   "2026-11|math": 48,
+   "2026-12|math": 48,
+   "math-hw|math": 87,
+   "math-bank|math": 454,
+   "math-book|math": 170,
+   "2025-12|physics": 46,
+   "2026-01|physics": 40,
+   "2026-03|physics": 43,
+   "2026-04-phys|physics": 48,
+   "2026-06|physics": 38,
+   "2026-11|physics": 48,
+   "2026-12|physics": 48,
+   "phys-book-U6|physics": 27,
+   "phys-book-E|physics": 5,
+   "phys-book-U7|physics": 23,
+   "phys-book-U8|physics": 21,
+   "phys-book-U9|physics": 15,
+   "phys-book-U10|physics": 15,
+   "phys-book-U11|physics": 20,
+   "phys-book-U12|physics": 23,
+   "2025-12|chemistry": 44,
+   "2026-01|chemistry": 46,
+   "2026-03|chemistry": 48,
+   "2026-06|chemistry": 29,
+   "2026-11|chemistry": 48,
+   "2026-12|chemistry": 30
+  },
+  "lessons": 57,
+  "lessonContent": 57,
+  "sims": 75,
+  "words": 332,
+  "papers": 20
+ },
+ "simMeta": {
+  "venn": {
+   "t": null,
+   "l": [
+    "m-sets"
+   ]
+  },
+  "numberline": {
+   "t": null,
+   "l": [
+    "m-ineq"
+   ]
+  },
+  "grapher": {
+   "t": null,
+   "l": [
+    "m-func"
+   ]
+  },
+  "explog": {
+   "t": null,
+   "l": [
+    "m-explog"
+   ]
+  },
+  "unitcircle": {
+   "t": null,
+   "l": [
+    "m-trig"
+   ]
+  },
+  "triangle": {
+   "t": null,
+   "l": [
+    "m-trigid"
+   ]
+  },
+  "sequence": {
+   "t": null,
+   "l": [
+    "m-seq"
+   ]
+  },
+  "vectors": {
+   "t": null,
+   "l": [
+    "m-vec"
+   ]
+  },
+  "complex": {
+   "t": null,
+   "l": [
+    "m-cplx"
+   ]
+  },
+  "linecircle": {
+   "t": null,
+   "l": [
+    "m-line"
+   ]
+  },
+  "conics": {
+   "t": null,
+   "l": [
+    "m-conic"
+   ]
+  },
+  "solid": {
+   "t": null,
+   "l": [
+    "m-solid"
+   ]
+  },
+  "dice": {
+   "t": null,
+   "l": [
+    "m-prob"
+   ]
+  },
+  "projectile": {
+   "t": null,
+   "l": [
+    "p-kin"
+   ]
+  },
+  "incline": {
+   "t": null,
+   "l": [
+    "p-force",
+    "p-newton"
+   ]
+  },
+  "circular": {
+   "t": null,
+   "l": [
+    "p-circ"
+   ]
+  },
+  "energy": {
+   "t": null,
+   "l": [
+    "p-energy"
+   ]
+  },
+  "collision": {
+   "t": null,
+   "l": [
+    "p-mom"
+   ]
+  },
+  "wave": {
+   "t": null,
+   "l": [
+    "p-wave"
+   ]
+  },
+  "efield": {
+   "t": null,
+   "l": [
+    "p-estat"
+   ]
+  },
+  "circuit": {
+   "t": null,
+   "l": [
+    "p-circuit"
+   ]
+  },
+  "lorentz": {
+   "t": null,
+   "l": [
+    "p-mag"
+   ]
+  },
+  "induction": {
+   "t": null,
+   "l": [
+    "p-induct"
+   ]
+  },
+  "gas": {
+   "t": null,
+   "l": [
+    "p-kinetic"
+   ]
+  },
+  "piston": {
+   "t": null,
+   "l": [
+    "p-gas",
+    "p-first"
+   ]
+  },
+  "refraction": {
+   "t": null,
+   "l": [
+    "p-geo"
+   ]
+  },
+  "doubleslit": {
+   "t": null,
+   "l": [
+    "p-phys"
+   ]
+  },
+  "photoelectric": {
+   "t": null,
+   "l": [
+    "p-photo"
+   ]
+  },
+  "bohr": {
+   "t": null,
+   "l": [
+    "p-atom"
+   ]
+  },
+  "states": {
+   "t": null,
+   "l": [
+    "c-matter"
+   ]
+  },
+  "mole": {
+   "t": null,
+   "l": [
+    "c-mole"
+   ]
+  },
+  "dilution": {
+   "t": null,
+   "l": [
+    "c-sol"
+   ]
+  },
+  "atom": {
+   "t": null,
+   "l": [
+    "c-atom"
+   ]
+  },
+  "periodic": {
+   "t": null,
+   "l": [
+    "c-period"
+   ]
+  },
+  "bonds": {
+   "t": null,
+   "l": [
+    "c-bond"
+   ]
+  },
+  "redox": {
+   "t": null,
+   "l": [
+    "c-redox"
+   ]
+  },
+  "ions": {
+   "t": null,
+   "l": [
+    "c-ionic"
+   ]
+  },
+  "equilibrium": {
+   "t": null,
+   "l": [
+    "c-rate"
+   ]
+  },
+  "enthalpy": {
+   "t": null,
+   "l": [
+    "c-thermo"
+   ]
+  },
+  "ph": {
+   "t": null,
+   "l": [
+    "c-acid"
+   ]
+  },
+  "cell": {
+   "t": null,
+   "l": [
+    "c-electro"
+   ]
+  },
+  "flame": {
+   "t": null,
+   "l": [
+    "c-metal",
+    "c-nonmetal"
+   ]
+  },
+  "molecule": {
+   "t": null,
+   "l": [
+    "c-org",
+    "c-func"
+   ]
+  },
+  "tones": {
+   "t": null,
+   "l": [
+    "z-pinyin"
+   ]
+  },
+  "radicals": {
+   "t": null,
+   "l": [
+    "z-char"
+   ]
+  },
+  "flashcards": {
+   "t": null,
+   "l": [
+    "z-vocab",
+    "z-syn",
+    "z-read",
+    "z-hum",
+    "z-sci"
+   ]
+  },
+  "sentence": {
+   "t": null,
+   "l": [
+    "z-gram",
+    "z-order"
+   ]
+  },
+  "setops": {
+   "t": null,
+   "l": [
+    "m-sets",
+    "m-ineq"
+   ]
+  },
+  "subsets": {
+   "t": null,
+   "l": [
+    "m-sets"
+   ]
+  },
+  "absineq": {
+   "t": null,
+   "l": [
+    "m-ineq"
+   ]
+  },
+  "signchart": {
+   "t": null,
+   "l": [
+    "m-ineq"
+   ]
+  },
+  "amgm": {
+   "t": null,
+   "l": [
+    "m-ineq"
+   ]
+  },
+  "quadint": {
+   "t": null,
+   "l": [
+    "m-func"
+   ]
+  },
+  "inverse": {
+   "t": null,
+   "l": [
+    "m-func"
+   ]
+  },
+  "parity": {
+   "t": null,
+   "l": [
+    "m-func"
+   ]
+  },
+  "reflect": {
+   "t": null,
+   "l": [
+    "m-func"
+   ]
+  },
+  "expcmp": {
+   "t": null,
+   "l": [
+    "m-explog"
+   ]
+  },
+  "fixedpt": {
+   "t": null,
+   "l": [
+    "m-explog"
+   ]
+  },
+  "angle": {
+   "t": null,
+   "l": [
+    "m-trig"
+   ]
+  },
+  "sinus": {
+   "t": null,
+   "l": [
+    "m-trig"
+   ]
+  },
+  "auxangle": {
+   "t": null,
+   "l": [
+    "m-trigid"
+   ]
+  },
+  "sumangle": {
+   "t": null,
+   "l": [
+    "m-trigid"
+   ]
+  },
+  "slope": {
+   "t": null,
+   "l": [
+    "m-line"
+   ]
+  },
+  "twolines": {
+   "t": null,
+   "l": [
+    "m-line"
+   ]
+  },
+  "pldist": {
+   "t": null,
+   "l": [
+    "m-line"
+   ]
+  },
+  "circlegen": {
+   "t": null,
+   "l": [
+    "m-line"
+   ]
+  },
+  "chord": {
+   "t": null,
+   "l": [
+    "m-line"
+   ]
+  },
+  "circles2": {
+   "t": null,
+   "l": []
+  },
+  "focal": {
+   "t": null,
+   "l": [
+    "m-conic"
+   ]
+  },
+  "parafocus": {
+   "t": null,
+   "l": [
+    "m-conic"
+   ]
+  },
+  "seqprop": {
+   "t": null,
+   "l": [
+    "m-seq"
+   ]
+  },
+  "recur": {
+   "t": null,
+   "l": [
+    "m-seq"
+   ]
+  },
+  "cplxops": {
+   "t": null,
+   "l": [
+    "m-cplx"
+   ]
+  },
+  "vecpar": {
+   "t": null,
+   "l": [
+    "m-vec"
+   ]
+  },
+  "vecproj": {
+   "t": null,
+   "l": [
+    "m-vec"
+   ]
+  }
+ },
+ "figs": {
+  "d26-p04": "<img src=\"/csca/img/exams/2026-12/p04.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:420px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p05": "<img src=\"/csca/img/exams/2026-12/p05.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:300px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p06": "<img src=\"/csca/img/exams/2026-12/p06.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:280px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p09": "<img src=\"/csca/img/exams/2026-12/p09.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:420px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p11": "<img src=\"/csca/img/exams/2026-12/p11.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:280px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p18": "<img src=\"/csca/img/exams/2026-12/p18.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:320px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p19": "<img src=\"/csca/img/exams/2026-12/p19.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:320px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p20": "<img src=\"/csca/img/exams/2026-12/p20.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:260px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p22": "<img src=\"/csca/img/exams/2026-12/p22.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:260px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p23": "<img src=\"/csca/img/exams/2026-12/p23.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:160px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p24": "<img src=\"/csca/img/exams/2026-12/p24.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:280px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p26": "<img src=\"/csca/img/exams/2026-12/p26.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:360px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p29": "<img src=\"/csca/img/exams/2026-12/p29.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:280px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p31": "<img src=\"/csca/img/exams/2026-12/p31.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:300px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p34": "<img src=\"/csca/img/exams/2026-12/p34.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:280px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p35": "<img src=\"/csca/img/exams/2026-12/p35.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:280px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p37": "<img src=\"/csca/img/exams/2026-12/p37.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:240px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p38": "<img src=\"/csca/img/exams/2026-12/p38.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:300px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p40": "<img src=\"/csca/img/exams/2026-12/p40.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:300px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p41": "<img src=\"/csca/img/exams/2026-12/p41.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:300px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p42": "<img src=\"/csca/img/exams/2026-12/p42.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:260px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p43": "<img src=\"/csca/img/exams/2026-12/p43.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:340px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p47": "<img src=\"/csca/img/exams/2026-12/p47.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:200px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">",
+  "d26-p48": "<img src=\"/csca/img/exams/2026-12/p48.png\" alt=\"\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:480px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;box-sizing:border-box\">"
+ },
+ "passages": {
+  "zh2603-p1": "作为一个具有极大影响力的社交平台，小红书以＿34＿为美好生活为宗旨，以“年轻、时尚、活力”为特色，鼓励用户分享＿35＿、鲜活的＿36＿，为中外网友提供了一个跨越国界的＿37＿空间。",
+  "zh2603-p2": "香港电影在全球拥有广泛的＿39＿群体，从20世纪70年代始，以李小龙、成龙等人为代表的香港电影迅速发展起来，成为全世界人民＿40＿和了解中国的一扇窗。成龙电影以其独特的功夫＿41＿形式和勇敢的华人英雄形象，讲述着生动有趣的中国故事，在对外话语表达的＿42＿上，能够将中华优秀＿43＿文化与世界文化中优秀的部分相融合，成为中外人文交流的重要组成部分。",
+  "zh2603-p3": "大唐不夜城，一个充满魅力的地方，它精心＿44＿了各种美丽景观，让人仿佛穿越回盛世大唐。这里＿45＿营造欢乐氛围，＿46＿大家＿47＿着各种各样的快乐，也能听到别人的故事。因此，不夜城吸引了无数游客前来＿48＿，感受那份独特的文化氛围。",
+  "zh2603-r1": "你知道去找工作时需要注意什么吗？首先，你最好穿一套正式的衣服，这样会给大家留下一个好印象，至少让别人觉得你是一个认真的人。其次，介绍自己或者回答问题的时候不要紧张，说话速度不要太快，声音也不要太小。另外，还有一点也很重要，一定要真实地回答每一个问题。",
+  "zh2603-r2": "今天的中国，安全舒适的高铁已经成为人们出行的主要选择。不过人们都很好奇，这些高铁列车晚上去哪儿了呢？从晚上七点半开始，高铁列车组就陆续回家了。南京南高铁列车服务部，主要承担动车组的外皮清洁、吸污、车上设备检查和车顶保洁等工作。高铁列车组在入库维修保养前，都会在自动洗车线上洗个澡。整个洗车线从头到尾长100米左右，【甲】主要是清洗车辆上的脏东西。【乙】和我们平时洗车不同，高铁列车组清洗，一定要使用软化水。【丙】使用软化水，主要是怕车窗玻璃洗不干净，影响旅客在车上看风景的体验感，【丁】有机洗，但人工清洗至今仍不可或缺，＿＿＿＿是动车驾驶室的玻璃，清洗起来需要格外仔细。必须保证驾驶员看得远，看得清。车外维保工作结束后，高铁列车维保人员还要对车上设备进行全面的检查，一直要忙到第二天清晨。",
+  "zh2603-r3": "不知道你发现了没有，在中国，汽车的车牌号是由一个汉字和几个字母、数字共同组成的。比如“沪”这个汉字，它是上海的简称。所以，看车牌的第一个字，就能知道这辆车来自哪里。",
+  "zh2603-r4": "城市书房，是都市中的一片文化绿洲。它们坐落于城市的各个角落，为市民提供了一个宁静、舒适的阅读空间。在这里，书籍不仅是知识的载体，更是文化的传承者，引领着市民走向更加宽广的精神世界。\n城市书房的社会意义深远。首先，它们为市民提供了一个免费、便捷的学习场所，鼓励大家多读书、读好书，不断提升自己的文化素养。在快节奏的城市生活中，城市书房成为了一个可以静下心来，沉淀自己的好去处。其次，城市书房还是文化交流的重要平台。各类读书会、讲座、展览等活动在这里举办，市民可以在这里分享阅读的乐趣，交流彼此的心得，促进了文化的传播与交流。此外，城市书房还有助于提升城市的整体文化氛围。它们的存在，让城市变得更加有温度、有底蕴，成为市民心中的一片净土。同时，城市书房也展现了城市对于文化的重视，对于市民精神生活的关怀。\n总之，城市书房不仅是市民阅读的场所，更是城市文化的象征。它们以其独特的魅力，为都市生活注入了更多的文化内涵与人文关怀，成为城市中不可或缺的一部分。"
+ }
+}

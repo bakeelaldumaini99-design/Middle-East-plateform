@@ -1,0 +1,78 @@
+{
+  "note": "Content files of the CSCA Academy, in load order. Read by tools/csca/build.js (which splits them into lazy chunks) and tools/seo/build.js. Not loaded by the browser directly.",
+  "core": [
+    "js/config.js",
+    "js/i18n.js",
+    "js/mathr.js",
+    "js/curriculum.js",
+    "js/figs.js",
+    "js/bank/exams.js"
+  ],
+  "zh": [
+    "js/zh_data.js"
+  ],
+  "lessons": {
+    "math": [
+      "js/lessons_math.js",
+      "js/lessons_triglaws.js",
+      "js/lessons_math_book.js"
+    ],
+    "physics": [
+      "js/lessons_physics.js",
+      "js/lessons_physics_book.js"
+    ],
+    "chemistry": [
+      "js/lessons_chemistry.js"
+    ],
+    "chinese": [
+      "js/lessons_chinese.js"
+    ]
+  },
+  "sims": [
+    "js/sims.js",
+    "js/sims_math.js"
+  ],
+  "bank": [
+    "js/bank/chinese_2026_03.js",
+    "js/bank/math_2025_12.js",
+    "js/bank/math_2026_01.js",
+    "js/bank/math_2026_03.js",
+    "js/bank/math_mock_2026_03.js",
+    "js/bank/math_2026_06.js",
+    "js/bank/math_2026_11.js",
+    "js/bank/math_2026_12.js",
+    "js/bank/math_book.js",
+    "js/bank/physics_2025_12.js",
+    "js/bank/physics_2026_01.js",
+    "js/bank/physics_2026_03.js",
+    "js/bank/physics_2026_04.js",
+    "js/bank/physics_2026_06.js",
+    "js/bank/physics_2026_11.js",
+    "js/bank/physics_2026_12.js",
+    "js/bank/physics_book.js",
+    "js/bank/chemistry_2025_12.js",
+    "js/bank/chemistry_2026_01.js",
+    "js/bank/chemistry_2026_03.js",
+    "js/bank/chemistry_2026_06.js",
+    "js/bank/chemistry_2026_11.js",
+    "js/bank/chemistry_2026_12.js"
+  ],
+  "generator": "js/qgen.js",
+  "words": [
+    "js/words.js"
+  ],
+  "app": [
+    "../config.js",
+    "../account-sync.js",
+    "js/data.js",
+    "js/assistant.js",
+    "js/features.js",
+    "js/academy.js",
+    "js/app.js",
+    "js/start.js"
+  ],
+  "css": [
+    "css/style.css",
+    "css/academy.css"
+  ]
+}

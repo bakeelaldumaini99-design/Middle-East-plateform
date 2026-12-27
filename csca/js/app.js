@@ -51,18 +51,31 @@
   const SUBJ = {}; CUR.subjects.forEach(s => SUBJ[s.id] = s);
   const LESSON_CONTENT = window.LESSONS || {};
 
-  /* ----------------------------------------------------------------- question bank */
-  const BANK = (window.BANK || []).slice();
-  if (window.QGEN) BANK.push(...window.QGEN.build());
-  // some short Chinese stems omit the givens: append the formulas that appear in the English stem
-  BANK.forEach(q => {
-    if (q.s === 'chinese' || !q.q || !q.q.zh || !q.q.en) return;
-    const miss = (q.q.en.match(/\$[^$]+\$/g) || []).filter(x => !q.q.zh.includes(x));
-    if (!miss.length) return;
-    const zh = q.q.zh.trim(), end = /[？?]$/.test(zh) ? '？' : '。';
-    q.q.zh = zh.replace(/[。？?.]$/, '') + '：' + miss.join('，') + end;
-  });
-  const QBY = {}; BANK.forEach(q => { QBY[q.id] = q; });
+  /* ----------------------------------------------------------------- question bank
+     Questions arrive one chapter at a time (js/data.js). BANK keeps their original order. */
+  const BANK = [];
+  const QBY = {};
+  const DATA = (window.CSCA && CSCA.M) || { n: { subj: {}, lesson: {}, exam: {}, paper: {} } };
+  function addQuestions(arr) {
+    // some short Chinese stems omit the givens: append the formulas that appear in the English stem
+    arr.forEach(q => {
+      QBY[q.id] = q;
+      if (q.s === 'chinese' || !q.q || !q.q.zh || !q.q.en) return;
+      const miss = (q.q.en.match(/\$[^$]+\$/g) || []).filter(x => !q.q.zh.includes(x));
+      if (!miss.length) return;
+      const zh = q.q.zh.trim(), end = /[？?]$/.test(zh) ? '？' : '。';
+      q.q.zh = zh.replace(/[。？?.]$/, '') + '：' + miss.join('，') + end;
+    });
+    BANK.push(...arr); BANK.sort((a, b) => a._i - b._i);
+  }
+  if (window.CSCA) CSCA.onAdd(addQuestions);
+  /* subject of a question id without loading its chapter (ids carry a subject prefix; generated ids carry the lesson) */
+  function subjOfId(id) {
+    if (QBY[id]) return QBY[id].s;
+    const m = /^T-(.+)-\d+$/.exec(id); if (m) { const l = CUR.lessonById[m[1]]; return l ? l.s : null; }
+    const p = String(id).split('-')[0];
+    return { M: 'math', MM: 'math', MB: 'math', P: 'physics', PO: 'physics', PB: 'physics', C: 'chemistry', Z: 'chinese' }[p] || null;
+  }
   const EXAMS = window.EXAMS || {};
 
   /* ------------------------------------------------------------------- user data */
@@ -127,14 +140,20 @@
   setInterval(() => { if (D && user && document.visibilityState === 'visible' && Date.now() - lastInteract < 120000) { act('m'); saveData(); } }, 60000);
 
   /* ---------------------------------------------------------------- stats helpers */
+  let IDX = null; // lesson → [[id, d, exam]] for all questions (js/data.js index), loaded in the background
+  function lessonIds(lid) {
+    if (IDX && IDX[lid]) return IDX[lid].map(x => x[0]);
+    return BANK.filter(q => q.l === lid).map(q => q.id);
+  }
   function lessonStats(lid) {
-    const qs = BANK.filter(q => q.l === lid); let a = 0, c = 0;
-    qs.forEach(q => { const r = D.ans[q.id]; if (r) { a++; c += r[0]; } });
-    return { total: qs.length, attempted: a, correct: c, acc: a ? c / a : null };
+    const ids = lessonIds(lid); let a = 0, c = 0;
+    ids.forEach(id => { const r = D.ans[id]; if (r) { a++; c += r[0]; } });
+    return { total: ((DATA.n.lesson || {})[lid] || {}).t || ids.length, attempted: a, correct: c, acc: a ? c / a : null };
   }
   function subjectStats(sid) {
-    const qs = BANK.filter(q => q.s === sid); let a = 0, c = 0;
-    qs.forEach(q => { const r = D.ans[q.id]; if (r) { a++; c += r[0]; } });
+    let a = 0, c = 0;
+    Object.keys(D.ans).forEach(id => { if (subjOfId(id) === sid) { a++; c += D.ans[id][0]; } });
+    const qs = { length: ((DATA.n.subj || {})[sid] || {}).t || 0 };
     const les = CUR.subjects.find(s => s.id === sid).units.flatMap(u => u.lessons);
     const ld = les.filter(l => D.les[l.id]).length;
     return { total: qs.length, attempted: a, correct: c, acc: a ? c / a : null, lessons: les.length, lessonsDone: ld };
@@ -208,7 +227,7 @@
         <div class="gate-stats">
           <div><b>${N(counts.total)}</b>${t('totalQ')}</div>
           <div><b>${N(counts.exam)}</b>${t('examSourced')}</div>
-          <div><b>${N(Object.keys(window.SIMS || {}).length)}</b>${t('interactiveCount')}</div>
+          <div><b>${N(counts.sims)}</b>${t('interactiveCount')}</div>
         </div>
       </section>
       <section class="gate-form">
@@ -330,10 +349,7 @@
     });
   }
 
-  function bankCounts() {
-    let exam = 0, trial = 0; BANK.forEach(q => { if (q.src && q.src.k !== 'trial') exam++; else trial++; });
-    return { total: BANK.length, exam, trial };
-  }
+  function bankCounts() { const n = DATA.n; return { total: n.total || 0, exam: n.exam || 0, trial: n.trial || 0, sims: n.sims || 0, lessons: n.lessons || 0, words: n.words || 0, papers: n.papers || 0 }; }
 
   /* ----------------------------------------------------------------- app shell */
   function renderShell() {
@@ -342,7 +358,7 @@
       ['subject/math', '∑', t('math'), 'math'], ['subject/physics', '⚛', t('physics'), 'physics'], ['subject/chemistry', '⚗', t('chemistry'), 'chemistry'], ['subject/chinese', '中', t('chinese'), 'chinese'],
       ['bank', '❖', t('bank')], ['mocks', '⏱', t('mocks')], ['plan', '🗓', t('plan')], ['progress', '▥', t('progress')], ['settings', '⚙', t('settings')], ['about', 'ℹ', t('about')]
     ];
-    const cnt = s => N(BANK.filter(q => q.s === s).length);
+    const cnt = s => N(((DATA.n.subj || {})[s] || {}).t || 0);
     $('#root').innerHTML = `
     <div class="shell">
       <aside class="side" id="side">
@@ -422,7 +438,34 @@
   }
 
   /* --------------------------------------------------------------------- router */
-  let cleanup = null;
+  let cleanup = null, routeSeq = 0;
+  /* what each page needs from js/data.js before it can render */
+  function needsFor(p0, parts, params) {
+    const s = params.get('s'), one = s && SUBJ[s] ? [s] : 'all';
+    switch (p0) {
+      case 'home': case 'mocks': case 'plan': case 'settings': case 'about': case 'courses': case 'course': case 'watch': return null;
+      case 'studio': return { les: ['math'] };
+      case 'subject': return SUBJ[parts[1]] ? { subj: [parts[1]], les: [parts[1]] } : null;
+      case 'lesson': { const l = CUR.lessonById[parts[1]]; return l ? { units: [l.u], les: [l.s], sims: true } : null; }
+      case 'bank': return { subj: one };
+      case 'practice': {
+        const l = CUR.lessonById[params.get('l')];
+        if (l) return { units: [l.u] };
+        if (params.get('ids') && sessionIds) return null;
+        return { subj: one };
+      }
+      case 'mock': return SUBJ[parts[1]] ? { subj: [parts[1]] } : null;
+      case 'q': { const sj = subjOfId(parts[1]); return { subj: sj ? [sj] : 'all' }; }
+      case 'progress': return { subj: 'all' };
+      case 'words': return { words: true };
+      case 'review': case 'tri': return { subj: one, les: one };
+      case 'placement': case 'certs': case 'certexam': return { subj: one };
+      default: return { subj: 'all', les: 'all', sims: true, words: true };
+    }
+  }
+  function loaderHTML() {
+    return '<div class="ld" role="status" aria-live="polite"><span class="ld-ring" aria-hidden="true"></span><span>' + (prefs.lang === 'ar' ? 'جارٍ تحميل المحتوى…' : prefs.lang === 'zh' ? '正在加载内容…' : 'Loading content…') + '</span></div>';
+  }
   function route() {
     if (!user) return;
     if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
@@ -435,10 +478,28 @@
     const v = $('#view');
     const views = { home: vHome, subject: () => vSubject(parts[1]), lesson: (v2, p2) => vLesson(parts[1], v2, p2), bank: vBank, practice: vPractice, mocks: vMocks, mock: () => vMockRun(parts[1], params), plan: vPlan, progress: vProgress, settings: vSettings, about: vAbout, q: () => vSingle(parts[1]) };
     if (window.MEEP_FEATURES) Object.assign(views, MEEP_FEATURES.views);
-    (views[parts[0]] || vHome)(v, params);
-    v.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-    rsSet(('last'), { h: location.hash, y: 0 });
+    if (window.MEEP_VIEWS) Object.assign(views, MEEP_VIEWS);
+    const seq = ++routeSeq;
+    const render = () => {
+      if (seq !== routeSeq) return;
+      (views[parts[0]] || vHome)(v, params);
+      v.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      rsSet(('last'), { h: location.hash, y: 0 });
+    };
+    const spec = window.CSCA ? needsFor(parts[0], parts, params) : null;
+    if (!spec || CSCA.ready(spec)) return render();
+    v.innerHTML = loaderHTML();
+    CSCA.need(spec).then(render, () => {
+      if (seq !== routeSeq) return;
+      v.innerHTML = '<div class="card ld-err"><p>' + (prefs.lang === 'ar' ? 'تعذّر تحميل المحتوى. تحقّق من الاتصال ثم أعد المحاولة.' : prefs.lang === 'zh' ? '内容加载失败，请检查网络后重试。' : 'Could not load the content. Check your connection and try again.') + '</p><button class="btn" id="ldRetry">' + (prefs.lang === 'ar' ? 'أعد المحاولة' : prefs.lang === 'zh' ? '重试' : 'Try again') + '</button></div>';
+      $('#ldRetry').onclick = route;
+    });
+  }
+  /* the question index lets the dashboard and progress pages count answers per lesson without loading questions */
+  function loadIndex() {
+    if (IDX || !window.CSCA) return Promise.resolve(IDX);
+    return CSCA.index().then(x => { IDX = x; return x; }, () => null);
   }
 
   /* ------------------------------------------------------------------ components */
@@ -543,7 +604,7 @@
           <div><b>${N(counts.total)}</b>${t('totalQ')}</div>
           <div><b>${N(counts.exam)}</b>${t('examSourced')}</div>
           <div><b>${N(counts.trial)}</b>${t('trialMade')}</div>
-          <div><b>${N(Object.keys(window.SIMS || {}).length)}</b>${t('interactiveCount')}</div>
+          <div><b>${N(counts.sims)}</b>${t('interactiveCount')}</div>
         </div>
       </section>
       ${contHtml()}
@@ -764,7 +825,7 @@
   /* ------------------------------------------------------------- question bank */
   function vBank(v, params) {
     const st = { s: params.get('s') || 'all', src: params.get('src') || 'all', l: params.get('l') || 'all', d: 'all', exam: params.get('exam') || 'all', page: 1 };
-    const examKeys = Object.keys(EXAMS).filter(k => BANK.some(q => q.src && q.src.exam === k));
+    const examKeys = Object.keys(EXAMS).filter(k => st.s === 'all' ? (DATA.n.exam || {})[k] : (DATA.n.paper || {})[k + '|' + st.s]);
     function filtered() {
       return BANK.filter(q => (st.s === 'all' || q.s === st.s) && (st.l === 'all' || q.l === st.l) && (st.d === 'all' || String(q.d || 2) === st.d) &&
         (st.src === 'all' || (st.src === 'exam' ? q.src && q.src.k !== 'trial' : !q.src || q.src.k === 'trial')) && (st.exam === 'all' || (q.src && q.src.exam === st.exam)));
@@ -858,8 +919,7 @@
   /* --------------------------------------------------------------- mock exams */
   const MOCK_FMT = { math: { n: 48, min: 60 }, physics: { n: 48, min: 60 }, chemistry: { n: 48, min: 60 }, chinese: { n: 80, min: 90 } };
   function vMocks(v) {
-    const papers = Object.keys(EXAMS).map(k => ({ k, ex: EXAMS[k], qs: BANK.filter(q => q.src && q.src.exam === k) })).filter(p => p.qs.length >= 10);
-    const bySub = {}; papers.forEach(p => p.qs.forEach(q => { const key = p.k + '|' + q.s; bySub[key] = (bySub[key] || 0) + 1; }));
+    const bySub = Object.assign({}, DATA.n.paper || {});
     v.innerHTML = `
       <div class="crumbs"><a href="#/home">${t('home')}</a> / ${t('mocks')}</div>
       <h1>⏱ ${t('mockTitle')}</h1><p class="muted">${t('mockDesc')}</p>
@@ -1061,7 +1121,7 @@
   }
   function vAbout(v) {
     const c = bankCounts();
-    const ex = Object.keys(EXAMS).map(k => ({ k, e: EXAMS[k], n: BANK.filter(q => q.src && q.src.exam === k).length })).filter(x => x.n);
+    const ex = Object.keys(EXAMS).map(k => ({ k, e: EXAMS[k], n: (DATA.n.exam || {})[k] || 0 })).filter(x => x.n);
     v.innerHTML = `<div class="crumbs"><a href="#/home">${t('home')}</a> / ${t('about')}</div>
       <div class="hero"><div class="row" style="gap:18px"><img src="../assets/brand/meep-mark.webp" alt="MEEP" style="width:86px;height:86px;object-fit:contain;position:relative"><div><h1 style="margin:0">${t('brand')}</h1><div style="color:var(--gold-2);font-weight:800">${t('brandSub')}</div><p style="margin:6px 0 0">${t('tagline')}</p></div></div></div>
       <div class="grid g2" style="margin-top:18px">
@@ -1100,5 +1160,5 @@
   window.addEventListener('hashchange', route);
   const weak = () => Object.values(CUR.lessonById).map(l => ({ l, st: lessonStats(l.id) })).filter(x => x.st.attempted >= 2).map(x => ({ l: x.l, acc: x.st.acc })).filter(x => x.acc < 0.7).sort((a, b) => a.acc - b.acc);
   window.MEEP = { BANK, QBY, CUR, R, L, t, N, questionCard, weak, SUBJ, LESSONS: LESSON_CONTENT, prefs: () => prefs, data: () => D, save: saveData, record: recordAnswer, user: () => user };
-  boot();
+  window.MEEP_BOOT = boot;
 })();

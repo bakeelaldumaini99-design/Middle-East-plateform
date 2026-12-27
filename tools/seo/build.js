@@ -26,8 +26,9 @@ const SLUG = { math: 'mathematics', physics: 'physics', chemistry: 'chemistry', 
 
 /* ---------- data ---------- */
 function loadData() {
-  const html = fs.readFileSync(path.join(ROOT, 'csca/index.html'), 'utf8');
-  const files = [...html.matchAll(/<script src="(js\/[^"?]+)/g)].map(m => m[1])
+  /* the CSCA content files, in load order (csca/sources.json; the browser gets them split by tools/csca/build.js) */
+  const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, 'csca/sources.json'), 'utf8'));
+  const files = [].concat(SRC.core, SRC.zh, ...Object.values(SRC.lessons), SRC.sims, SRC.bank, [SRC.generator], SRC.words)
     .filter(s => !/\/(app|academy|features|assistant|config)\.js$/.test(s));
   const win = { BANK: [] };
   const ctx = { window: win, console, navigator: {}, location: { search: '', hash: '' },
