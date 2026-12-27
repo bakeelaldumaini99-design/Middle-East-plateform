@@ -211,7 +211,7 @@ ${alt}
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
 <link rel="stylesheet" href="/csca/guide/guide.css?v=20261215c">
 <link rel="stylesheet" href="/csca/guide/home.css?v=20261214a">
-<link rel="stylesheet" href="/opportunities/home.css?v=20261227b">
+<link rel="stylesheet" href="/opportunities/home.css?v=20261227c">
 <link rel="preload" as="image" href="/assets/lux/hero-pavilion.webp" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/lux/sch-cn.webp" fetchpriority="high">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mep-theme')==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
