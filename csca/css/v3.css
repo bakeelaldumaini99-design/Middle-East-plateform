@@ -72,3 +72,6 @@ html.focus-on .toc { display: none; } html.focus-on .lesson { display: block; }
 .cx-hero { padding: 26px clamp(18px, 3vw, 32px); margin-bottom: 16px; } .cx-hero > * { position: relative; } .cx-hero h1 { margin: 12px 0 6px; } .cx-hero .sec-tag { background: rgba(212,175,55,.14); color: var(--gold-l); } .cx-hero .row { gap: 10px; margin-top: 14px; }
 .pill.off { white-space: normal; max-width: 100%; }
 .card { min-width: 0; }
+/* phones: the menu button and the tools share one row */
+@media (max-width: 480px) { .top { gap: 8px; padding-inline: 12px; } .top-right { gap: 4px; min-width: 0; } .top-right .lang-pills { padding: 3px; } .top-right .lang-pills button { min-width: 0; padding-inline: 8px; } .top-right .btn.sm { padding: 7px; } .top-right #accChip { padding-inline: 4px; } }
+.pf input:not([type="checkbox"]):not([type="file"]) { font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px; min-height: 44px; }
