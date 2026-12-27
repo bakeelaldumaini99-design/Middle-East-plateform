@@ -208,16 +208,16 @@
     const W = 560, H = 190, pl = 34, pr = 12, pt = 14, pb = 26;
     const x = i => pl + i * (W - pl - pr) / 7, y = v2 => pt + (1 - v2) * (H - pt - pb);
     let path = '', pts = '';
-    weeks.forEach((s, i) => { if (s.acc == null) return; path += (path ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(s.acc).toFixed(1); pts += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(s.acc).toFixed(1) + '" r="3.5" fill="var(--navy-3)"><title>' + Math.round(s.acc * 100) + '% · ' + s.q + ' Q</title></circle>'; });
+    weeks.forEach((s, i) => { if (s.acc == null) return; path += (path ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(s.acc).toFixed(1); pts += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(s.acc).toFixed(1) + '" r="4" fill="var(--viz-1)" stroke="var(--card)" stroke-width="2"><title>' + Math.round(s.acc * 100) + '% · ' + s.q + ' Q</title></circle>'; });
     const now = Date.now(), mx = m => pl + Math.max(0, Math.min(7, 7 - (now - m.date) / (7 * DAY))) * (W - pl - pr) / 7;
-    const mk = mocks.map(m => '<rect x="' + (mx(m) - 4).toFixed(1) + '" y="' + (y(m.score / m.total) - 4).toFixed(1) + '" width="8" height="8" transform="rotate(45 ' + mx(m).toFixed(1) + ' ' + y(m.score / m.total).toFixed(1) + ')" fill="var(--gold-a)"><title>' + Math.round(m.score / m.total * 100) + '%</title></rect>').join('');
+    const mk = mocks.map(m => '<rect x="' + (mx(m) - 4).toFixed(1) + '" y="' + (y(m.score / m.total) - 4).toFixed(1) + '" width="8" height="8" transform="rotate(45 ' + mx(m).toFixed(1) + ' ' + y(m.score / m.total).toFixed(1) + ')" fill="var(--viz-2)"><title>' + Math.round(m.score / m.total * 100) + '%</title></rect>').join('');
     const grid = [0, .25, .5, .75, 1].map(g => '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="currentColor" stroke-opacity=".1"/><text x="' + (pl - 6) + '" y="' + (y(g) + 4) + '" font-size="10" text-anchor="end" fill="currentColor" fill-opacity=".55">' + Math.round(g * 100) + '</text>').join('');
     const lab = weeks.map((s, i) => i % 2 === 1 ? '' : '<text x="' + x(i) + '" y="' + (H - 6) + '" font-size="10" text-anchor="middle" fill="currentColor" fill-opacity=".55">' + (i === 7 ? T('هذا الأسبوع', 'this wk', '本周') : '−' + (7 - i)) + '</text>').join('');
     const empty = !path && !mk;
     return '<svg class="trend" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + T('تطور دقة إجاباتك أسبوعيًا ودرجات الاختبارات التجريبية', 'Weekly accuracy and mock exam scores', '每周正确率与模考成绩') + '" direction="ltr">' + grid + lab +
-      (path ? '<path d="' + path + '" fill="none" stroke="var(--navy-3)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' : '') + pts + mk +
+      (path ? '<path d="' + path + '" fill="none" stroke="var(--viz-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' : '') + pts + mk +
       (empty ? '<text x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".6">' + T('سيظهر هنا تطور أدائك بعد أن تحل بعض الأسئلة', 'Your progress will appear here once you answer some questions', '答题后这里会显示你的进步') + '</text>' : '') + '</svg>' +
-      '<div class="legend"><span><i style="background:var(--navy-3)"></i>' + T('دقة التدريب الأسبوعية', 'Weekly practice accuracy', '每周练习正确率') + '</span><span><i class="dia"></i>' + T('اختبار تجريبي', 'Mock exam', '模考') + '</span></div>';
+      '<div class="legend"><span><i style="background:var(--viz-1)"></i>' + T('دقة التدريب الأسبوعية', 'Weekly practice accuracy', '每周练习正确率') + '</span><span><i class="dia"></i>' + T('اختبار تجريبي', 'Mock exam', '模考') + '</span></div>';
   }
   function drawDash(v) {
     const d = M().data(), u = M().user(), subs = mySubjects(), e = E();

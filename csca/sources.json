@@ -69,6 +69,8 @@
     "js/learn.js",
     "js/landing.js",
     "js/ui.js",
+    "js/study.js",
+    "js/cbt.js",
     "js/assistant.js",
     "js/features.js",
     "js/academy.js",

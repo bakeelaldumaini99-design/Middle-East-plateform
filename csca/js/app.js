@@ -454,7 +454,7 @@
       case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all' };
       case 'weekly': return { subj: s && SUBJ[s] ? [s] : 'all' };
       case 'lab': return { sims: true, les: 'all' };
-      case 'report': return { subj: 'all', les: 'all' };
+      case 'report': return { subj: s && SUBJ[s] ? [s] : 'all' };
       case 'studio': return { les: ['math'] };
       case 'subject': return SUBJ[parts[1]] ? { subj: [parts[1]], les: [parts[1]] } : null;
       case 'lesson': { const l = CUR.lessonById[parts[1]]; return l ? { units: [l.u], les: [l.s], sims: true } : null; }
@@ -714,6 +714,7 @@
     bindTasks(box);
   }
   function taskLabel(x) {
+    if (window.MEEP_PLAN && (x.type === 'adaptive' || x.type === 'night' || (x.type === 'review' && !x.s) || (x.type === 'mock' && x.short))) { const tl = MEEP_PLAN.TL(x); return tl ? tl[0] + ' ' + esc(tl[1]) : ''; }
     if (x.type === 'lesson') { const l = CUR.lessonById[x.id]; return l ? '📘 ' + L(SUBJ[l.s].name) + ' — ' + L(l.title) : ''; }
     if (x.type === 'practice') return '✍️ ' + t('randomPractice') + ': ' + L(SUBJ[x.s].name) + (x.l ? ' — ' + L(CUR.lessonById[x.l].title) : '') + ' (' + N(x.n) + ')';
     if (x.type === 'mock') return '⏱ ' + t('mocks') + ': ' + L(SUBJ[x.s].name);
@@ -721,6 +722,7 @@
     return '';
   }
   function taskHref(x) {
+    if (window.MEEP_PLAN && (x.type === 'adaptive' || x.type === 'night' || (x.type === 'review' && !x.s) || (x.type === 'mock' && x.short))) { const tl = MEEP_PLAN.TL(x); return tl ? tl[2] : '#/home'; }
     if (x.type === 'lesson') return '#/lesson/' + x.id;
     if (x.type === 'practice') return '#/practice?s=' + x.s + (x.l ? '&l=' + x.l : '') + '&n=' + x.n;
     if (x.type === 'mock') return '#/mocks';
@@ -876,11 +878,17 @@
 
   /* ------------------------------------------------------------- question bank */
   function vBank(v, params) {
-    const st = { s: params.get('s') || 'all', src: params.get('src') || 'all', l: params.get('l') || 'all', d: 'all', exam: params.get('exam') || 'all', page: 1 };
+    const st = { s: params.get('s') || 'all', src: params.get('src') || 'all', l: params.get('l') || 'all', d: 'all', exam: params.get('exam') || 'all', page: 1, st: params.get('st') || 'all', y: 'all' };
     const examKeys = Object.keys(EXAMS).filter(k => st.s === 'all' ? (DATA.n.byExam || {})[k] : (DATA.n.paper || {})[k + '|' + st.s]);
+    const years = [...new Set(Object.keys(EXAMS).filter(k => (DATA.n.byExam || {})[k]).map(k => String(EXAMS[k].date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
+    const kindOf = q => q.src && q.src.k !== 'trial' ? ((EXAMS[q.src.exam] || {}).kind || 'exam') : 'trial';
+    const T3b = (a, e, z) => prefs.lang === 'ar' ? a : prefs.lang === 'zh' ? z : e;
+    const E = window.MEEP_ENGINE, saved = E ? new Set(E.savedIds()) : new Set();
     function filtered() {
       return BANK.filter(q => (st.s === 'all' || q.s === st.s) && (st.l === 'all' || q.l === st.l) && (st.d === 'all' || String(q.d || 2) === st.d) &&
-        (st.src === 'all' || (st.src === 'exam' ? q.src && q.src.k !== 'trial' : !q.src || q.src.k === 'trial')) && (st.exam === 'all' || (q.src && q.src.exam === st.exam)));
+        (st.src === 'all' || (st.src === 'exam' ? q.src && q.src.k !== 'trial' : st.src === 'trial' ? !q.src || q.src.k === 'trial' : st.src === 'official' ? /^(official|mock)$/.test(kindOf(q)) : kindOf(q) === st.src)) &&
+        (st.exam === 'all' || (q.src && q.src.exam === st.exam)) && (st.y === 'all' || (q.src && q.src.exam && String((EXAMS[q.src.exam] || {}).date || '').startsWith(st.y))) &&
+        (st.st === 'all' || (st.st === 'new' ? !D.ans[q.id] : st.st === 'wrong' ? D.ans[q.id] && !D.ans[q.id][0] : st.st === 'right' ? D.ans[q.id] && D.ans[q.id][0] : saved.has(q.id))));
     }
     function draw() {
       const list = filtered(); const per = 25; const shown = list.slice(0, st.page * per);
@@ -890,7 +898,9 @@
         <h1>❖ ${t('bank')}</h1>
         <div class="filters">
           <div class="seg" id="fs">${['all', 'math', 'physics', 'chemistry', 'chinese'].map(k => '<button data-v="' + k + '" class="' + (st.s === k ? 'on' : '') + '">' + (k === 'all' ? t('filterAll') : t(k)) + '</button>').join('')}</div>
-          <div class="seg" id="fsrc">${[['all', t('filterAll')], ['exam', '★ ' + t('filterExam')], ['trial', '◇ ' + t('filterTrial')]].map(([k, l]) => '<button data-v="' + k + '" class="' + (st.src === k ? 'on' : '') + '">' + l + '</button>').join('')}</div>
+          <div class="seg" id="fst">${[['all', T3b('الكل', 'All', '全部')], ['new', T3b('لم أحلها', 'Unsolved', '未做')], ['wrong', T3b('أخطأت فيها', 'Wrong', '做错')], ['right', T3b('صحيحة', 'Correct', '做对')], ['saved', T3b('المحفوظة', 'Saved', '收藏')]].map(([k, l]) => '<button data-v="' + k + '" class="' + (st.st === k ? 'on' : '') + '">' + l + '</button>').join('')}</div>
+          <select id="fsrc" aria-label="${T3b('المصدر', 'Source', '来源')}">${[['all', T3b('كل المصادر', 'All sources', '全部来源')], ['exam', T3b('كل أسئلة الاختبارات والكتب', 'All past exams and books', '全部真题与教材')], ['official', T3b('أوراق رسمية موثّقة', 'Verified official papers', '官方真题')], ['recalled', T3b('اختبارات سابقة (مسترجعة)', 'Past exams (recalled)', '回忆版真题')], ['book', T3b('كتب مقررة', 'Textbooks', '教材')], ['trial', T3b('تدريب من إعداد المنصة', 'Platform practice', '平台练习题')]].map(([k, l]) => '<option value="' + k + '"' + (st.src === k ? ' selected' : '') + '>' + l + '</option>').join('')}</select>
+          <select id="fy" aria-label="${T3b('السنة', 'Year', '年份')}"><option value="all">${T3b('كل السنوات', 'All years', '全部年份')}</option>${years.map(y => '<option value="' + y + '"' + (st.y === y ? ' selected' : '') + '>' + N(y) + '</option>').join('')}</select>
           <select id="fexam"><option value="all">${t('session')}: ${t('filterAll')}</option>${examKeys.map(k => '<option value="' + k + '" ' + (st.exam === k ? 'selected' : '') + '>' + esc(L(EXAMS[k].name)) + '</option>').join('')}</select>
           ${lessons.length ? '<select id="fl"><option value="all">' + t('topic') + ': ' + t('filterAll') + '</option>' + lessons.map(l => '<option value="' + l.id + '" ' + (st.l === l.id ? 'selected' : '') + '>' + esc(L(l.title)) + '</option>').join('') + '</select>' : ''}
           <select id="fd"><option value="all">${t('difficulty')}: ${t('filterAll')}</option><option value="1" ${st.d === '1' ? 'selected' : ''}>${t('easy')}</option><option value="2" ${st.d === '2' ? 'selected' : ''}>${t('medium')}</option><option value="3" ${st.d === '3' ? 'selected' : ''}>${t('hard')}</option></select>
@@ -900,7 +910,9 @@
         <div class="qlist" id="ql">${shown.map((q, i) => qRow(q, i)).join('')}</div>
         ${shown.length < list.length ? '<div style="text-align:center;margin-top:16px"><button class="btn ghost" id="more">+ ' + N(Math.min(per, list.length - shown.length)) + '</button> <span class="muted">' + N(shown.length) + ' ' + t('of') + ' ' + N(list.length) + '</span></div>' : ''}`;
       $$('#fs button', v).forEach(b => b.onclick = () => { st.s = b.dataset.v; st.l = 'all'; st.page = 1; draw(); });
-      $$('#fsrc button', v).forEach(b => b.onclick = () => { st.src = b.dataset.v; st.page = 1; draw(); });
+      $$('#fst button', v).forEach(b => b.onclick = () => { st.st = b.dataset.v; st.page = 1; draw(); });
+      $('#fsrc', v).onchange = e => { st.src = e.target.value; st.page = 1; draw(); };
+      $('#fy', v).onchange = e => { st.y = e.target.value; st.page = 1; draw(); };
       const fl = $('#fl', v); if (fl) fl.onchange = () => { st.l = fl.value; st.page = 1; draw(); };
       $('#fd', v).onchange = e => { st.d = e.target.value; st.page = 1; draw(); };
       $('#fexam', v).onchange = e => { st.exam = e.target.value; st.page = 1; draw(); };
@@ -957,7 +969,7 @@
       const q = qs[i];
       v.innerHTML = `<div class="crumbs"><a href="#/home">${t('home')}</a> / ${t('randomPractice')}</div>
         <div class="row" style="justify-content:space-between;margin-bottom:12px"><b>${N(i + 1)} ${t('of')} ${N(qs.length)}</b><div class="bar" style="flex:1;max-width:400px"><i style="width:${(i) / qs.length * 100}%"></i></div><span class="pill ok">✓ ${N(score)}</span></div>`;
-      const c = questionCard(q, { num: i + 1, onAnswer: ok => { if (!answered[i]) { answered[i] = 1; if (ok) score++; rsSet(('prac'), { h: location.hash, ids: qs.map(q => q.id), i, score, answered }); } nb.disabled = false; } });
+      const c = questionCard(q, { num: i + 1, srs: params.get('srs') === '1', onAnswer: ok => { if (!answered[i]) { answered[i] = 1; if (ok) score++; rsSet(('prac'), { h: location.hash, ids: qs.map(q => q.id), i, score, answered }); } nb.disabled = false; } });
       v.appendChild(c);
       v.insertAdjacentHTML('beforeend', '<div class="qnav"><button class="btn ghost" id="pv" ' + (i === 0 ? 'disabled' : '') + '>' + t('prev') + '</button><button class="btn" id="nx">' + t('next') + '</button></div>');
       const nb = $('#nx', v);

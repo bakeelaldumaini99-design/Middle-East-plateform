@@ -108,7 +108,9 @@ const N = {
 };
 const simLesson = {}; CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { if (l.sim) (simLesson[l.sim] = simLesson[l.sim] || []).push(l.id); })));
 Object.keys(win.LESSONS || {}).forEach(lid => ((win.LESSONS[lid].sec) || []).forEach(x => { if (x.sim) (simLesson[x.sim] = simLesson[x.sim] || []).includes(lid) || simLesson[x.sim].push(lid); }));
-const simMeta = {}; Object.keys(win.SIMS || {}).forEach(k => { const s = win.SIMS[k]; simMeta[k] = { t: s.title || s.t || null, l: simLesson[k] || [] }; });
+// each simulation's title, read from its own source (title: tr(api, ar, en, zh)), for the lab page
+const simTitle = k => { const m = String(win.SIMS[k].mount || '').match(/title:\s*(?:tr|T)\(\s*api\s*,\s*(['"`])((?:(?!\1).)*)\1\s*,\s*(['"`])((?:(?!\3).)*)\3\s*,\s*(['"`])((?:(?!\5).)*)\5/); return m ? { ar: m[2], en: m[4], zh: m[6] } : null; };
+const simMeta = {}; Object.keys(win.SIMS || {}).forEach(k => { const s = win.SIMS[k]; simMeta[k] = { t: s.title || simTitle(k), l: simLesson[k] || [] }; });
 
 /* ---------- 5. core bundle ---------- */
 const DATA = { units, idx: idxRel, chunks, deps: { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }, n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };

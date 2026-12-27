@@ -450,262 +450,434 @@
  },
  "simMeta": {
   "venn": {
-   "t": null,
+   "t": {
+    "ar": "مخطط فن: الاتحاد والتقاطع والمكمّلة",
+    "en": "Venn diagram: union, intersection, complement",
+    "zh": "韦恩图：并、交、补"
+   },
    "l": [
     "m-sets"
    ]
   },
   "numberline": {
-   "t": null,
+   "t": {
+    "ar": "حل المتباينة التربيعية بالرسم",
+    "en": "Solve a quadratic inequality graphically",
+    "zh": "图解一元二次不等式"
+   },
    "l": [
     "m-ineq"
    ]
   },
   "grapher": {
-   "t": null,
+   "t": {
+    "ar": "راسم الدوال: الإزاحة والتمدد والزوجية",
+    "en": "Function grapher: shifts, stretches, parity",
+    "zh": "函数图像：平移、伸缩、奇偶"
+   },
    "l": [
     "m-func"
    ]
   },
   "explog": {
-   "t": null,
+   "t": {
+    "ar": "الدالة الأسية واللوغاريتمية: تماثل حول y = x",
+    "en": "Exponential & log: mirror images across y = x",
+    "zh": "指数与对数函数关于 y=x 对称"
+   },
    "l": [
     "m-explog"
    ]
   },
   "unitcircle": {
-   "t": null,
+   "t": {
+    "ar": "دائرة الوحدة ومنحنى الجيب",
+    "en": "Unit circle and the sine wave",
+    "zh": "单位圆与正弦曲线"
+   },
    "l": [
     "m-trig"
    ]
   },
   "triangle": {
-   "t": null,
+   "t": {
+    "ar": "حل المثلث: قانونا الجيب وجيب التمام",
+    "en": "Solving triangles: sine & cosine laws",
+    "zh": "解三角形：正弦与余弦定理"
+   },
    "l": [
     "m-trigid"
    ]
   },
   "sequence": {
-   "t": null,
+   "t": {
+    "ar": "المتتابعات: حسابية أم هندسية؟",
+    "en": "Sequences: arithmetic vs geometric",
+    "zh": "等差与等比数列"
+   },
    "l": [
     "m-seq"
    ]
   },
   "vectors": {
-   "t": null,
+   "t": {
+    "ar": "جمع المتجهات والضرب القياسي",
+    "en": "Vector addition & dot product",
+    "zh": "向量加法与数量积"
+   },
    "l": [
     "m-vec"
    ]
   },
   "complex": {
-   "t": null,
+   "t": {
+    "ar": "المستوى المركب: الضرب = دوران وتمدد",
+    "en": "Complex plane: multiplying = rotate & scale",
+    "zh": "复平面：乘法即旋转与伸缩"
+   },
    "l": [
     "m-cplx"
    ]
   },
   "linecircle": {
-   "t": null,
+   "t": {
+    "ar": "المستقيم والدائرة: قاطع، مماس، أم لا يلتقيان؟",
+    "en": "Line vs circle: secant, tangent or apart?",
+    "zh": "直线与圆的位置关系"
+   },
    "l": [
     "m-line"
    ]
   },
   "conics": {
-   "t": null,
+   "t": {
+    "ar": "القطوع المخروطية: البؤرة والدليل والاختلاف المركزي",
+    "en": "Conics: foci, directrix, eccentricity",
+    "zh": "圆锥曲线：焦点、准线、离心率"
+   },
    "l": [
     "m-conic"
    ]
   },
   "solid": {
-   "t": null,
+   "t": {
+    "ar": "المجسمات: حجم ومساحة (دوّر الشكل)",
+    "en": "Solids: volume & area (it rotates)",
+    "zh": "几何体：体积与表面积"
+   },
    "l": [
     "m-solid"
    ]
   },
   "dice": {
-   "t": null,
+   "t": {
+    "ar": "تجربة النرد: الاحتمال النظري مقابل التجريبي",
+    "en": "Dice lab: theoretical vs experimental probability",
+    "zh": "掷骰子：理论概率与频率"
+   },
    "l": [
     "m-prob"
    ]
   },
   "projectile": {
-   "t": null,
+   "t": {
+    "ar": "حركة المقذوفات",
+    "en": "Projectile motion",
+    "zh": "抛体运动"
+   },
    "l": [
     "p-kin"
    ]
   },
   "incline": {
-   "t": null,
+   "t": {
+    "ar": "المستوى المائل: القوى والاحتكاك",
+    "en": "Inclined plane: forces & friction",
+    "zh": "斜面：受力与摩擦"
+   },
    "l": [
     "p-force",
     "p-newton"
    ]
   },
   "circular": {
-   "t": null,
+   "t": {
+    "ar": "الحركة الدائرية: نفس ω، سرعات خطية مختلفة",
+    "en": "Circular motion: same ω, different linear speeds",
+    "zh": "圆周运动：同轴角速度相同"
+   },
    "l": [
     "p-circ"
    ]
   },
   "energy": {
-   "t": null,
+   "t": {
+    "ar": "حفظ الطاقة: البندول (مع احتكاك اختياري)",
+    "en": "Energy conservation: pendulum (optional friction)",
+    "zh": "机械能守恒：单摆"
+   },
    "l": [
     "p-energy"
    ]
   },
   "collision": {
-   "t": null,
+   "t": {
+    "ar": "التصادم وحفظ الزخم",
+    "en": "Collisions & momentum conservation",
+    "zh": "碰撞与动量守恒"
+   },
    "l": [
     "p-mom"
    ]
   },
   "wave": {
-   "t": null,
+   "t": {
+    "ar": "الموجة المستعرضة: λ و f و v",
+    "en": "Transverse wave: λ, f and v",
+    "zh": "横波：波长、频率、波速"
+   },
    "l": [
     "p-wave"
    ]
   },
   "efield": {
-   "t": null,
+   "t": {
+    "ar": "خطوط المجال الكهربائي لشحنتين",
+    "en": "Electric field lines of two charges",
+    "zh": "两个点电荷的电场线"
+   },
    "l": [
     "p-estat"
    ]
   },
   "circuit": {
-   "t": null,
+   "t": {
+    "ar": "دائرة كهربائية: توالي أو توازي",
+    "en": "Circuit: series or parallel",
+    "zh": "串联与并联电路"
+   },
    "l": [
     "p-circuit"
    ]
   },
   "lorentz": {
-   "t": null,
+   "t": {
+    "ar": "شحنة في مجال مغناطيسي: مسار دائري",
+    "en": "Charge in a magnetic field: circular path",
+    "zh": "带电粒子在磁场中做圆周运动"
+   },
    "l": [
     "p-mag"
    ]
   },
   "induction": {
-   "t": null,
+   "t": {
+    "ar": "الحث الكهرومغناطيسي: مغناطيس يتحرك داخل ملف",
+    "en": "Induction: a magnet moving through a coil",
+    "zh": "电磁感应：磁铁穿过线圈"
+   },
    "l": [
     "p-induct"
    ]
   },
   "gas": {
-   "t": null,
+   "t": {
+    "ar": "جزيئات الغاز: الحرارة = طاقة الحركة",
+    "en": "Gas molecules: temperature = kinetic energy",
+    "zh": "分子动理论：温度与分子运动"
+   },
    "l": [
     "p-kinetic"
    ]
   },
   "piston": {
-   "t": null,
+   "t": {
+    "ar": "مكبس الغاز المثالي: pV = nRT",
+    "en": "Ideal‑gas piston: pV = nRT",
+    "zh": "理想气体：pV=nRT"
+   },
    "l": [
     "p-gas",
     "p-first"
    ]
   },
   "refraction": {
-   "t": null,
+   "t": {
+    "ar": "الانكسار والانعكاس الكلي (قانون سنل)",
+    "en": "Refraction & total internal reflection (Snell)",
+    "zh": "折射与全反射"
+   },
    "l": [
     "p-geo"
    ]
   },
   "doubleslit": {
-   "t": null,
+   "t": {
+    "ar": "تجربة يونغ ذات الشقين",
+    "en": "Young’s double‑slit experiment",
+    "zh": "杨氏双缝干涉"
+   },
    "l": [
     "p-phys"
    ]
   },
   "photoelectric": {
-   "t": null,
+   "t": {
+    "ar": "الظاهرة الكهروضوئية",
+    "en": "Photoelectric effect",
+    "zh": "光电效应"
+   },
    "l": [
     "p-photo"
    ]
   },
   "bohr": {
-   "t": null,
+   "t": {
+    "ar": "نموذج بور: انتقالات الإلكترون والطيف",
+    "en": "Bohr model: electron jumps & spectrum",
+    "zh": "玻尔模型：能级跃迁"
+   },
    "l": [
     "p-atom"
    ]
   },
   "states": {
-   "t": null,
+   "t": {
+    "ar": "حالات المادة: صلب، سائل، غاز",
+    "en": "States of matter: solid, liquid, gas",
+    "zh": "物质三态"
+   },
    "l": [
     "c-matter"
    ]
   },
   "mole": {
-   "t": null,
+   "t": {
+    "ar": "حاسبة المول: الكتلة ↔ المولات ↔ الجسيمات ↔ الحجم",
+    "en": "Mole calculator: mass ↔ moles ↔ particles ↔ volume",
+    "zh": "物质的量换算"
+   },
    "l": [
     "c-mole"
    ]
   },
   "dilution": {
-   "t": null,
+   "t": {
+    "ar": "التخفيف: c₁V₁ = c₂V₂",
+    "en": "Dilution: c₁V₁ = c₂V₂",
+    "zh": "溶液稀释"
+   },
    "l": [
     "c-sol"
    ]
   },
   "atom": {
-   "t": null,
+   "t": {
+    "ar": "ابنِ ذرة: بروتونات، نيوترونات، إلكترونات",
+    "en": "Build an atom: protons, neutrons, electrons",
+    "zh": "原子结构"
+   },
    "l": [
     "c-atom"
    ]
   },
   "periodic": {
-   "t": null,
+   "t": {
+    "ar": "الجدول الدوري: اضغط على عنصر",
+    "en": "Periodic table: tap an element",
+    "zh": "元素周期表（点击元素）"
+   },
    "l": [
     "c-period"
    ]
   },
   "bonds": {
-   "t": null,
+   "t": {
+    "ar": "الروابط: أيونية أم تساهمية؟",
+    "en": "Bonds: ionic or covalent?",
+    "zh": "离子键与共价键"
+   },
    "l": [
     "c-bond"
    ]
   },
   "redox": {
-   "t": null,
+   "t": {
+    "ar": "الأكسدة والاختزال: تتبّع الإلكترونات",
+    "en": "Redox: follow the electrons",
+    "zh": "氧化还原：电子转移"
+   },
    "l": [
     "c-redox"
    ]
   },
   "ions": {
-   "t": null,
+   "t": {
+    "ar": "التفاعلات الأيونية: تكوّن الراسب",
+    "en": "Ionic reactions: precipitate formation",
+    "zh": "离子反应：生成沉淀"
+   },
    "l": [
     "c-ionic"
    ]
   },
   "equilibrium": {
-   "t": null,
+   "t": {
+    "ar": "مبدأ لوشاتلييه: ",
+    "en": "Le Chatelier: ",
+    "zh": "勒夏特列原理："
+   },
    "l": [
     "c-rate"
    ]
   },
   "enthalpy": {
-   "t": null,
+   "t": {
+    "ar": "مخطط الطاقة: طارد أم ماص؟",
+    "en": "Energy profile: exo‑ or endothermic?",
+    "zh": "反应能量图"
+   },
    "l": [
     "c-thermo"
    ]
   },
   "ph": {
-   "t": null,
+   "t": {
+    "ar": "مقياس pH والكواشف",
+    "en": "pH scale and indicators",
+    "zh": "pH 与指示剂"
+   },
    "l": [
     "c-acid"
    ]
   },
   "cell": {
-   "t": null,
+   "t": {
+    "ar": "الخلية الجلفانية Zn–Cu",
+    "en": "Galvanic cell Zn–Cu",
+    "zh": "锌铜原电池"
+   },
    "l": [
     "c-electro"
    ]
   },
   "flame": {
-   "t": null,
+   "t": {
+    "ar": "اختبار اللهب والكشف عن الأيونات",
+    "en": "Flame tests & ion identification",
+    "zh": "焰色反应与离子检验"
+   },
    "l": [
     "c-metal",
     "c-nonmetal"
    ]
   },
   "molecule": {
-   "t": null,
+   "t": {
+    "ar": "نماذج الجزيئات العضوية (دوّارة)",
+    "en": "Organic molecule models (rotating)",
+    "zh": "有机分子模型"
+   },
    "l": [
     "c-org",
     "c-func"
@@ -741,168 +913,280 @@
    ]
   },
   "setops": {
-   "t": null,
+   "t": {
+    "ar": "عمليات المجموعات على خط الأعداد",
+    "en": "Set operations on the number line",
+    "zh": "数轴上的集合运算"
+   },
    "l": [
     "m-sets",
     "m-ineq"
    ]
   },
   "subsets": {
-   "t": null,
+   "t": {
+    "ar": "عدد المجموعات الجزئية: كل عنصر إما يُؤخذ أو يُترك",
+    "en": "Counting subsets: each element is in or out",
+    "zh": "子集个数：每个元素选或不选"
+   },
    "l": [
     "m-sets"
    ]
   },
   "absineq": {
-   "t": null,
+   "t": {
+    "ar": "متباينة القيمة المطلقة بالرسم",
+    "en": "Absolute‑value inequality on a graph",
+    "zh": "绝对值不等式的图像"
+   },
    "l": [
     "m-ineq"
    ]
   },
   "signchart": {
-   "t": null,
+   "t": {
+    "ar": "جدول الإشارات للمتباينة الكسرية",
+    "en": "Sign chart for a rational inequality",
+    "zh": "分式不等式的符号表（穿根法）"
+   },
    "l": [
     "m-ineq"
    ]
   },
   "amgm": {
-   "t": null,
+   "t": {
+    "ar": "المتوسط الحسابي ≥ الهندسي: أين تقع القيمة الصغرى؟",
+    "en": "AM ≥ GM: where is the minimum?",
+    "zh": "基本不等式：最小值在哪里？"
+   },
    "l": [
     "m-ineq"
    ]
   },
   "quadint": {
-   "t": null,
+   "t": {
+    "ar": "الدالة التربيعية على فترة: القيمة العظمى والصغرى",
+    "en": "Quadratic on an interval: max & min",
+    "zh": "二次函数在区间上的最值"
+   },
    "l": [
     "m-func"
    ]
   },
   "inverse": {
-   "t": null,
+   "t": {
+    "ar": "الدالة العكسية: انعكاس حول y = x",
+    "en": "Inverse function: reflection in y = x",
+    "zh": "反函数：关于 y=x 对称"
+   },
    "l": [
     "m-func"
    ]
   },
   "parity": {
-   "t": null,
+   "t": {
+    "ar": "الدوال الزوجية والفردية: قارن f(a) و f(−a)",
+    "en": "Even & odd functions: compare f(a) and f(−a)",
+    "zh": "奇偶性：比较 f(a) 与 f(−a)"
+   },
    "l": [
     "m-func"
    ]
   },
   "reflect": {
-   "t": null,
+   "t": {
+    "ar": "الأرباع والانعكاسات في المستوى الإحداثي",
+    "en": "Quadrants and reflections in the plane",
+    "zh": "象限与对称点"
+   },
    "l": [
     "m-func"
    ]
   },
   "expcmp": {
-   "t": null,
+   "t": {
+    "ar": "المقارنة بالرتابة: أساس أكبر من ١ أم أصغر؟",
+    "en": "Comparing by monotonicity: base above or below 1?",
+    "zh": "利用单调性比较大小"
+   },
    "l": [
     "m-explog"
    ]
   },
   "fixedpt": {
-   "t": null,
+   "t": {
+    "ar": "النقطة الثابتة: غيّر الأساس وراقب النقطة التي لا تتحرك",
+    "en": "Fixed point: change the base and watch the point that never moves",
+    "zh": "定点：改变底数，图像总过的点"
+   },
    "l": [
     "m-explog"
    ]
   },
   "angle": {
-   "t": null,
+   "t": {
+    "ar": "أي زاوية: الربع، الزاوية المرجعية، الإشارة والقيمة",
+    "en": "Any angle: quadrant, reference angle, sign and value",
+    "zh": "任意角：象限、参考角、符号与数值"
+   },
    "l": [
     "m-trig"
    ]
   },
   "sinus": {
-   "t": null,
+   "t": {
+    "ar": "رسم y = A sin(ωx + φ) + B: السعة والدورة والإزاحة",
+    "en": "y = A sin(ωx + φ) + B: amplitude, period, shift",
+    "zh": "函数 y=Asin(ωx+φ)+B 的图像"
+   },
    "l": [
     "m-trig"
    ]
   },
   "auxangle": {
-   "t": null,
+   "t": {
+    "ar": "دمج a sin x + b cos x في جيب واحد",
+    "en": "Combine a sin x + b cos x into one sine",
+    "zh": "辅助角公式 asinx+bcosx"
+   },
    "l": [
     "m-trigid"
    ]
   },
   "sumangle": {
-   "t": null,
+   "t": {
+    "ar": "cos(α − β) على دائرة الوحدة",
+    "en": "cos(α − β) on the unit circle",
+    "zh": "单位圆上的两角差余弦"
+   },
    "l": [
     "m-trigid"
    ]
   },
   "slope": {
-   "t": null,
+   "t": {
+    "ar": "الميل وزاوية الميل والمقاطع من نقطتين",
+    "en": "Slope, inclination and intercepts from two points",
+    "zh": "两点确定直线：斜率、倾斜角、截距"
+   },
    "l": [
     "m-line"
    ]
   },
   "twolines": {
-   "t": null,
+   "t": {
+    "ar": "مستقيمان: متوازيان أم متعامدان أم متقاطعان؟",
+    "en": "Two lines: parallel, perpendicular or intersecting?",
+    "zh": "两直线：平行、垂直还是相交？"
+   },
    "l": [
     "m-line"
    ]
   },
   "pldist": {
-   "t": null,
+   "t": {
+    "ar": "بعد نقطة عن مستقيم، وموقع العمود، والنقطة المنعكسة",
+    "en": "Point‑to‑line distance, foot of the perpendicular, mirror point",
+    "zh": "点到直线的距离、垂足与对称点"
+   },
    "l": [
     "m-line"
    ]
   },
   "circlegen": {
-   "t": null,
+   "t": {
+    "ar": "الصورة العامة للدائرة: أكمل المربع",
+    "en": "General form of a circle: complete the square",
+    "zh": "圆的一般方程：配方"
+   },
    "l": [
     "m-line"
    ]
   },
   "chord": {
-   "t": null,
+   "t": {
+    "ar": "طول الوتر: نصف الوتر² + d² = r²",
+    "en": "Chord length: (half chord)² + d² = r²",
+    "zh": "弦长：半弦² + d² = r²"
+   },
    "l": [
     "m-line"
    ]
   },
   "circles2": {
-   "t": null,
+   "t": {
+    "ar": "دائرتان: المسافة بين المركزين مقابل r₁ ± r₂",
+    "en": "Two circles: centre distance vs r₁ ± r₂",
+    "zh": "两圆位置关系：圆心距与 r₁±r₂"
+   },
    "l": []
   },
   "focal": {
-   "t": null,
+   "t": {
+    "ar": "التعريف البؤري: مجموع المسافتين (ناقص) أو فرقهما (زائد)",
+    "en": "Focal definition: sum of distances (ellipse) or difference (hyperbola)",
+    "zh": "定义：到两焦点距离之和（椭圆）或之差（双曲线）"
+   },
    "l": [
     "m-conic"
    ]
   },
   "parafocus": {
-   "t": null,
+   "t": {
+    "ar": "القطع المكافئ: البعد عن البؤرة = البعد عن الدليل",
+    "en": "Parabola: distance to focus = distance to directrix",
+    "zh": "抛物线：到焦点距离 = 到准线距离"
+   },
    "l": [
     "m-conic"
    ]
   },
   "seqprop": {
-   "t": null,
+   "t": {
+    "ar": "خاصية الأدلة: إذا m + n = p + q فإن aₘ + aₙ = aₚ + a_q",
+    "en": "Index property: m + n = p + q ⇒ aₘ + aₙ = aₚ + a_q",
+    "zh": "下标和性质：m+n=p+q ⇒ aₘ+aₙ=aₚ+a_q"
+   },
    "l": [
     "m-seq"
    ]
   },
   "recur": {
-   "t": null,
+   "t": {
+    "ar": "المتتابعة المعرّفة بالتكرار: احسب حدًا بعد حد",
+    "en": "Recursive sequence: compute term after term",
+    "zh": "递推数列：逐项计算"
+   },
    "l": [
     "m-seq"
    ]
   },
   "cplxops": {
-   "t": null,
+   "t": {
+    "ar": "العدد المركب في المستوى: المرافق والمقياس والضرب",
+    "en": "Complex plane: conjugate, modulus and product",
+    "zh": "复平面：共轭、模与乘法"
+   },
    "l": [
     "m-cplx"
    ]
   },
   "vecpar": {
-   "t": null,
+   "t": {
+    "ar": "شرط التوازي والتعامد: حرّك t",
+    "en": "Parallel & perpendicular conditions: move t",
+    "zh": "平行与垂直的坐标条件：拖动 t"
+   },
    "l": [
     "m-vec"
    ]
   },
   "vecproj": {
-   "t": null,
+   "t": {
+    "ar": "الضرب القياسي = الطول × الإسقاط",
+    "en": "Dot product = length × projection",
+    "zh": "数量积 = 模 × 投影"
+   },
    "l": [
     "m-vec"
    ]
