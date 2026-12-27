@@ -32,7 +32,15 @@
       document.head.appendChild(s);
     });
   }
-  var ready = loadGis().then(function (ok) {
+  // Google's script stays off the first paint: it loads after the page has finished loading (sooner for a signed-in
+  // student), or at once when someone asks to sign in. Where accounts.google.com is unreachable, nothing waits on it.
+  var gisStart, gisGo = new Promise(function (r) { gisStart = r; });
+  function startGis() { if (gisStart) { var r = gisStart; gisStart = null; r(); } }
+  function whenLoaded(fn) { if (document.readyState === "complete") fn(); else addEventListener("load", fn); }
+  whenLoaded(function () { setTimeout(startGis, user ? 400 : 3000); });
+  var gisDone = false;
+  var ready = gisGo.then(loadGis).then(function (ok) {
+    gisDone = true;
     if (ok) {
       try {
         tokenClient = google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope: SCOPE, callback: onToken, error_callback: function (e) { setStatus(user ? "needs" : "off", e && e.type); if (pendingCb) { pendingCb(false); pendingCb = null; } } });
@@ -69,6 +77,7 @@
     }).catch(function (e) { setStatus("error", e && e.message); });
   }
   function signIn(cb) {
+    if (!tokenClient && !gisDone) { startGis(); ready.then(function () { if (tokenClient) signIn(cb); else { if (cb) cb(false); openModal(); } }); return; }
     if (!tokenClient) { if (cb) cb(false); return openModal(); }
     pendingCb = cb || null;
     var opts = user && user.email ? { prompt: "", login_hint: user.email } : { prompt: "select_account" };
@@ -153,6 +162,7 @@
   }
   function closeModal() { if (modal) { modal.remove(); modal = null; } }
   function openModal() {
+    if (!tokenClient && !gisDone) { startGis(); ready.then(openModal); return; }
     css(); closeModal();
     modal = document.createElement("div"); modal.className = "mep-acc-bg"; modal.setAttribute("data-mep-acc", ""); modal.setAttribute("dir", lang() === "ar" ? "rtl" : "ltr");
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });

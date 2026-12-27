@@ -1,5 +1,9 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261227g";
+var VERSION = "mep-20261227h";
+/* CSCA content files carry a hash in their name, so a file never changes: they live in their own cache, kept across
+   versions (the academy page removes files that are no longer used) — a chapter opened once stays available offline */
+var CSCA_DATA = "mep-data-csca";
+var CSCA_FILE = /\/csca\/(dist\/|data\/q\/|data\/idx\.|vendor\/)/;
 var CORE = [
   "./", "index.html", "guide.html", "assets/brand/logo-96.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/brand.css?v=20261214v", "fonts/fonts.css?v=20261211m", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261226a", "opportunities/opp.js?v=20261227d",
@@ -27,6 +31,14 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;            // الخطوط والخرائط والخدمات الخارجية: بدون تخزين
+  if (CSCA_FILE.test(url.pathname)) {
+    e.respondWith(caches.open(CSCA_DATA).then(function (c) {
+      return c.match(req, { ignoreSearch: true }).then(function (hit) {
+        return hit || fetch(req).then(function (res) { if (res.ok && res.type === "basic") c.put(req, res.clone()); return res; });
+      });
+    }));
+    return;
+  }
   if (req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") !== -1) {
     // الصفحات: الشبكة أولًا (لتظهر التحديثات فورًا)، والنسخة المحفوظة عند انقطاع الإنترنت
     // على شبكة بطيئة: إن لم تصل الصفحة خلال 4 ثوانٍ نعرض النسخة المحفوظة (إن وُجدت) ونحدّثها في الخلفية

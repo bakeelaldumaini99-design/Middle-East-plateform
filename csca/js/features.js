@@ -43,7 +43,7 @@
         '<p class="muted">' + X('10 أسئلة متدرجة الصعوبة (سهل ← متوسط ← صعب) من بنك أسئلة CSCA. تحصل فورًا على مستواك، ونقاط ضعفك، وخطة مذاكرة مقترحة.', '10 questions of rising difficulty (easy → medium → hard) from the CSCA bank. Get your level, weak topics and a suggested study plan instantly.', '从CSCA题库抽取10道由易到难的题目，立即获得你的水平、薄弱知识点和推荐学习计划。') + '</p>' +
         '<div class="grid g2">' + PL_SUBJ.map(id => {
           const sj = M.SUBJ[id], r = last[id];
-          return '<a class="card subj-card" href="#/placement?s=' + id + '"><div class="row" style="justify-content:space-between"><span class="sym" style="background:' + sj.color + '">' + sj.sym + '</span>' +
+          return '<a class="card subj-card" href="#/placement?s=' + id + '"><div class="row" style="justify-content:space-between"><span class="sym" style="background:' + sj.color + '">' + ICO(sj.ico) + '</span>' +
             (r ? '<span class="pill ok">' + X('آخر نتيجة', 'Last result', '上次成绩') + ': ' + M.N(r.score) + '/10</span>' : '') + '</div><h3>' + M.L(sj.name) + '</h3>' +
             '<div class="muted">' + X('10 أسئلة · نحو 15 دقيقة', '10 questions · about 15 minutes', '10题 · 约15分钟') + '</div><span class="btn" style="margin-top:12px">' + X('ابدأ الاختبار', 'Start the test', '开始测试') + '</span></a>';
         }).join('') + '</div>';
@@ -240,7 +240,7 @@
         const ok = passed(k), np = CERT_SUBS.filter(s => cp[s]).length;
         const pr = { pct: k === 'all' ? np / 4 : ok ? 1 : 0 };
         const sj = M.SUBJ[k];
-        return '<div class="card cert-card' + (ok ? ' on' : '') + '"><div class="row" style="justify-content:space-between"><span class="sym" style="background:' + (sj ? sj.color : 'linear-gradient(135deg,#8e1b2b,#d4a843)') + '">' + (sj ? sj.sym : '★') + '</span><span class="pill ' + (ok ? 'ok' : '') + '">' + (ok ? '✓ ' + X('ناجح', 'Passed', '已通过') : '🔒') + '</span></div>' +
+        return '<div class="card cert-card' + (ok ? ' on' : '') + '"><div class="row" style="justify-content:space-between"><span class="sym" style="background:' + (sj ? sj.color : 'linear-gradient(135deg,#8e1b2b,#d4a843)') + '">' + (sj ? ICO(sj.ico) : '★') + '</span><span class="pill ' + (ok ? 'ok' : '') + '">' + (ok ? '✓ ' + X('ناجح', 'Passed', '已通过') : '🔒') + '</span></div>' +
           '<h3>' + esc(M.L(CERT_TITLE[k])) + '</h3>' +
           '<div class="muted" style="font-size:14px">' + (k === 'all' ? X('نجحت في ', 'Passed ', '已通过 ') + M.N(np) + ' / ' + M.N(4) + X(' مواد', ' subjects', ' 科') : ok ? X('نتيجتك: ', 'Your score: ', '成绩：') + M.N(cp[k].score) + ' / ' + M.N(cp[k].total) : runs[k] ? '⏸ ' + X('اختبار لم يكتمل — الوقت متوقف', 'Unfinished — timer paused', '未完成 — 计时暂停') : M.N(CERT_N) + ' ' + M.t('questions') + ' · ' + M.N(CERT_MIN) + X(' دقيقة', ' min', ' 分钟')) + '</div>' +
           '<div class="bar"><i style="width:' + Math.min(100, pr.pct * 100) + '%"></i></div>' +
@@ -518,7 +518,7 @@
     const head = crumbs(X('عربي + إنجليزي معًا', 'Arabic + English together', '阿英对照')) +
       '<h1>🌐 ' + X('القسم الثنائي: عربي · English', 'Bilingual section: عربي · English', '双语对照：عربي · English') + '</h1>' +
       '<p class="muted">' + X('كل درس وكل سؤال معروض بالعربية والإنجليزية تحت بعضهما — مفيد لتتعلم المصطلحات كما ستراها في الاختبار. هذا القسم مستقل ولا يغيّر لغة بقية الأقسام.', 'Every lesson and question shown in Arabic and English, stacked — great for learning terms as they appear in the exam. This section is independent and does not change the language of other sections.', '每个课程和题目都以阿拉伯语和英语上下对照显示。本栏目独立，不影响其他栏目的语言。') + '</p>' +
-      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' + ['math', 'physics', 'chemistry', 'chinese'].map(id => '<a class="btn sm ' + (id === s ? '' : 'ghost') + '" href="#/tri?s=' + id + '&m=' + mode + '">' + M.SUBJ[id].sym + ' ' + M.L(M.SUBJ[id].name) + '</a>').join('') + '</div>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px">' + ['math', 'physics', 'chemistry', 'chinese'].map(id => '<a class="btn sm ' + (id === s ? '' : 'ghost') + '" href="#/tri?s=' + id + '&m=' + mode + '">' + ICO(M.SUBJ[id].ico) + ' ' + M.L(M.SUBJ[id].name) + '</a>').join('') + '</div>' +
       '<div class="seg" style="margin-bottom:14px"><button data-m="l" class="' + (mode === 'l' ? 'on' : '') + '">📘 ' + X('الدروس', 'Lessons', '课程') + '</button><button data-m="q" class="' + (mode === 'q' ? 'on' : '') + '">✍️ ' + X('الأسئلة', 'Questions', '题目') + '</button></div>';
     const lessons = sj.units.flatMap(u => u.lessons);
     const selL = '<select id="triL" style="max-width:100%;margin-bottom:14px"><option value="">' + (mode === 'q' ? X('كل الدروس', 'All lessons', '全部课程') : X('اختر درسًا', 'Choose a lesson', '选择课程')) + '</option>' + lessons.map(l => '<option value="' + l.id + '"' + (l.id === lid ? ' selected' : '') + '>' + esc(l.title.ar) + ' · ' + esc(l.title.en) + (s === 'chinese' ? ' · ' + esc(l.title.zh) : '') + '</option>').join('') + '</select>';
@@ -646,7 +646,7 @@
     v.innerHTML = crumbs(X('مراجعة ليلة الاختبار', 'Exam-night review', '考前复习')) +
       '<div class="rv-hero"><h1>🌙 ' + X('مراجعة ليلة الاختبار', 'Exam-night review', '考前一晚复习') + '</h1><p>' +
       X('كل قوانين المادة وأهم الأفكار والأخطاء الشائعة في صفحات قصيرة — اقرأها في الليلة التي قبل الاختبار، أو اطبعها.', 'Every formula, the key ideas and the common traps of the subject on short pages — read them the night before the exam, or print them.', '本科全部公式、要点与易错点汇总成简短页面——考前一晚阅读，或打印出来。') + '</p>' +
-      '<div class="rv-tabs">' + subs.map(id => '<a class="' + (id === s ? 'on' : '') + '" href="#/review?s=' + id + '" style="--c:' + M.SUBJ[id].color + '"><span>' + M.SUBJ[id].sym + '</span>' + esc(M.L(M.SUBJ[id].name)) + '</a>').join('') + '</div>' +
+      '<div class="rv-tabs">' + subs.map(id => '<a class="' + (id === s ? 'on' : '') + '" href="#/review?s=' + id + '" style="--c:' + M.SUBJ[id].color + '"><span>' + ICO(M.SUBJ[id].ico) + '</span>' + esc(M.L(M.SUBJ[id].name)) + '</a>').join('') + '</div>' +
       '<div class="rv-bar"><span>' + M.N(n) + ' ' + X('صفحة', 'pages', '页') + '</span><button class="btn sm ghost" id="rvPrint" type="button">🖨 ' + X('اطبع / احفظ PDF', 'Print / save PDF', '打印 / 保存PDF') + '</button></div></div>' +
       '<div class="rv-pages" style="--c:' + sj.color + '">' + pages + '</div>';
     $('#rvPrint', v).onclick = () => window.print();
