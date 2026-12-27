@@ -125,8 +125,11 @@
   "concepts": "dist/concepts.d51d580ab8.js",
   "expr": "dist/expr.055d81449a.js",
   "studio": "dist/studio.a804bd62c1.js",
-  "scan": "dist/scan.b810817aa3.js",
+  "scan": "dist/scan.746b327334.js",
   "bulk": "dist/bulk.80f6e41942.js",
+  "solve": "dist/solve.b2f4aa789f.js",
+  "plot": "dist/plot.7d2490348a.js",
+  "board": "dist/board.fe5983105a.js",
   "words": "dist/words.2e197b9570.js"
  },
  "deps": {
@@ -134,12 +137,23 @@
    "expr"
   ],
   "scan": [
-   "studio",
+   "solve",
    "concepts"
   ],
   "bulk": [
    "scan",
    "admin"
+  ],
+  "solve": [
+   "studio"
+  ],
+  "plot": [
+   "expr"
+  ],
+  "board": [
+   "solve",
+   "concepts",
+   "plot"
   ],
   "les-chinese": [
    "zh"

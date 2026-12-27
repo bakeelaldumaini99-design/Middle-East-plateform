@@ -23,7 +23,7 @@
       if (box._off) { try { box._off(); } catch (e) { } box._off = null; }
       if (open === k) { open = ''; box.hidden = true; box.innerHTML = ''; return; }
       open = k; box.hidden = false; box.innerHTML = '<div class="ld sm" role="status"><span class="ld-ring" aria-hidden="true"></span></div>';
-      CSCA.need({ ch: p[3], words: k === 'card' }).then(() => k === 'board' ? 0 : MEEP_CONCEPTS.load()).then(() => { if (me !== n) return; box.innerHTML = ''; MEEP_QXP[k](box, q, card); }).catch(e => { if (me !== n) return; console.error(e); box.innerHTML = '<p class="muted">' + T('تعذّر التحميل. تحقّق من الاتصال ثم أعد المحاولة.', 'Could not load. Check your connection and try again.', '加载失败，请检查网络后重试。') + '</p>'; });
+      CSCA.need({ ch: p[3], words: k === 'card' }).then(() => MEEP_CONCEPTS.load()).then(() => { if (me !== n) return; box.innerHTML = ''; MEEP_QXP[k](box, q, card); }).catch(e => { if (me !== n) return; console.error(e); box.innerHTML = '<p class="muted">' + T('تعذّر التحميل. تحقّق من الاتصال ثم أعد المحاولة.', 'Could not load. Check your connection and try again.', '加载失败，请检查网络后重试。') + '</p>'; });
     });
   };
   /* the question shown in Chinese only, whatever the interface language is */

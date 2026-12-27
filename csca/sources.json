@@ -111,8 +111,6 @@
       "css/studio.css"
     ],
     "scan": [
-      "js/match.js",
-      "js/solve.js",
       "js/reader.js",
       "js/scan.js",
       "css/scan.css"
@@ -120,6 +118,17 @@
     "bulk": [
       "js/bulk.js",
       "css/bulk.css"
+    ],
+    "solve": [
+      "js/match.js",
+      "js/solve.js"
+    ],
+    "plot": [
+      "js/plot.js"
+    ],
+    "board": [
+      "js/board.js",
+      "css/board.css"
     ]
   },
   "featureDeps": {
@@ -127,12 +136,23 @@
       "expr"
     ],
     "scan": [
-      "studio",
+      "solve",
       "concepts"
     ],
     "bulk": [
       "scan",
       "admin"
+    ],
+    "solve": [
+      "studio"
+    ],
+    "plot": [
+      "expr"
+    ],
+    "board": [
+      "solve",
+      "concepts",
+      "plot"
     ]
   }
 }
