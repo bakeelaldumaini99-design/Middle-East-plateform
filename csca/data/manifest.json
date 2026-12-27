@@ -122,7 +122,7 @@
   "sims": "dist/sims.74a4cb021d.js",
   "zh": "dist/zh.dc0ae1e320.js",
   "admin": "dist/admin.8396f26053.js",
-  "concepts": "dist/concepts.d51d580ab8.js",
+  "concepts": "dist/concepts.4ae60fcbe3.js",
   "expr": "dist/expr.055d81449a.js",
   "studio": "dist/studio.a804bd62c1.js",
   "scan": "dist/scan.746b327334.js",
@@ -130,6 +130,7 @@
   "solve": "dist/solve.b2f4aa789f.js",
   "plot": "dist/plot.7d2490348a.js",
   "board": "dist/board.fe5983105a.js",
+  "coach": "dist/coach.86f65d187a.js",
   "words": "dist/words.2e197b9570.js"
  },
  "deps": {
@@ -154,6 +155,10 @@
    "solve",
    "concepts",
    "plot"
+  ],
+  "coach": [
+   "studio",
+   "concepts"
   ],
   "les-chinese": [
    "zh"

@@ -63,3 +63,6 @@ html.focus-on .toc { display: none; } html.focus-on .lesson { display: block; }
 @media print { .qx { display: none; } }
 
 .q-img { display: block; max-width: min(100%, 460px); margin: 12px 0; padding: 8px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+
+.md-c { display: grid; gap: 4px; text-decoration: none; color: var(--ink); } .md-c .i { width: 26px; height: 26px; color: var(--gold-ink); } .md-c:hover { border-color: var(--gold-a); }
+.dh-bw { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--gold-a); border-radius: 14px; background: var(--gold-soft); color: var(--ink); text-decoration: none; } .dh-bw b, .dh-bw small { display: block; } .dh-bw small { color: var(--ink-2); }

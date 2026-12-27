@@ -60,7 +60,7 @@
   const DF = d => d < 1.4 ? T('سهل', 'Easy', '简单') : d < 2.1 ? T('متوسط', 'Medium', '中等') : T('صعب', 'Hard', '较难');
   const subj = s => L(M().SUBJ[s].name), exName = k => L((M().EXAMS[k] || {}).name) || k;
   const law = (f, c) => '<div class="f">' + M().R('$' + f + '$', M().ctxOf({ s: c.s, l: c.l })) + '</div>';
-  const laws = c => c.s === 'chinese' ? '<div class="formula"><div class="f zh" lang="zh" dir="ltr">' + c.f.map(esc).join('　') + '</div></div>' : '<div class="formula">' + c.f.map(f => law(f, c)).join('') + '</div>';
+  const laws = c => c.s === 'chinese' ? '<div class="formula"><div class="f zh" lang="zh" dir="ltr">' + c.f.map(f => esc(f.replace(/\\ /g, ' '))).join('　') + '</div></div>' : '<div class="formula">' + c.f.map(f => law(f, c)).join('') + '</div>';
   const dirA = () => T('←', '→', '→');
   const crumbs = x => '<div class="crumbs"><a href="#/home">' + M().t('home') + '</a> / ' + x + '</div>';
   const kdate = k => { const d = String((M().EXAMS[k] || {}).date || ''); return d.slice(0, 7); };

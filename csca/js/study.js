@@ -59,7 +59,7 @@
   }
 
   /* ================================================================ mistake notebook */
-  const CATS = [['', T0('كل الأخطاء', 'All', '全部')], ['concept', T0('خطأ في الفهم', 'Concept', '概念')], ['calc', T0('خطأ حسابي', 'Calculation', '计算')], ['read', T0('قراءة السؤال', 'Misread', '审题')], ['time', T0('ضيق الوقت', 'Time', '时间')], ['lang', T0('اللغة', 'Language', '语言')]];
+  const CATS = [['', T0('كل الأسباب', 'All causes', '全部原因')], ['concept', T0('فهم الفكرة', 'Concept', '概念不清')], ['sign', T0('الإشارة', 'Sign', '符号错误')], ['calc', T0('الحساب', 'Calculation', '计算错误')], ['unit', T0('الوحدات', 'Units', '单位错误')], ['law', T0('اختيار القانون', 'Choosing the law', '公式选错')], ['lang', T0('اللغة الصينية', 'Chinese language', '中文理解')], ['read', T0('قراءة المطلوب', 'Misreading what is asked', '审题失误')], ['time', T0('إدارة الوقت', 'Time management', '时间管理')]];
   function T0(a, e, z) { return { ar: a, en: e, zh: z }; }
   const vNb = (v, params) => U().withIndex(v, () => vNotebook(v, params));
   function vNotebook(v, params) {
@@ -69,12 +69,12 @@
       const E0 = E();
       let items;
       if (st.tab === 'saved') items = E0.savedIds().map(id => ({ id, s: M().subjOfId(id), saved: 1 }));
-      else items = E0.nbList({ arch: st.tab === 'arch', due: st.tab === 'due' });
+      else items = E0.nbList({ arch: st.tab === 'arch', due: st.tab === 'due' }).filter(x => st.tab === 'skip' ? x.sk : st.tab === 'all' ? !x.sk : true);
       return items.filter(x => {
         const q = M().QBY[x.id]; if (!q) return false;
         if (st.s && q.s !== st.s) return false;
         if (st.d && String(q.d || 2) !== st.d) return false;
-        if (st.cat && x.tag !== st.cat) return false;
+        if (st.cat && E().causeOf(q, x) !== st.cat) return false;
         if (st.q) { const k = st.q.toLowerCase(); const hay = [M().L(q.q), q.q.zh, M().L((M().CUR.lessonById[q.l] || {}).title), q.id, E0.note('q:' + q.id), x.note || ''].join(' ').toLowerCase(); if (!hay.includes(k)) return false; }
         return true;
       }).sort((a, b) => st.tab === 'due' ? a.due - b.due : (b.last || b.add || 0) - (a.last || a.add || 0));
@@ -82,10 +82,11 @@
     function draw() {
       const E0 = E(), all = E0.nbList({}), due = E0.nbList({ due: true }), arch = E0.nbList({ arch: true }), sv = E0.savedIds();
       const L = list();
-      const tabs = [['due', T('مستحقة اليوم', 'Due today', '今日待复习'), due.length], ['all', T('كل الأخطاء', 'All mistakes', '全部错题'), all.length], ['saved', T('المحفوظة', 'Saved', '收藏'), sv.length], ['arch', T('أتقنتها', 'Mastered', '已掌握'), arch.length]];
+      const tabs = [['due', T('مستحقة اليوم', 'Due today', '今日待复习'), due.length], ['all', T('كل الأخطاء', 'All mistakes', '全部错题'), all.filter(x => !x.sk).length], ['skip', T('تجاوزتها', 'Skipped', '跳过的题'), all.filter(x => x.sk).length], ['saved', T('المحفوظة', 'Saved', '收藏'), sv.length], ['arch', T('أتقنتها', 'Mastered', '已掌握'), arch.length]];
       v.innerHTML = crumbs(T('دفتر الأخطاء', 'Mistake notebook', '错题本')) +
         '<h1>' + ic('notebook') + ' ' + T('دفتر الأخطاء', 'Mistake notebook', '错题本') + ' <small class="muted" style="font-size:15px">Mistake Notebook · 错题本</small></h1>' +
         '<p class="muted">' + T('كل سؤال تخطئ فيه يُحفظ هنا تلقائيًا ويعود إليك بعد ١ ثم ٣ ثم ٧ ثم ١٤ ثم ٣٠ يومًا. إذا أخطأت فيه مرة أخرى يرجع إلى بداية الجدول، وإذا أجبت صحيحًا في كل المراحل ينتقل إلى «أتقنتها».', 'Every question you miss is saved here and returns after 1, 3, 7, 14 and 30 days. Miss it again and it goes back to the start; answer it right at every stage and it moves to “Mastered”.', '每道错题自动保存，并在 1、3、7、14、30 天后再次出现。再次答错会重新开始；每个阶段都答对则移入“已掌握”。') + '</p>' +
+        causeBar(all) +
         '<div class="seg" id="nbTabs" role="tablist">' + tabs.map(t => '<button type="button" role="tab" data-t="' + t[0] + '" class="' + (st.tab === t[0] ? 'on' : '') + '" aria-selected="' + (st.tab === t[0]) + '">' + t[1] + ' <span class="num">(' + N(t[2]) + ')</span></button>').join('') + '</div>' +
         '<div class="nbk-tools"><input type="search" id="nbQ" value="' + esc(st.q) + '" placeholder="' + esc(T('ابحث في نص السؤال أو الدرس أو ملاحظاتك…', 'Search question text, lesson or your notes…', '搜索题目、课程或笔记…')) + '" aria-label="' + esc(T('بحث', 'Search', '搜索')) + '">' +
         '<select id="nbS" aria-label="' + esc(T('المادة', 'Subject', '科目')) + '"><option value="">' + T('كل المواد', 'All subjects', '全部科目') + '</option>' + SUBS.map(s => '<option value="' + s + '"' + (st.s === s ? ' selected' : '') + '>' + esc(subjName(s)) + '</option>').join('') + '</select>' +
@@ -112,16 +113,20 @@
         const nt = el.querySelector('[data-a="note"]'); if (nt) nt.onclick = () => M().noteBox(el, 'q:' + id);
       });
     }
+    function causeBar(all) {
+      const c = {}; let n = 0; all.forEach(x => { const q = M().QBY[x.id]; if (!q || x.sk) return; const k = E().causeOf(q, x); c[k] = (c[k] || 0) + 1; n++; }); if (n < 3) return '';
+      return '<div class="card cz-bar"><div class="row" style="justify-content:space-between"><b>' + T('الأسباب المحتملة لأخطائك', 'Likely causes of your mistakes', '错误的可能原因') + '</b><a class="btn sm" href="#/remedy">' + ic('target') + ' ' + T('التحليل والتدريب العلاجي', 'Analysis and remedial practice', '分析与针对训练') + '</a></div><div class="chips">' + CATS.slice(1).filter(k => c[k[0]]).sort((a, b) => c[b[0]] - c[a[0]]).map(k => '<a class="chip" href="#/remedy?c=' + k[0] + '" style="text-decoration:none">' + esc(M().L(k[1])) + ' <b class="num">' + N(c[k[0]]) + '</b></a>').join('') + '</div></div>';
+    }
     function row(x) {
       const q = M().QBY[x.id], l = M().CUR.lessonById[q.l], d = M().data(), r = d.ans[q.id];
       const L8 = 'ABCDEFGH', stage = x.st || 0;
       const stem = q.s === 'chinese' ? '<span class="zh">' + M().R(q.q.zh, 'none') + '</span>' : M().R(M().L(q.q), M().ctxOf(q));
-      const meta = x.saved ? '' : '<div class="row muted" style="font-size:13px"><span>' + ic('x') + ' ' + T('أخطأت ', 'Missed ', '错 ') + N(x.w || 1) + T(' مرة', '×', ' 次') + '</span>' +
+      const meta = x.saved ? '' : '<div class="row muted" style="font-size:13px"><span>' + (x.sk ? ic('flag') + ' ' + T('تركته بلا إجابة في اختبار', 'Left blank in an exam', '考试中未作答') : ic('x') + ' ' + T('أخطأت ', 'Missed ', '错 ') + N(x.w || 1) + T(' مرة', '×', ' 次')) + '</span>' + (x.sk ? '' : '<a href="#/remedy?c=' + E().causeOf(q, x) + '">' + ic('target') + ' ' + T('تدريب علاجي', 'Remedial practice', '针对训练') + '</a>') +
         (x.sel != null ? '<span>' + T('إجابتك: ', 'Your answer: ', '你的答案：') + '<b>' + L8[x.sel] + '</b> · ' + T('الصحيحة: ', 'Correct: ', '正确：') + '<b>' + L8[q.a] + '</b></span>' : '') +
         '<span>' + ic('calendar') + ' ' + fmtDate(x.add || x.last) + '</span>' +
         (x.arch ? '<span class="pill ok">' + T('أُتقن', 'Mastered', '已掌握') + '</span>' : '<span>' + ic('refresh') + ' ' + (x.due <= Date.now() ? '<b style="color:var(--gold-ink)">' + T('مستحقة الآن', 'due now', '现在') + '</b>' : T('المراجعة: ', 'Review: ', '复习：') + fmtDate(x.due)) + '</span><span class="nbk-st" title="' + esc(T('مرحلة المراجعة', 'Review stage', '复习阶段')) + '">' + E().SRS.map((_, i) => '<i class="' + (i < stage ? 'on' : '') + '"></i>').join('') + '</span>') + '</div>';
       return '<div class="card nbk-item" data-id="' + q.id + '"><div class="row" style="justify-content:space-between"><div class="row" style="gap:6px">' + M().srcPill(q) + M().diffPill(q) + '<a class="pill" href="#/lesson/' + l.id + '" style="text-decoration:none">' + esc(subjName(q.s)) + ' · ' + esc(M().L(l.title)) + '</a></div>' +
-        '<div class="row" style="gap:6px">' + (x.saved ? '<button type="button" class="qt-b on" data-a="unsave" aria-label="' + esc(T('إلغاء الحفظ', 'Unsave', '取消收藏')) + '">' + ic('bookmark') + '</button>' : '<select class="nbk-tag" aria-label="' + esc(T('نوع الخطأ', 'Mistake type', '错误类型')) + '">' + CATS.map((c, i) => '<option value="' + c[0] + '"' + ((x.tag || '') === c[0] ? ' selected' : '') + '>' + (i ? esc(M().L(c[1])) : T('صنّف الخطأ…', 'Tag…', '分类…')) + '</option>').join('') + '</select>' +
+        '<div class="row" style="gap:6px">' + (x.saved ? '<button type="button" class="qt-b on" data-a="unsave" aria-label="' + esc(T('إلغاء الحفظ', 'Unsave', '取消收藏')) + '">' + ic('bookmark') + '</button>' : '<select class="nbk-tag" aria-label="' + esc(T('نوع الخطأ', 'Mistake type', '错误类型')) + '">' + CATS.map((c, i) => '<option value="' + c[0] + '"' + ((x.tag || '') === c[0] ? ' selected' : '') + '>' + (i ? esc(M().L(c[1])) : x.sk ? T('السبب…', 'Cause…', '原因…') : T('محتمل: ', 'Likely: ', '可能：') + esc(M().L(CATS.find(z => z[0] === E().causeOf(q, x))[1]))) + '</option>').join('') + '</select>' +
           '<button type="button" class="qt-b" data-a="note" aria-label="' + esc(T('ملاحظة', 'Note', '笔记')) + '">' + ic('note') + '</button>' + (x.arch ? '<button type="button" class="qt-b" data-a="unarch">' + ic('refresh') + '<span>' + T('أعد للمراجعة', 'Review again', '重新复习') + '</span></button>' : '<button type="button" class="qt-b" data-a="arch" title="' + esc(T('أتقنته — انقله للأرشيف', 'Mastered — archive it', '已掌握')) + '">' + ic('archive') + '</button>') +
           '<button type="button" class="qt-b" data-a="rm" aria-label="' + esc(T('حذف', 'Remove', '删除')) + '">' + ic('x') + '</button>') + '</div></div>' +
         '<div class="nbk-q" role="button" tabindex="0">' + stem + '</div>' + meta + (E().note('q:' + q.id) ? '<div class="muted" style="font-size:13.5px">' + ic('note') + ' ' + esc(E().note('q:' + q.id)) + '</div>' : '') + (r && !x.saved ? '' : '') + '</div>';
@@ -339,7 +344,7 @@
     if (x.type === 'practice') return [ic('pencil'), T('تدريب: ', 'Practice: ', '练习：') + (x.l ? L(M().CUR.lessonById[x.l].title) : subjName(x.s)) + ' (' + N(x.n) + ')', '#/practice?s=' + x.s + (x.l ? '&l=' + x.l : '') + '&n=' + x.n, subjName(x.s)];
     if (x.type === 'adaptive') return [ic('bolt'), T('تدريب ذكي: ', 'Smart practice: ', '智能练习：') + subjName(x.s), '#/adaptive?s=' + x.s, subjName(x.s)];
     if (x.type === 'review') return [ic('refresh'), T('مراجعة دفتر الأخطاء', 'Mistake notebook review', '错题复习'), '#/notebook?tab=due', ''];
-    if (x.type === 'mock') return [ic('timer'), (x.short ? T('اختبار قصير: ', 'Short exam: ', '短模考：') : T('اختبار تجريبي كامل: ', 'Full mock exam: ', '完整模考：')) + subjName(x.s), '#/mock/' + x.s + (x.short ? '?short=1' : ''), subjName(x.s)];
+    if (x.type === 'mock') return [ic('timer'), (x.short ? T('اختبار قصير: ', 'Short exam: ', '短模考：') : T('اختبار تجريبي كامل: ', 'Full mock exam: ', '完整模考：')) + subjName(x.s), '#/mock/' + x.s + (x.short ? '?mode=short' : ''), subjName(x.s)];
     if (x.type === 'night') return [ic('moon'), T('مراجعة ليلة الاختبار: ', 'Exam-night review: ', '考前复习：') + subjName(x.s), '#/review?s=' + x.s, subjName(x.s)];
     return null;
   };
@@ -396,6 +401,7 @@
       '<p class="muted">' + T('تُبنى الخطة من موادك ووقتك اليومي وموعد اختبارك ومستواك، وتعطي الأولوية للمواد الأضعف. يمكنك تعديلها في أي وقت، وتتعدّل تلقائيًا بعد اختبار تحديد المستوى.', 'Built from your subjects, daily time, exam date and level, with more time for weaker subjects. Change it any time; it adjusts after placement tests.', '根据科目、每日时长、考试日期与水平生成，弱科多排时间，可随时调整。') + '</p>' +
       '<div class="ob-grid" style="grid-template-columns:repeat(5,1fr)">' + PLAN_LEN.map(n => '<label class="ob-opt sm"><input type="radio" name="pl" value="' + n + '"' + (n === rec ? ' checked' : '') + '><b class="num">' + N(n) + '</b><small>' + T('يومًا', 'days', '天') + '</small>' + (n === rec && left != null ? '<small class="pill" style="margin-top:4px">' + T('مقترحة', 'suggested', '推荐') + '</small>' : '') + '</label>').join('') + '</div>' +
       '<div class="card"><p>' + T('المواد: ', 'Subjects: ', '科目：') + '<b>' + U().mySubjects().map(subjName).join('، ') + '</b> · ' + T('الوقت اليومي: ', 'Daily time: ', '每日：') + '<b class="num">' + N(p.daily || 60) + T(' دقيقة', ' min', ' 分钟') + '</b> · ' + T('الاختبار: ', 'Exam: ', '考试：') + '<b>' + (p.examDate || T('غير محدد', 'not set', '未设置')) + '</b> <a href="#/start">' + T('غيّر', 'Change', '修改') + '</a></p>' +
+      '<p class="muted">' + T('اختبارك بعد يوم أو يومين أو ثلاثة؟', 'Exam in one, two or three days?', '一到三天后就考试？') + ' <a href="#/final">' + esc(MEEP_FOUNDER.sec('final', lg())) + '</a></p>' +
       '<button class="btn gold" id="plGo">' + ic('spark') + ' ' + T('أنشئ خطتي', 'Create my plan', '生成计划') + '</button></div>';
     v.querySelector('#plGo').onclick = () => { const n = +v.querySelector('input[name="pl"]:checked').value; create(null, n); M().toast(T('أُنشئت خطتك', 'Plan created', '计划已生成')); location.hash = '#/plan'; };
   }
@@ -417,7 +423,7 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'csca-plan.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
 
-  window.MEEP_PLAN = { create, adjust, TL };
+  window.MEEP_PLAN = { create, adjust, TL }; window.MEEP_CATS = CATS;
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, {
     adaptive: vAdaptive, notebook: vNb, 'review-due': vNb, saved: vNb, weekly: vWeekly, week: vWeek, lab: vLab, placement: vPlacement, plan: vPlan
   });

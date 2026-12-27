@@ -129,6 +129,10 @@
     "board": [
       "js/board.js",
       "css/board.css"
+    ],
+    "coach": [
+      "js/coach.js",
+      "css/coach.css"
     ]
   },
   "featureDeps": {
@@ -153,6 +157,10 @@
       "solve",
       "concepts",
       "plot"
+    ],
+    "coach": [
+      "studio",
+      "concepts"
     ]
   }
 }

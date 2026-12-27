@@ -481,6 +481,8 @@
       case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all', ch: gen(Object.keys(D.nb || {}).concat(Object.keys(D.sv || {}))) };
       case 'question-studio': return { ch: ['concepts', 'studio'] };
       case 'scan': return { ch: ['scan'] };
+      case 'remedy': return { subj: 'all', ch: ['coach'] };
+      case 'exam-mode': case 'guide': case 'final': case 'excellence': case 'bakeel-week': case 'award': return { subj: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all'), ch: ['coach'], words: p0 === 'final' || p0 === 'guide' };
       case 'weekly': return { subj: s && SUBJ[s] ? [s] : 'all' };
       case 'lab': { // the list needs only the simulations; an open simulation also needs its subject's lessons (law, tip)
         const m = (DATA.simMeta || {})[params.get('sim')], l = m && (m.l || []).map(x => CUR.lessonById[x]).find(Boolean);

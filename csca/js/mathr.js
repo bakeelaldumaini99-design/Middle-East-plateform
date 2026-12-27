@@ -42,7 +42,7 @@
   const UNITS_ZH = {};
 
   const GREEK = {
-    alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π',
+    Phi: 'Φ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π',
     rho: 'ρ', sigma: 'σ', Sigma: 'Σ', tau: 'τ', phi: 'φ', varphi: 'φ', omega: 'ω', Omega: 'Ω', eta: 'η', nu: 'ν', omega0: 'ω'
   };
   const AR_GREEK = { pi: 'ط', theta: 'هـ', Delta: 'Δ', Sigma: 'مج', lambda: 'λ', omega: 'ω', alpha: 'α', beta: 'β', rho: 'ρ', mu: 'μ', nu: 'ν', Omega: 'Ω' };
