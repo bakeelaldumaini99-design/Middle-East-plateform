@@ -38,7 +38,7 @@
   }
   const unitsOf = s => Object.keys(M.units).filter(u => M.units[u].s === s);
   const SUBJ = ['math', 'physics', 'chemistry', 'chinese'];
-  /* spec: { subj: [ids] (all chapters), units: [ids], les: [subject ids], sims: true, words: true, zh: true } */
+  /* spec: { subj: [ids] (all chapters), units: [ids], les: [subject ids], sims: true, words: true, zh: true, admin: true } */
   function need(spec) {
     spec = spec || {};
     const jobs = [];
@@ -48,12 +48,13 @@
     if (spec.sims) jobs.push(chunk('sims'));
     if (spec.words) jobs.push(chunk('words'));
     if (spec.zh) jobs.push(chunk('zh'));
+    if (spec.admin) jobs.push(chunk('admin'));
     return Promise.all(jobs);
   }
   function ready(spec) { // true when everything in spec is already loaded (render without a loader)
     spec = spec || {};
     const u = [].concat(...(spec.subj === 'all' ? SUBJ : spec.subj || []).map(unitsOf), spec.units || []);
-    const c = (spec.les === 'all' ? SUBJ : spec.les || []).map(s => 'les-' + s).concat(spec.sims ? ['sims'] : [], spec.words ? ['words'] : [], spec.zh ? ['zh'] : []);
+    const c = (spec.les === 'all' ? SUBJ : spec.les || []).map(s => 'les-' + s).concat(spec.sims ? ['sims'] : [], spec.words ? ['words'] : [], spec.zh ? ['zh'] : [], spec.admin ? ['admin'] : []);
     return u.every(x => done['u:' + x] || !M.units[x]) && c.every(x => done['c:' + x] || !M.chunks[x]);
   }
   let idxP = null;

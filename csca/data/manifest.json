@@ -119,6 +119,7 @@
   "les-chinese": "dist/les-chinese.9067ed4ed4.js",
   "sims": "dist/sims.74a4cb021d.js",
   "zh": "dist/zh.dc0ae1e320.js",
+  "admin": "dist/admin.cf867f0ca1.js",
   "words": "dist/words.2e197b9570.js"
  },
  "deps": {

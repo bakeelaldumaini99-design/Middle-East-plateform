@@ -66,6 +66,7 @@
     "../account-sync.js",
     "js/icons.js",
     "js/data.js",
+    "js/cloud.js",
     "js/learn.js",
     "js/landing.js",
     "js/ui.js",
@@ -84,5 +85,8 @@
     "css/v2.css",
     "css/landing.css",
     "css/ui.css"
+  ],
+  "admin": [
+    "js/admin.js"
   ]
 }

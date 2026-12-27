@@ -75,6 +75,7 @@
       '<p class="muted" style="font-size:13px">' + ic('info') + ' ' + T('عدد الأسئلة والوقت مأخوذان من أدلة الاختبار المنشورة (٤٨ سؤالًا في ٦٠ دقيقة للرياضيات والفيزياء والكيمياء، و٨٠ سؤالًا في ٩٠ دقيقة للصينية، والدرجة من ١٠٠). هذه محاكاة للتدريب وليست اختبارًا رسميًا.', 'Question count and time follow the published exam guides (48 questions in 60 minutes for mathematics, physics and chemistry; 80 in 90 minutes for Chinese; scored out of 100). This is a practice simulation, not an official exam.', '题量与时长参照公开的考试指南（数理化48题60分钟，中文80题90分钟，满分100）。本模拟仅供练习，非官方考试。') + '</p>' + resume +
       '<div class="grid g4">' + SUBS.map(s => { const S = M().SUBJ[s], f = FMT()[s]; return '<div class="card subj-card"><span class="sym" style="background:' + S.color + '">' + ic(S.ico) + '</span><h3>' + esc(subjName(s)) + '</h3><div class="muted num">' + N(f.n) + T(' سؤالًا · ', ' questions · ', ' 题 · ') + N(f.min) + T(' دقيقة', ' min', ' 分钟') + '</div>' +
         '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px"><a class="btn sm" href="#/mock/' + s + '?mode=full&new=1">' + T('اختبار كامل', 'Full exam', '完整模考') + '</a><a class="btn ghost sm" href="#/mock/' + s + '?mode=short&new=1">' + T('قصير', 'Short', '短卷') + ' (' + N(Math.round(f.n / 3)) + ')</a><a class="btn ghost sm" href="#/mock/' + s + '?mode=custom">' + T('مخصّص', 'Custom', '自定义') + '</a></div></div>'; }).join('') + '</div>' +
+      '<div id="axList"></div>' +
       '<div class="sec-h"><h2>' + ic('star') + ' ' + T('أعد اختبارات حقيقية سابقة', 'Replay real past papers', '历年真题') + '</h2></div>' +
       '<div class="grid g3">' + Object.keys(bySub).filter(k => bySub[k] >= 10).sort((x, y) => String((EX[y.split('|')[0]] || {}).date || '').localeCompare(String((EX[x.split('|')[0]] || {}).date || ''))).map(k => { const [ek, s] = k.split('|'), ex = EX[ek] || {};
         return '<div class="card"><div class="row" style="justify-content:space-between"><span class="pill ' + (ex.kind === 'recalled' ? 'exam' : 'off') + '">' + esc(M().L(ex.name)) + '</span><span class="subj-dot" style="background:' + M().SUBJ[s].color + '"></span></div><h3 style="margin-top:10px">' + esc(subjName(s)) + '</h3><div class="muted num" style="font-size:14px">' + N(bySub[k]) + T(' سؤالًا', ' questions', ' 题') + '</div><p class="muted" style="font-size:13px">' + esc(M().L(ex.note) || '') + '</p>' +
@@ -83,8 +84,10 @@
       '<div class="card">' + (hist.length ? '<table class="tbl"><thead><tr><th>' + T('المادة', 'Subject', '科目') + '</th><th>' + T('النوع', 'Type', '类型') + '</th><th>' + T('التاريخ', 'Date', '日期') + '</th><th>' + T('الدرجة /١٠٠', 'Score /100', '分数') + '</th><th></th></tr></thead><tbody>' +
         hist.map(m => '<tr><td>' + esc(subjName(m.s)) + '</td><td>' + esc(modeName(m)) + '</td><td>' + new Date(m.date).toLocaleDateString(lg() === 'zh' ? 'zh-CN' : lg()) + '</td><td class="num"><b>' + N(Math.round(m.score / m.total * 100)) + '</b> <small class="muted">(' + N(m.score) + '/' + N(m.total) + ')</small></td><td>' + (m.ids ? '<a href="#/report?s=' + m.s + '&id=' + m.date + '">' + T('التقرير', 'Report', '报告') + '</a>' : '') + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted">' + T('لم تقدّم أي اختبار بعد.', 'No attempts yet.', '暂无记录。') + '</p>') + '</div>';
     const dr = v.querySelector('#mkDrop'); if (dr) dr.onclick = () => { M().rmKey('mock'); vMocks(v); };
+    if (window.MEEP_CLOUD) { const r = MEEP_CLOUD.exams(), el = v.querySelector('#axList'); const draw = list => { if (!el.isConnected) return; list = (list || []).filter(x => M().SUBJ[x.s] && Array.isArray(x.qids)); el.innerHTML = list.length ? '<div class="sec-h"><h2>' + ic('award') + ' ' + T('اختبارات من فريق الأكاديمية', 'Exams from the academy team', '学院组卷') + '</h2></div><div class="grid g3">' + list.map(x => '<div class="card"><div class="row" style="justify-content:space-between"><span class="pill trial">' + T('من فريق الأكاديمية', 'Academy team', '学院团队') + '</span><span class="subj-dot" style="background:' + M().SUBJ[x.s].color + '"></span></div><h3 style="margin-top:10px">' + esc(M().L(x.title)) + '</h3><div class="muted num" style="font-size:14px">' + esc(subjName(x.s)) + ' · ' + N(x.qids.length) + T(' سؤالًا · ', ' questions · ', ' 题 · ') + N(x.minutes) + T(' دقيقة', ' min', ' 分钟') + '</div><a class="btn sm" style="margin-top:10px" href="#/mock/' + x.s + '?ax=' + x.id + '&new=1">' + T('ابدأ', 'Start', '开始') + '</a></div>').join('') + '</div>' : ''; }; draw(r.now); r.later.then(draw); }
   }
   function modeName(m) {
+    if (m.title) return M().L(m.title);
     if (m.exam) return M().L((M().EXAMS[m.exam] || {}).name) || m.exam;
     return { full: T('كامل', 'Full', '完整'), short: T('قصير', 'Short', '短卷'), custom: T('مخصّص', 'Custom', '自定义') }[m.mode] || T('كامل', 'Full', '完整');
   }
@@ -123,6 +126,14 @@
     if (sv && sv.cbt && sv.h === location.hash) return run(v, s, null);
     const f = FMT()[s];
     let qs, min;
+    const ax = params.get('ax');
+    if (ax && window.MEEP_CLOUD) {
+      const x = (MEEP_CLOUD.exams().now || []).find(e => String(e.id) === ax && e.s === s);
+      if (!x) { v.innerHTML = '<div class="card empty">' + ic('timer') + '<p>' + T('هذا الاختبار غير متاح الآن.', 'This exam is not available now.', '该考试暂不可用。') + '</p><a class="btn" href="#/mocks">' + T('الاختبارات', 'Mock exams', '模考') + '</a></div>'; return; }
+      qs = x.qids.map(id => M().QBY[id]).filter(Boolean);
+      if (!qs.length) { v.innerHTML = '<p class="muted">' + M().t('noData') + '</p>'; return; }
+      return run(v, s, { mode: 'academy', title: x.title, ids: qs.map(q => q.id), min: x.minutes });
+    }
     if (exam) { qs = M().BANK.filter(q => q.s === s && q.src && q.src.exam === exam).sort((a, b) => (a.src.n || 0) - (b.src.n || 0)); min = Math.max(5, Math.round(f.min * qs.length / f.n)); }
     else if (mode === 'short') { const n = Math.round(f.n / 3); qs = buildPaper(s, n, { fresh: true }); min = Math.round(f.min / 3); }
     else { qs = buildPaper(s, f.n, { fresh: true }); min = f.min; }
@@ -132,7 +143,7 @@
 
   function run(v, s, cfg) {
     let st = saved();
-    if (cfg) st = { cbt: 1, h: location.hash, sig: s + '|' + (cfg.exam || ''), s, mode: cfg.mode, exam: cfg.exam || null, ids: cfg.ids, min: cfg.min, instant: !!cfg.instant, sel: cfg.ids.map(() => null), flags: cfg.ids.map(() => 0), qt: cfg.ids.map(() => 0), visits: cfg.ids.map(() => 0), cur: 0, left: cfg.min * 60000, started: Date.now() };
+    if (cfg) st = { cbt: 1, h: location.hash, sig: s + '|' + (cfg.exam || ''), s, mode: cfg.mode, title: cfg.title || null, exam: cfg.exam || null, ids: cfg.ids, min: cfg.min, instant: !!cfg.instant, sel: cfg.ids.map(() => null), flags: cfg.ids.map(() => 0), qt: cfg.ids.map(() => 0), visits: cfg.ids.map(() => 0), cur: 0, left: cfg.min * 60000, started: Date.now() };
     else setTimeout(() => M().toast(T('أكملت اختبارك من حيث توقفت', 'Continuing your unfinished exam', '继续上次的模考')), 300);
     if (cfg && cfg.mode === 'custom') { st.h = '#/mock/' + s + '?mode=custom&go=1'; try { history.replaceState(null, '', location.pathname + location.search + st.h); } catch (e) { } }
     const qs = st.ids.map(id => M().QBY[id]).filter(Boolean);
@@ -216,7 +227,7 @@
       let score = 0; qs.forEach((q, i) => { if (st.sel[i] != null) { const ok = st.sel[i] === q.a; if (ok) score++; M().record(q, ok, { sel: st.sel[i], mock: true, ms: st.qt[i] }); } });
       const used = st.min * 60000 - Math.max(0, end - Date.now());
       const d = M().data(), id = Date.now();
-      d.mocks.push({ s, exam: st.exam, mode: st.mode, score, total, date: id, dur: used, lim: st.min * 60000, ids: st.ids, sel: st.sel.map(x => x == null ? '-' : x).join(''), qt: st.qt.map(x => Math.round(x / 1000)), auto: auto ? 1 : 0 });
+      d.mocks.push({ s, exam: st.exam, mode: st.mode, title: st.title || undefined, score, total, date: id, dur: used, lim: st.min * 60000, ids: st.ids, sel: st.sel.map(x => x == null ? '-' : x).join(''), qt: st.qt.map(x => Math.round(x / 1000)), auto: auto ? 1 : 0 });
       // keep the details of the last 12 attempts only, so the student's record stays small
       const det = d.mocks.filter(m => m.ids); if (det.length > 12) det.slice(0, det.length - 12).forEach(m => { delete m.ids; delete m.sel; delete m.qt; });
       d.xp += 50; M().save(); E().checkBadges();

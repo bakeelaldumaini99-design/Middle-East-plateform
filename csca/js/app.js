@@ -136,6 +136,7 @@
     D.ans[q.id] = [ok ? 1 : 0, Date.now(), prev ? prev[2] + 1 : 1];
     act('q'); if (ok) { act('c'); D.xp += prev && prev[0] ? 2 : 10; }
     if (window.MEEP_ENGINE) try { MEEP_ENGINE.onAnswer(q, ok, info || {}); } catch (e) { console.error(e); }
+    if (window.MEEP_CLOUD) MEEP_CLOUD.answer(q, ok, info);
     saveData();
   }
 
@@ -449,7 +450,8 @@
   function needsFor(p0, parts, params) {
     const s = params.get('s'), one = s && SUBJ[s] ? [s] : 'all';
     switch (p0) {
-      case 'home': case 'mocks': case 'plan': case 'settings': case 'about': case 'courses': case 'course': case 'watch': case 'start': case 'learn': case 'week': case 'admin': return null;
+      case 'home': case 'mocks': case 'plan': case 'settings': case 'about': case 'courses': case 'course': case 'watch': case 'start': case 'learn': case 'week': return null;
+      case 'admin': return { admin: true };
       case 'adaptive': { const l = CUR.lessonById[params.get('l')]; if (l) return { units: [l.u], les: [l.s] }; return { subj: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all'), les: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all') }; }
       case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all' };
       case 'weekly': return { subj: s && SUBJ[s] ? [s] : 'all' };
@@ -493,7 +495,7 @@
     const seq = ++routeSeq;
     const render = () => {
       if (seq !== routeSeq) return;
-      (views[parts[0]] || vHome)(v, params);
+      ((window.MEEP_VIEWS && MEEP_VIEWS[parts[0]]) || views[parts[0]] || vHome)(v, params);
       v.focus({ preventScroll: true });
       window.scrollTo(0, 0);
       rsSet(('last'), { h: location.hash, y: 0 });
@@ -520,6 +522,8 @@
   }
   function srcPill(q) {
     const s = q.src || { k: 'trial' };
+    if (s.k === 'past') return '<span class="pill exam" title="' + esc(T3('سؤال من اختبار سابق أضافه فريق الأكاديمية', 'A past-exam question added by the academy team', '学院团队添加的真题')) + '">★ ' + esc(s.note || T3('اختبار سابق', 'Past exam', '真题')) + (s.year ? ' · ' + N(s.year) : '') + '</span>';
+    if (s.k === 'trial' && s.by === 'academy') return '<span class="pill trial" title="' + esc(t('trialNote')) + '">◇ ' + T3('من فريق الأكاديمية', 'By the academy team', '学院团队') + '</span>';
     if (s.k === 'trial') return '<span class="pill trial" title="' + esc(t('trialNote')) + '">◇ ' + t('trialQ') + '</span>';
     const ex = EXAMS[s.exam] || {};
     const label = L(ex.name) || s.exam;
@@ -777,6 +781,7 @@
     v = v || $('#view');
     const focusK = params && params.get ? params.get('k') : '';
     const l = CUR.lessonById[lid]; if (!l) return vHome(v);
+    if (window.MEEP_CLOUD) MEEP_CLOUD.lesson(lid);
     const s = SUBJ[l.s], u = CUR.unitById[l.u];
     const c = LESSON_CONTENT[lid] || {};
     const ctx = l.ctx || SUBJ_CTX[l.s];
@@ -1176,11 +1181,13 @@
         <div class="row" style="justify-content:space-between"><b>${t('digits')}</b><div class="seg" id="dg"><button data-v="ea" class="${prefs.digits === 'ea' ? 'on' : ''}">${t('digitsEA')}</button><button data-v="w" class="${prefs.digits === 'w' ? 'on' : ''}">${t('digitsW')}</button></div></div>
         <div class="row" style="justify-content:space-between"><b>${t('theme')}</b><div class="seg" id="th">${['auto', 'light', 'dark'].map(k => '<button data-v="' + k + '" class="' + (prefs.theme === k ? 'on' : '') + '">' + t(k) + '</button>').join('')}</div></div>
         <div class="card" style="background:var(--card-2);box-shadow:none">${MathR.renderMath('f(x)=\\frac{2x^2-3}{\\sqrt{x+1}}, \\ \\sin^2 \\theta+\\cos^2 \\theta=1', { lang: prefs.lang, digits: prefs.digits, ctx: 'math' })}<br>${MathR.renderMath('v=v_0+at, \\ F=ma=60\\u{N}', { lang: prefs.lang, digits: prefs.digits, ctx: 'phys' })}</div>
+        <div><label class="row" style="gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="shr" ${prefs.share === false ? '' : 'checked'} style="width:auto;margin-top:4px"><span><b>${T3('شارك إحصاءات مجهولة الهوية', 'Share anonymous statistics', '分享匿名统计')}</b><br><small class="muted">${T3('نرسل إلى الأكاديمية رقم السؤال، وهل كانت الإجابة صحيحة، والوقت بالثواني، ورقم الدرس الذي فتحته؛ دون اسمك أو حسابك أو جهازك. نستعملها لمعرفة الأسئلة الأصعب وتحسين الشروح.', 'We send the question id, whether the answer was right, the seconds spent and the lesson you opened — never your name, account or device. It shows the academy which questions are hardest so the explanations can improve.', '只发送题号、对错、用时和打开的课程编号，不含姓名、账号或设备信息，用于找出最难的题并改进讲解。')}</small></span></label></div>
         <div><button class="btn ghost" id="rs" style="color:var(--bad)">${t('resetProgress')}</button></div>
       </div>`;
     bindLang(v);
     $$('#dg button', v).forEach(b => b.onclick = () => { prefs.digits = b.dataset.v; savePrefs(); vSettings(v); });
     $$('#th button', v).forEach(b => b.onclick = () => { prefs.theme = b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
+    $('#shr', v).onchange = e => { prefs.share = e.target.checked; savePrefs(); if (!prefs.share) safeSet('meep:tally', { q: [], l: [] }); toast('✓'); };
     $('#rs', v).onclick = () => { if (confirm(t('resetConfirm'))) { try { localStorage.removeItem(dataKey()); } catch (e) { } loadData(); saveData(); if (window.MEPAccount && user && user.cloud) MEPAccount.pushNow('csca'); toast('✓'); } };
   }
   function vAbout(v) {
@@ -1206,6 +1213,7 @@
     if (!user) { document.documentElement.classList.remove('has-ses'); if (!(window.MEEP_UI && MEEP_UI.landing())) renderGate(); return; }
     document.documentElement.classList.add('has-ses');
     loadData();
+    if (window.MEEP_CLOUD && !boot.cloud) { boot.cloud = 1; MEEP_CLOUD.start(); }
     renderShell();
     let restoreY = 0;
     if (!resumedOnce) {

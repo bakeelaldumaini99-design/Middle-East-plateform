@@ -129,7 +129,7 @@
       sec(T('أدوات', 'Tools', '工具'), [['lab', 'lab', T('المختبر الافتراضي', 'Virtual lab', '虚拟实验室')], ['words', 'cards', T('المصطلحات الصينية', 'Chinese terms', '中文术语')], ['review', 'moon', T('مراجعة ليلة الاختبار', 'Exam-night review', '考前复习')], ['tri', 'globe', T('عربي + English', 'Arabic + English', '阿英对照')], ['certs', 'award', T('شهاداتي', 'Certificates', '我的证书')], ['courses', 'cap', T('الدورات المسجّلة', 'Video courses', '视频课程')]]) +
       sec(T('الأكاديمية', 'Academy', '学院'), [['settings', 'gear', T('الإعدادات', 'Settings', '设置')], ['about', 'info', T('عن الأكاديمية', 'About', '关于')]].concat(isAdmin() ? [['admin', 'shield', T('لوحة الإدارة', 'Admin', '管理')]] : []));
   }
-  function isAdmin() { const u = M().user(); return !!(u && (u.admin || u.is_admin)); }
+  function isAdmin() { const u = M().user(); return !!(u && (u.admin || u.is_admin)) || !!M().safeGet('meep:admin'); }
   function tabbar() {
     const t = (r, i, l) => '<a href="#/' + r + '" data-r="' + r + '">' + ic(i) + '<span>' + l + '</span></a>';
     const due = E() ? E().dueCount() : 0;
@@ -234,7 +234,7 @@
     const recs = e.recommendations(subs);
     const badges = e.BADGES.filter(b => d.badges[b.k]);
     const initial = esc((u.name || '؟').trim().charAt(0));
-    v.innerHTML = `
+    v.innerHTML = `<div id="annc" class="annc-list"></div>
       <section class="dh">
         <div class="dh-me">${u.picture ? '<img class="dh-av" src="' + esc(u.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="dh-av">' + initial + '</span>'}
           <div><span class="dh-hi">${greet()}،</span><h1>${esc(u.name || T('طالب', 'Student', '同学'))}</h1>
@@ -282,6 +282,7 @@
           <div class="row" style="gap:8px;flex-wrap:wrap">${subs.map(s => { const r = (d.wk || {})[e.weekKey() + ':' + s]; return '<a class="btn ' + (r ? 'ghost' : '') + ' sm" href="#/weekly?s=' + s + '">' + esc(M().L(M().SUBJ[s].name)) + (r ? ' · ' + N(r.score) + '/' + N(r.total) : '') + '</a>'; }).join('')}</div></section>
       </div>`;
     M().renderTodayTasks(v.querySelector('#todayTasks'));
+    if (window.MEEP_CLOUD) MEEP_CLOUD.announcements(v.querySelector('#annc'));
   }
   function kpi(i, l, val, sub, cls) { return '<div class="card kpi2 ' + (cls || '') + '"><span class="k-i">' + ic(i) + '</span><span class="k-l">' + l + '</span><b class="k-v num">' + val + '</b><small>' + sub + '</small></div>'; }
   function goalBar(label, v, g) { const x = g ? Math.min(1, v / g) : 0; return '<div class="goal"><div class="row" style="justify-content:space-between"><span>' + label + '</span><b class="num">' + N(v) + ' / ' + N(g) + '</b></div><div class="bar"><i style="width:' + x * 100 + '%;' + (x >= 1 ? 'background:var(--ok)' : '') + '"></i></div></div>'; }

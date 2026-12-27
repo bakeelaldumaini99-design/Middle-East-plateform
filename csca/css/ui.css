@@ -388,3 +388,30 @@ html[data-theme="dark"] .cbt-pal button.ans { background: var(--viz-1); border-c
 .vc-tabs a { padding: 7px 12px; border-radius: 9px; color: var(--ink-2); white-space: nowrap; font-size: 14px; }
 .vc-tabs a.on { background: var(--navy); color: #fff; }
 html[data-theme="dark"] .vc-tabs a.on { background: var(--gold-a); color: var(--navy); }
+
+/* ---------- announcements ---------- */
+.annc-list:empty { display: none; }
+.annc-list { display: grid; gap: 10px; margin-bottom: 14px; }
+.annc { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); border-inline-start: 4px solid var(--navy-2); }
+.annc.imp { border-inline-start-color: var(--gold-a); background: var(--gold-soft); }
+.annc > div { flex: 1; }
+.annc p { margin: 4px 0; font-size: 14px; color: var(--ink-2); }
+.annc a { font-size: 14px; font-weight: 600; }
+.annc-i { color: var(--gold-ink); }
+.annc-x { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 4px; border-radius: 6px; }
+.annc-x:hover { background: var(--line-2); }
+/* ---------- admin ---------- */
+.ad-err { padding: 10px 12px; border-radius: 10px; background: var(--bad-soft); color: var(--bad); margin: 10px 0; }
+.ad-form fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 14px; margin: 12px 0; display: grid; gap: 8px; }
+.ad-form legend { font-weight: 700; padding: 0 6px; }
+.ad-form label { display: grid; gap: 4px; font-size: 14px; }
+.ad-form label.ob-check { display: flex; align-items: center; gap: 8px; }
+.ad-opt { display: grid; grid-template-columns: 56px repeat(3, 1fr); gap: 6px; align-items: center; }
+.ad-a { display: flex !important; align-items: center; gap: 6px; flex-direction: row !important; }
+.ad-a input { width: auto; }
+.ad-list { display: grid; gap: 10px; }
+.ad-stem { margin: 8px 0; color: var(--ink-2); font-size: 14px; }
+.ad-notes { margin: 6px 0 10px; padding-inline-start: 18px; font-size: 14px; display: grid; gap: 4px; }
+.ad-where { display: grid; gap: 8px; padding-inline-start: 18px; }
+.tbl-wrap { overflow-x: auto; }
+@media (max-width: 700px) { .ad-opt { grid-template-columns: 48px 1fr; } .ad-opt input:not([type=radio]) { grid-column: 2; } }

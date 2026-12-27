@@ -88,6 +88,7 @@ function chunk(name, files, extra) {
 }
 for (const s of Object.keys(SRC.lessons)) chunk('les-' + s, SRC.lessons[s]);
 chunk('sims', SRC.sims); chunk('zh', SRC.zh);
+if (SRC.admin) chunk('admin', SRC.admin);
 /* real example sentences for every Chinese term, taken from the question bank and the grammar drills
    (exam and textbook questions first). simple: Chinese-language questions and drills; academic: mathematics,
    physics and chemistry questions. Each is [sentence, question id or '']. Nothing is written by hand. */
