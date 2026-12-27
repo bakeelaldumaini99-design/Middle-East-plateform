@@ -121,11 +121,12 @@
   "les-chinese": "dist/les-chinese.9067ed4ed4.js",
   "sims": "dist/sims.74a4cb021d.js",
   "zh": "dist/zh.dc0ae1e320.js",
-  "admin": "dist/admin.7c68c50832.js",
+  "admin": "dist/admin.8396f26053.js",
   "concepts": "dist/concepts.d51d580ab8.js",
   "expr": "dist/expr.055d81449a.js",
   "studio": "dist/studio.a804bd62c1.js",
   "scan": "dist/scan.b810817aa3.js",
+  "bulk": "dist/bulk.80f6e41942.js",
   "words": "dist/words.2e197b9570.js"
  },
  "deps": {
@@ -135,6 +136,10 @@
   "scan": [
    "studio",
    "concepts"
+  ],
+  "bulk": [
+   "scan",
+   "admin"
   ],
   "les-chinese": [
    "zh"

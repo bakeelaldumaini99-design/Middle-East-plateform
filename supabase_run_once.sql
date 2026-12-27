@@ -118,6 +118,14 @@ create table if not exists public.csca_questions (
   check (a < jsonb_array_length(o)),
   check (pg_column_size(q) + pg_column_size(o) + coalesce(pg_column_size(e), 0) < 24000)
 );
+-- picture of the question (small, kept with the row; students fetch it only when the question is on screen) and the right to use it
+alter table public.csca_questions add column if not exists img text;
+alter table public.csca_questions add column if not exists rights text not null default 'own';
+alter table public.csca_questions add column if not exists has_img boolean generated always as (img is not null) stored;
+alter table public.csca_questions drop constraint if exists csca_questions_img_ok;
+alter table public.csca_questions add constraint csca_questions_img_ok check (img is null or (char_length(img) <= 300000 and img ~ '^data:image/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$'));
+alter table public.csca_questions drop constraint if exists csca_questions_rights_ok;
+alter table public.csca_questions add constraint csca_questions_rights_ok check (rights in ('own', 'licensed', 'open', 'recalled', 'unknown') and (rights <> 'unknown' or status = 'draft'));
 alter table public.csca_questions enable row level security;
 drop policy if exists p_cq_read on public.csca_questions;
 create policy p_cq_read on public.csca_questions for select using (status = 'published' or public.is_admin());

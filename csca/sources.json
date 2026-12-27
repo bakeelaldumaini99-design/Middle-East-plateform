@@ -116,6 +116,10 @@
       "js/reader.js",
       "js/scan.js",
       "css/scan.css"
+    ],
+    "bulk": [
+      "js/bulk.js",
+      "css/bulk.css"
     ]
   },
   "featureDeps": {
@@ -125,6 +129,10 @@
     "scan": [
       "studio",
       "concepts"
+    ],
+    "bulk": [
+      "scan",
+      "admin"
     ]
   }
 }

@@ -101,10 +101,13 @@
   function toQ(r, i) {
     const opt = Array.isArray(r.o) ? r.o : [];
     return {
-      id: r.id, s: r.s, l: r.l, d: r.d || 2, q: r.q || {}, o: opt, a: r.a, e: r.e || undefined, _i: 1e6 + i,
+      id: r.id, s: r.s, l: r.l, d: r.d || 2, q: r.q || {}, o: opt, a: r.a, e: r.e || undefined, _i: 1e6 + i, img: r.has_img ? 1 : undefined,
       src: r.past_paper ? { k: 'past', note: r.source || '', year: r.year || null } : { k: 'trial', by: 'academy', note: r.source || '' }
     };
   }
+  /* a question's picture is fetched only when the question is on screen */
+  const IMG = {};
+  function img(id) { return IMG[id] = IMG[id] || cached('meep:ci:' + id, 'csca_questions?select=img&id=eq.' + encodeURIComponent(id), 7 * 86400000).later.then(r => (r && r[0] && r[0].img) || null).catch(() => { delete IMG[id]; return null; }); }
   function mergeExtra(units) {
     const MM = M(); if (!MM || !MM.CUR) return;
     const fresh = extra.filter(q => !added.has(q.id) && MM.CUR.lessonById[q.l] && (!units || units.has(MM.CUR.lessonById[q.l].u)));
@@ -114,9 +117,9 @@
   }
   function loadedUnits() { const s = new Set(); if (window.CSCA) Object.keys(CSCA.M.units).forEach(u => { if (CSCA.ready({ units: [u] })) s.add(u); }); return s; }
   function startQuestions() {
-    const r = cached('meep:cq', 'csca_questions?select=id,s,l,d,q,o,a,e,source,past_paper,year&status=eq.published&order=created_at', 6 * 3600000);
+    const r = cached('meep:cq', 'csca_questions?select=id,s,l,d,q,o,a,e,source,past_paper,year,has_img&status=eq.published&order=created_at', 6 * 3600000);
     const use = list => { extra = (list || []).filter(x => x && /^A-/.test(x.id)).map(toQ); mergeExtra(loadedUnits()); };
-    use(r.now); r.later.then(list => { use(list); if (!get('meep:cq') && on) setTimeout(() => { const r2 = cached('meep:cq', 'csca_questions?select=id,s,l,d,q,o,a,e,source,past_paper,year&status=eq.published&order=created_at', 0); r2.later.then(use); }, 60000); });
+    use(r.now); r.later.then(list => { use(list); if (!get('meep:cq') && on) setTimeout(() => { const r2 = cached('meep:cq', 'csca_questions?select=id,s,l,d,q,o,a,e,source,past_paper,year,has_img&status=eq.published&order=created_at', 0); r2.later.then(use); }, 60000); });
     if (window.CSCA) CSCA.onAdd(arr => { const MM = M(); if (!MM || !MM.CUR || !arr.length) return; const u = new Set(arr.map(q => (MM.CUR.lessonById[q.l] || {}).u)); setTimeout(() => mergeExtra(u), 0); });
   }
 
@@ -137,6 +140,6 @@
   }
 
   function start() { startQuestions(); setTimeout(() => { flush(); flushReports(); }, 4000); }
-  window.MEEP_CLOUD = { on, rest, report, answer, lesson, flush, exams, announcements, start, extraCount: () => extra.length };
+  window.MEEP_CLOUD = { on, rest, img, report, answer, lesson, flush, exams, announcements, start, extraCount: () => extra.length };
   window.MEEP_ADMIN_API = Object.assign(window.MEEP_ADMIN_API || {}, { report });
 })();

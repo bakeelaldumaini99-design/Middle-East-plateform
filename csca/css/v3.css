@@ -61,3 +61,5 @@ html.focus-on .toc { display: none; } html.focus-on .lesson { display: block; }
 .st-x { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; } .st-x p .i { width: 16px; height: 16px; vertical-align: -3px; color: var(--gold-ink); } .st-x .formula { margin-bottom: 10px; }
 .st-why summary { cursor: pointer; font-weight: 600; padding: 6px 0; } .st-why ul { margin: 6px 0; padding-inline-start: 18px; display: grid; gap: 7px; }
 @media print { .qx { display: none; } }
+
+.q-img { display: block; max-width: min(100%, 460px); margin: 12px 0; padding: 8px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }

@@ -576,6 +576,7 @@
       return h;
     }
     let h = R(L(q.q), ctx);
+    if (q.img) { const u = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(q.img) ? q.img : ''; h += '<img class="q-img" alt="' + (prefs.lang === 'ar' ? 'شكل السؤال' : prefs.lang === 'zh' ? '题目配图' : 'Figure for the question') + '"' + (u ? ' src="' + u + '"' : ' data-qimg="' + esc(q.id) + '" hidden') + '>'; if (!u) setTimeout(qImgs, 0); }
     if (q.fig) h += '<div style="margin:12px 0;max-width:420px">' + (window.FIGS && FIGS[q.fig] ? FIGS[q.fig](prefs.lang) : '') + '</div>';
     if (prefs.lang !== 'en' && q.q.en && q.src && q.src.k !== 'trial') h += '<details class="lang-orig"><summary>' + (prefs.lang === 'ar' ? 'النص الأصلي (English)' : 'Original (English)') + '</summary><div dir="ltr">' + MathR.renderText(q.q.en, { lang: 'en', ctx }) + '</div></details>';
     return h;
@@ -596,6 +597,7 @@
   }
 
   /* interactive question card. opts: {onAnswer, num, mock:{sel, onSelect}, review} */
+  function qImgs() { $$('img[data-qimg]').forEach(im => { const id = im.dataset.qimg; im.removeAttribute('data-qimg'); if (window.MEEP_CLOUD && MEEP_CLOUD.img) MEEP_CLOUD.img(id).then(u => { if (u && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)) { im.src = u; im.hidden = false; } }); }); }
   function questionCard(q, o) {
     o = o || {};
     const L8 = 'ABCDEFGH', t0 = Date.now(), E = window.MEEP_ENGINE;
