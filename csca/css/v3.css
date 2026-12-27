@@ -66,3 +66,7 @@ html.focus-on .toc { display: none; } html.focus-on .lesson { display: block; }
 
 .md-c { display: grid; gap: 4px; text-decoration: none; color: var(--ink); } .md-c .i { width: 26px; height: 26px; color: var(--gold-ink); } .md-c:hover { border-color: var(--gold-a); }
 .dh-bw { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--gold-a); border-radius: 14px; background: var(--gold-soft); color: var(--ink); text-decoration: none; } .dh-bw b, .dh-bw small { display: block; } .dh-bw small { color: var(--ink-2); }
+
+/* page hero used by every tool page */
+.hero::before, .hero::after { pointer-events: none; }
+.cx-hero { padding: 26px clamp(18px, 3vw, 32px); margin-bottom: 16px; } .cx-hero > * { position: relative; } .cx-hero h1 { margin: 12px 0 6px; } .cx-hero .sec-tag { background: rgba(212,175,55,.14); color: var(--gold-l); } .cx-hero .row { gap: 10px; margin-top: 14px; }

@@ -123,14 +123,16 @@
   "zh": "dist/zh.dc0ae1e320.js",
   "admin": "dist/admin.8396f26053.js",
   "concepts": "dist/concepts.4ae60fcbe3.js",
-  "expr": "dist/expr.055d81449a.js",
+  "expr": "dist/expr.4036863372.js",
   "studio": "dist/studio.a804bd62c1.js",
   "scan": "dist/scan.746b327334.js",
   "bulk": "dist/bulk.80f6e41942.js",
-  "solve": "dist/solve.b2f4aa789f.js",
+  "solve": "dist/solve.4351be81da.js",
   "plot": "dist/plot.7d2490348a.js",
   "board": "dist/board.fe5983105a.js",
   "coach": "dist/coach.86f65d187a.js",
+  "zhread": "dist/zhread.121bebc12c.js",
+  "tools": "dist/tools.f0a1c75b03.js",
   "words": "dist/words.2e197b9570.js"
  },
  "deps": {
@@ -159,6 +161,9 @@
   "coach": [
    "studio",
    "concepts"
+  ],
+  "zhread": [
+   "words"
   ],
   "les-chinese": [
    "zh"

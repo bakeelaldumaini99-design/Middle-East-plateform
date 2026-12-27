@@ -93,7 +93,7 @@
       case 'sqrt': return Math.sqrt(f(n.a)); case 'root': { const a = f(n.a), k = f(n.n); return a < 0 && k % 2 ? -Math.pow(-a, 1 / k) : Math.pow(a, 1 / k); } case 'abs': return Math.abs(f(n.a));
       case 'fact': { let a = f(n.a), r = 1; if (a < 0 || a % 1) return NaN; for (let i = 2; i <= a; i++) r *= i; return r; }
       case 'fn': { let a = f(n.a); const D = deg ? Math.PI / 180 : 1; switch (n.v) { case 'sin': return Math.sin(a * D); case 'cos': return Math.cos(a * D); case 'tan': return Math.abs(Math.cos(a * D)) < 1e-14 ? NaN : Math.tan(a * D); case 'cot': return 1 / Math.tan(a * D); case 'sec': return 1 / Math.cos(a * D); case 'csc': return 1 / Math.sin(a * D); case 'arcsin': return Math.asin(a) / D; case 'arccos': return Math.acos(a) / D; case 'arctan': return Math.atan(a) / D; case 'ln': return Math.log(a); case 'lg': return Math.log10(a); case 'log': return n.base ? Math.log(a) / Math.log(f(n.base)) : Math.log10(a); case 'exp': return Math.exp(a); case 'cbrt': return Math.cbrt(a); case 'floor': return Math.floor(a); } return NaN; }
-      case 'rel': { const v = n.a.map(f); return n.op.every((o, i) => { const a = v[i], b = v[i + 1], s = 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)); if (isNaN(a) || isNaN(b)) return false; return o === '=' ? Math.abs(a - b) < s : o === '<' ? a < b - s : o === '>' ? a > b + s : o === '<=' ? a <= b + s : o === '>=' ? a >= b - s : Math.abs(a - b) > s; }); }
+      case 'rel': { const v = n.a.map(f); return n.op.every((o, i) => { const a = v[i], b = v[i + 1], s = 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)); if (!isFinite(a) || !isFinite(b)) return false; return o === '=' ? Math.abs(a - b) < s : o === '<' ? a < b - s : o === '>' ? a > b + s : o === '<=' ? a <= b + s : o === '>=' ? a >= b - s : Math.abs(a - b) > s; }); }
     }
     throw new Error(n.k);
   }
@@ -127,9 +127,10 @@
   const ft = (n, d, s) => { const neg = n < 0 ? '-' : '', a = Math.abs(n), top = s ? (a === 1 ? '' : a) + s : '' + a; return neg + (d === 1 ? top : '\\frac{' + top + '}{' + d + '}'); };
   function exact(x) {
     if (!isFinite(x)) return null; if (Math.abs(x) < 1e-12) return '0';
-    let f = frac(x) || frac(x, 1000); if (f) return ft(f[0], f[1]);
-    f = frac(x / Math.PI, 36); if (f) return ft(f[0], f[1], '\\pi');
-    const q = frac(x * x, 400); if (q) { // sqrt(n/d) = sqrt(n*d)/d
+    const near = (n, d, k) => Math.abs(x - n / d * k) <= 1e-11 * Math.abs(x) ? 1 : 0; // a real match, not a chance one
+    let f = frac(x) || frac(x, 1000); if (f && near(f[0], f[1], 1)) return ft(f[0], f[1]);
+    f = frac(x / Math.PI, 36); if (f && near(f[0], f[1], Math.PI)) return ft(f[0], f[1], '\\pi');
+    const q = frac(x * x, 400); if (q && Math.abs(x * x - q[0] / q[1]) <= 1e-11 * x * x) { // sqrt(n/d) = sqrt(n*d)/d
       let n = q[0] * q[1], d = q[1], k = 1; for (let i = 2; i * i <= n; i++) while (n % (i * i) === 0) { n /= i * i; k *= i; } const c = gcd(k, d); return ft((x < 0 ? -1 : 1) * k / c, d / c, '\\sqrt{' + n + '}'); }
     return null;
   }

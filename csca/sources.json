@@ -133,6 +133,17 @@
     "coach": [
       "js/coach.js",
       "css/coach.css"
+    ],
+    "zhread": [
+      "js/dict.js",
+      "js/zhread.js",
+      "css/zhread.css"
+    ],
+    "tools": [
+      "js/elements.js",
+      "js/tools.js",
+      "js/tools-lab.js",
+      "css/tools.css"
     ]
   },
   "featureDeps": {
@@ -161,6 +172,9 @@
     "coach": [
       "studio",
       "concepts"
+    ],
+    "zhread": [
+      "words"
     ]
   }
 }
