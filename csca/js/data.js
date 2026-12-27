@@ -11,6 +11,7 @@
   window.FIGS = window.FIGS || {};
   Object.keys(M.figs || {}).forEach(k => { const v = M.figs[k]; window.FIGS[k] = lang => typeof v === 'string' ? v : v[lang] || v.en; });
   window.PASSAGES = Object.assign(window.PASSAGES || {}, M.passages || {});
+  window.LESSONS = window.LESSONS || {}; // lesson chunks add to this same object
 
   function script(src) {
     return new Promise((res, rej) => {

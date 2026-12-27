@@ -90,21 +90,21 @@ for (const s of Object.keys(SRC.lessons)) chunk('les-' + s, SRC.lessons[s]);
 chunk('sims', SRC.sims); chunk('zh', SRC.zh); chunk('words', SRC.words);
 
 /* ---------- 4. counts (all real, computed from the content) ---------- */
-const sub = {}, lesson = {}, exam = {}, paper = {};
+const sub = {}, lesson = {}, byExam = {}, paper = {};
 ALL.forEach(q => {
   const isExam = q.src && q.src.k !== 'trial';
   const a = sub[q.s] = sub[q.s] || { t: 0, e: 0, tr: 0 }; a.t++; isExam ? a.e++ : a.tr++;
   const b = lesson[q.l] = lesson[q.l] || { t: 0, e: 0 }; b.t++; if (isExam) b.e++;
-  if (q.src && q.src.exam) { exam[q.src.exam] = (exam[q.src.exam] || 0) + 1; const k = q.src.exam + '|' + q.s; paper[k] = (paper[k] || 0) + 1; }
+  if (q.src && q.src.exam) { byExam[q.src.exam] = (byExam[q.src.exam] || 0) + 1; const k = q.src.exam + '|' + q.s; paper[k] = (paper[k] || 0) + 1; }
 });
 const W = win.WORDBANK || {}, zhWords = ((win.ZH && win.ZH.words) || []).length;
 const wordCount = Object.keys(W).reduce((n, k) => n + (Array.isArray(W[k]) ? W[k].length : 0), 0) + zhWords;
 const N = {
   total: ALL.length, curated: curated.length, generated: generated.length,
   exam: ALL.filter(q => q.src && q.src.k !== 'trial').length, trial: ALL.filter(q => !q.src || q.src.k === 'trial').length,
-  subj: sub, lesson, exam, paper,
+  subj: sub, lesson, byExam, paper,
   lessons: Object.keys(unitOf).length, lessonContent: Object.keys(win.LESSONS || {}).length,
-  sims: Object.keys(win.SIMS || {}).length, words: wordCount, papers: Object.keys(EXAMS).filter(k => exam[k]).length
+  sims: Object.keys(win.SIMS || {}).length, words: wordCount, papers: Object.keys(EXAMS).filter(k => byExam[k]).length
 };
 const simLesson = {}; CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { if (l.sim) (simLesson[l.sim] = simLesson[l.sim] || []).push(l.id); })));
 Object.keys(win.LESSONS || {}).forEach(lid => ((win.LESSONS[lid].sec) || []).forEach(x => { if (x.sim) (simLesson[x.sim] = simLesson[x.sim] || []).includes(lid) || simLesson[x.sim].push(lid); }));
@@ -136,6 +136,16 @@ const repl = (name, body) => {
 };
 repl('csca-css', '\n  <link rel="preload" href="../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="../fonts/fonts.css">\n  <link rel="stylesheet" href="' + cssRel + '">\n  ');
 repl('csca-js', '\n  <script defer src="' + coreRel + '"></script>\n  ');
+// the public landing page, rendered now in Arabic so a visitor sees it before any script runs
+{
+  const lw = {}; vm.runInNewContext(read('js/landing.js'), { window: lw, Number, String });
+  const lessonsBy = {}; CUR.subjects.forEach(s => { lessonsBy[s.id] = s.units.reduce((a, u) => a + u.lessons.length, 0); });
+  const page = lw.MEEP_LANDING.html('ar', N, { lessonsBy, official: (win.MEEP_CONFIG || {}).officialSite });
+  const used = [...new Set((page.match(/#i-[a-z0-9]+/g) || []).map(x => x.slice(3)))];
+  const icoSrc = read('js/icons.js'), sym = [];
+  used.forEach(k => { const m = icoSrc.match(new RegExp('\\n\\s+' + k + ": '([^']*)'")); if (!m) throw new Error('icon ' + k + ' missing in js/icons.js'); sym.push('<symbol id="i-' + k + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + m[1] + '</symbol>'); });
+  repl('landing', '<svg id="lp-ico" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">' + sym.join('') + '</svg>' + page);
+}
 put(htmlPath, html);
 
 console.log((CHECK ? 'check: ' : '') + (written.length ? written.length + ' file(s) ' + (CHECK ? 'would change' : 'written') : 'up to date') + ' · ' + N.total + ' questions (' + N.curated + ' curated + ' + N.generated + ' generated) in ' + Object.keys(units).length + ' chapters · ' + N.lessons + ' lessons · ' + N.sims + ' simulations · ' + N.words + ' words');

@@ -49,13 +49,16 @@
   CUR.lessonById = {}; CUR.unitById = {};
   CUR.subjects.forEach(s => s.units.forEach(u => { CUR.unitById[u.id] = Object.assign(u, { s: s.id }); u.lessons.forEach(l => { l.s = s.id; l.u = u.id; CUR.lessonById[l.id] = l; }); }));
   const SUBJ = {}; CUR.subjects.forEach(s => SUBJ[s.id] = s);
+  const PALETTE = { math: '#2A5CAA', physics: '#5B43A6', chemistry: '#0E7A68', chinese: '#A73A2E' };
+  const SUBJ_ICON = { math: 'sigma', physics: 'atom', chemistry: 'flask', chinese: 'hanzi' };
+  CUR.subjects.forEach(s => { if (PALETTE[s.id]) s.color = PALETTE[s.id]; s.ico = SUBJ_ICON[s.id]; });
   const LESSON_CONTENT = window.LESSONS || {};
 
   /* ----------------------------------------------------------------- question bank
      Questions arrive one chapter at a time (js/data.js). BANK keeps their original order. */
   const BANK = [];
   const QBY = {};
-  const DATA = (window.CSCA && CSCA.M) || { n: { subj: {}, lesson: {}, exam: {}, paper: {} } };
+  const DATA = (window.CSCA && CSCA.M) || { n: { subj: {}, lesson: {}, byExam: {}, paper: {} } };
   function addQuestions(arr) {
     // some short Chinese stems omit the givens: append the formulas that appear in the English stem
     arr.forEach(q => {
@@ -82,7 +85,7 @@
   let user = safeGet('meep:session');
   let D = null;
   function dataKey() { return 'meep:u:' + (user ? user.sub : 'anon'); }
-  function loadData() { D = Object.assign({ ans: {}, les: {}, act: {}, mocks: [], plan: null, xp: 0, last: null }, safeGet(dataKey()) || {}); }
+  function loadData() { D = Object.assign({ ans: {}, les: {}, act: {}, mocks: [], plan: null, xp: 0, last: null }, safeGet(dataKey()) || {}); if (window.MEEP_ENGINE) MEEP_ENGINE.ensure(); }
   function saveData() { safeSet(dataKey(), D); cloudChanged(); }
   /* ---------- مكان توقف الطالب في كل مادة: الدرس، والقسم داخل الدرس، ونسبة ما قرأه ---------- */
   const SEC_IDS = ['s-ki', 's-f', 's-sim', 's-ex', 's-q'];
@@ -91,6 +94,7 @@
     const l = CUR.lessonById[lid]; if (!l) return;
     D.at = D.at || {}; const prev = D.at[l.s];
     D.at[l.s] = Object.assign({ l: lid, ts: Date.now(), p: 0, sec: '' }, prev && prev.l === lid ? { p: prev.p || 0, sec: prev.sec || '' } : {}, extra || {});
+    D.lo = D.lo || {}; const lo = D.lo[lid] || { p: 0 }; D.lo[lid] = { p: Math.max(lo.p || 0, D.at[l.s].p || 0), t: Date.now() };
     saveData();
   }
   function lessonPos() {
@@ -121,16 +125,17 @@
     const mk = safeGet(rk('mock')); if (mk && mk.sig) { const [ss, ee] = mk.sig.split('|'); if (SUBJ[ss]) extra.push('<a class="cont-item" href="#/mock/' + ss + (ee ? '?exam=' + ee : '') + '" style="--c:' + SUBJ[ss].color + '"><span class="sym">⏱</span><span class="tx"><small>' + T3('اختبار لم يكتمل', 'Unfinished mock exam', '未完成的模拟考') + ' · ' + L(SUBJ[ss].name) + '</small><b>' + T3('بقي ', '', '剩余 ') + N(Math.ceil((mk.left || 0) / 60000)) + T3(' دقيقة — الوقت متوقف حتى تعود', ' min left — paused until you return', ' 分钟 — 计时已暂停') + '</b></span><span class="go">' + T3('كمّل', 'Continue', '继续') + (ar ? ' ←' : ' →') + '</span></a>'); }
     if (!it.length && !extra.length) return '';
     return '<section class="cont"><h2>↩ ' + T3('كمّل من حيث توقفت', 'Continue where you left off', '从上次停下的地方继续') + '</h2><div class="cont-list">' + extra.join('') + it.map(x =>
-      '<a class="cont-item" href="#/lesson/' + x.l.id + '" style="--c:' + x.s.color + '"><span class="sym">' + x.s.sym + '</span><span class="tx"><small>' + L(x.s.name) + ' · ' + t('lesson') + ' ' + lessonNum(x.s, x.l) + '</small><b>' + L(x.l.title) + '</b><em>' +
+      '<a class="cont-item" href="#/lesson/' + x.l.id + '" style="--c:' + x.s.color + '"><span class="sym">' + ICO(x.s.ico) + '</span><span class="tx"><small>' + L(x.s.name) + ' · ' + t('lesson') + ' ' + lessonNum(x.s, x.l) + '</small><b>' + L(x.l.title) + '</b><em>' +
       (x.next ? T3('أنهيت «' + esc(x.doneTitle) + '» — هذا الدرس التالي', 'You finished “' + esc(x.doneTitle) + '” — this is next', '已完成「' + esc(x.doneTitle) + '」— 下一课') : x.p > .03 ? T3('وصلت إلى', 'You reached', '读到') + (x.sec ? ': ' + esc(secName(x.sec, x.l.id)) : '') + ' · ' + N(Math.round(x.p * 100)) + '%' : T3('فتحته ولم تكمله', 'Opened, not finished', '已打开，未完成')) +
       '</em><span class="bar"><i style="width:' + Math.round((x.next ? 0 : x.p) * 100) + '%"></i></span></span><span class="go">' + T3('كمّل', 'Continue', '继续') + (ar ? ' ←' : ' →') + '</span></a>').join('') + '</div></section>';
   }
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   function act(field, n) { const k = today(); D.act[k] = D.act[k] || { q: 0, c: 0, m: 0, l: 0 }; D.act[k][field] = (D.act[k][field] || 0) + (n || 1); }
-  function recordAnswer(q, ok) {
+  function recordAnswer(q, ok, info) {
     const prev = D.ans[q.id];
     D.ans[q.id] = [ok ? 1 : 0, Date.now(), prev ? prev[2] + 1 : 1];
     act('q'); if (ok) { act('c'); D.xp += prev && prev[0] ? 2 : 10; }
+    if (window.MEEP_ENGINE) try { MEEP_ENGINE.onAnswer(q, ok, info || {}); } catch (e) { console.error(e); }
     saveData();
   }
 
@@ -309,6 +314,7 @@
     o.certPass = Object.assign({}, b.certPass || {}); Object.keys(a.certPass || {}).forEach(k => { const x = a.certPass[k], y = o.certPass[k]; if (!y || x.score > y.score) o.certPass[k] = x; });
     o.at = Object.assign({}, b.at || {}); Object.keys(a.at || {}).forEach(k => { const x = a.at[k], y = o.at[k]; if (!y || (x.ts || 0) >= (y.ts || 0)) o.at[k] = x; });
     o.plan = a.plan || b.plan || null;
+    if (window.MEEP_ENGINE) MEEP_ENGINE.merge(o, a, b);
     return o;
   }
   function cloudSignIn(u) {
@@ -354,9 +360,9 @@
   /* ----------------------------------------------------------------- app shell */
   function renderShell() {
     const nav = [
-      ['home', '⌂', t('home')],
-      ['subject/math', '∑', t('math'), 'math'], ['subject/physics', '⚛', t('physics'), 'physics'], ['subject/chemistry', '⚗', t('chemistry'), 'chemistry'], ['subject/chinese', '中', t('chinese'), 'chinese'],
-      ['bank', '❖', t('bank')], ['mocks', '⏱', t('mocks')], ['plan', '🗓', t('plan')], ['progress', '▥', t('progress')], ['settings', '⚙', t('settings')], ['about', 'ℹ', t('about')]
+      ['home', 'home', t('home')],
+      ['subject/math', 'sigma', t('math'), 'math'], ['subject/physics', 'atom', t('physics'), 'physics'], ['subject/chemistry', 'flask', t('chemistry'), 'chemistry'], ['subject/chinese', 'hanzi', t('chinese'), 'chinese'],
+      ['bank', 'layers', t('bank')], ['mocks', 'timer', t('mocks')], ['plan', 'calendar', t('plan')], ['progress', 'chart', t('progress')], ['settings', 'gear', t('settings')], ['about', 'info', t('about')]
     ];
     const cnt = s => N(((DATA.n.subj || {})[s] || {}).t || 0);
     $('#root').innerHTML = `
@@ -364,13 +370,7 @@
       <aside class="side" id="side">
         <a class="brand" href="#/home"><img src="../assets/brand/meep-mark.webp" alt="MEEP"><div><b>${t('brand')}</b><small>${t('brandSub')}</small></div></a>
         <nav class="nav" id="nav">
-          ${nav.slice(0, 1).map(navItem).join('')}
-          <div class="nav-cap">${t('subjects')}</div>
-          ${nav.slice(1, 5).map(n => navItem(n, cnt(n[3]))).join('')}
-          <div class="nav-cap">CSCA</div>
-          ${nav.slice(5, 7).map(n => navItem(n)).join('')}
-          ${(window.MEEP_FEATURES ? MEEP_FEATURES.nav() : []).map(n => navItem(n)).join('')}
-          ${nav.slice(7).map(n => navItem(n)).join('')}
+          ${window.MEEP_UI ? MEEP_UI.nav() : nav.slice(0, 1).map(navItem).join('') + '<div class="nav-cap">' + t('subjects') + '</div>' + nav.slice(1, 5).map(n => navItem(n, cnt(n[3]))).join('') + '<div class="nav-cap">CSCA</div>' + nav.slice(5).map(n => navItem(n)).join('')}
         </nav>
         <div class="side-foot">
           <div class="des"><span class="av">ب</span><div><b>${t('designerName')}</b>${t('designerRole')}</div></div>
@@ -380,16 +380,19 @@
       </aside>
       <div class="main">
         <header class="top">
-          <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+          <button class="menu" id="menuBtn" aria-label="Menu">${ICO('menu')}</button>
           <div class="search"><input id="q" placeholder="${t('search')}" autocomplete="off"><div class="search-res hidden" id="qres"></div></div>
           <div class="top-right">
             ${langPills()}
-            <button type="button" class="user-chip" id="accChip" data-mep-acc style="cursor:pointer;font:inherit;color:inherit" title="${user.cloud ? esc(user.email) : (prefs.lang === 'ar' ? 'احفظ تقدمك في حساب ليظهر على كل الأجهزة' : prefs.lang === 'zh' ? '登录账户以同步进度' : 'Save your progress to an account')}">${user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ph">' + (user.cloud ? '☁️' : '👤') + '</span>'}<span>${esc(user.name)}${user.cloud ? '' : ' · ' + (prefs.lang === 'ar' ? 'احفظ تقدمك' : prefs.lang === 'zh' ? '保存进度' : 'Save progress')}</span></button>
-            <button type="button" class="btn ghost sm" id="viewBtn" title="${desk() ? (prefs.lang === 'ar' ? 'عرض الجوال' : prefs.lang === 'zh' ? '手机视图' : 'Phone view') : (prefs.lang === 'ar' ? 'عرض الكمبيوتر' : prefs.lang === 'zh' ? '电脑视图' : 'Computer view')}">${desk() ? '📱' : '🖥'}</button>
-            <button class="btn ghost sm" id="outBtn" title="${t('signOut')}">⎋</button>
+            <button type="button" class="user-chip" id="accChip" data-mep-acc style="cursor:pointer;font:inherit;color:inherit" title="${user.cloud ? esc(user.email) : (prefs.lang === 'ar' ? 'احفظ تقدمك في حساب ليظهر على كل الأجهزة' : prefs.lang === 'zh' ? '登录账户以同步进度' : 'Save your progress to an account')}">${user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ph">' + ICO(user.cloud ? 'cloud' : 'user') + '</span>'}<span>${esc(user.name)}${user.cloud ? '' : ' · ' + (prefs.lang === 'ar' ? 'احفظ تقدمك' : prefs.lang === 'zh' ? '保存进度' : 'Save progress')}</span></button>
+            <button type="button" class="btn ghost sm asst-top" id="asstBtn" title="${prefs.lang === 'ar' ? 'المساعد' : prefs.lang === 'zh' ? '学习助手' : 'Assistant'}" aria-label="${prefs.lang === 'ar' ? 'المساعد' : prefs.lang === 'zh' ? '学习助手' : 'Assistant'}">${ICO('chat')}</button>
+            <button type="button" class="btn ghost sm" id="themeBtn" title="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}" aria-label="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}">${ICO(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}</button>
+            <button type="button" class="btn ghost sm" id="viewBtn" title="${desk() ? (prefs.lang === 'ar' ? 'عرض الجوال' : prefs.lang === 'zh' ? '手机视图' : 'Phone view') : (prefs.lang === 'ar' ? 'عرض الكمبيوتر' : prefs.lang === 'zh' ? '电脑视图' : 'Computer view')}">${ICO(desk() ? 'phone' : 'desktop')}</button>
+            <button class="btn ghost sm" id="outBtn" title="${t('signOut')}" aria-label="${t('signOut')}">${ICO('logout')}</button>
           </div>
         </header>
         <main class="view" id="view" tabindex="-1"></main>
+        ${window.MEEP_UI ? MEEP_UI.tabbar() : ''}
         <footer class="foot">
           <span>© ${new Date().getFullYear()} <b>${t('brand')}</b> — ${t('brandSub')}</span>
           <span>${t('designer')}</span>
@@ -400,7 +403,9 @@
     bindLang($('#root'));
     $('#outBtn').onclick = signOut;
     $('#viewBtn').onclick = () => { try { localStorage.setItem('mep-view', desk() ? 'phone' : 'desk'); } catch (e) {} location.reload(); };
-    $('#accChip').onclick = () => { if (window.MEPAccount) MEPAccount.open(); };
+    $('#accChip').onclick = () => { if (window.MEEP_UI) MEEP_UI.accountDialog(false); else if (window.MEPAccount) MEPAccount.open(); };
+    $('#asstBtn').onclick = () => { if (window.Assistant && Assistant.toggle) Assistant.toggle(); };
+    $('#themeBtn').onclick = () => { const dark = document.documentElement.dataset.theme === 'dark'; prefs.theme = dark ? 'light' : 'dark'; savePrefs(); applyPrefs(); $('#themeBtn').innerHTML = ICO(dark ? 'moon' : 'sun'); };
     $('#menuBtn').onclick = () => toggleSide(true);
     // أي اختيار من القائمة يغلقها فوراً، حتى لو كان الطالب في نفس الصفحة
     $('#side').addEventListener('click', e => {
@@ -411,7 +416,8 @@
     setupSearch();
   }
   function navItem(n, count) {
-    return '<a href="#/' + n[0] + '" data-r="' + n[0] + '"><span class="ico">' + n[1] + '</span>' + n[2] + (count != null ? '<span class="cnt">' + count + '</span>' : '') + '</a>';
+    const ic = window.ICO && ICO(n[1]);
+    return '<a href="#/' + n[0] + '" data-r="' + n[0] + '"><span class="ico">' + (ic || n[1]) + '</span>' + n[2] + (count != null ? '<span class="cnt">' + count + '</span>' : '') + '</a>';
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSide(false); });
   function desk() { try { return localStorage.getItem('mep-view') === 'desk'; } catch (e) { return false; } }
@@ -443,7 +449,12 @@
   function needsFor(p0, parts, params) {
     const s = params.get('s'), one = s && SUBJ[s] ? [s] : 'all';
     switch (p0) {
-      case 'home': case 'mocks': case 'plan': case 'settings': case 'about': case 'courses': case 'course': case 'watch': return null;
+      case 'home': case 'mocks': case 'plan': case 'settings': case 'about': case 'courses': case 'course': case 'watch': case 'start': case 'learn': case 'week': case 'admin': return null;
+      case 'adaptive': { const l = CUR.lessonById[params.get('l')]; if (l) return { units: [l.u], les: [l.s] }; return { subj: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all'), les: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all') }; }
+      case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all' };
+      case 'weekly': return { subj: s && SUBJ[s] ? [s] : 'all' };
+      case 'lab': return { sims: true, les: 'all' };
+      case 'report': return { subj: 'all', les: 'all' };
       case 'studio': return { les: ['math'] };
       case 'subject': return SUBJ[parts[1]] ? { subj: [parts[1]], les: [parts[1]] } : null;
       case 'lesson': { const l = CUR.lessonById[parts[1]]; return l ? { units: [l.u], les: [l.s], sims: true } : null; }
@@ -473,7 +484,7 @@
     const [path, qs] = h.split('?');
     const parts = path.split('/');
     const params = new URLSearchParams(qs || '');
-    $$('#nav a').forEach(a => a.classList.toggle('on', path === a.dataset.r || (parts[0] === 'subject' && a.dataset.r === path) || (parts[0] === 'lesson' && CUR.lessonById[parts[1]] && a.dataset.r === 'subject/' + CUR.lessonById[parts[1]].s)));
+    $$('#nav a, .btab a').forEach(a => { const on = path === a.dataset.r || (parts[0] === 'subject' && a.dataset.r === path) || (parts[0] === 'lesson' && CUR.lessonById[parts[1]] && a.dataset.r === 'subject/' + CUR.lessonById[parts[1]].s); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     toggleSide(false);
     const v = $('#view');
     const views = { home: vHome, subject: () => vSubject(parts[1]), lesson: (v2, p2) => vLesson(parts[1], v2, p2), bank: vBank, practice: vPractice, mocks: vMocks, mock: () => vMockRun(parts[1], params), plan: vPlan, progress: vProgress, settings: vSettings, about: vAbout, q: () => vSingle(parts[1]) };
@@ -550,15 +561,25 @@
   /* interactive question card. opts: {onAnswer, num, mock:{sel, onSelect}, review} */
   function questionCard(q, o) {
     o = o || {};
-    const L8 = 'ABCDEFGH';
+    const L8 = 'ABCDEFGH', t0 = Date.now(), E = window.MEEP_ENGINE;
     const el = document.createElement('div');
     el.className = 'qcard';
-    el.innerHTML = `<div class="qhead"><span class="qnum">${N(o.num || '•')}</span>${srcPill(q)}${topicPill(q)}${diffPill(q)}${o.mock ? '' : '<button type="button" class="pill asst-ask">🤖 ' + t('askAssistant') + '</button>'}</div>
+    el.dataset.id = q.id;
+    const tools = o.mock ? '' : '<span class="qtools">' +
+      (E ? '<button type="button" class="qt-b qt-save' + (E.isSaved(q.id) ? ' on' : '') + '" title="' + esc(T3('احفظ السؤال', 'Save question', '收藏题目')) + '" aria-label="' + esc(T3('احفظ السؤال', 'Save question', '收藏题目')) + '" aria-pressed="' + (E.isSaved(q.id) ? 'true' : 'false') + '">' + ICO('bookmark') + '</button>' +
+        '<button type="button" class="qt-b qt-note" title="' + esc(T3('ملاحظتي', 'My note', '我的笔记')) + '" aria-label="' + esc(T3('ملاحظتي', 'My note', '我的笔记')) + '">' + ICO('note') + '</button>' : '') +
+      '<button type="button" class="qt-b qt-report" title="' + esc(T3('بلّغ عن خطأ في السؤال', 'Report a problem', '报告题目问题')) + '" aria-label="' + esc(T3('بلّغ عن خطأ في السؤال', 'Report a problem', '报告题目问题')) + '">' + ICO('flag') + '</button>' +
+      '<button type="button" class="qt-b asst-ask" title="' + esc(t('askAssistant')) + '">' + ICO('spark') + '<span>' + t('askAssistant') + '</span></button></span>';
+    el.innerHTML = `<div class="qhead"><span class="qnum">${N(o.num || '•')}</span>${srcPill(q)}${topicPill(q)}${diffPill(q)}${tools}</div>
+      ${o.reason ? '<div class="q-why">' + ICO('route') + '<span>' + esc(o.reason) + '</span></div>' : ''}
       <div class="qtext">${qStem(q)}</div>
       <div class="opts">${q.o.map((op, i) => '<button class="opt" data-i="' + i + '"><span class="L">' + L8[i] + '</span><span class="' + (q.s === 'chinese' ? 'zh' : '') + '">' + optText(op, q) + '</span></button>').join('')}</div>
       <div class="qfoot"></div>`;
     const opts = $$('.opt', el), foot = $('.qfoot', el);
-    const ab = $('.asst-ask', el); if (ab) ab.onclick = () => window.Assistant && Assistant.openFor(q);
+    const ab = $('.asst-ask', el); if (ab) ab.onclick = () => window.Assistant && Assistant.openFor(q, el._sel);
+    const sb = $('.qt-save', el); if (sb) sb.onclick = () => { const on = E.toggleSave(q.id); sb.classList.toggle('on', !!on); sb.setAttribute('aria-pressed', on ? 'true' : 'false'); toast(on ? T3('حُفظ في «أسئلتي المحفوظة»', 'Saved to “My saved questions”', '已收藏') : T3('أُزيل من المحفوظات', 'Removed from saved', '已取消收藏')); };
+    const nbt = $('.qt-note', el); if (nbt) nbt.onclick = () => noteBox(el, 'q:' + q.id);
+    const rb = $('.qt-report', el); if (rb) rb.onclick = () => reportBox(el, q);
     if (o.mock) {
       if (o.mock.sel != null) opts[o.mock.sel].classList.add('sel');
       opts.forEach(b => b.onclick = () => { opts.forEach(x => x.classList.remove('sel')); b.classList.add('sel'); o.mock.onSelect(+b.dataset.i); });
@@ -574,15 +595,45 @@
     let done = false;
     opts.forEach(b => b.onclick = () => {
       if (done) return; done = true;
-      const i = +b.dataset.i, ok = i === q.a;
+      const i = +b.dataset.i, ok = i === q.a; el._sel = i;
       opts.forEach(x => x.disabled = true);
-      b.classList.add(ok ? 'ok' : 'no'); opts[q.a].classList.add('ok');
-      recordAnswer(q, ok);
-      if (ok && window.MEPCelebrate) MEPCelebrate(b);
-      foot.innerHTML = '<div style="margin-top:14px"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ ' + t('correct') : '✗ ' + t('wrong')) + '</span></div>' + solHTML(q);
+      b.classList.add(ok ? 'ok' : 'no', 'pick'); opts[q.a].classList.add('ok');
+      recordAnswer(q, ok, { sel: i, ms: Date.now() - t0, review: !!o.srs });
+      foot.innerHTML = '<div style="margin-top:14px"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? ICO('check') + ' ' + t('correct') : ICO('x') + ' ' + t('wrong')) + '</span></div>' + solHTML(q);
       if (o.onAnswer) o.onAnswer(ok);
     });
     return el;
+  }
+
+  const T3 = (a, e, z) => prefs.lang === 'ar' ? a : prefs.lang === 'zh' ? z : e;
+  function noteBox(el, key) {
+    const E = window.MEEP_ENGINE; let box = $('.q-note', el);
+    if (box) { box.remove(); return; }
+    box = document.createElement('div'); box.className = 'q-note';
+    box.innerHTML = '<label>' + ICO('note') + ' ' + T3('ملاحظتي على هذا السؤال (تُحفظ تلقائيًا)', 'My note on this question (saved automatically)', '我的笔记（自动保存）') + '<textarea rows="3" maxlength="4000"></textarea></label>';
+    const ta = $('textarea', box); ta.value = E.note(key);
+    let tm = null; ta.oninput = () => { clearTimeout(tm); tm = setTimeout(() => E.setNote(key, ta.value), 400); };
+    el.appendChild(box); ta.focus();
+  }
+  function reportBox(el, q) {
+    let box = $('.q-report', el);
+    if (box) { box.remove(); return; }
+    box = document.createElement('div'); box.className = 'q-report';
+    const kinds = [['answer', T3('الإجابة الصحيحة خاطئة', 'The marked answer is wrong', '答案有误')], ['text', T3('خطأ في نص السؤال أو الترجمة', 'Error in the text or translation', '题干或翻译有误')], ['solution', T3('الشرح غير واضح أو خاطئ', 'The explanation is unclear or wrong', '解析不清或有误')], ['other', T3('أخرى', 'Other', '其他')]];
+    box.innerHTML = '<b>' + T3('بلاغ عن السؤال ', 'Report question ', '报告题目 ') + esc(q.id) + '</b><div class="seg">' + kinds.map((k, i) => '<button type="button" data-k="' + k[0] + '" class="' + (i ? '' : 'on') + '">' + esc(k[1]) + '</button>').join('') + '</div><textarea rows="2" maxlength="1000" placeholder="' + esc(T3('اشرح المشكلة باختصار', 'Describe the problem briefly', '简要说明问题')) + '"></textarea><div class="row"><button type="button" class="btn sm">' + T3('أرسل البلاغ', 'Send report', '提交') + '</button><span class="muted r-msg"></span></div>';
+    let kind = 'answer';
+    $$('.seg button', box).forEach(b => b.onclick = () => { kind = b.dataset.k; $$('.seg button', box).forEach(x => x.classList.toggle('on', x === b)); });
+    $('.btn', box).onclick = () => {
+      const rec = { id: q.id, kind, text: $('textarea', box).value.trim().slice(0, 1000), lang: prefs.lang, ts: Date.now() };
+      const msg = $('.r-msg', box);
+      const send = window.MEEP_ADMIN_API && MEEP_ADMIN_API.report ? MEEP_ADMIN_API.report(rec) : Promise.reject(new Error('offline'));
+      send.then(() => { msg.textContent = T3('وصل البلاغ، شكرًا لك.', 'Report received, thank you.', '已收到，谢谢。'); }, () => {
+        const pend = safeGet('meep:reports') || []; pend.push(rec); safeSet('meep:reports', pend.slice(-50));
+        msg.textContent = T3('حُفظ البلاغ على جهازك وسيُرسل عند توفر الاتصال بالخادم.', 'Saved on this device; it will be sent when the server is reachable.', '已保存在本机，联网后发送。');
+      });
+      $('.btn', box).disabled = true;
+    };
+    el.appendChild(box);
   }
 
   /* ----------------------------------------------------------------------- views */
@@ -627,7 +678,7 @@
   function subjCard(s) {
     const st = subjectStats(s.id);
     return `<a class="card subj-card" href="#/subject/${s.id}">
-      <div class="row" style="justify-content:space-between"><span class="sym" style="background:${s.color}">${s.sym}</span>${ring(st.lessons ? st.lessonsDone / st.lessons : 0, s.color)}</div>
+      <div class="row" style="justify-content:space-between"><span class="sym" style="background:${s.color}">${ICO(s.ico)}</span>${ring(st.lessons ? st.lessonsDone / st.lessons : 0, s.color)}</div>
       <h3>${L(s.name)}</h3>
       <div class="muted" style="font-size:14px">${N(st.lessons)} ${t('lessons')} · ${N(st.total)} ${t('questions')}</div>
       <div class="bar"><i style="width:${st.total ? st.attempted / st.total * 100 : 0}%;background:${s.color}"></i></div>
@@ -653,8 +704,9 @@
     if (!tasks.length) {
       // recommended: next unfinished lessons + weak practice
       const rec = [];
-      CUR.subjects.forEach(s => { const l = s.units.flatMap(u => u.lessons).find(l => !D.les[l.id]); if (l) rec.push({ type: 'lesson', id: l.id }); });
-      rec.push({ type: 'practice', s: 'math', n: 10 });
+      const mine = window.MEEP_UI ? MEEP_UI.mySubjects() : CUR.subjects.map(s => s.id);
+      CUR.subjects.filter(s => mine.includes(s.id)).forEach(s => { const l = s.units.flatMap(u => u.lessons).find(l => !D.les[l.id]); if (l) rec.push({ type: 'lesson', id: l.id }); });
+      rec.push({ type: 'practice', s: mine[0] || 'math', n: 10 });
       tasks = rec.slice(0, 5).map((x, i) => Object.assign({ key: 'rec:' + i }, x));
       box.insertAdjacentHTML('beforebegin', '<div class="muted" style="font-size:13px;margin-bottom:6px">' + t('recommended') + ' · <a href="#/plan">' + t('planTitle') + '</a></div>');
     }
@@ -697,7 +749,7 @@
     const st = subjectStats(sid);
     v.innerHTML = `
       <div class="crumbs"><a href="#/home">${t('home')}</a> / ${L(s.name)}</div>
-      <div class="subj-head"><span class="sym" style="background:${s.color}">${s.sym}</span><div><h1 style="margin:0">${L(s.name)}</h1><div class="muted">${L(s.desc)}</div></div></div>
+      <div class="subj-head"><span class="sym" style="background:${s.color}">${ICO(s.ico)}</span><div><h1 style="margin:0">${L(s.name)}</h1><div class="muted">${L(s.desc)}</div></div></div>
       ${(() => { const x = contItems().find(c => c.s.id === sid); if (!x) return ''; const ar = prefs.lang === 'ar', zh = prefs.lang === 'zh'; return '<a class="cont-item cont-one" href="#/lesson/' + x.l.id + '" style="--c:' + s.color + '"><span class="sym">📍</span><span class="tx"><small>' + (x.next ? (ar ? 'الدرس التالي لك' : zh ? '你的下一课' : 'Your next lesson') : (ar ? 'وقفت هنا' : zh ? '你停在这里' : 'You stopped here')) + ' · ' + t('lesson') + ' ' + lessonNum(s, x.l) + '</small><b>' + L(x.l.title) + '</b>' + (!x.next && x.p > .03 ? '<em>' + (x.sec ? esc(secName(x.sec, x.l.id)) + ' · ' : '') + N(Math.round(x.p * 100)) + '%</em>' : '') + '</span><span class="go">' + (ar ? 'كمّل ←' : zh ? '继续 →' : 'Continue →') + '</span></a>'; })()}
       <div class="grid g4" style="margin-bottom:22px">
         <div class="card kpi"><span class="l">${t('lessonsDone')}</span><span class="v">${N(st.lessonsDone)} / ${N(st.lessons)}</span></div>
@@ -825,7 +877,7 @@
   /* ------------------------------------------------------------- question bank */
   function vBank(v, params) {
     const st = { s: params.get('s') || 'all', src: params.get('src') || 'all', l: params.get('l') || 'all', d: 'all', exam: params.get('exam') || 'all', page: 1 };
-    const examKeys = Object.keys(EXAMS).filter(k => st.s === 'all' ? (DATA.n.exam || {})[k] : (DATA.n.paper || {})[k + '|' + st.s]);
+    const examKeys = Object.keys(EXAMS).filter(k => st.s === 'all' ? (DATA.n.byExam || {})[k] : (DATA.n.paper || {})[k + '|' + st.s]);
     function filtered() {
       return BANK.filter(q => (st.s === 'all' || q.s === st.s) && (st.l === 'all' || q.l === st.l) && (st.d === 'all' || String(q.d || 2) === st.d) &&
         (st.src === 'all' || (st.src === 'exam' ? q.src && q.src.k !== 'trial' : !q.src || q.src.k === 'trial')) && (st.exam === 'all' || (q.src && q.src.exam === st.exam)));
@@ -862,7 +914,7 @@
   function qRow(q, i) {
     const r = D.ans[q.id];
     const stem = q.s === 'chinese' ? '<span class="zh">' + R(q.q.zh, 'none') + '</span>' : R(L(q.q), ctxOf(q));
-    return `<div class="qrow" data-id="${q.id}"><span class="qnum" style="background:${SUBJ[q.s].color}">${SUBJ[q.s].sym}</span>
+    return `<div class="qrow" data-id="${q.id}"><span class="qnum" style="background:${SUBJ[q.s].color}">${ICO(SUBJ[q.s].ico)}</span>
       <div><div class="qt">${stem}</div><div class="tags">${srcPill(q)}${diffPill(q)}<span class="pill">${esc(L((CUR.lessonById[q.l] || {}).title))}</span></div></div>
       <span>${r ? (r[0] ? '<span class="pill ok">✓</span>' : '<span class="pill" style="color:var(--bad)">✗</span>') : ''}</span></div>`;
   }
@@ -925,7 +977,7 @@
       <h1>⏱ ${t('mockTitle')}</h1><p class="muted">${t('mockDesc')}</p>
       ${(() => { const sv = safeGet(rk('mock')); if (!sv || !sv.sig) return ''; const [ss, ee] = sv.sig.split('|'); if (!SUBJ[ss]) return ''; const href = '#/mock/' + ss + (ee ? '?exam=' + ee : ''); const done = (sv.sel || []).filter(x => x != null).length; const ar = prefs.lang === 'ar', zh = prefs.lang === 'zh';
         return '<div class="card" style="border:2px solid var(--gold,#d97b1f);margin-bottom:16px"><h3>↩ ' + (ar ? 'لديك اختبار غير مكتمل' : zh ? '你有未完成的模考' : 'You have an unfinished exam') + '</h3><p class="muted">' + L(SUBJ[ss].name) + ' — ' + (ar ? 'أجبت ' : '') + N(done) + ' ' + t('of') + ' ' + N((sv.ids || []).length) + ' — ' + (ar ? 'بقي ' : '') + N(Math.ceil((sv.left || 0) / 60000)) + ' ' + t('minutes') + '</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="' + href + '">' + (ar ? 'أكمل من حيث توقفت' : zh ? '继续' : 'Continue') + '</a><a class="btn ghost" href="' + href + (ee ? '&' : '?') + 'new=1">' + (ar ? 'ابدأ اختباراً جديداً' : zh ? '重新开始' : 'Start a new one') + '</a></div></div>'; })()}
-      <div class="grid g4">${CUR.subjects.map(s => `<div class="card subj-card"><span class="sym" style="background:${s.color}">${s.sym}</span><h3>${L(s.name)}</h3>
+      <div class="grid g4">${CUR.subjects.map(s => `<div class="card subj-card"><span class="sym" style="background:${s.color}">${ICO(s.ico)}</span><h3>${L(s.name)}</h3>
         <div class="muted">${N(MOCK_FMT[s.id].n)} ${t('questions')} · ${N(MOCK_FMT[s.id].min)} ${t('minutes')}</div>
         <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="#/mock/${s.id}">${t('startMock')}</a><a class="btn ghost" href="#/mock/${s.id}?instant=1">${(prefs.lang === 'ar' ? '⚡ مع الحل الفوري' : prefs.lang === 'zh' ? '⚡ 即时解析' : '⚡ Instant solutions')}</a></div></div>`).join('')}</div>
       <div class="sec-h"><h2>★ ${prefs.lang === 'ar' ? 'محاكاة اختبارات حقيقية سابقة' : prefs.lang === 'zh' ? '历年真题模考' : 'Replay real past exams'}</h2></div>
@@ -994,7 +1046,7 @@
     cleanup = () => { persist(); clearInterval(iv); window.removeEventListener('pagehide', onHide); document.removeEventListener('visibilitychange', onHide); };
     function finish() {
       if (finished) return; finished = true; clearInterval(iv); rmKey('mock');
-      let score = 0; qs.forEach((q, i) => { if (sel[i] != null) { const ok = sel[i] === q.a; if (ok) score++; recordAnswer(q, ok); } });
+      let score = 0; qs.forEach((q, i) => { if (sel[i] != null) { const ok = sel[i] === q.a; if (ok) score++; recordAnswer(q, ok, { sel: sel[i], mock: true }); } });
       D.mocks.push({ s: sid, exam, score, total, date: Date.now(), dur: minutes * 60000 - Math.max(0, end - Date.now()) }); D.xp += 50; saveData();
       // per-lesson breakdown
       const by = {}; qs.forEach((q, i) => { by[q.l] = by[q.l] || [0, 0]; by[q.l][1]++; if (sel[i] === q.a) by[q.l][0]++; });
@@ -1121,7 +1173,7 @@
   }
   function vAbout(v) {
     const c = bankCounts();
-    const ex = Object.keys(EXAMS).map(k => ({ k, e: EXAMS[k], n: (DATA.n.exam || {})[k] || 0 })).filter(x => x.n);
+    const ex = Object.keys(EXAMS).map(k => ({ k, e: EXAMS[k], n: (DATA.n.byExam || {})[k] || 0 })).filter(x => x.n);
     v.innerHTML = `<div class="crumbs"><a href="#/home">${t('home')}</a> / ${t('about')}</div>
       <div class="hero"><div class="row" style="gap:18px"><img src="../assets/brand/meep-mark.webp" alt="MEEP" style="width:86px;height:86px;object-fit:contain;position:relative"><div><h1 style="margin:0">${t('brand')}</h1><div style="color:var(--gold-2);font-weight:800">${t('brandSub')}</div><p style="margin:6px 0 0">${t('tagline')}</p></div></div></div>
       <div class="grid g2" style="margin-top:18px">
@@ -1139,7 +1191,8 @@
   function boot() {
     applyPrefs();
     if (window.Assistant) Assistant.unmount();
-    if (!user) { renderGate(); return; }
+    if (!user) { document.documentElement.classList.remove('has-ses'); if (!(window.MEEP_UI && MEEP_UI.landing())) renderGate(); return; }
+    document.documentElement.classList.add('has-ses');
     loadData();
     renderShell();
     let restoreY = 0;
@@ -1159,6 +1212,9 @@
   }
   window.addEventListener('hashchange', route);
   const weak = () => Object.values(CUR.lessonById).map(l => ({ l, st: lessonStats(l.id) })).filter(x => x.st.attempted >= 2).map(x => ({ l: x.l, acc: x.st.acc })).filter(x => x.acc < 0.7).sort((a, b) => a.acc - b.acc);
-  window.MEEP = { BANK, QBY, CUR, R, L, t, N, questionCard, weak, SUBJ, LESSONS: LESSON_CONTENT, prefs: () => prefs, data: () => D, save: saveData, record: recordAnswer, user: () => user };
+  window.MEEP = { BANK, QBY, CUR, R, L, t, N, questionCard, weak, SUBJ, LESSONS: LESSON_CONTENT, prefs: () => prefs, data: () => D, save: saveData, record: recordAnswer, user: () => user,
+    DATA, EXAMS, MOCK_FMT, esc, $, $$, T3, ring, srcPill, diffPill, topicPill, qStem, solHTML, optText, ctxOf, lessonStats, subjectStats, streak, levelInfo, contItems, contHtml, act, today, shuffle, rng,
+    rk, rsSet, rmKey, safeGet, safeSet, toast, route, signIn: u => signIn(u), signOut: () => signOut(), loadIndex, idx: () => IDX, subjOfId, heatmap, langPills, bindLang, lessonNum, renderTodayTasks, taskRow, taskHref, taskLabel, taskDone, bindTasks,
+    weekCount, planDayIndex, buildPlan, savePrefs, applyPrefs, setCleanup: f => { cleanup = f; }, noteBox, reportBox, exSteps, Rtag, setSession: ids => { sessionIds = ids; }, boot: () => boot(), lessonContent: () => LESSON_CONTENT };
   window.MEEP_BOOT = boot;
 })();

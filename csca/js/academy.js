@@ -18,15 +18,19 @@
   let sb = null, mode = 'demo';
   const loadLib = () => new Promise((res, rej) => {
     if (window.supabase) return res();
-    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+    // the library is hosted on the platform itself (works where public CDNs are blocked); the CDN is only a fallback
+    const add = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = next; document.head.appendChild(s); };
+    add('vendor/supabase-2.121.0.js', () => add('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0', rej));
     /* شبكة بطيئة أو CDN محجوب: لا نترك الأكاديمية معلّقة، نكمل بالوضع المحلي بعد 6 ثوانٍ */
     setTimeout(() => { if (!window.supabase) rej(new Error('supabase-js timeout')); }, 6000);
   });
-  const READY = (async () => {
+  /* loaded on first use only (courses, email sign-in, admin): visitors who never need it do not download it */
+  let readyP = null;
+  const ready = () => readyP || (readyP = (async () => {
     if (CFG.supabaseUrl && CFG.supabaseAnonKey) {
       try { await loadLib(); sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey); mode = 'supabase'; } catch (e) { console.warn('Supabase unavailable', e); }
     }
-  })();
+  })());
   const must = r => { if (r.error) throw r.error; return r.data; };
 
   /* --- Supabase --- */
@@ -114,10 +118,10 @@
     async codes() { return demoLoad().codes || []; },
     async roster() { const d = demoLoad(); return Object.keys(d.enroll).map(cid => ({ user_id: 'demo-user', course_id: cid, created_at: new Date().toISOString(), profile: { name: 'معاينة', email: 'demo@local' } })); }
   };
-  const DB = new Proxy({}, { get: (_, k) => (...a) => READY.then(() => (mode === 'supabase' ? SB : DM)[k](...a)) });
+  const DB = new Proxy({}, { get: (_, k) => (...a) => ready().then(() => (mode === 'supabase' ? SB : DM)[k](...a)) });
 
   /* ------------------------------------------------------------------ helpers */
-  async function signedIn() { await READY; if (mode !== 'supabase') return true; return !!(await SB.me()); }
+  async function signedIn() { await ready(); if (mode !== 'supabase') return true; return !!(await SB.me()); }
   function rich(src) {
     const R = t => MathR.renderText(t, { lang: 'ar', digits: M().prefs().digits, ctx: 'math' }).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
     const out = []; let ul = false;
@@ -153,7 +157,7 @@
   async function vCourses(v) {
     v.innerHTML = '<div class="ac-wrap"><p class="muted">جارٍ التحميل…</p></div>';
     try {
-      await READY;
+      await ready();
       const [courses, mine, prof] = await Promise.all([DB.courses(), DB.myCourseIds().catch(() => []), DB.profile().catch(() => null)]);
       const mineSet = new Set(mine), my = courses.filter(c => mineSet.has(c.id));
       const card = c => '<a class="ac-card" href="#/course/' + c.id + '">' + cover(c) + '<div class="ac-card-b"><h3>' + esc(c.title) + '</h3><p class="muted">' + esc(c.subtitle || '') + '</p>' +
@@ -181,7 +185,7 @@
     const id = seg()[1];
     v.innerHTML = '<div class="ac-wrap"><p class="muted">جارٍ التحميل…</p></div>';
     try {
-      await READY;
+      await ready();
       const [c, outline, mine, pays] = await Promise.all([DB.course(id), DB.outline(id), DB.myCourseIds().catch(() => []), DB.myPays(id).catch(() => [])]);
       if (!c) { v.innerHTML = '<div class="ac-wrap"><p>الدورة غير موجودة.</p><a class="btn" href="#/courses">الدورات</a></div>'; return; }
       const prof = await DB.profile().catch(() => null);
@@ -253,7 +257,7 @@
     const lid = seg()[1];
     v.innerHTML = '<div class="ac-wrap"><p class="muted">جارٍ التحميل…</p></div>';
     try {
-      await READY;
+      await ready();
       const l = await DB.lesson(lid);
       if (!l) { v.innerHTML = '<div class="ac-wrap"><div class="ac-box ac-pad"><h2>🔒 هذا الدرس مغلق</h2><p>اشترك في الدورة لمشاهدته.</p><a class="btn gold" href="#/courses">الدورات</a></div></div>'; return; }
       const [c, outline, comments] = await Promise.all([DB.course(l.course_id), DB.outline(l.course_id), DB.comments(lid).catch(() => [])]);
@@ -297,7 +301,7 @@
 
   /* ------------------------------------------------------------------ admin studio */
   async function vStudio(v) {
-    await READY;
+    await ready();
     const prof = await DB.profile().catch(() => null);
     if (!prof || !prof.is_admin) {
       const who = prof && prof.email ? '<p>أنت داخل الآن بالحساب <b dir="ltr">' + esc(prof.email) + '</b> وهو ليس حساب مشرف. سجّل الخروج منه وادخل ببريد المشرف.</p><button class="btn ghost" id="stOut">تسجيل الخروج من هذا الحساب</button>' : '<p>ادخل ببريد المشرف وكلمة المرور:</p>';
@@ -427,7 +431,6 @@
 
   /* ------------------------------------------------------------------ wiring */
   const F = window.MEEP_FEATURES;
-  mountEmailLogin();
   if (F) {
     Object.assign(F.views, { courses: vCourses, course: vCourse, watch: vWatch, studio: vStudio });
     const nav0 = F.nav; F.nav = () => [['courses', '🎓', 'الدورات']].concat(nav0());
@@ -449,7 +452,7 @@
       if (!email || password.length < 8) { msg.textContent = 'أدخل البريد وكلمة مرور من ٨ أحرف على الأقل.'; return; }
       msg.textContent = '…'; q('eGo').disabled = true;
       try {
-        await READY; if (!sb) throw new Error('الخدمة غير متاحة الآن');
+        await ready(); if (!sb) throw new Error('الخدمة غير متاحة الآن');
         const name = q('eN').value.trim();
         const r = signup ? await sb.auth.signUp({ email, password, options: { data: { full_name: name } } }) : await sb.auth.signInWithPassword({ email, password });
         if (r.error) throw r.error;
@@ -464,7 +467,7 @@
     return box;
   }
   function mountEmailLogin() {
-    READY.then(() => {
+    ready().then(() => {
       const card = $('.gate-card');
       if (mode !== 'supabase' || !card || $('#emailBox')) return;
       const box = emailForm(u => window.MEEP_SIGNIN(u), 'أو بالبريد الإلكتروني'); box.id = 'emailBox';
@@ -480,9 +483,9 @@
     const r = await sb.auth.updateUser({ password: pw }); r.error ? err(r.error) : toast('تم تغيير كلمة المرور');
   }
   window.MEEP_ACADEMY = {
-    mountEmailLogin,
+    mountEmailLogin, emailForm, ready, client: async () => { await ready(); return sb; },
     // Called by app.js with the Google credential after sign-in, so database rules know who the student is.
-    async onGoogle(credential) { await READY; if (sb) { try { await sb.auth.signInWithIdToken({ provider: 'google', token: credential }); } catch (e) { console.warn('Supabase sign-in failed', e); } } },
-    async onSignOut() { await READY; if (sb) { try { await sb.auth.signOut(); } catch (e) { } } }
+    async onGoogle(credential) { await ready(); if (sb) { try { await sb.auth.signInWithIdToken({ provider: 'google', token: credential }); } catch (e) { console.warn('Supabase sign-in failed', e); } } },
+    async onSignOut() { await ready(); if (sb) { try { await sb.auth.signOut(); } catch (e) { } } }
   };
 })();

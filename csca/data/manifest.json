@@ -136,28 +136,7 @@
   "total": 4340,
   "curated": 2541,
   "generated": 1799,
-  "exam": {
-   "2026-03-zh-h": 79,
-   "2025-12": 138,
-   "2026-01": 133,
-   "2026-03": 139,
-   "2026-03-math-mock": 48,
-   "2026-06": 115,
-   "2026-11": 144,
-   "2026-12": 126,
-   "math-hw": 87,
-   "math-bank": 454,
-   "math-book": 170,
-   "2026-04-phys": 48,
-   "phys-book-U6": 27,
-   "phys-book-E": 5,
-   "phys-book-U7": 23,
-   "phys-book-U8": 21,
-   "phys-book-U9": 15,
-   "phys-book-U10": 15,
-   "phys-book-U11": 20,
-   "phys-book-U12": 23
-  },
+  "exam": 1830,
   "trial": 2510,
   "subj": {
    "chinese": {
@@ -406,6 +385,28 @@
     "t": 81,
     "e": 0
    }
+  },
+  "byExam": {
+   "2026-03-zh-h": 79,
+   "2025-12": 138,
+   "2026-01": 133,
+   "2026-03": 139,
+   "2026-03-math-mock": 48,
+   "2026-06": 115,
+   "2026-11": 144,
+   "2026-12": 126,
+   "math-hw": 87,
+   "math-bank": 454,
+   "math-book": 170,
+   "2026-04-phys": 48,
+   "phys-book-U6": 27,
+   "phys-book-E": 5,
+   "phys-book-U7": 23,
+   "phys-book-U8": 21,
+   "phys-book-U9": 15,
+   "phys-book-U10": 15,
+   "phys-book-U11": 20,
+   "phys-book-U12": 23
   },
   "paper": {
    "2026-03-zh-h|chinese": 79,
