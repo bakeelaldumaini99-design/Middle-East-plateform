@@ -144,7 +144,7 @@
       '<header class="lp-top"><a class="lp-brand" href="./"><img src="../assets/brand/meep-mark.webp" alt="" width="40" height="40"><span><b>' + esc(x.brand) + '</b><small>' + esc(x.brandSub) + '</small></span></a>' +
       '<nav class="lp-nav" aria-label="' + esc(x.brand) + '">' + x.nav.map(a => '<a href="' + a[0] + '">' + esc(a[1]) + '</a>').join('') + '</nav>' +
       '<div class="lp-tools"><div class="lang-pills" role="group" aria-label="Language">' + [['ar', 'ع'], ['en', 'EN'], ['zh', '中']].map(([k, l]) => '<button type="button" data-lang="' + k + '" class="' + (lg === k ? 'on' : '') + '" aria-pressed="' + (lg === k) + '">' + l + '</button>').join('') + '</div>' +
-      '<button type="button" class="btn ghost sm" data-act="signin">' + ic('user') + '<span>' + esc(x.signin) + '</span></button></div></header>' +
+      '<button type="button" class="btn ghost sm" data-act="signin" aria-label="' + esc(x.signin) + '">' + ic('user') + '<span>' + esc(x.signin) + '</span></button></div></header>' +
       '<section class="lp-hero"><div class="lp-hero-in"><div class="lp-hero-tx"><span class="lp-eyebrow">' + esc(x.eyebrow) + '</span><h1>' + esc(x.h1) + '</h1><p>' + esc(x.lead) + '</p>' +
       '<div class="lp-cta"><button type="button" class="btn gold lg" data-act="start">' + ic('play') + '<span>' + esc(x.start) + '</span></button>' +
       '<button type="button" class="btn line lg" data-act="place">' + ic('target') + '<span>' + esc(x.place) + '</span></button>' +

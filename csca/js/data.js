@@ -65,9 +65,11 @@
   /* every chapter file of a subject, for "download for offline" */
   function files(s) {
     const out = unitsOf(s).map(u => M.units[u].f);
-    out.push(M.chunks['les-' + s]);
-    if (s === 'chinese') out.push(M.chunks.zh, M.chunks.words);
-    out.push(M.chunks.sims, M.idx);
+    const names = ['les-' + s, 'sims'].concat(s === 'chinese' ? ['zh', 'words'] : []);
+    const all = new Set(); const add = n => { if (all.has(n)) return; all.add(n); (M.deps[n] || []).forEach(add); };
+    names.forEach(add);
+    all.forEach(n => out.push(M.chunks[n]));
+    out.push(M.idx);
     return out.filter(Boolean);
   }
   window.CSCA = { M, need, ready, unit, chunk, index, files, unitsOf, onAdd: f => addHooks.push(f), loadedQuestions: () => questions, SUBJ };

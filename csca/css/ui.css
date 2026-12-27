@@ -415,3 +415,25 @@ html[data-theme="dark"] .vc-tabs a.on { background: var(--gold-a); color: var(--
 .ad-where { display: grid; gap: 8px; padding-inline-start: 18px; }
 .tbl-wrap { overflow-x: auto; }
 @media (max-width: 700px) { .ad-opt { grid-template-columns: 48px 1fr; } .ad-opt input:not([type=radio]) { grid-column: 2; } }
+.off-list { display: grid; gap: 8px; }
+.off-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.off-row b { min-width: 90px; }
+.off-st { flex: 1; font-size: 13px; }
+/* the question column must be allowed to shrink below its content (long palettes and formulas scroll inside) */
+.cbt-body { grid-template-columns: minmax(0, 1fr) 300px; }
+.cbt-main, .cbt-side { min-width: 0; }
+.cbt-nav { flex-wrap: wrap; gap: 8px; }
+@media (max-width: 900px) {
+  .cbt-body { grid-template-columns: minmax(0, 1fr); }
+  .cbt-nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .cbt-nav #nx { grid-column: 2; grid-row: 1; }
+  .cbt-nav #pv { grid-column: 1; grid-row: 1; }
+}
+/* question bank on phones: filters wrap, long exam names shrink, rows stay inside the screen */
+.filters > * { min-width: 0; max-width: 100%; }
+.filters select { max-width: 100%; text-overflow: ellipsis; }
+.filters .seg { flex-wrap: wrap; }
+.qrow { min-width: 0; }
+.qrow > * { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .filters select { flex: 1 1 100%; } }
+.qrow .pill, .qhead .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

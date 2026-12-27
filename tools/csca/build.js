@@ -157,7 +157,10 @@ const repl = (name, body) => {
   html = html.replace(re, '<!--' + name + ':start-->' + body + '<!--' + name + ':end-->');
 };
 repl('csca-css', '\n  <link rel="preload" href="../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="../fonts/fonts.css">\n  <link rel="stylesheet" href="' + cssRel + '">\n  ');
-repl('csca-js', '\n  <script defer src="' + coreRel + '"></script>\n  ');
+// A first-time visitor sees the pre-rendered landing page; the app script starts right after its first frame so it does
+// not compete with the page's fonts and styles. A returning student (or a deep link) gets it at once.
+repl('csca-js', '\n  <script>(function(){var d=document,done=0;function go(){if(done)return;done=1;var s=d.createElement("script");s.src="' + coreRel + '";d.body.appendChild(s)}' +
+  'if(/\\b(has-ses|lp-x)\\b/.test(d.documentElement.className)||location.hash.length>2)go();else{requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})});setTimeout(go,600)}})()</script>\n  ');
 // the public landing page, rendered now in Arabic so a visitor sees it before any script runs
 {
   const lw = {}; vm.runInNewContext(read('js/landing.js'), { window: lw, Number, String });

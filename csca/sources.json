@@ -67,6 +67,7 @@
     "js/icons.js",
     "js/data.js",
     "js/cloud.js",
+    "js/offline.js",
     "js/learn.js",
     "js/landing.js",
     "js/ui.js",

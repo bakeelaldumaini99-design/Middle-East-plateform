@@ -27,7 +27,12 @@
       method: opt.method || 'GET', keepalive: !!opt.keepalive, signal: ctl ? ctl.signal : undefined,
       headers: Object.assign({ apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, opt.headers || {}),
       body: opt.body ? JSON.stringify(opt.body) : undefined
-    }).then(r => { clearTimeout(tm); if (!r.ok) throw new Error('HTTP ' + r.status); return r.status === 204 ? null : r.json().catch(() => null); });
+    }).then(r => {
+      clearTimeout(tm); if (!r.ok) throw new Error('HTTP ' + r.status);
+      if (r.status === 204) return null;
+      // a body cut short (page leaving, connection dropped) is a failure for a read, never an empty answer
+      return (opt.method || 'GET') === 'GET' ? r.json() : r.json().catch(() => null);
+    });
   }
 
   /* ---------- question reports ---------- */
@@ -70,7 +75,8 @@
   function cached(key, path, maxAge) {
     const c = get(key);
     const fresh = c && Date.now() - c.t < maxAge;
-    const p = fresh || !on ? Promise.resolve(c ? c.v : []) : rest(path).then(v => { put(key, { t: Date.now(), v: v || [] }); return v || []; }, () => (c ? c.v : []));
+    // only a complete list is kept: a failed or partial reply leaves the earlier copy (or nothing) in place
+    const p = fresh || !on ? Promise.resolve(c ? c.v : []) : rest(path).then(v => { if (!Array.isArray(v)) throw new Error('bad reply'); put(key, { t: Date.now(), v }); return v; }).catch(() => (c ? c.v : []));
     return { now: c ? c.v : [], later: p };
   }
 
