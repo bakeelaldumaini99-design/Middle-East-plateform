@@ -36,8 +36,11 @@
     for (const pass of [0, 1]) for (const id of all) { if (out.length >= n) break; if (out.includes(id)) continue; const k = FAM[id] || id; if (!pass && seen[k]) continue; if (DUP[id] && seen['d' + DUP[id]]) continue; seen[k] = 1; if (DUP[id]) seen['d' + DUP[id]] = 1; out.push(id); }
     return out;
   }
+  let SA = null, SAn = -1; // answers to generated questions, by concept; kept until the record grows
+  function genAns(id, ans) { const ks = Object.keys(ans); if (ks.length !== SAn) { SA = {}; SAn = ks.length; ks.forEach(k => { const m = /^S-([a-z]-[a-z]+\.[a-z0-9-]+?)-([0-9a-z]+)-[0-9a-z]+-([0-9a-z]{6})$/.exec(k); if (m) (SA[m[1]] = SA[m[1]] || []).push([k, 'g' + m[2] + m[3].slice(1, 3)]); }); } return SA[id] || []; }
   function mastery(c) {
     const ans = M().data().ans || {}; let n = 0, ok = 0, last = 0; const words = {}, days = {};
+    genAns(c.id, ans).forEach(([k, w]) => { const r = ans[k]; n++; if (r[0]) { ok++; words[w] = 1; if (r[1]) { days[Math.floor(r[1] / DAY)] = 1; last = Math.max(last, r[1]); } } });
     c.qs.forEach(x => { const r = ans[x[0]]; if (!r) return; n++; if (r[0]) { ok++; words[FAM[x[0]] || x[0]] = 1; if (r[1]) { days[Math.floor(r[1] / DAY)] = 1; last = Math.max(last, r[1]); } } });
     const w = Object.keys(words).length, d = Object.keys(days).length;
     const allW = new Set(c.qs.map(x => FAM[x[0]] || x[0])).size;
@@ -175,4 +178,33 @@
   const wrap = fn => (v, params) => { if (C) return fn(v, params); const h = location.hash; if (window.MEEP_UI) MEEP_UI.loading(v); load().then(() => { if (location.hash === h) fn(v, params); }, () => { v.innerHTML = '<div class="card ld-err"><p>' + T('تعذّر تحميل بيانات الأفكار. تحقّق من الاتصال ثم أعد المحاولة.', 'Could not load the concepts. Check your connection and try again.', '考点数据加载失败，请检查网络。') + '</p><button class="btn">' + T('أعد المحاولة', 'Try again', '重试') + '</button></div>'; v.querySelector('.btn').onclick = () => M().route(); }); };
   window.MEEP_CONCEPTS = { load, of, similar, pick, mastery, practice, stChip, clsChip, byId: id => BY && BY[id], all: () => C ? C.c : [], ofLesson: l => (NUM && NUM[l]) || [], data: () => C, famOf: id => FAM && FAM[id], laws, chart };
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { freq: wrap(vFreq), concepts: wrap(vMap), concept: wrap(vConcept) });
+})();
+/* concept card of one question: the full classification */
+(function () {
+  'use strict';
+  const M = () => window.MEEP, C = window.MEEP_CONCEPTS, lg = () => M().prefs().lang || 'ar', T = (a, e, z) => lg() === 'ar' ? a : lg() === 'zh' ? z : e, N = x => M().N(x), L = o => M().L(o), esc = s => M().esc(s), ic = n => window.ICO ? ICO(n) : '';
+  /* how the question is asked, read from its own text and options */
+  function pattern(q) {
+    const t = (q.q.en || q.q.ar || ''), o = q.o.map(x => typeof x === 'object' ? x.en || x.ar : x), num = o.filter(x => /^\$?[-+]?[\d.\\ {}^,/a-z°%]*\$?$/i.test(x) && /\d/.test(x)).length >= 3;
+    if (q.img || q.fig || /graph|figure|diagram|shown/i.test(t)) return ['graph', T('قراءة رسم أو شكل', 'Reading a figure', '看图题')];
+    if (/correct|incorrect|wrong|true|false|statement|which of the following/i.test(t)) return ['judge', T('الحكم على عبارات أو اختيار الصحيح منها', 'Judging statements', '判断选择')];
+    if (/_{2,}|（\s*）|\(\s*\)/.test(t + (q.q.zh || '')) && q.s === 'chinese') return ['gap', T('ملء فراغ', 'Filling a gap', '选词填空')];
+    if (num) return ['calc', T('حساب قيمة', 'Calculating a value', '计算求值')];
+    if (/range|interval|solution set|domain/i.test(t)) return ['range', T('إيجاد مدى أو مجموعة حل', 'Finding a range or solution set', '求范围')];
+    return ['recognise', T('التعرّف على مفهوم أو صيغة', 'Recognising a concept or formula', '概念识别')];
+  }
+  function skills(q, k) { const a = { graph: [T('قراءة الرسم', 'reading graphs', '读图')], judge: [T('التمييز بين المفاهيم', 'telling concepts apart', '概念辨析')], gap: [T('فهم السياق', 'using context', '理解语境')], calc: [T('التعويض والحساب', 'substituting and calculating', '代入计算')], range: [T('التعامل مع المتباينات', 'working with inequalities', '不等式处理')], recognise: [T('معرفة المفهوم', 'knowing the concept', '掌握概念')] }[k].slice(); if (/\\u\{/.test(JSON.stringify(q.q)) && k === 'calc') a.push(T('ضبط الوحدات', 'handling units', '单位换算')); if (q.d === 3) a.push(T('ربط أكثر من خطوة', 'linking several steps', '多步推理')); if (q.s === 'chinese' || q.lang === 'zh') a.push(T('قراءة الصينية', 'reading Chinese', '中文阅读')); return a; }
+  const row = (k, v) => v ? '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>' : '';
+  function card(box, q) {
+    const c = q.gen ? C.byId(q.gen.c) : C.of(q); if (!c) { box.innerHTML = '<p class="muted">' + T('لم يُصنَّف هذا السؤال بعد.', 'This question is not classified yet.', '本题尚未分类。') + '</p>'; return; }
+    const l = M().CUR.lessonById[q.l], u = M().CUR.unitById[l.u], k = pattern(q), ex = (q.src && M().EXAMS[q.src.exam]) || null, tr = !q.src || q.src.k === 'trial', secs = q.gen ? q.gen.secs : Math.round((window.MEEP_ENGINE && MEEP_ENGINE.EXPECT_MS ? MEEP_ENGINE.EXPECT_MS[q.s] || MEEP_ENGINE.EXPECT_MS.math : 75000) / 1000 * [0, .7, 1, 1.4][q.d || 2]), langs = ['ar', 'en', 'zh'].filter(x => q.q[x]).map(x => ({ ar: 'العربية', en: 'English', zh: '中文' }[x])).join(' · ');
+    const ver = q.gen ? T('مولّد، وتحقّق النظام من إجابته', 'Generated; answer checked by the system', '生成题，答案已由系统验证') : tr ? T('من إعداد المنصة، وليس من اختبار رسمي', 'Written by the platform, not from an official exam', '平台自编，非官方试题') : ex && ex.kind === 'official' ? T('من مصدر رسمي موثّق', 'From a documented official source', '有据可查的官方来源') : ex && ex.kind === 'recalled' ? T('مسترجع من طلاب بعد الاختبار، وليس منشورًا رسميًا', 'Recalled by students after the exam, not officially published', '考生回忆版，非官方发布') : T('من مصدر موثّق في البنك', 'From a documented source in the bank', '题库中有据可查');
+    const sim = q.gen ? C.pick(c, 5) : C.similar(q, 5);
+    box.innerHTML = '<p class="cc-t"><b>' + esc(L(c.n)) + '</b> ' + C.stChip(C.mastery(c).st) + C.clsChip(c) + '</p><dl class="cx-dl cc-dl">' + row(T('المادة', 'Subject', '科目'), esc(L(M().SUBJ[q.s].name))) + row(T('الفصل', 'Chapter', '章节'), esc(L(u.title || u.name))) + row(T('الموضوع', 'Topic', '主题'), esc(L(l.title))) + row(T('الموضوع الفرعي', 'Subtopic', '子主题'), esc(L(c.n))) + row(T('رقم الفكرة', 'Concept ID', '考点编号'), '<code dir="ltr">' + c.id + '</code>') + row(T('نمط السؤال', 'Question pattern', '题型'), k[1]) + row(T('المهارات المطلوبة', 'Required skills', '所需能力'), skills(q, k[0]).join(T('، ', ', ', '、'))) + row(T('الصعوبة', 'Difficulty', '难度'), [, T('سهل', 'Easy', '简单'), T('متوسط', 'Medium', '中等'), T('صعب', 'Hard', '较难')][q.d || 2]) + row(T('الزمن المتوقع', 'Expected time', '建议用时'), N(secs) + T(' ثانية', ' s', ' 秒')) + row(T('المصدر', 'Source', '来源'), ex ? esc(L(ex.name)) : T('من إعداد الأكاديمية', 'Made by the academy', '学院自编')) + row(T('سنة الاختبار', 'Exam year', '年份'), ex && ex.date ? String(ex.date).slice(0, 4) : '') + row(T('لغات السؤال', 'Languages', '语言'), langs) + row(T('حالة التحقق', 'Verification', '验证状态'), ver) + '</dl>' +
+      '<p><b>' + T('القانون: ', 'Law: ', '公式：') + '</b></p>' + C.laws(c) + '<p>' + ic('target') + ' <b>' + T('كيف تعرف أن السؤال عن هذه الفكرة؟ ', 'How to recognise it: ', '如何识别：') + '</b>' + esc(L(c.r)) + '</p><p>' + ic('flag') + ' <b>' + T('الخطأ الشائع: ', 'Common mistake: ', '常见错误：') + '</b>' + esc(L(c.m)) + '</p>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="#/concept/' + c.id + '">' + T('افتح صفحة الفكرة', 'Open the concept', '打开考点') + '</a>' + (sim.length ? '<button type="button" class="btn ghost sm" id="ccS">' + ic('cards') + ' ' + T('أسئلة مشابهة من البنك', 'Similar questions in the bank', '题库相似题') + ' (' + N(sim.length) + ')</button>' : '') + '</div>';
+    const b = box.querySelector('#ccS'); if (b) b.onclick = () => C.practice(sim);
+  }
+  window.MEEP_QXP = Object.assign(window.MEEP_QXP || {}, { card });
+  C.pattern = pattern;
 })();

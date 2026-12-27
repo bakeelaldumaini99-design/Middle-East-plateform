@@ -473,18 +473,19 @@
   let cleanup = null, routeSeq = 0;
   /* what each page needs from js/data.js before it can render */
   function needsFor(p0, parts, params) {
-    const s = params.get('s'), one = s && SUBJ[s] ? [s] : 'all';
+    const s = params.get('s'), one = s && SUBJ[s] ? [s] : 'all', gen = a => (a || []).some(x => /^S-/.test(x)) ? ['studio'] : [], rs = k => { const x = safeGet(rk(k)); return gen(x && x.ids); };
     switch (p0) {
       case 'home': case 'mocks': case 'plan': case 'settings': case 'about': case 'courses': case 'course': case 'watch': case 'start': case 'learn': case 'week': return null;
       case 'admin': return { admin: true };
       case 'adaptive': { const l = CUR.lessonById[params.get('l')]; if (l) return { units: [l.u], les: [l.s] }; return { subj: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all'), les: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all') }; }
-      case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all' };
+      case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all', ch: gen(Object.keys(D.nb || {}).concat(Object.keys(D.sv || {}))) };
+      case 'question-studio': return { ch: ['concepts', 'studio'] };
       case 'weekly': return { subj: s && SUBJ[s] ? [s] : 'all' };
       case 'lab': { // the list needs only the simulations; an open simulation also needs its subject's lessons (law, tip)
         const m = (DATA.simMeta || {})[params.get('sim')], l = m && (m.l || []).map(x => CUR.lessonById[x]).find(Boolean);
         return { sims: true, les: l ? [l.s] : [] };
       }
-      case 'report': return { subj: s && SUBJ[s] ? [s] : 'all' };
+      case 'report': return { subj: s && SUBJ[s] ? [s] : 'all', ch: gen([].concat(...(D.mocks || []).map(m => m.ids || []))) };
       case 'studio': return { les: ['math'] };
       case 'freq': case 'concepts': return { ch: ['concepts'] };
       case 'concept': { const l = CUR.lessonById[(parts[1] || '').split('.')[0]]; return l ? { units: [l.u], ch: ['concepts'], words: true } : { ch: ['concepts'] }; }
@@ -495,10 +496,10 @@
         const l = CUR.lessonById[params.get('l')];
         if (l) return { units: [l.u] };
         if (params.get('ids') && sessionIds) return null;
-        return { subj: one };
+        return { subj: one, ch: rs('prac') };
       }
-      case 'mock': return SUBJ[parts[1]] ? { subj: [parts[1]] } : null;
-      case 'q': { const sj = subjOfId(parts[1]); return { subj: sj ? [sj] : 'all' }; }
+      case 'mock': return SUBJ[parts[1]] ? { subj: [parts[1]], ch: rs('mock') } : null;
+      case 'q': { if (/^S-/.test(parts[1] || '')) return { ch: ['concepts', 'studio'] }; const sj = subjOfId(parts[1]); return { subj: sj ? [sj] : 'all' }; }
       case 'progress': return { subj: 'all' };
       case 'words': return { words: true };
       case 'review': case 'tri': return { subj: one, les: one };
@@ -525,6 +526,7 @@
     const seq = ++routeSeq;
     const render = () => {
       if (seq !== routeSeq) return;
+      if (window.MEEP_STUDIO && MEEP_STUDIO.adoptAll) MEEP_STUDIO.adoptAll();
       ((window.MEEP_VIEWS && MEEP_VIEWS[parts[0]]) || views[parts[0]] || vHome)(v, params);
       v.focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -623,9 +625,10 @@
       opts.forEach(b => b.disabled = true);
       opts[q.a].classList.add('ok');
       if (o.review.sel != null && o.review.sel !== q.a) opts[o.review.sel].classList.add('no');
-      foot.innerHTML = solHTML(q);
+      foot.innerHTML = solHTML(q); after(q, foot);
       return el;
     }
+    function after(q, foot) { if (q.gen && window.MEEP_STUDIO_EXTRA) { const s = $('.sol', foot); s && s.insertAdjacentHTML('beforeend', MEEP_STUDIO_EXTRA(q)); } if (window.MEEP_QX && !o.bare) MEEP_QX(el, q, foot, o); }
     let done = false;
     opts.forEach(b => b.onclick = () => {
       if (done) return; done = true;
@@ -633,7 +636,7 @@
       opts.forEach(x => x.disabled = true);
       b.classList.add(ok ? 'ok' : 'no', 'pick'); opts[q.a].classList.add('ok');
       recordAnswer(q, ok, { sel: i, ms: Date.now() - t0, review: !!o.srs });
-      foot.innerHTML = '<div style="margin-top:14px"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? ICO('check') + ' ' + t('correct') : ICO('x') + ' ' + t('wrong')) + '</span></div>' + solHTML(q);
+      foot.innerHTML = '<div style="margin-top:14px"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? ICO('check') + ' ' + t('correct') : ICO('x') + ' ' + t('wrong')) + '</span></div>' + solHTML(q); after(q, foot);
       if (o.onAnswer) o.onAnswer(ok);
     });
     return el;
@@ -967,6 +970,7 @@
   }
   function vSingle(id, v) {
     v = v || $('#view');
+    if (!QBY[id] && window.MEEP_STUDIO && MEEP_STUDIO.adopt) MEEP_STUDIO.adopt([id]);
     const q = QBY[id]; if (!q) return vBank(v, new URLSearchParams());
     v.innerHTML = '<div class="crumbs"><a href="#/home">' + t('home') + '</a> / <a href="#/bank?s=' + q.s + '">' + t('bank') + '</a> / ' + esc(q.id) + '</div>';
     v.appendChild(questionCard(q, { num: q.src && q.src.n ? q.src.n : '•' }));

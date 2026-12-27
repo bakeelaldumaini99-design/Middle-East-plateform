@@ -75,6 +75,7 @@
     "js/study.js",
     "js/vocab.js",
     "js/cbt.js",
+    "js/qx.js",
     "js/assistant.js",
     "js/features.js",
     "js/academy.js",
@@ -93,6 +94,26 @@
     "js/admin.js"
   ],
   "features": {
-    "concepts": ["js/concepts.js", "css/concepts.css"]
+    "concepts": [
+      "js/concepts.js",
+      "css/concepts.css"
+    ],
+    "expr": [
+      "js/expr.js"
+    ],
+    "studio": [
+      "js/studio-core.js",
+      "js/studio-rel.js",
+      "js/studio-facts.js",
+      "js/studio-math.js",
+      "js/studio-zh.js",
+      "js/studio-ui.js",
+      "css/studio.css"
+    ]
+  },
+  "featureDeps": {
+    "studio": [
+      "expr"
+    ]
   }
 }

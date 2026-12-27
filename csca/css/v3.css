@@ -52,3 +52,12 @@ html:not(.focus-on) #focusX { display: none; }
 .read-view { display: none; }
 @media (max-width: 720px) { #viewBtn { display: none; } .read-view { display: inline-flex; } .top-right { gap: 6px; } .top-right .btn.sm { padding: 7px 9px; } .read-menu { position: fixed; top: 64px; inset-inline: 12px; width: auto; } }
 html.focus-on .toc { display: none; } html.focus-on .lesson { display: block; }
+/* tools under an answered question */
+.qx { margin-top: 14px; border-top: 1px solid var(--line-2); padding-top: 12px; }
+.qx-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.qx-b { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.qx-b .i { width: 17px; height: 17px; color: var(--gold-ink); } .qx-b:hover { border-color: var(--gold-a); } .qx-b.on { background: var(--navy); color: #fff; border-color: var(--navy); } .qx-b.on .i { color: var(--gold-l); } .qx-b:focus-visible { outline: none; box-shadow: var(--ring); }
+.qx-box { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card-2); } .ld.sm { min-height: 60px; padding: 10px; }
+.st-x { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; } .st-x p .i { width: 16px; height: 16px; vertical-align: -3px; color: var(--gold-ink); } .st-x .formula { margin-bottom: 10px; }
+.st-why summary { cursor: pointer; font-weight: 600; padding: 6px 0; } .st-why ul { margin: 6px 0; padding-inline-start: 18px; display: grid; gap: 7px; }
+@media print { .qx { display: none; } }

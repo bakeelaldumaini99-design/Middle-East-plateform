@@ -1,0 +1,12 @@
+/* question studio, generated-question labels */
+.st-ops { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; margin: 12px 0; }
+.st-op { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 600; text-align: start; cursor: pointer; transition: border-color .18s, background .18s; }
+.st-op .i { width: 18px; height: 18px; color: var(--gold-ink); flex: none; }
+.st-op:hover:not(:disabled) { border-color: var(--gold-a); background: var(--gold-soft); } .st-op:focus-visible { outline: none; box-shadow: var(--ring); }
+.st-op:disabled { opacity: .45; cursor: not-allowed; }
+.st-msg { min-height: 1.5em; margin: 0 0 6px; color: var(--gold-ink); font-weight: 600; font-size: 14.5px; }
+.st-q { padding: 16px; } .st-q > .qcard { border: 0; box-shadow: none; padding: 0; margin: 0; background: none; }
+.st-lab { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px; } .st-lab .pill { display: inline-flex; align-items: center; gap: 5px; white-space: normal; } .st-lab .pill .i { width: 14px; height: 14px; } .st-lab .pill.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.st-pick { display: grid; gap: 6px; font-weight: 600; margin: 4px 0 10px; } .st-pick select { width: 100%; padding: 11px 13px; font-size: 16px; }
+.st-h { margin: 0 0 4px; } .st-h .i { width: 18px; height: 18px; vertical-align: -3px; color: var(--gold-ink); }
+@media (max-width: 560px) { .st-ops { grid-template-columns: 1fr 1fr; } .st-op { font-size: 13.5px; padding: 8px 10px; } }

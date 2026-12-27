@@ -142,7 +142,7 @@ const simTitle = k => { const m = String(win.SIMS[k].mount || '').match(/title:\
 const simMeta = {}; Object.keys(win.SIMS || {}).forEach(k => { const s = win.SIMS[k]; simMeta[k] = { t: s.title || simTitle(k), l: simLesson[k] || [] }; });
 
 /* ---------- 5. core bundle ---------- */
-const DATA = { units, idx: idxRel, concepts: conRel, chunks, deps: { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }, n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
+const DATA = { units, idx: idxRel, concepts: conRel, chunks, deps: Object.assign({}, SRC.featureDeps, { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }), n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
 const manifest = 'window.CSCA_DATA=' + JSON.stringify(DATA) + ';';
 put('data/manifest.json', JSON.stringify(DATA, null, 1) + '\n'); // for tools and the service worker; the app reads the copy inside core
 const coreFiles = SRC.core.concat(SRC.app);

@@ -124,6 +124,7 @@
     if (params.get('new')) { M().rmKey('mock'); try { history.replaceState(null, '', location.pathname + location.search + location.hash.replace(/[?&]new=1/, '')); } catch (e) { } }
     const sv = saved();
     if (sv && sv.cbt && sv.h === location.hash) return run(v, s, null);
+    if (mode === 'list') return vMocks(v); // the list lives in the saved exam only
     const f = FMT()[s];
     let qs, min;
     const ax = params.get('ax');
@@ -144,6 +145,7 @@
   function run(v, s, cfg) {
     let st = saved();
     if (cfg) st = { cbt: 1, h: location.hash, sig: s + '|' + (cfg.exam || ''), s, mode: cfg.mode, title: cfg.title || null, exam: cfg.exam || null, ids: cfg.ids, min: cfg.min, instant: !!cfg.instant, sel: cfg.ids.map(() => null), flags: cfg.ids.map(() => 0), qt: cfg.ids.map(() => 0), visits: cfg.ids.map(() => 0), cur: 0, left: cfg.min * 60000, started: Date.now() };
+    else if (st.fresh) delete st.fresh;
     else setTimeout(() => M().toast(T('أكملت اختبارك من حيث توقفت', 'Continuing your unfinished exam', '继续上次的模考')), 300);
     if (cfg && cfg.mode === 'custom') { st.h = '#/mock/' + s + '?mode=custom&go=1'; try { history.replaceState(null, '', location.pathname + location.search + st.h); } catch (e) { } }
     const qs = st.ids.map(id => M().QBY[id]).filter(Boolean);
@@ -321,5 +323,11 @@
   }
 
   window.MEEP_CBT = { buildPaper };
+  /* a timed exam from a given list of questions (concept test, mistakes, speed test…) */
+  window.MEEP_CBT = { buildPaper, list(s, ids, min, title, mode) {
+    const h = '#/mock/' + s + '?mode=list&k=' + Date.now().toString(36);
+    M().rsSet('mock', { cbt: 1, h, sig: s + '|', s, mode: mode || 'list', title: title || null, exam: null, ids, min, instant: false, sel: ids.map(() => null), flags: ids.map(() => 0), qt: ids.map(() => 0), visits: ids.map(() => 0), cur: 0, left: min * 60000, started: Date.now(), fresh: 1 });
+    location.hash = h;
+  } };
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { mocks: vMocks, mock: vMock, report: vReport });
 })();

@@ -121,10 +121,15 @@
   "sims": "dist/sims.74a4cb021d.js",
   "zh": "dist/zh.dc0ae1e320.js",
   "admin": "dist/admin.7c68c50832.js",
-  "concepts": "dist/concepts.8c80050fbb.js",
+  "concepts": "dist/concepts.d51d580ab8.js",
+  "expr": "dist/expr.055d81449a.js",
+  "studio": "dist/studio.a804bd62c1.js",
   "words": "dist/words.2e197b9570.js"
  },
  "deps": {
+  "studio": [
+   "expr"
+  ],
   "les-chinese": [
    "zh"
   ],
