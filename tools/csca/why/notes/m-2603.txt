@@ -1,0 +1,192 @@
+#M-2603-01 B
+A op -3
+C op -2
+D bc -2<2\le 3
+#M-2603-02 A
+B op x=-4.5
+C is M\cup N
+D cl x=-4
+#M-2603-03 A
+B in
+C pt
+D pt
+#M-2603-11 C
+A op x=\frac{4}{3}
+B cl x=\frac{3}{2}
+D عُكس الطرفان: جذر المقام يُستبعد وجذر البسط يُضم.|The ends are swapped: leave out the root of the denominator and keep the root of the numerator.|端点取反了：分母零点不可取，分子零点可取。
+#M-2603-23 A
+B cx a=1,\ b=-2:\ 1<2
+C cx a=1,\ b=-2:\ 1<4
+D cx a=2,\ b=1:\ 2>1
+#M-2603-04 D
+A bc f(0)=1
+B op x=1
+C bc f(-1)=\frac{0}{2}=0
+#M-2603-07 D
+A يكفي حساب $f(-x)$ للحكم.|Working out $f(-x)$ is enough to decide.|求出$f(-x)$即可判断。
+B bc f(-x)=f(x)
+C bc f(-x)=f(x)\ne -f(x)
+#M-2603-08 A
+B هذا تبديل للمعاملات، لا حل للمعادلة في $x$.|The coefficients were moved around; the equation was not solved for $x$.|只是调换了系数，没有解出$x$。
+C هذا تبديل للمعاملات، لا حل للمعادلة في $x$.|The coefficients were moved around; the equation was not solved for $x$.|只是调换了系数，没有解出$x$。
+D sg
+#M-2603-19 A
+B bc \frac{1}{2.1^2}<\frac{1}{1.2^2}
+C bc 2.25<3
+D bc 0.75<1:\ 0.75^{-0.4}>0.75^{-0.2}
+#M-2603-25 A
+B الأساس السالب غير مسموح في الدالة الأسية.|A negative base is not allowed for an exponential function.|指数函数的底数不能为负。
+C عندها تكون الدالة متناقصة.|Then the function decreases.|此时函数单调递减。
+D cx a=\frac{1}{2}
+#M-2603-29 D
+A هذا العدد داخل اللوغاريتم؛ بقي أخذ $\lg 100=2$.|That is the number inside; $\lg 100=2$ is still to be taken.|这是真数，还需求$\lg 100=2$。
+B bc 4\times 5^2=100=10^2
+C bc 4\times 5^2=100=10^2
+#M-2603-36 A
+B bc \frac{1}{1+|x|}>0
+C القيمة 0 لا تُبلغ، والقيمة 1 تُبلغ عند $x=0$.|0 is never reached, while 1 is reached at $x=0$.|取不到0，而$x=0$时取到1。
+D cl y=1
+#M-2603-42 C
+A ck x=0.5:\ \log_5 2>0
+B cl x=0
+D cl x=0.5
+#M-2603-06 A
+B sg
+C is \sin\left(-\frac{\pi}{6}\right)
+D is \sin\frac{5\pi}{6}
+#M-2603-09 A
+B bc \sin\pi<\sin\frac{\pi}{2}
+C bc \sin\pi<\sin\frac{\pi}{2}
+D bc \sin\pi<\sin\frac{\pi}{2}
+#M-2603-14 A
+B is \tan A
+C is \cos A
+D bc \sin A=\frac{BC}{AB}
+#M-2603-21 B
+A is \cot x
+C is \frac{1}{\sin x}=\csc x
+D is \frac{1}{\cos x}=\sec x
+#M-2603-26 B
+A is 2\sin^2\alpha
+C sg
+D is -2\sin^2\alpha
+#M-2603-31 C
+A is \frac{\pi}{\omega}
+B لم يُستعمل المعامل 4.|The coefficient 4 was not used.|没有用到系数4。
+D هذا مقدار الإزاحة في القوس، لا علاقة له بالدورة.|That is the phase in the bracket; it does not affect the period.|这是括号中的相位，与周期无关。
+#M-2603-34 A
+B bc \sin 60°>0
+C is -\cos 60°
+D is \cos 60°
+#M-2603-35 D
+A cx \alpha=\beta=30°:\ 1>\frac{\sqrt{3}}{2}
+B cx \alpha=\beta=30°:\ 1>\frac{1}{2}
+C cx \alpha=\beta=30°:\ \frac{3}{4}>\frac{1}{2}
+#M-2603-38 C
+A rc
+B sg
+D نسبة مقلوبة وإشارة خاطئة.|The ratio is upside down and the sign is wrong.|比值颠倒，符号也错。
+#M-2603-39 A
+B is -\cos\alpha
+C sg
+D is \cos\alpha
+#M-2603-40 B
+A ok
+C ok
+D ok
+#M-2603-10 B
+A as 2+297=299
+C of n-1=99
+D of n-1=99
+#M-2603-12 D
+A bc 10^2=100\ne 36
+B bc 8^2=64\ne 36
+C is q=\frac{12}{3}
+#M-2603-15 B
+A is a_2
+C bc q^3=8,\ q=2
+D bc q=2>0
+#M-2603-22 A
+B of n-1=9
+C of n-1=9
+D of n-1=9
+#M-2603-41 A
+B of \frac{1}{a_6}=2+5
+C of \frac{1}{a_6}=2+5
+D of \frac{1}{a_6}=2+5
+#M-2603-44 A
+B bc 3-2\times 1=1
+C bc -2-4=-6
+D bc -2-4=-6
+#M-2603-46 C
+A bc z_1^4=z_2^4=-4
+B عند $n=4$ القوتان متساويتان ($-4$) فالفرق صفر.|For $n=4$ the two powers are equal ($-4$), so the difference is zero.|$n=4$时两个幂相等（均为$-4$），差为零。
+D bc (z_1^4-z_2^4)^2=0
+#M-2603-47 D
+A ck n=1:\ 8-3+4=9\ne 1
+B ck n=2:\ 16-6-4=6\ne 3
+C ck n=1:\ 8+3-4=7\ne 1
+#M-2603-05 C
+A bc b>0
+B bc a=-2<0
+D bc a=-2<0
+#M-2603-13 A
+B bc \tan 60°=\sqrt{3}
+C sg
+D bc \tan 120°=-\sqrt{3}
+#M-2603-16 C
+A في الربع الأول.|It is in quadrant I.|在第一象限。
+B في الربع الرابع.|It is in quadrant IV.|在第四象限。
+D في الربع الثاني.|It is in quadrant II.|在第二象限。
+#M-2603-17 D
+A هذه قيمة $|AB|$، لا $a$.|That is $|AB|$ itself, not $a$.|这是$|AB|$，不是$a$。
+B ck a=-1:\ 1+16=17\ne 25
+C sg
+#M-2603-18 D
+A ck (0,-1):\ -1+2=1\ne 0
+B ck (0,-1):\ -1+2=1\ne 0
+C ck (-2,0):\ -4+1=-3\ne 0
+#M-2603-20 B
+A إشارتا المركز معكوستان، و$r^2=9$.|The signs of the centre are reversed, and $r^2=9$.|圆心符号反了，且$r^2=9$。
+C إشارتا المركز معكوستان.|The signs of the centre are reversed.|圆心符号反了。
+D bc r^2=3^2=9
+#M-2603-24 B
+A bc r^2=2^2=4
+C إشارتا المركز معكوستان.|The signs of the centre are reversed.|圆心符号反了。
+D إشارتا المركز معكوستان، و$r^2=4$.|The signs of the centre are reversed, and $r^2=4$.|圆心符号反了，且$r^2=4$。
+#M-2603-27 B
+A sg
+C ck 3\cdot 4-4+8=16\ne 0
+D ck -3\cdot 4-4+8=-8\ne 0
+#M-2603-28 B
+A الحاصل الموجب يعطي قطعًا ناقصًا أو دائرة.|A positive product gives an ellipse or a circle.|乘积为正时是椭圆或圆。
+C cx m=n=\frac{1}{2}
+D الحاصل الموجب يعطي قطعًا ناقصًا أو دائرة.|A positive product gives an ellipse or a circle.|乘积为正时是椭圆或圆。
+#M-2603-30 D
+A bc 3-(-1)=4
+B is 4+1
+C bc 4^2+1^2=17
+#M-2603-32 C
+A يجب أولًا كتابتها بصورة $x^2=-4y$.|It must first be written as $x^2=-4y$.|应先化为$x^2=-4y$。
+B المحور رأسي فالدليل أفقي: $y=1$.|The axis is vertical, so the directrix is horizontal: $y=1$.|对称轴竖直，准线应为水平线$y=1$。
+D المحور رأسي فالدليل أفقي: $y=1$.|The axis is vertical, so the directrix is horizontal: $y=1$.|对称轴竖直，准线应为水平线$y=1$。
+#M-2603-33 B
+A ميله $-\frac{1}{2}$: عمودي لا مواز.|Its slope is $-\frac{1}{2}$: perpendicular, not parallel.|斜率为$-\frac{1}{2}$，是垂直不是平行。
+C bc k=-2
+D bc k=\frac{1}{2}
+#M-2603-37 A
+B is x=p
+C البؤرة في هذه الجهة، والدليل في الجهة المقابلة.|The focus is on this side; the directrix is on the other.|焦点在这一侧，准线在另一侧。
+D ne x=-p
+#M-2603-43 A
+B bc a^2=5^2=25
+C bc b^2=25-9=16
+D هذا محوره الأكبر رأسي، والبؤرتان على محور $x$.|Its major axis is vertical, but the foci are on the $x$‑axis.|它的长轴在$y$轴上，而焦点在$x$轴上。
+#M-2603-45 A
+B ck 2-2(-3)-1=7\ne 0
+C ck 2(2)+(-3)-5\ne 0
+D مواز للمستقيم المعطى، لا عمودي عليه.|It is parallel to the given line, not perpendicular.|与已知直线平行，不垂直。
+#M-2603-48 A
+B bc P_1=1-\frac{2}{10}=\frac{4}{5}
+C bc P_1=1-\frac{2}{10}=\frac{4}{5}
+D الاحتمال لا يزيد على 1، و$\frac{1}{10}$ متممة الثاني.|A probability cannot exceed 1, and $\frac{1}{10}$ is the complement of the second.|概率不能大于1，$\frac{1}{10}$是第二问的对立概率。

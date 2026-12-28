@@ -1,0 +1,240 @@
+#M-2512-01 C
+Z $A$的每个元素1、2都在$B$中，所以$A\subseteq B$。
+A bc 3\in B,\ 3\notin A
+B bc 3\in B,\ 3\notin A
+D bc 1\in B,\ 2\in B
+#M-2512-02 B
+Z 公共部分从2（属于$B$）到3（不属于$A$）：$[2,3)$。
+A op x=3
+C op x=3
+D cl x=2
+#M-2512-03 D
+Z $(x-1)(x-4)<0$，解在两根之间：$(1,4)$。
+A sg
+B ou
+C sg
+#M-2512-12 C
+Z 移项：$\frac{x-1}{x-2}-1=\frac{1}{x-2}\le 0$，得$x<2$。
+A ck \frac{3-1}{3-2}=2>1
+B op x=2
+D cl x=1.5
+#M-2512-24 C
+Z $y=5^x$单调递增，所以$a>b$时$5^a>5^b$。
+A cx a=1,\ b=-1:\ 1>-1
+B cx a=1,\ b=-2:\ 1<4
+D cx a=\pi,\ b=\frac{\pi}{2}:\ 0<1
+#M-2512-04 B
+Z 分母中的根式要求$x+1>0$，即$x>-1$。
+A op x=-1
+C cl x=-0.5
+D ck x=-2:\ x+1=-1<0
+#M-2512-08 D
+Z $f(-x)=-x-x^3=-f(x)$，是奇函数。
+A bc (-x)\sin(-x)=x\sin x
+B bc (-x)^4=x^4
+C bc \cos(-x)=\cos x
+#M-2512-09 D
+Z 由$y=x^3$得$x=\sqrt[3]{y}$，交换$x,y$得$y=\sqrt[3]{x}$。
+A هذا معكوس $y=3x$.|That is the inverse of $y=3x$.|这是$y=3x$的反函数。
+B خُلط بين $x^3$ و$3x$.|$x^3$ was mixed up with $3x$.|把$x^3$与$3x$混淆了。
+C هذه الدالة نفسها، لا معكوسها.|That is the function itself, not its inverse.|这是原函数，不是反函数。
+#M-2512-10 C
+Z 一次函数$y=2x+1$的斜率$2>0$，单调递增。
+A الأساس $\frac{1}{3}<1$ فالدالة متناقصة.|The base $\frac{1}{3}<1$, so it decreases.|底数$\frac{1}{3}<1$，单调递减。
+B الأساس $0.5<1$ فالدالة متناقصة.|The base $0.5<1$, so it decreases.|底数$0.5<1$，单调递减。
+D تتزايد وتتناقص دوريًا.|It rises and falls periodically.|正弦函数有增有减，呈周期变化。
+#M-2512-15 D
+Z $y=x^{\frac{2}{3}}$在$(0,+\infty)$上递增，$2.1>1.2$，所以D成立。
+A bc 0.75<1:\ 0.75^{-0.4}>0.75^{-0.2}
+B bc 4.5<5:\ 3^{4.5}<3^5
+C bc -2<-1:\ 2.1^{-2}<2.1^{-1}
+#M-2512-20 A
+Z $x-1\ge 0$，得$x\ge 1$。
+B cl x=1
+C ck x=0:\ x-1=-1<0
+D ck x=0:\ x-1=-1<0
+#M-2512-26 D
+Z 底数$\frac{1}{2}<1$，指数函数单调递减。
+A bc f(0)=1\ne 0
+B bc y>0
+C bc f(0)=1>f(1)=\frac{1}{2}
+#M-2512-30 C
+Z $\log_2 32=5$，$\log_{\frac{1}{2}}32=-5$，和为0。
+A is \log_{\frac{1}{2}}32
+B bc \log_{\frac{1}{2}}32=-5
+D is \log_2 32
+#M-2512-36 D
+Z 对任意实数$x$，$\sqrt{x^2}=|x|$。
+A bc \sqrt[3]{x^3}=x
+B مجالها $x\ge 0$ فقط.|Its domain is only $x\ge 0$.|定义域只有$x\ge 0$。
+C cx x=-1:\ -1\ne 1
+#M-2512-42 D
+Z $0<a<1$时$y=\log_a x$单调递减。
+A المجال $(0,+\infty)$ لأن ما داخل اللوغاريتم موجب.|The domain is $(0,+\infty)$: the argument must be positive.|真数必须为正，定义域为$(0,+\infty)$。
+B إذا كان $a>1$ فهي متزايدة.|If $a>1$ it increases.|$a>1$时单调递增。
+C cx \log_a 1=0<1
+#M-2512-07 C
+Z $\left(\frac{\sqrt{2}}{2}+\frac{\sqrt{2}}{2}\right)\times 1=\sqrt{2}$。
+A x2
+B is (\sqrt{2})^2
+D is \sin^2\frac{\pi}{4}+\cos^2\frac{\pi}{4}
+#M-2512-16 D
+Z $\tan\alpha=\frac{y}{x}=\frac{y}{1}=2$，得$y=2$。
+A bc \tan 45°=1
+B rc
+C bc \tan 60°=\sqrt{3}
+#M-2512-19 B
+Z 第二象限余弦为负：$\cos\alpha=-\sqrt{1-\frac{9}{25}}=-\frac{4}{5}$。
+A sg
+C bc \sin^2\alpha+\left(\frac{3}{4}\right)^2\ne 1
+D is \tan\alpha
+#M-2512-22 B
+Z 锐角且$\sin\alpha=\frac{\sqrt{3}}{2}$，所以$\alpha=60°$，$\tan 60°=\sqrt{3}$。
+A is \cos 60°
+C is \cos^2 60°
+D is \tan 30°
+#M-2512-27 C
+Z $\cos 2\alpha=1-2\sin^2\alpha=1-\frac{2}{16}=\frac{7}{8}$。
+A sg
+B is 2\sin^2\alpha
+D is -2\sin^2\alpha
+#M-2512-31 D
+Z $\cos x$的最小正周期为$2\pi$。
+A bc \cos(x+\pi)=-\cos x
+B bc \cos(-x)=\cos x
+C bc \cos 0=1>\cos\pi=-1
+#M-2512-34 B
+Z 第二象限正弦为正：$\sin\alpha=\sqrt{1-\frac{1}{4}}=\frac{\sqrt{3}}{2}$。
+A sg
+C bc \left(\frac{1}{2}\right)^2+\left(\frac{1}{2}\right)^2\ne 1
+D is \cos\alpha
+#M-2512-35 B
+Z $\cos 15°=\cos(45°-30°)=\frac{\sqrt{6}+\sqrt{2}}{4}$。
+A fg \sin 45°\sin 30°=\frac{\sqrt{2}}{4}
+C is 2\sin 15°
+D bc \frac{1+\sqrt{3}}{4}\approx 0.68,\ \cos 15°\approx 0.97
+#M-2512-37 D
+Z $\alpha=60°$，$\sin 30°=\frac{1}{2}$。
+A الزاوية معروفة فلا إشارتان، وهذه $\cos 30°$.|The angle is known, so there is one sign only, and this is $\cos 30°$.|角已确定，只有一个符号，而且这是$\cos 30°$。
+B $\frac{\alpha}{2}=30°$ زاوية حادة، فالجيب موجب فقط.|$\frac{\alpha}{2}=30°$ is acute, so the sine is only positive.|$\frac{\alpha}{2}=30°$为锐角，正弦只取正值。
+C is \cos 30°
+#M-2512-38 B
+Z $\tan$的周期为$\pi$，所以$\tan(\pi+\alpha)=\tan\alpha$，B错误。
+A ok
+C ok
+D ok
+#M-2512-40 A
+Z 分子分母同除以$\cos\alpha$：$\frac{1-t}{1+t}=\frac{1}{3}$，得$t=\frac{1}{2}$。
+B ck \frac{1-\frac{1}{4}}{1+\frac{1}{4}}=\frac{3}{5}
+C ck \frac{1-\frac{2}{3}}{1+\frac{2}{3}}=\frac{1}{5}
+D هذه قيمة الكسر المعطى، لا $\tan\alpha$.|That is the value of the given fraction, not $\tan\alpha$.|这是题中分式的值，不是$\tan\alpha$。
+#M-2512-05 A
+Z $a_{100}=5+99\times 2=203$。
+B of n-1=99
+C of n-1=99
+D نُسي الحد الأول وضُرب خطأً؛ الصحيح $5+198$.|The first term was not added properly; it is $5+198$.|首项加错，应为$5+198$。
+#M-2512-13 A
+Z 等差中项：$2b=a+c=20$，$b=10$。
+B as 20\div 2=10
+C is a+c
+D bc 2b=20
+#M-2512-17 B
+Z $d=1$，所以$a_n=n$，$a_{2025}=2025$。
+A is a_2
+C of a_n=n
+D is a_{20}
+#M-2512-23 C
+Z $a_1=1$，$q=2$，$a_n=2^{n-1}$。
+A ck n=1:\ 2\ne 1
+B is a_4
+D ck n=1:\ 2\ne 1
+#M-2512-41 B
+Z 取倒数：$\frac{1}{a_n}=1+\frac{1}{a_{n-1}}$，$\frac{1}{a_n}=n$，所以$a_{100}=\frac{1}{100}$。
+A الحدود تتناقص من 1، فلا تكبر.|The terms fall from 1; they cannot grow.|各项从1起递减，不会变大。
+C is a_1
+D is \frac{1}{a_{100}}
+#M-2512-45 A
+Z 中点公式：$\vec{OP}=\frac{1}{2}(\vec{OA}+\vec{OB})$。
+B x2
+C is \vec{AB}
+D is \frac{1}{2}\vec{BA}
+#M-2512-46 C
+Z $1+z+z^2=0$，前999项分成333组，和为0；最后一项$z^{999}=1$，结果为1。
+A هذه ليست جذرًا للواحد ($z^3=-1$)؛ والمجموع 1.|This is not a cube root of 1 ($z^3=-1$); the sum is 1.|该数满足$z^3=-1$，而且所求和为1。
+B is z
+D bc z^{999}=(z^3)^{333}=1
+#M-2512-47 D
+Z $6a_4+6a_{10}=24$，$a_4+a_{10}=4=a_1+a_{13}$，$S_{13}=\frac{13\times 4}{2}=26$。
+A is 26(a_4+a_{10})
+B fg \frac{1}{2}
+C bc a_7=2,\ 13\times 2=26
+#M-2512-06 A
+Z $3-\pi<0$，两坐标均为负，在第三象限。
+B bc -1<0
+C bc 3-\pi<0
+D bc -1<0
+#M-2512-11 A
+Z 第三象限两坐标都为负：$(-1,-2)$。
+B في الربع الثاني: $(-,+)$.|It is in quadrant II: $(-,+)$.|在第二象限：$(-,+)$。
+C في الربع الأول: $(+,+)$.|It is in quadrant I: $(+,+)$.|在第一象限：$(+,+)$。
+D في الربع الرابع: $(+,-)$.|It is in quadrant IV: $(+,-)$.|在第四象限：$(+,-)$。
+#M-2512-14 A
+Z 斜率$\tan\theta=\sqrt{3}$，$\theta=60°$。
+B bc \tan 30°=\frac{\sqrt{3}}{3}
+C bc \tan 45°=1
+D bc \tan 120°=-\sqrt{3}
+#M-2512-18 D
+Z 圆心$(-3,2)$，$r^2=16$：$(x+3)^2+(y-2)^2=16$。
+A bc r^2=4^2=16
+B إشارتا المركز معكوستان، و$r^2=16$.|The signs of the centre are reversed, and $r^2=16$.|圆心符号反了，且$r^2=16$。
+C إشارتا المركز معكوستان.|The signs of the centre are reversed.|圆心符号反了。
+#M-2512-21 C
+Z 配方：$(x+1)^2+(y-1)^2=2$，$r=\sqrt{2}$。
+A is r^2
+B rg r^2=1+1=2
+D fg 1:\ r^2=1+1
+#M-2512-25 A
+Z $\sqrt{(3+1)^2+(1-2)^2}=\sqrt{17}$。
+B bc 4^2+1^2=17
+C bc 4^2+1^2=17
+D is 4+1
+#M-2512-28 D
+Z 代入：$x+2x+1+1=0$，$x=-\frac{2}{3}$，$y=-\frac{1}{3}$。
+A ck 2\cdot\frac{1}{3}+1\ne\frac{2}{3}
+B sg
+C sw
+#M-2512-29 A
+Z $c^2=1+1=2$，焦点在$x$轴：$(\pm\sqrt{2},0)$。
+B is c^2
+C البؤرتان على محور $x$ لأن حد $x^2$ موجب.|The foci are on the $x$‑axis, since the $x^2$ term is positive.|$x^2$项为正，焦点在$x$轴上。
+D sq
+#M-2512-32 D
+Z $2p=4$，焦点$(1,0)$，对称轴$y=0$。
+A ck 4^2=16\ne -16
+B المحور $y=0$، أما $x=0$ فمماس الرأس.|The axis is $y=0$; $x=0$ is the tangent at the vertex.|对称轴是$y=0$，$x=0$是顶点处切线。
+C للقطع المكافئ بؤرة واحدة فقط.|A parabola has only one focus.|抛物线只有一个焦点。
+#M-2512-33 B
+Z 已知直线斜率为$-1$，垂线斜率为$1$：$y=x+2$。
+A bc (-1)(-2)=2\ne -1
+C موازٍ له: الميل نفسه $-1$.|It is parallel: the same slope $-1$.|斜率同为$-1$，两线平行。
+D bc (-1)(2)=-2\ne -1
+#M-2512-39 C
+Z $2p=1$，$\frac{p}{2}=\frac{1}{4}$，开口向左，准线$x=\frac{1}{4}$。
+A is x=p
+B ne x=-p
+D البؤرة في هذه الجهة، والدليل في الجهة المقابلة.|The focus is on this side; the directrix is on the other.|焦点在这一侧，准线在另一侧。
+#M-2512-43 A
+Z $a^2=20$在$y$下，$c^2=20-4=16$，焦点$(0,\pm 4)$。
+B المحور الأكبر رأسي لأن $20>4$.|The major axis is vertical, since $20>4$.|$20>4$，长轴在$y$轴上。
+C sq
+D bc 2a=4\sqrt{5},\ 2b=4
+#M-2512-44 C
+Z 交点$(2,-3)$，斜率为2：$2x-y-7=0$。
+A مواز للمستقيم المعطى، لا عمودي عليه.|It is parallel to the given line, not perpendicular.|与已知直线平行，不垂直。
+B ck 2(2)+(-3)-5\ne 0
+D ck 2-2(-3)-1=7\ne 0
+#M-2512-48 A
+Z 三人各不相同的概率为$\frac{12\cdot 11\cdot 10}{12^3}=\frac{55}{72}$，所求为$1-\frac{55}{72}=\frac{17}{72}$。
+B هذا احتمال اتفاق شخصين محددين فقط.|That is the probability for two particular people only.|这只是指定两人相同的概率。
+C cm P=\frac{55}{72}
+D هذا احتمال ألا يتفق الثلاثة كلهم، وليس المطلوب.|That is the probability that not all three agree.|这是三人不全相同的概率。

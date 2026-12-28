@@ -1,0 +1,207 @@
+#PO-2604-01 D
+Z 位移、加速度、力是矢量；功只有大小，是标量。
+A لها اتجاه من البداية إلى النهاية.|It has a direction from start to finish.|有从起点指向终点的方向。
+B اتجاهه اتجاه القوة المحصلة.|Its direction is that of the net force.|方向与合力相同。
+C القوة لها اتجاه.|A force has a direction.|力有方向。
+#PO-2604-02 B
+A bc \frac{60}{6}=10
+C هذا وزنه على الأرض.|That is its weight on the Earth.|这是在地球上的重力。
+D is m
+#PO-2604-03 C
+A bc 50\times 0.04=2
+B x2
+D bc 50\times 0.04=2
+#PO-2604-04 A
+B bc f=F=8
+C لو كان الاحتكاك 0 لتسارع الجسم.|With no friction the object would speed up.|若摩擦力为0，物体会加速。
+D هذه القوة العظمى للاحتكاك، ولا تُبلغ هنا.|That is the maximum friction, which is not reached here.|这是最大静摩擦力，这里没有达到。
+#PO-2604-05 B
+A bc 3+4+5=12
+C bc 3+4+5=12
+D هذه أصغر محصلة ممكنة.|That is the smallest possible resultant.|这是可能的最小合力。
+#PO-2604-06 B
+A is F_1
+C is F_2
+D هذا للقوتين في اتجاه واحد.|That is for forces in the same direction.|这是两力同向的情况。
+#PO-2604-07 B
+Z 力的三要素：大小、方向、作用点。
+A طبيعة القوة ليست من العناصر الثلاثة.|The nature of a force is not one of the three.|力的性质不是三要素之一。
+C العنصر هو نقطة التأثير، لا الجسم كله.|The element is the point of application, not the whole object.|要素是作用点，不是受力物体。
+D التأثير ينتج عن العناصر الثلاثة وليس واحدًا منها.|The effect follows from the three elements; it is not one of them.|作用效果由三要素决定，本身不是要素。
+#PO-2604-08 D
+A bc 3\times 5=15
+B is t
+C bc 3\times 5=15
+#PO-2604-09 B
+A هذه القوة المحصلة 6 N، لم تُقسم على الكتلة.|That is the net force 6 N, not divided by the mass.|这是合力6 N，还没有除以质量。
+C هذه قوة الاحتكاك 4 N.|That is the friction 4 N.|这是摩擦力4 N。
+D أُهمل الاحتكاك: $\frac{10}{2}$.|Friction was left out: $\frac{10}{2}$.|没有考虑摩擦力：$\frac{10}{2}$。
+#PO-2604-10 A
+B fg \sin 30°
+C h2
+D bc \frac{1}{2}\times 5\times 2^2=10
+#PO-2604-11 D
+A is \frac{12}{3}
+B هذه لقوتين متعامدتين: $\frac{15}{3}$.|That is for perpendicular forces: $\frac{15}{3}$.|这是两力垂直时的值$\frac{15}{3}$。
+C bc \frac{9+12}{3}=7
+#PO-2604-13 A
+B ضُربت القيمتان بدل قسمتهما.|The values were multiplied instead of divided.|把应相除的量相乘了。
+C is v
+D h2
+#PO-2604-14 D
+A h2
+B الجسم لم يعد إلى البداية؛ الإزاحة 16 m.|The object is not back at the start; the displacement is 16 m.|没有回到起点，位移为16 m。
+C bc \frac{16}{2}=8
+#PO-2604-15 C
+Z 匀速运动，合力为零，拉力等于摩擦力10 N。
+A دون سحب يتباطأ الجسم بالاحتكاك.|Without a pull, friction would slow it down.|没有拉力时，摩擦力会使其减速。
+B عندها يتسارع الجسم.|Then the object would speed up.|那样物体会加速。
+D عندها يتباطأ الجسم.|Then the object would slow down.|那样物体会减速。
+#PO-2604-16 D
+A bc 12-\frac{10}{5}=10
+B bc 12-\frac{10}{5}=10
+C bc 12-\frac{10}{5}=10
+#PO-2604-17 C
+Z 力是物体间的相互作用，必有施力物体和受力物体。
+A ok
+B ok
+D ok
+#PO-2604-18 D
+A هذا دفع المركبة الموازية للسطح $mg\sin 30°\cdot t$.|That is the impulse of the component along the slope $mg\sin 30°\cdot t$.|这只是沿斜面分力的冲量$mg\sin 30°\cdot t$。
+B is mg
+C bc 40\times 3=120
+#PO-2604-19 A
+B جُمع الاحتكاك مع السحب.|Friction was added to the pull.|把摩擦力与拉力相加了。
+C هذا شغل القوة المحصلة.|That is the work of the net force.|这是合力做的功。
+D هذا مقدار شغل الاحتكاك.|That is the size of the work of friction.|这是摩擦力做功的大小。
+#PO-2604-20 D
+Z 以火车为参考系，树向后运动。
+A بالنسبة للشمس تتحرك الأشجار مع الأرض.|Relative to the Sun the trees move with the Earth.|相对太阳，树随地球运动。
+B الأشجار ساكنة بالنسبة لنفسها.|The trees are at rest relative to themselves.|树相对自身静止。
+C الأشجار ساكنة بالنسبة للأرض.|The trees are at rest relative to the ground.|树相对地面静止。
+#PO-2604-21 D
+A is T
+B bc \frac{1}{0.5}=2
+C x2
+#PO-2604-22 C
+A x2
+B bc \frac{340}{400}=0.85
+D h2
+#PO-2604-24 A
+B is m
+C dv
+D dv
+#PO-2604-31 C
+Z 同一叶片角速度相同，$v=\omega r$，$r_A<r_B$，所以$v_A<v_B$。
+A النقطتان على الشفرة نفسها، فالسرعة الزاوية متساوية.|Both points are on one blade, so the angular speed is equal.|两点在同一叶片上，角速度相等。
+B bc v=\omega r,\ r_A<r_B
+D النقطتان على الشفرة نفسها، فالسرعة الزاوية متساوية.|Both points are on one blade, so the angular speed is equal.|两点在同一叶片上，角速度相等。
+#PO-2604-35 B
+Z $\Delta E_p=-mgh=-4\u{J}$，重力势能减小。
+A الارتفاع تغيّر، فطاقة الوضع تغيّرت.|The height changed, so the potential energy changed.|高度变了，势能就变了。
+C sg
+D bc 0.2\times 10\times 2=4
+#PO-2604-39 C
+Z 平衡位置$x=0$，回复力和加速度为零，速度最大。
+A bc a=-\frac{kx}{m}=0
+B bc F=-kx=0
+D bc x=0
+#PO-2604-40 A
+B أُهمل الاحتكاك.|Friction was left out.|没有考虑摩擦力。
+C x2
+D bc \frac{5}{2}\times 25\ne 40
+#PO-2604-42 D
+A هذا مقدار شغل الاحتكاك.|That is the size of the work of friction.|这是摩擦力做功的大小。
+B أُهمل الاحتكاك.|Friction was left out.|没有考虑摩擦力。
+C bc (20-5)\times 10=150
+#PO-2604-43 A
+B bc 400^2<600^2-400^2
+C bc 400^2<600^2-400^2
+D طُرحت السرعتان بانتظام؛ والثابت هو الطاقة المفقودة.|The speed was reduced by 200 each time; what stays the same is the energy lost.|按每次减速200计算了；不变的是损失的能量。
+#PO-2604-44 C
+Z 开始时$mg>kx$仍加速，$kx=mg$之后减速到零。
+A في البداية $mg>kx$ فيستمر التسارع إلى الأسفل.|At first $mg>kx$, so it still speeds up.|开始时$mg>kx$，仍在加速。
+B عند أقصى انضغاط $kx>mg$، فالتسارع إلى الأعلى وليس صفرًا.|At full compression $kx>mg$, so the acceleration is upward, not 0.|压缩最大时$kx>mg$，加速度向上，不为零。
+D السرعة العظمى عند $mg=kx$، وعند أقصى انضغاط السرعة صفر.|The top speed is where $mg=kx$; at full compression the speed is 0.|$mg=kx$时速度最大，压缩最大时速度为零。
+#PO-2604-45 A
+B شغل الجاذبية هو $-mgh$.|The work of gravity is $-mgh$.|重力做功为$-mgh$。
+C الشغل الكلي هو $mah$.|The net work is $mah$.|合力做功为$mah$。
+D الجسم يصعد، فطاقة الوضع تزداد.|The load rises, so its potential energy grows.|物体上升，势能增加。
+#PO-2604-46 B
+Z 链条连接A、B，线速度相同；B、C同轴，角速度相同。
+A B وC على محور واحد: المتساوية هي السرعة الزاوية.|B and C share an axle: it is the angular speed that is equal.|B、C同轴，相等的是角速度。
+C C على العجلة الكبيرة، فسرعتها الخطية أكبر.|C is on the large wheel, so its linear speed is greater.|C在大车轮边缘，线速度更大。
+D السلسلة تساوي السرعة الخطية، ونصفا القطر مختلفان.|The chain makes the linear speeds equal, and the radii differ.|链条使线速度相等，但半径不同。
+#PO-2604-47 A
+B هذا يفترض تسارعًا منتظمًا، والقدرة هي الثابتة.|That assumes uniform acceleration, but it is the power that is constant.|这是假设匀加速，而题中是功率恒定。
+C هذا الشغل ضد المقاومة فقط.|That is only the work against resistance.|这只是克服阻力做的功。
+D هذا الشغل الكلي؛ يُضاف إليه شغل المقاومة.|That is the net work; the work against resistance must be added.|这是合力的功，还要加上克服阻力的功。
+#PO-2604-48 D
+Z 曲线运动的合力指向轨迹凹侧，Q点合力可能竖直向下。
+A الاتجاه يتغير، فالسرعة المتجهة تتغير.|The direction changes, so the velocity changes.|方向在变，速度就在变。
+B لا يُعرف أن التسارع ثابت.|Nothing shows that the acceleration is constant.|不能确定加速度恒定。
+C التسارع يجب أن يشير إلى الجهة المقعرة.|The acceleration must point to the concave side.|加速度必须指向轨迹凹侧。
+#PO-2604-12 A
+Z 电荷守恒，电子只是从一个物体转移到另一个物体。
+B ما يفقده جسم يكسبه الآخر.|What one body loses the other gains.|一个物体失去的正是另一个得到的。
+C تُحدَّد بقانون حفظ الشحنة.|Conservation of charge settles it.|由电荷守恒定律可以确定。
+D ما يفقده جسم يكسبه الآخر.|What one body loses the other gains.|一个物体失去的正是另一个得到的。
+#PO-2604-23 D
+A bc \frac{4-6}{2}=-1
+B هذا المجموع قبل القسمة على 2.|That is the total before dividing by 2.|这是总电荷，还要除以2。
+C sg
+#PO-2604-25 C
+A الخطوط تكفي للمقارنة.|The lines are enough to compare.|由电场线疏密即可比较。
+B الكثافة عند a وb مختلفة.|The lines are not equally dense at a and b.|a、b两处疏密不同。
+D sg
+#PO-2604-26 D
+A هذا المتوسط الحسابي.|That is the arithmetic mean.|这是算术平均值。
+B bc \frac{100\times 200}{300}\approx 66.7
+C هذا للتوصيل على التوالي.|That is for a series connection.|这是串联的总电阻。
+#PO-2604-27 B
+A bc 4:6=2:3
+C rc
+D المتساوي في التوازي هو الجهد لا التيار.|In parallel it is the voltage that is equal, not the current.|并联时相等的是电压，不是电流。
+#PO-2604-28 C
+A nq
+B المجال يضعف مع البعد.|The field weakens with distance.|距离越远场强越小。
+D rc
+#PO-2604-29 B
+Z $B$的单位是特斯拉（T），$\Phi$的单位是韦伯（Wb）。
+A وحدتا التيار والشحنة.|The units of current and charge.|电流和电荷的单位。
+C وحدتا القوة والطاقة.|The units of force and energy.|力和能量的单位。
+D وحدتا الجهد والمقاومة.|The units of voltage and resistance.|电压和电阻的单位。
+#PO-2604-32 C
+A x2
+B h2
+D bc \frac{0.2}{0.4\times 0.5}=1
+#PO-2604-34 A
+B p1
+C h2
+D fg \frac{\Delta\Phi}{\Delta t}
+#PO-2604-36 B
+A هذه القدرة الكلية $UI$.|That is the total power $UI$.|这是总功率$UI$。
+C is UR
+D is UI\times 3
+#PO-2604-38 C
+A هذا لشحنتين متماثلتين في الإشارة.|That is for two charges of the same sign.|这是同种电荷的情况。
+B هذا مجال شحنة واحدة فقط.|That is the field of one charge only.|这只是一个电荷的场强。
+D x2
+#PO-2604-41 B
+A sg
+C bc \frac{10^{-3}}{5\times 10^{-6}}=200
+D bc \frac{10^{-3}}{5\times 10^{-6}}=200
+#PO-2604-33 A
+B الحرارة ارتفعت، فالضغط ارتفع.|The temperature rose, so the pressure rose.|温度升高，压强增大。
+C استُعملت الدرجات المئوية؛ يجب استعمال الكلفن.|Celsius was used; kelvin is needed.|用了摄氏度，应用开尔文。
+D bc \frac{327}{300}=1.09
+#PO-2604-30 C
+Z 反射角等于入射角，为45°。
+A هذه الزاوية بين الشعاعين الساقط والمنعكس.|That is the angle between the incident and reflected rays.|这是入射光线与反射光线的夹角。
+B bc r=i=45°
+D bc r=i=45°
+#PO-2604-37 A
+Z 由光密介质射向光疏介质，且入射角大于临界角，发生全反射。
+B لا يوجد شعاع منكسر بعد الزاوية الحرجة.|There is no refracted ray beyond the critical angle.|超过临界角后没有折射光线。
+C ليس انعكاسًا عاديًا جزئيًا، بل كلي.|It is not ordinary partial reflection but total reflection.|不是一般的部分反射，而是全反射。
+D التشتت يحدث على جسيمات أو سطح خشن.|Scattering happens on particles or a rough surface.|散射发生在微粒或粗糙表面上。

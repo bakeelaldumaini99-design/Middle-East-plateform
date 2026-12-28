@@ -1,0 +1,363 @@
+#P-2512-01 D
+Z 势能只有大小，没有方向，是标量。
+A له اتجاه: اتجاه المجال في كل نقطة.|It has a direction: that of the field at each point.|有方向，是矢量。
+B اتجاهه اتجاه السرعة.|Its direction is that of the velocity.|方向与速度相同，是矢量。
+C اتجاهها اتجاه القوة على شحنة موجبة.|Its direction is that of the force on a positive charge.|方向与正电荷受力方向相同，是矢量。
+#P-2512-02 A
+B md
+C h2
+D is mg_{\text{Earth}}
+#P-2512-03 A
+B استُعمل الطول 15 cm بدل الاستطالة 5 cm.|The length 15 cm was used instead of the stretch 5 cm.|用了长度15 cm，应为伸长量5 cm。
+C جُمع الطولان بدل طرحهما.|The lengths were added instead of subtracted.|把两个长度相加了，应相减。
+D استُعمل الطول 10 cm بدل الاستطالة 5 cm.|The length 10 cm was used instead of the stretch 5 cm.|用了长度10 cm，应为伸长量5 cm。
+#P-2512-04 B
+Z 最大静摩擦力约4 N，大于拉力2 N，物体静止，静摩擦力等于2 N。
+A هذه القوة العظمى للاحتكاك، ولا تُبلغ هنا.|That is the maximum friction, which is not reached here.|这是最大静摩擦力，这里没有达到。
+C جُمعت قوة السحب مع الاحتكاك الأقصى.|The pull was added to the maximum friction.|把拉力与最大静摩擦力相加了。
+D لو كان الاحتكاك 0 لتسارع الجسم.|With no friction the block would speed up.|若摩擦力为0，物体会加速。
+#P-2512-05 A
+Z 三力同向时合力最大：$2+4+6=12\u{N}$。
+B is 4+6
+C is 6-4
+D هذه أصغر محصلة (2 و4 عكس 6).|That is the smallest resultant (2 and 4 against 6).|这是最小合力（2、4与6反向）。
+#P-2512-06 A
+B bc a=\frac{2x}{t^2}=4,\ F=ma=8
+C is m
+D bc a=\frac{2x}{t^2}=4,\ F=ma=8
+#P-2512-07 D
+A is a
+B is \frac{1}{2}at^2
+C h2
+#P-2512-08 D
+Z 下落$\frac{1}{2}\times 10\times 16=80\u{m}$，离地$100-80=20\u{m}$。
+A h2
+B هذه مسافة السقوط في 3 ثوانٍ.|That is the fall in 3 s.|这是3 s内下落的距离。
+C هذه المسافة المقطوعة، لا الارتفاع الباقي.|That is the distance fallen, not the height left.|这是已下落的距离，不是离地高度。
+#P-2512-09 A
+B bc x=\frac{1}{2}\times 5\times 2^2=10
+C h2
+D bc x=\frac{1}{2}\times 5\times 2^2=10
+#P-2512-10 D
+Z 两力同向时加速度最大：$a=\frac{6+8}{2}=7\u{m/s^2}$。
+A هذه لقوتين متعامدتين: $\frac{10}{2}$.|That is for perpendicular forces: $\frac{10}{2}$.|这是两力垂直时的值$\frac{10}{2}$。
+B is \frac{8}{2}
+C is \frac{6}{2}
+#P-2512-12 C
+A is R
+B لا يظهر $\pi$ هنا: $\omega=\frac{v}{R}$.|There is no $\pi$ here: $\omega=\frac{v}{R}$.|这里没有$\pi$：$\omega=\frac{v}{R}$。
+D لا يظهر $\pi$ هنا: $\omega=\frac{v}{R}$.|There is no $\pi$ here: $\omega=\frac{v}{R}$.|这里没有$\pi$：$\omega=\frac{v}{R}$。
+#P-2512-13 D
+Z 位移为$4R=24\u{m}$，平均速度$\frac{24}{4}=6\u{m/s}$。
+A x2
+B bc \frac{2\pi R}{t}=3\pi
+C هذه السرعة المتوسطة من المسافة $2\pi R$، لا من الإزاحة.|That is the average speed from the path $2\pi R$, not from the displacement.|这是用路程$2\pi R$算的平均速率，不是用位移。
+#P-2512-14 A
+Z 单向直线运动时路程与位移大小相等。
+B تتساويان في الحركة المستقيمة باتجاه واحد.|They are equal in straight motion one way.|单向直线运动时二者相等。
+C العكس: الإزاحة متجهة والمسافة قياسية.|It is the other way round: displacement is the vector.|反了：位移是矢量，路程是标量。
+D المسافة كمية قياسية.|Distance is a scalar.|路程是标量。
+#P-2512-15 B
+A p1
+C bc 0.2\times 20=4
+D x2
+#P-2512-16 A
+B is mg\sin 30°
+C x2
+D هذا دفع المركبة الموازية للسطح فقط $mg\sin 30°\cdot t$.|That is the impulse of the component along the slope only, $mg\sin 30°\cdot t$.|这只是沿斜面分力的冲量$mg\sin 30°\cdot t$。
+#P-2512-17 D
+A bc \frac{4}{1}=4\u{m/s}
+B المسافة الكلية 8 m في 5 s، أي 1.6 m/s؛ والإزاحة 0.|The whole path is 8 m in 5 s, that is 1.6 m/s; the displacement is 0.|总路程8 m用时5 s，即1.6 m/s；位移为0。
+C الإزاحة من 0 إلى 4 ثوانٍ هي 4 m.|The displacement from 0 to 4 s is 4 m.|0–4 s的位移是4 m。
+#P-2512-18 D
+A هذا شغل القوة المحصلة $(20-5)\times 5$.|That is the work of the net force $(20-5)\times 5$.|这是合力做的功$(20-5)\times 5$。
+B هذا مقدار شغل الاحتكاك.|That is the size of the work of friction.|这是摩擦力做功的大小。
+C هذا شغل الاحتكاك.|That is the work of friction.|这是摩擦力做的功。
+#P-2512-19 D
+A جُمعت الطاقتان بدل طرحهما.|The two energies were added instead of subtracted.|把两个动能相加了，应相减。
+B هذه الطاقة النهائية وحدها.|That is the final energy alone.|这只是末动能。
+C هذه الطاقة الابتدائية وحدها.|That is the initial energy alone.|这只是初动能。
+#P-2512-21 A
+B p1
+C bc f=\frac{1}{T}=\frac{1}{2}
+D is T
+#P-2512-22 B
+A x2
+C bc \lambda=\frac{v}{f}=1.7
+D bc \lambda=\frac{v}{f}=1.7
+#P-2512-24 C
+A is h
+B bc v^2=2\times 10\times 5=100
+D x2
+#P-2512-35 C
+Z 动量守恒：$20\times 6=(20+40)v$，$v=2\u{m/s}$。
+A هذه سرعة الطفل قبل القفز.|That is the child's speed before the jump.|这是小孩跳上前的速度。
+B هنا أُهملت كتلة الطفل بعد القفز: $\frac{120}{40}$.|The child's mass was left out after the jump: $\frac{120}{40}$.|跳上后漏了小孩的质量：$\frac{120}{40}$。
+D bc \frac{120}{60}=2
+#P-2512-36 A
+Z 回到原来的高度，重力势能变化为0。
+B bc \Delta h=0
+C جُمع الصعود والنزول؛ لكنهما متعاكسان.|The way up and the way down were added, but they cancel.|把上升和下落相加了，其实相互抵消。
+D هذا التغير في الصعود فقط.|That is the change on the way up only.|这只是上升过程的变化。
+#P-2512-39 C
+Z $v_y=\sqrt{2\times 10\times 20}=20\u{m/s}$，$v=\sqrt{20^2+20^2}=20\sqrt{2}\u{m/s}$。
+A جُمعت المركبتان جمعًا عاديًا وهما متعامدتان.|The components were simply added, but they are perpendicular.|两个分速度互相垂直，不能直接相加。
+B x2
+D هذه مركبة واحدة فقط.|That is only one component.|这只是一个分速度。
+#P-2512-40 C
+Z 同一圆盘上各点角速度相同。
+A كل نقط القرص تدور بالزاوية نفسها في الزمن نفسه.|All points of the disk turn through the same angle in the same time.|圆盘上各点相同时间转过相同角度。
+B كل نقط القرص تدور بالزاوية نفسها في الزمن نفسه.|All points of the disk turn through the same angle in the same time.|圆盘上各点相同时间转过相同角度。
+D $v=\omega r$ ونصفا القطرين مختلفان.|$v=\omega r$, and the radii differ.|$v=\omega r$，半径不同。
+#P-2512-43 A
+Z 每块木块消耗相同能量：$700^2-500^2=240000$，$500^2-240000=10000$，$v=100\u{m/s}$。
+B طُرحت السرعتان بانتظام (200 كل مرة)؛ والثابت هو الطاقة المفقودة.|The speed was reduced by 200 each time; what stays the same is the energy lost.|按每次减速200计算了；不变的是损失的能量。
+C bc \sqrt{10000}=100
+D bc \sqrt{10000}=100
+#P-2512-44 A
+Z 冲量$4\times 1+6\times 1=10$，$v=5\u{m/s}$，$E_k=\frac{1}{2}\times 2\times 25=25\u{J}$。
+B هذا إذا أثرت القوة 6 N طوال الثانيتين.|That is if 6 N acted for the whole 2 s.|这是6 N作用全部2 s的情况。
+C هذا إذا أثرت القوة 4 N طوال الثانيتين.|That is if 4 N acted for the whole 2 s.|这是4 N作用全部2 s的情况。
+D fg \frac{1}{2}
+#P-2512-45 B
+A bc x=5\times 0.4=2
+C bc x=5\times 0.4=2
+D h2
+#P-2512-47 C
+A هذا إذا أُهمل الاحتكاك: $\frac{1}{2}\times 0.1\times 8^2$.|That leaves out friction: $\frac{1}{2}\times 0.1\times 8^2$.|没有考虑摩擦：$\frac{1}{2}\times 0.1\times 8^2$。
+B هذا شغل القوة الكهربائية وحدها: $0.4\times 4$.|That is the work of the electric force alone: $0.4\times 4$.|这只是电场力做的功：$0.4\times 4$。
+D جُمع شغل الاحتكاك بدل طرحه.|The work of friction was added instead of subtracted.|把摩擦力的功相加了，应相减。
+#P-2601-01 D
+Z 质量的国际单位制基本单位是千克（kg）。
+A وحدة القوة، وهي مشتقة.|The unit of force, a derived unit.|力的单位，是导出单位。
+B وحدة الطول.|The unit of length.|长度单位。
+C وحدة الزمن.|The unit of time.|时间单位。
+#P-2601-02 B
+A is \frac{120}{2}
+C md
+D الوزن يتغير مع $g$؛ الكتلة هي الثابتة.|Weight changes with $g$; it is the mass that stays the same.|重力随$g$变化，不变的是质量。
+#P-2601-03 D
+A هذا الطول الطبيعي، لكن الزنبرك مشدود.|That is the natural length, but the spring is pulled.|这是原长，但弹簧被拉长了。
+B هذه الاستطالة لا الطول.|That is the stretch, not the length.|这是伸长量，不是长度。
+C bc 0.7+0.3=1.0
+#P-2601-04 B
+A ممكنة عندما تكونان في اتجاه واحد.|Possible when they point the same way.|同向时可以得到。
+C ممكنة، فهي بين 2 و8.|Possible: it lies between 2 and 8.|在2到8之间，可以。
+D ممكنة عندما تكونان متعاكستين.|Possible when they are opposite.|反向时可以得到。
+#P-2601-06 A
+B مسار الكرة منحنٍ، فالإزاحة أصغر من المسافة.|The path is curved, so the displacement is shorter.|轨迹是曲线，位移小于路程。
+C الجسيم لا دوران له، فلا يصلح لدراسة الدوران.|A particle has no spin, so it cannot be used for rotation.|质点没有转动，研究旋转时不能看作质点。
+D ليس دائمًا: لا يصلح عند دراسة الدوران.|Not always: it fails when the spin matters.|不是任何时候都可以，研究旋转时不行。
+#P-2601-07 C
+Z 转一整圈：路程为$2\pi R$，回到原处，位移为0。
+X One full turn: the path is $2\pi R$, and back at the start the displacement is 0.
+R دورة كاملة: المسافة $2\pi R$، والعودة إلى البداية تجعل الإزاحة 0.
+A الإزاحة $2R$ تخص نصف دورة.|A displacement of $2R$ belongs to half a turn.|位移$2R$是半圈的情况。
+B المسافة هي المحيط لا القطر.|The distance is the circumference, not the diameter.|路程是周长，不是直径。
+D bc \Delta x=0
+#P-2601-08 A
+B ok
+C ok
+D ok
+#P-2601-10 B
+R $t=\sqrt{\frac{2h}{g}}=\sqrt{\frac{2\times 5}{10}}=1\u{s}$.
+A bc \frac{1}{2}\times 10\times 9=45\ne 5
+C bc \frac{1}{2}\times 10\times 4=20\ne 5
+D bc \frac{1}{2}\times 10\times 16=80\ne 5
+#P-2601-11 D
+R $v=\frac{2\pi r}{T}=0.04\pi\u{m/s}$ و$\omega=\frac{2\pi}{T}=0.4\pi\u{rad/s}$.
+A bc v=\omega r=0.4\pi\times 0.1
+B bc \omega=\frac{2\pi}{5}=0.4\pi
+C fg \times r
+#P-2601-12 D
+R ميل الخط في أول 4 ثوانٍ: $\frac{4}{4}=1.0\u{m/s}$.
+A المسافة 8 m في 5 s تعطي 1.6 m/s.|The path 8 m in 5 s gives 1.6 m/s.|路程8 m用时5 s，为1.6 m/s。
+B الإزاحة هي 4 m.|The displacement is 4 m.|位移是4 m。
+C bc \frac{4}{1}=4\u{m/s}
+#P-2601-13 A
+R $N=m(g+a)=50\times 12=600\u{N}$.
+B هذا إذا كان التسارع إلى الأسفل: $m(g-a)$.|That is for an acceleration downward: $m(g-a)$.|这是加速度向下的情况：$m(g-a)$。
+C is mg
+D bc N=50\times 12=600
+#P-2601-14 C
+R $\mu=\frac{f}{mg}=\frac{3}{10}=0.3$.
+A bc \frac{3}{1\times 10}=0.3
+B bc \frac{3}{1\times 10}=0.3
+D bc \frac{3}{1\times 10}=0.3
+#P-2601-15 C
+R $a=\frac{10}{1}=10\u{m/s^2}$ و$F=ma=10\u{N}$.
+A x2
+B bc F=1.0\times 10=10
+D h2
+#P-2601-17 D
+R $a=\omega^2r=(100\pi)^2\times 0.01=100\pi^2\u{m/s^2}$.
+A un r=0.01\u{m}
+B is v=\omega r
+C h2
+#P-2601-18 C
+A في 3 s دورة ونصف: $6A=18$ cm.|In 3 s there are 1.5 oscillations: $6A=18$ cm.|3 s内完成1.5次振动：$6A=18$ cm。
+B rc
+D السعة نصف $AB$، أي 3 cm.|The amplitude is half of $AB$, 3 cm.|振幅是$AB$的一半，3 cm。
+#P-2601-19 B
+R $p=mv=500\u{kg*m/s}$ و$E_k=\frac{1}{2}mv^2=2500\u{J}$.
+A fg \frac{1}{2}
+C md
+D sw
+#P-2601-20 B
+Z $v=\sqrt{2gh}=\sqrt{2\times 10\times 5}=10\u{m/s}$。
+X $v=\sqrt{2gh}=\sqrt{2\times 10\times 5}=10\u{m/s}$.
+R $v=\sqrt{2gh}=\sqrt{2\times 10\times 5}=10\u{m/s}$.
+A x2
+C is h
+D bc 2^2\ne 2\times 10\times 5
+#P-2601-21 D
+R $W=Fx\cos 37°=50\times 10\times 0.8=400\u{J}$.
+A fg \cos 37°
+B استُعمل $\sin 37°=0.6$.|$\sin 37°=0.6$ was used.|误用了$\sin 37°=0.6$。
+C bc 50\times 10\times 0.8=400
+#P-2601-26 C
+R $\Delta E_p=-W_G=+70\u{J}$، فطاقة الوضع تزداد 70 J.
+A لا يُعرف تغير الطاقة الميكانيكية من شغل الجاذبية وحده.|The work of gravity alone does not tell the change of mechanical energy.|仅凭重力做功不能判断机械能的变化。
+B الارتفاع تغيّر، فطاقة الوضع تغيّرت.|The height changed, so the potential energy changed.|高度变了，势能就变了。
+D sg
+#P-2601-37 D
+Z 机械能守恒，抛出时的机械能为$\frac{1}{2}mv^2+mgh$。
+A الارتفاع عند القذف هو $h$ لا $H$.|The height at the launch is $h$, not $H$.|抛出时的高度是$h$，不是$H$。
+B أُهملت طاقة الوضع عند الارتفاع $h$.|The potential energy at height $h$ was left out.|漏了高度$h$处的势能。
+C الارتفاع يقاس من الأرض: $h$.|The height is measured from the ground: $h$.|高度应从地面算起，为$h$。
+#P-2601-38 C
+R $72\u{km/h}=20\u{m/s}$، و$f=\frac{P}{v}=\frac{30000}{20}=1500\u{N}$.
+A bc \frac{30000}{20}=1500
+B bc \frac{30000}{20}=1500
+D bc \frac{30000}{20}=1500
+#P-2601-39 D
+Z 下落时间只由高度决定，水平射程$x=v_0t$，所以射程加倍。
+A bc x=v_0t
+B زمن السقوط يعتمد على الارتفاع فقط.|The time of fall depends only on the height.|下落时间只由高度决定。
+C زمن السقوط يعتمد على الارتفاع فقط.|The time of fall depends only on the height.|下落时间只由高度决定。
+#P-2601-40 A
+Z 同一圆盘上各点角速度相同，线速度$v=\omega r$与半径有关。
+X Every point of one disk has the same angular speed; the linear speed $v=\omega r$ depends on the radius.
+R كل نقط القرص لها السرعة الزاوية نفسها، أما الخطية $v=\omega r$ فتعتمد على نصف القطر.
+B كل نقط القرص تدور بالزاوية نفسها في الزمن نفسه.|All points of the disk turn through the same angle in the same time.|圆盘上各点相同时间转过相同角度。
+C bc v=\omega r
+D كل نقط القرص تدور بالزاوية نفسها في الزمن نفسه.|All points of the disk turn through the same angle in the same time.|圆盘上各点相同时间转过相同角度。
+#P-2601-41 B
+A هذه القدرة المتوسطة لا اللحظية.|That is the average power, not the instantaneous one.|这是平均功率，不是瞬时功率。
+C هذا الدفع، ووحدته ليست الواط.|That is the impulse, and its unit is not the watt.|这是冲量，单位不是瓦特。
+D bc P=mg\cdot gt
+#P-2601-44 D
+A is \Delta p
+B هنا طُرحت السرعتان مع إهمال انعكاس الاتجاه.|The speeds were subtracted, ignoring the change of direction.|把两速度相减，忽略了方向反向。
+C هذه القوة إذا توقفت الكرة ولم ترتد.|That is the force if the ball stopped without rebounding.|这是球停住不反弹时的力。
+#P-2601-48 B
+A bc 45+75=120
+C bc 45+75=120
+D bc 45+75=120
+#P-2603-01 A
+Z 力的单位是牛顿：$1\u{N}=1\u{kg*m/s^2}$。
+B وحدة الطاقة والشغل.|The unit of energy and work.|能量和功的单位。
+C وحدة المقاومة.|The unit of resistance.|电阻的单位。
+D وحدة القدرة.|The unit of power.|功率的单位。
+#P-2603-02 C
+A السرعة المتجهة والتسارع كلاهما متجه.|Velocity and acceleration are both vectors.|速度和加速度都是矢量。
+B الزمن ومقدار السرعة كميتان قياسيتان.|Time and speed are scalars.|时间和速率是标量。
+D الزمن ومقدار السرعة كميتان قياسيتان.|Time and speed are scalars.|时间和速率是标量。
+#P-2603-03 C
+A md
+B bc \frac{60}{10}=6
+D is G
+#P-2603-04 A
+B هذه أكبر محصلة (في اتجاه واحد).|That is the largest resultant (same direction).|这是最大合力（同向）。
+C is F_1
+D bc 8-7=1
+#P-2603-05 D
+A هذه المسافة الكلية في ثانيتين.|That is the total distance in 2 s.|这是2 s内的总位移。
+B هذه النسبة 3 دون ضربها في 2 m.|That is the ratio 3, not multiplied by 2 m.|这是比例3，还要乘以2 m。
+C المسافة لا تتضاعف مرتين فقط: $1:3:5$.|The distance does not simply double: $1:3:5$.|不是简单加倍，比例为$1:3:5$。
+#P-2603-06 A
+B الجسم أسرع في النصف الثاني فيحتاج زمنًا أقل.|The object is faster in the second half, so it needs less time.|后半程更快，用时更短。
+C bc \sqrt{2}-1\approx 0.41
+D هذا الزمن الكلي لا الإضافي.|That is the total time, not the extra time.|这是总时间，不是还需的时间。
+#P-2603-07 B
+A sg
+C المتساوية هي السرعة الزاوية لا الخطية.|What is equal is the angular speed, not the linear one.|相等的是角速度，不是线速度。
+D يمكن المقارنة من $v=\omega r$.|It can be decided from $v=\omega r$.|由$v=\omega r$可以比较。
+#P-2603-08 D
+A is F
+B bc \frac{20}{4}=5
+C bc \frac{20}{4}=5
+#P-2603-09 D
+A هذا دفع القوة العمودية: $mg\cos 30°\cdot t$.|That is the impulse of the normal force: $mg\cos 30°\cdot t$.|这是支持力的冲量：$mg\cos 30°\cdot t$。
+B is mgt
+C الجسم ساكن، لكن قوة الاحتكاك ليست صفرًا فلها دفع.|The body is at rest, but the friction force is not zero, so it has an impulse.|物体静止，但摩擦力不为零，有冲量。
+#P-2603-11 A
+B bc |x_A|=|x_B|
+C يمكن المقارنة لأن السرعة تعتمد على $|x|$ فقط.|It can be decided, since the speed depends only on $|x|$.|速率只与$|x|$有关，可以比较。
+D bc |x_A|=|x_B|
+#P-2603-12 A
+B المسافة 8 m في 5 s تعطي 1.6 m/s.|The path 8 m in 5 s gives 1.6 m/s.|路程8 m用时5 s，为1.6 m/s。
+C bc \frac{4}{1}=4\u{m/s}
+D الإزاحة هي 4 m.|The displacement is 4 m.|位移是4 m。
+#P-2603-13 B
+A is v_1
+C جُمعت الكتلتان مع السرعة الأصلية، لكن السرعة تقل بعد الالتحام.|Both masses were used with the old speed, but the speed drops after coupling.|用了总质量乘原速度，但连接后速度变小。
+D bc 4\times 3=12
+#P-2603-14 D
+A sg
+B يمكن المقارنة من طول المسار في الزمن نفسه.|It can be decided from the path length in the same time.|相同时间内比较路程即可。
+C المتساوية هي الإزاحة، أي السرعة المتوسطة المتجهة.|What is equal is the displacement, that is the average velocity.|相等的是位移，即平均速度。
+#P-2603-15 A
+B الطاقة الابتدائية ليست صفرًا: السرعة 2 m/s.|The initial energy is not zero: the speed is 2 m/s.|初速度为2 m/s，初动能不为零。
+C هذه الطاقة عند السرعة العظمى 4 m/s.|That is the energy at the top speed 4 m/s.|这是最大速度4 m/s时的动能。
+D هذا التغير أثناء التسارع من 2 إلى 4 m/s فقط.|That is the change only while speeding up from 2 to 4 m/s.|这只是从2加速到4 m/s时的变化。
+#P-2603-18 C
+A الإزاحة صفر لأنه عاد إلى البداية.|The displacement is 0, since it is back at the start.|回到起点，位移为0。
+B sw
+D المسافة ليست صفرًا: قطع المحيط كله.|The distance is not 0: the whole circumference was covered.|路程不为0，走了整个圆周。
+#P-2603-19 D
+A طُرحت القيمتان بدل قسمتهما.|The values were subtracted instead of divided.|把应相除的量相减了。
+B is f
+C rc
+#P-2603-20 B
+A x2
+C is h
+D bc 2^2\ne 2\times 10\times 5
+#P-2603-21 B
+Z 平衡（静止或匀速直线运动）的条件是合力为零。
+A السرعة قد تكون صفرًا لحظيًا مع وجود قوة (قمة القذف).|The velocity can be zero for a moment while a force acts (top of a throw).|速度可以瞬时为零而合力不为零（如竖直上抛最高点）。
+C السكون حالة واحدة فقط؛ والحركة المنتظمة اتزان أيضًا.|Rest is only one case; uniform motion is equilibrium too.|静止只是一种情形，匀速直线运动也是平衡。
+D هذه حالة واحدة فقط؛ والسكون اتزان أيضًا.|This is only one case; rest is equilibrium too.|这只是一种情形，静止也是平衡。
+#P-2603-22 B
+A الشغل يُضرب في مركبة القوة، لا يُقسم عليها.|Work multiplies by the component of the force; it does not divide by it.|应乘以力的分量，不是除。
+C الشغل يُضرب في $\cos\alpha$، لا يُقسم عليه.|Work multiplies by $\cos\alpha$; it does not divide by it.|应乘以$\cos\alpha$，不是除。
+D هذه المركبة العمودية على الإزاحة ولا شغل لها.|That is the component across the displacement; it does no work.|这是垂直于位移的分量，不做功。
+#P-2603-24 D
+A هذا الفرق $8-2$.|That is the difference $8-2$.|这是差$8-2$。
+B x2
+C القوة تتغير مع الانضغاط: $F=kx$.|The force changes with the compression: $F=kx$.|弹力随形变变化：$F=kx$。
+#P-2603-36 B
+A طاقة الوضع تنقص كلما سقط الجسم.|The potential energy falls as the object drops.|下落时势能减小。
+C العلاقة خطية في $h$، والمنحنى يظهر مع الزمن $t$.|It is linear in $h$; a curve appears against the time $t$.|与$h$成线性关系，对时间$t$才是曲线。
+D طاقة الوضع تنقص، والعلاقة خطية في $h$.|The potential energy falls, and it is linear in $h$.|势能减小，且与$h$成线性关系。
+#P-2603-37 D
+A أُهملت القوة 10 N إلى اليسار.|The 10 N force to the left was left out.|漏了向左的10 N。
+B هذه القيمة العظمى، ولا تُبلغ هنا.|That is the maximum, which is not reached here.|这是最大静摩擦力，这里没有达到。
+C bc 18-10=8
+#P-2603-38 A
+B هذا نقص طاقة الوضع كلها.|That is the whole loss of potential energy.|这是势能的全部减少量。
+C توجد مقاومة هواء، فالطاقة لا تنحفظ.|There is air resistance, so the energy is not conserved.|有空气阻力，机械能不守恒。
+D هذه الطاقة الحركية المكتسبة.|That is the kinetic energy gained.|这是增加的动能。
+#P-2603-40 C
+Z 同一转盘上各点角速度相同，线速度$v=\omega r$不同。
+A كل نقط القرص تدور بالزاوية نفسها في الزمن نفسه.|All points of the disk turn through the same angle in the same time.|圆盘上各点相同时间转过相同角度。
+B كل نقط القرص تدور بالزاوية نفسها في الزمن نفسه.|All points of the disk turn through the same angle in the same time.|圆盘上各点相同时间转过相同角度。
+D bc v=\omega r,\ r_A\ne r_B
+#P-2603-44 A
+B المسار المكافئ يحتاج سرعة أفقية ابتدائية.|A parabola needs a horizontal starting velocity.|抛物线需要水平初速度。
+C القوى ثابتة الاتجاه رأسيًا، فالمسار مستقيم.|The forces stay vertical, so the path is straight.|力始终竖直，轨迹为直线。
+D لا قوة أفقية على الكرة لأن السطح العلوي أملس.|No horizontal force acts on the ball, since the top is smooth.|上表面光滑，小球不受水平力。
+#P-2603-46 B
+A bc T=mg\Rightarrow m=150
+C bc \frac{1}{2}+\frac{\sqrt{3}}{3}\cdot\frac{\sqrt{3}}{2}=1
+D bc \frac{1}{2}+\frac{\sqrt{3}}{3}\cdot\frac{\sqrt{3}}{2}=1

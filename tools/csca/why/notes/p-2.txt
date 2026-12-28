@@ -1,0 +1,419 @@
+#P-2606-01 C
+Z 质量的国际单位制基本单位是千克（kg）。
+A الرطل ليس من النظام الدولي.|The pound is not an SI unit.|磅不是国际单位制单位。
+B الغرام جزء من الأساسية وهي الكيلوغرام.|The gram is a fraction of the base unit, the kilogram.|克是千克的分数单位，基本单位是千克。
+D وحدة القوة.|The unit of force.|力的单位。
+#P-2606-03 B
+Z 力的三要素：大小、方向、作用点。
+A طبيعة القوة (جاذبية، احتكاك...) ليست من العناصر الثلاثة.|The nature of a force (gravity, friction...) is not one of the three.|力的性质（重力、摩擦力等）不是三要素之一。
+C التأثير ينتج عن العناصر الثلاثة وليس واحدًا منها.|The effect follows from the three elements; it is not one of them.|作用效果由三要素决定，本身不是要素。
+D العنصر هو نقطة التأثير، لا الجسم كله.|The element is the point of application, not the whole object.|要素是作用点，不是受力物体。
+#P-2606-04 C
+A rc
+B x2
+D h2
+#P-2606-05 B
+A x2
+C bc \frac{25}{10}=2.5
+D is g
+#P-2606-06 C
+A bc 25\times 180=4500
+B bc 25\times 180=4500
+D ضُربت $90\times 3$ دون تحويل الوحدات.|$90\times 3$ was used without converting the units.|没有换算单位，直接算了$90\times 3$。
+#P-2606-07 C
+Z 惯性：车减速时，人体保持原来的运动状态。
+A لا توجد قوة تدفعهم إلى الأمام.|No force pushes them forward.|没有向前推人的力。
+B عند الكبح يكون التسارع إلى الخلف.|When braking, the acceleration points backward.|刹车时加速度向后。
+D احتكاك الأرض هو الذي يوقف السيارة، ولم يختف.|Ground friction is what stops the car; it has not disappeared.|正是地面摩擦使车停下，它没有消失。
+#P-2606-15 C
+Z $F=\sqrt{F_1^2+F_2^2}$，大于每一个分力，小于两力之和。
+A هذا للقوتين في اتجاه واحد فقط.|That holds only when they point the same way.|只有两力同向时才成立。
+B الوتر أطول من كل ضلع.|The hypotenuse is longer than each side.|斜边大于任一直角边。
+D لا تكون صفرًا إلا إذا تعاكستا وتساوتا.|It is zero only for equal and opposite forces.|只有等大反向时才为零。
+#P-2606-16 A
+Z 竖直上抛和平抛的加速度都恒为$g$，是匀变速运动。
+B تسارع المقذوف ثابت $g$، فهي منتظمة التغير.|A projectile has the constant acceleration $g$, so it is uniformly accelerated.|抛体的加速度恒为$g$，是匀变速运动。
+C قد يكون المسار منحنيًا مثل المقذوف الأفقي.|The path can be curved, as for a projectile.|轨迹也可以是曲线，如平抛运动。
+D التسارع هو الثابت، لا السرعة.|It is the acceleration that is constant, not the velocity.|恒定的是加速度，不是速度。
+#P-2606-17 D
+A dv
+B is m
+C dv
+#P-2606-18 B
+Z $AC=100\u{m}$，位移$AD=50\u{m}$，路程$60+80+50=190\u{m}$。
+A هذا المسار إلى A كاملًا $60+80+100$.|That is the path all the way back to A: $60+80+100$.|这是走回A点的路程$60+80+100$。
+C هذه الإزاحة لا المسافة.|That is the displacement, not the distance.|这是位移，不是路程。
+D هذه المسافة لا الإزاحة.|That is the distance, not the displacement.|这是路程，不是位移。
+#P-2606-21 C
+Z 势能与零势能面的选取有关，只有C说明了参考面。
+A تكون سالبة فقط إذا اختير الصفر فوق الكرة بـ10 m.|It is negative only if the zero level is 10 m above the ball.|只有零势面在球上方10 m时才成立。
+B تكون صفرًا إذا اختير المستوى عند الكرة.|It is zero if the level is chosen at the ball.|若以小球处为零势面则为零。
+D ينقص ذكر مستوى الصفر.|The zero level is not stated.|没有说明零势能面。
+#P-2606-25 B
+Z $v=10+3\times 6=28\u{m/s}$，减速加速度$2.8\u{m/s^2}$，$f=ma=2.8\u{N}$。
+A bc \frac{28}{10}=2.8
+C bc \frac{28}{10}=2.8
+D bc \frac{28}{10}=2.8
+#P-2606-26 C
+Z $mg>kx$时仍加速，之后减速到零。
+A السرعة العظمى عند $mg=kx$، وعند أقصى انضغاط السرعة صفر.|The top speed is where $mg=kx$; at full compression the speed is 0.|$mg=kx$时速度最大，压缩最大时速度为零。
+B عند أقصى انضغاط $kx>mg$، فالتسارع إلى الأعلى وليس صفرًا.|At full compression $kx>mg$, so the acceleration is upward, not 0.|压缩最大时$kx>mg$，加速度向上，不为零。
+D يتسارع أولًا ما دام $mg>kx$.|It first speeds up while $mg>kx$.|$mg>kx$阶段先加速。
+#P-2606-29 A
+Z 动能定理：$100\times 10-\mu\times 20\times 15=910$，$\mu=0.3$。
+B ck 1000-0.35\times 300=895\ne 910
+C ck 1000-0.4\times 300=880\ne 910
+D ck 1000-0.25\times 300=925\ne 910
+#P-2606-33 D
+Z $a=0.2\u{m/s^2}$，前50 s平均速度5 m/s，总路程1 km，全程平均速度$\frac{0+20}{2}=10\u{m/s}$。
+A bc \frac{0+10}{2}=5\u{m/s}
+B bc a=\frac{20}{100}=0.2
+C bc x=10\times 100=1000\u{m}
+#P-2606-34 A
+Z 同一叶片角速度相同，$v=\omega r$，所以$v_A<v_B$。
+B النقطتان على الشفرة نفسها، فالسرعة الزاوية متساوية.|Both points are on one blade, so the angular speed is equal.|两点在同一叶片上，角速度相等。
+C النقطتان على الشفرة نفسها، فالسرعة الزاوية متساوية.|Both points are on one blade, so the angular speed is equal.|两点在同一叶片上，角速度相等。
+D bc v=\omega r,\ r_A<r_B
+#P-2606-40 D
+Z $G=mg$与运动状态无关。
+A الأرض هي الجسم المؤثر.|The Earth is the body that exerts it.|施力物体是地球。
+B جاذبية القمر نحو سدس جاذبية الأرض.|The Moon's gravity is about one sixth of the Earth's.|月球重力约为地球的六分之一。
+C السقوط الحر سببه الجاذبية نفسها.|Free fall is caused by gravity itself.|自由落体正是由重力引起的。
+#P-2606-42 A
+Z 动量守恒：$2\times 3=2\times 1+1\times v$，$v=4\u{m/s}$。
+B هذا نقص سرعة الأول، وليس سرعة الثاني؛ فالكتلتان مختلفتان.|That is the drop in speed of the first; the masses differ.|这是前者速度的减少量，两物体质量不同。
+C هذه السرعة الابتدائية للأول.|That is the starting speed of the first.|这是前者的初速度。
+D هذه سرعة الأول بعد التصادم.|That is the speed of the first after the collision.|这是前者碰后的速度。
+#P-2606-46 C
+Z 匀速运动，合力为零，摩擦力等于拉力100 N。
+A عندها يتباطأ الجسم.|Then the object would slow down.|那样物体会减速。
+B الأرض خشنة، ولو كان الاحتكاك صفرًا لتسارع.|The floor is rough; with no friction it would speed up.|地面粗糙，若无摩擦会加速。
+D عندها يتسارع الجسم.|Then the object would speed up.|那样物体会加速。
+#P-2606-47 B
+Z $W=mgL\sin 30°-fL=50-10=40\u{J}=\frac{1}{2}\times 5v^2$，$v=4\u{m/s}$。
+A x2
+C هذا إذا أُهمل الاحتكاك.|That leaves out friction.|没有考虑摩擦力。
+D bc \frac{5}{2}\times 25\ne 40
+#P-2611-01 A
+Z 力、冲量、磁感应强度都有方向；路程、势能、温度、质量、磁通量是标量。
+B المسافة وطاقة الوضع كميتان قياسيتان.|Distance and potential energy are scalars.|路程和势能是标量。
+C درجة الحرارة كمية قياسية.|Temperature is a scalar.|温度是标量。
+D الكتلة والتدفق المغناطيسي كميتان قياسيتان.|Mass and magnetic flux are scalars.|质量和磁通量是标量。
+#P-2611-02 C
+Z 千克、焦耳、特斯拉；韦伯是磁通量的单位。
+A هذه وحدات القوة والقدرة والجهد.|These are the units of force, power and voltage.|这是力、功率、电压的单位。
+B الويبر وحدة التدفق لا كثافته.|The weber is the unit of flux, not of flux density.|韦伯是磁通量单位，不是磁感应强度单位。
+D هذه وحدات القوة والقدرة والتردد.|These are the units of force, power and frequency.|这是力、功率、频率的单位。
+#P-2611-03 B
+Z 力的三要素：大小、方向、作用点。
+A طبيعة القوة ليست من العناصر الثلاثة.|The nature of a force is not one of the three.|力的性质不是三要素之一。
+C التأثير ينتج عن العناصر الثلاثة وليس واحدًا منها.|The effect follows from the three elements; it is not one of them.|作用效果由三要素决定，本身不是要素。
+D العنصر هو نقطة التأثير، لا الجسم كله.|The element is the point of application, not the whole object.|要素是作用点，不是受力物体。
+#P-2611-04 C
+A هذا وزن 3 kg.|That is the weight of 3 kg.|这是3 kg物体的重力。
+B هذا وزن 30 g فقط.|That is the weight of only 30 g.|这只是30 g物体的重力。
+D القيم الثلاث تختلف 100 مرة، فلا تصح كلها.|The three values differ by a factor of 100, so they cannot all fit.|三个数值相差100倍，不可能都对。
+#P-2611-05 C
+A المحصلة صفر، لكن الشد في الزنبرك ليس صفرًا.|The net force is 0, but the tension in the spring is not.|合力为零，但弹簧的拉力不为零。
+B h2
+D لا تُجمع القوتان: الأولى تثبّت الميزان والثانية تشده.|The forces do not add: one holds the scale, the other stretches it.|两力不能相加：一个起固定作用，另一个拉伸弹簧。
+#P-2611-06 B
+A هذا للقوتين في اتجاه واحد.|That is for forces in the same direction.|这是两力同向的情况。
+C is F_2
+D is F_1
+#P-2611-07 B
+A is \mu m
+C is mg
+D x2
+#P-2611-08 D
+A الجاذبية والقوة العمودية والاحتكاك تؤثر أيضًا مع $F$.|Gravity, the normal force and friction act too, besides $F$.|除$F$外还有重力、支持力、摩擦力。
+B توجد أيضًا القوة العمودية والاحتكاك.|There are also the normal force and friction.|还有支持力和摩擦力。
+C الأرض خشنة، فلا يُنسى الاحتكاك.|The floor is rough, so friction must be counted.|地面粗糙，不能漏掉摩擦力。
+#P-2611-09 C
+A هذه المسافة على القوس $\frac{\pi R}{2}$.|That is the path along the arc $\frac{\pi R}{2}$.|这是弧长（路程）$\frac{\pi R}{2}$。
+B جُمع الضلعان بدل حساب الوتر.|The two sides were added instead of taking the hypotenuse.|把两直角边相加了，应求斜边。
+D is R
+#P-2611-10 A
+Z 匀速直线运动：速度的大小和方向都不变。
+B في الحركة المستقيمة المنتظمة لا يتغير أي منهما.|In uniform straight motion neither changes.|匀速直线运动中两者都不变。
+C صحيح لكنه ناقص: المقدار ثابت أيضًا.|True but incomplete: the magnitude is constant too.|正确但不完整：大小也不变。
+D صحيح لكنه ناقص: الاتجاه ثابت أيضًا.|True but incomplete: the direction is constant too.|正确但不完整：方向也不变。
+#P-2611-11 B
+A rc
+C bc \frac{40}{80}=0.5
+D p1
+#P-2611-12 A
+B هذه سرعة الفترة الثانية فقط.|That is the velocity of the second interval only.|这只是第二段的速度。
+C هذا لمسافتين متساويتين، والمعطى زمنان متساويان.|That is for equal distances; here the times are equal.|这是路程相等的情况，题中是时间相等。
+D هذه سرعة الفترة الأولى فقط.|That is the velocity of the first interval only.|这只是第一段的速度。
+#P-2611-13 D
+A fg \frac{1}{2}
+B h2
+C bc \frac{1}{2}\times 4\times 2^2=8
+#P-2611-14 B
+A bc 120-80=40
+C هذه المسافة المقطوعة، لا الارتفاع الباقي.|That is the distance fallen, not the height left.|这是已下落的距离，不是离地高度。
+D هذا إذا كان الارتفاع الأصلي 100 m.|That would be for a starting height of 100 m.|这是初始高度100 m的情况。
+#P-2611-15 D
+A bc v=\frac{2\pi R}{T}
+B sw
+C نقص العامل 2 في الاثنين: الدورة $2\pi$.|A factor of 2 is missing in both: one turn is $2\pi$.|两者都少了系数2，一周为$2\pi$。
+#P-2611-16 A
+B is \frac{12}{2}
+C is \frac{8}{2}
+D هذا أكبر تسارع: $\frac{20}{2}$.|That is the largest acceleration: $\frac{20}{2}$.|这是最大加速度$\frac{20}{2}$。
+#P-2611-17 C
+A لا يظهر $\pi$ هنا: $\omega=\frac{v}{R}$.|There is no $\pi$ here: $\omega=\frac{v}{R}$.|这里没有$\pi$：$\omega=\frac{v}{R}$。
+B is R
+D is v
+#P-2611-18 D
+A الشغل هو القوة في المسافة، لا الكتلة في المسافة.|Work is force times distance, not mass times distance.|功是力乘位移，不是质量乘位移。
+B is \frac{F}{m}
+C is mg
+#P-2611-19 C
+A أُهمل الاحتكاك: $\frac{12}{4}$.|Friction was left out: $\frac{12}{4}$.|没有考虑摩擦力：$\frac{12}{4}$。
+B is \frac{f}{m}
+D هنا جُمع الاحتكاك مع القوة.|Friction was added to the force.|把摩擦力与拉力相加了。
+#P-2611-20 C
+A is R
+B هذا محيط دورة كاملة.|That is a whole turn.|这是一整圈的长度。
+D bc \frac{3}{6}\times 2\pi\times 3=3\pi
+#P-2611-21 B
+A is m
+C dv
+D is v
+#P-2611-22 A
+B هذا مقدار شغل الاحتكاك.|That is the size of the work of friction.|这是摩擦力做功的大小。
+C هذا شغل الاحتكاك.|That is the work of friction.|这是摩擦力做的功。
+D هذا شغل القوة $F$ وحدها.|That is the work of $F$ alone.|这只是拉力$F$做的功。
+#P-2611-23 C
+Z 回到原高度，$\Delta E_p=0$。
+A هذا التغير في الصعود فقط.|That is the change on the way up only.|这只是上升过程的变化。
+B جُمع الصعود والنزول؛ لكنهما متعاكسان.|The way up and the way down were added, but they cancel.|把上升和下落相加了，其实相互抵消。
+D bc \Delta h=0
+#P-2611-24 B
+Z 经过同一位置，位移、加速度、动能相同，速度方向相反。
+A الموضع نفسه، فالإزاحة نفسها.|It is the same place, so the displacement is the same.|位置相同，位移相同。
+C السرعة لها المقدار نفسه، فالطاقة الحركية نفسها.|The speed is the same, so the kinetic energy is the same.|速率相同，动能相同。
+D bc a=-\frac{kx}{m}
+#P-2611-25 C
+A bc 1.7\times 200=340
+B bc 1.7\times 200=340
+D h2
+#P-2611-26 B
+A is m
+C dv
+D dv
+#P-2611-39 C
+A هذا فرق القيمة العظمى والوزن: $50-20$.|That is the maximum minus the weight: $50-20$.|这是最大静摩擦力与重力之差$50-20$。
+B هذه القيمة العظمى، ولا تُبلغ هنا.|That is the maximum, which is not reached here.|这是最大静摩擦力，这里没有达到。
+D هذه قوة الضغط على الجدار.|That is the force pressing on the wall.|这是压墙的力。
+#P-2611-40 D
+A هذه الطاقة قبل التصادم كلها.|That is the whole energy before the collision.|这是碰前的全部动能。
+B جُمعت الطاقتان بدل طرحهما.|The two energies were added instead of subtracted.|把碰前碰后动能相加了，应相减。
+C h2
+#P-2611-46 B
+A x2
+C h2
+D قوة المقاومة $f$ واحدة في كل اتجاه، لا $2f$.|The resistance is $f$ each way, not $2f$.|每个方向阻力都是$f$，不是$2f$。
+#P-2611-47 B
+Z 两力等大反向，$m_1a_1=m_2a_2$；动量守恒$m_1v_1=m_2v_2$，所以$\frac{a_1}{a_2}=\frac{v_1}{v_2}=\frac{m_2}{m_1}$。
+A bc \frac{a_1}{a_2}=\frac{m_2}{m_1}
+C bc \frac{v_1}{v_2}=\frac{m_2}{m_1}
+D النسبتان تساويان $\frac{m_2}{m_1}$ معًا.|Both ratios equal $\frac{m_2}{m_1}$.|两个比值都等于$\frac{m_2}{m_1}$。
+#P-2612-01 D
+A القدرة معدل شغل، بلا اتجاه.|Power is a rate of work, with no direction.|功率是做功的快慢，没有方向。
+B للتيار اتجاه اصطلاحي، لكنه لا يُجمع جمع المتجهات.|Current has a conventional direction, but it does not add as a vector.|电流有规定方向，但不按矢量法则相加。
+C الجهد فرق طاقة لوحدة الشحنة، بلا اتجاه.|Voltage is energy per charge, with no direction.|电压是单位电荷的能量差，没有方向。
+#P-2612-02 D
+A هذه وحدة القوة، النيوتن.|That is the unit of force, the newton.|这是力的单位牛顿。
+B هذه وحدة الزخم الزاوي.|That is the unit of angular momentum.|这是角动量的单位。
+C هذه وحدة الطاقة، الجول.|That is the unit of energy, the joule.|这是能量单位焦耳。
+#P-2612-03 B
+A هذه إزاحة الثواني الثلاث الأخيرة فقط.|That is the displacement of the last 3 s only.|这只是后3 s的位移。
+C bc 5\times 5=25
+D of t=2+3=5
+#P-2612-04 A
+B الطريق منحنٍ، فالإزاحة أقصر من 60 km.|The road curves, so the displacement is shorter than 60 km.|路线弯曲，位移小于60 km。
+C هذه السرعة المتوسطة القياسية (المسافة/الزمن).|That is the average speed (distance over time).|这是平均速率（路程÷时间）。
+D السرعة اللحظية تتغير أثناء الطريق.|The instantaneous velocity changes on the way.|途中瞬时速度在变化。
+#P-2612-05 D
+A fg 2:\ v^2=2ax
+B bc 80^2=2a\times 1600
+C h2
+#P-2612-06 C
+A الخط AB أفقي: السرعة ثابتة.|AB is horizontal: the velocity is constant.|AB段水平，速度不变。
+B التغير في السرعة نفسه لكن الزمنين مختلفان.|The change in velocity is the same, but the times differ.|速度变化相同，但所用时间不同。
+D السرعة تزداد في OA.|The velocity grows along OA.|OA段速度在增大。
+#P-2612-07 A
+B bc h=\frac{1}{2}\times 10\times 9=45\u{m}
+C x2
+D fg \frac{1}{2}
+#P-2612-08 D
+A ck 4\cdot 2+4=12\ne 21
+B ck 4\cdot 4+16=32\ne 21
+C ck 4\cdot 6+36=60\ne 21
+#P-2612-09 B
+A التسارع ثابت $g$، فرسمه خط أفقي.|The acceleration is the constant $g$, a horizontal line.|加速度恒为$g$，图像为水平线。
+C القوة ثابتة $mg$، فرسمها خط أفقي.|The force is the constant $mg$, a horizontal line.|力恒为$mg$，图像为水平线。
+D bc x=\frac{1}{2}gt^2
+#P-2612-10 D
+A جُمعت المركبتان جمعًا عاديًا وهما متعامدتان: الصحيح $10\sqrt{2}$.|The components were simply added; it is $10\sqrt{2}$.|分速度互相垂直，不能直接相加，应为$10\sqrt{2}$。
+B bc \frac{1}{2}\times 10\times 2^2=20\ne 5
+C هذه المركبة الأفقية فقط: الصحيح $10\sqrt{2}$.|That is only the horizontal part; it is $10\sqrt{2}$.|这只是水平分速度，应为$10\sqrt{2}$。
+#P-2612-11 B
+A القصور يعتمد على الكتلة فقط، وحزام الأمان لا يغيرها.|Inertia depends only on mass, which a belt does not change.|惯性只与质量有关，安全带不改变质量。
+C القصور يعتمد على الكتلة فقط، وحزام الأمان لا يغيرها.|Inertia depends only on mass, which a belt does not change.|惯性只与质量有关，安全带不改变质量。
+D القصور يعتمد على الكتلة فقط، وحزام الأمان لا يغيرها.|Inertia depends only on mass, which a belt does not change.|惯性只与质量有关，安全带不改变质量。
+#P-2612-12 A
+B bc \frac{40}{100}=0.4
+C is F
+D p1
+#P-2612-13 A
+B bc v=\frac{2\pi R}{T}
+C sw
+D نقص العامل 2 في الاثنين: الدورة $2\pi$.|A factor of 2 is missing in both: one turn is $2\pi$.|两者都少了系数2，一周为$2\pi$。
+#P-2612-14 D
+A هذه مسافة السقوط فقط دون الارتداد.|That is only the fall, without the bounce.|这只是下落的路程，漏了反弹部分。
+B الإزاحة من 3 m إلى 1 m هي 2 m.|From 3 m to 1 m the displacement is 2 m.|从3 m到1 m，位移是2 m。
+C بُدّلت المسافة والإزاحة، والقيم غير كاملة.|The path must be $3+1$ and the displacement $3-1$.|路程应为$3+1$，位移应为$3-1$。
+#P-2612-15 D
+A خارج المدى $4$ – $6\u{N}$.|Outside the range $4$ – $6\u{N}$.|不在$4$–$6\u{N}$范围内。
+B خارج المدى $4$ – $6\u{N}$.|Outside the range $4$ – $6\u{N}$.|不在$4$–$6\u{N}$范围内。
+C خارج المدى $4$ – $6\u{N}$.|Outside the range $4$ – $6\u{N}$.|不在$4$–$6\u{N}$范围内。
+#P-2612-16 A
+B للقمر جاذبية، وإن كانت أصغر.|The Moon has gravity, only weaker.|月球有重力，只是较小。
+C h2
+D هذا وزنه على الأرض.|That is its weight on the Earth.|这是在地球上的重力。
+#P-2612-17 D
+A هذه الاستطالة الأولى فقط.|That is only the first extension.|这只是最初的伸长量。
+B هذه الزيادة فقط لا المجموع.|That is only the extra stretch, not the total.|这只是增加的伸长量，不是总量。
+C bc \frac{12}{4}=3
+#P-2612-18 C
+A هذه المركبة الموازية للمنحدر.|That is the component along the slope.|这是沿斜面的分力。
+B القوة العمودية هي مركبة الوزن العمودية على المنحدر: $G\cos\theta$.|The normal force is the component of weight across the slope: $G\cos\theta$.|支持力等于重力垂直斜面的分力$G\cos\theta$。
+D هذا على سطح أفقي فقط.|That is only on level ground.|只有水平面上才成立。
+#P-2612-19 D
+A الاحتكاك يعاكس الدفع المحصل إلى اليمين.|Friction opposes the net push to the right.|摩擦力与向右的合推力方向相反。
+B القوتان متعاكستان فتُطرحان.|The pushes are opposite, so they subtract.|两推力反向，应相减。
+C القوتان متعاكستان فتُطرحان، والاحتكاك إلى اليسار.|The pushes are opposite, so they subtract, and friction points left.|两推力反向应相减，摩擦力向左。
+#P-2612-20 B
+A الاحتكاك السكوني يوازن السحب فقط ولا يزيد مع الوزن.|Static friction only balances the pull; it does not grow with the weight.|静摩擦力只与拉力平衡，不随压力增大。
+C الاحتكاك السكوني يساوي السحب، والسحب لم يتغير.|Static friction equals the pull, which has not changed.|静摩擦力等于拉力，拉力没有变。
+D يتضاعف الاحتكاك الأقصى فقط، لا الفعلي.|Only the maximum friction doubles, not the actual one.|只有最大静摩擦力加倍，实际值不变。
+#P-2612-21 A
+B هذا للسقوط من 10 m كاملة.|That is for the whole 10 m.|这是下落全部10 m的情况。
+C هذه طاقة الوضع الباقية عند 8 m.|That is the potential energy left at 8 m.|这是8 m高处剩余的势能。
+D السرعة ازدادت، فالطاقة الحركية ازدادت.|The speed has grown, so the kinetic energy has grown.|速度增大，动能增大。
+#P-2612-22 A
+B الماء ينزل، فالارتفاع ينقص.|The water moves down, so the height falls.|水向下流，高度减小。
+C لا شيء يزيد الطاقة الميكانيكية أثناء السقوط.|Nothing adds mechanical energy during the fall.|下落过程中没有外界增加机械能。
+D الحركة في اتجاه الجاذبية، فالشغل موجب.|The motion is along gravity, so the work is positive.|运动方向与重力相同，做正功。
+#P-2612-23 A
+B هذه قوة بين الخيط والسقف، لا بين الخيط والكتلة.|That is between the string and the ceiling, not the block.|这是绳与天花板之间的力。
+C الوزن يوازن الشد، لكنه من الأرض على الكتلة.|The weight balances the tension, but it comes from the Earth.|重力与拉力平衡，但它来自地球。
+D هذه قوة بين السقف والخيط، لا بين الخيط والكتلة.|That is between the ceiling and the string, not the block.|这是天花板与绳之间的力。
+#P-2612-24 C
+A هذا وزن المواد فقط، دون التسارع.|That is the weight only, without the acceleration.|这只是重力，没有考虑加速度。
+B bc ma=2000\times 0.2=400
+D bc a=\frac{2^2}{2\times 10}=0.2
+#P-2612-25 D
+A is \frac{F}{m}
+B الشغل هو القوة في المسافة، لا الكتلة في المسافة.|Work is force times distance, not mass times distance.|功是力乘位移，不是质量乘位移。
+C is Fm
+#P-2612-26 D
+A الذراع جسم صلب، فالسرعة الزاوية واحدة.|The boom is rigid, so the angular velocity is the same.|栏杆是刚体，角速度相同。
+B الذراع جسم صلب، فالسرعة الزاوية واحدة.|The boom is rigid, so the angular velocity is the same.|栏杆是刚体，角速度相同。
+C rc
+#P-2612-27 A
+B السرعة ثابتة.|The speed is constant.|速度不变。
+C السرعة ثابتة؛ الذي ينقص هو طاقة الوضع.|The speed is constant; it is the potential energy that falls.|速度不变，减小的是势能。
+D تُحدَّد مباشرة من ثبات السرعة والكتلة.|It follows at once from the constant speed and mass.|由速度、质量不变即可确定。
+#P-2612-40 B
+A عند 0.2 s الإزاحة عظمى، فالتسارع أعظم ما يمكن.|At 0.2 s the displacement is greatest, so is the acceleration.|0.2 s时位移最大，加速度也最大。
+C هذا نصف الدورة؛ الدورة 0.4 s.|That is half the period; the period is 0.4 s.|这是半个周期，周期为0.4 s。
+D عند 0.1 s يمر بموضع الاتزان، فسرعته عظمى.|At 0.1 s it passes equilibrium at its greatest speed.|0.1 s时经过平衡位置，速度最大。
+#P-2612-42 A
+B جسيمات الموجة المستعرضة تهتز عموديًا على اتجاه الانتشار.|The particles of a transverse wave move across the direction of travel.|横波质点的振动方向与传播方向垂直。
+C h2
+D bc v=\frac{6}{0.3}=20
+#P-2612-44 A
+B هذا إذا بقي الطفل على اللوح.|That form belongs to bodies that move together.|这是两者一起运动时的形式。
+C هذا إذا بقي الطفل على اللوح.|That form belongs to bodies that move together.|这是两者一起运动时的形式。
+D rc
+#P-2612-45 B
+A bc W_{f2}=fx_2=2W_{f1},\ F_2<2F_1
+C bc F_2=2F_1-f<2F_1
+D bc W_{f2}=fx_2=2W_{f1}
+#P-2612-46 B
+A bc \frac{v_1}{v_2}=\frac{m_2}{m_1}
+C rc
+D bc \frac{a_1}{a_2}=\frac{m_2}{m_1}
+#P-2612-47 A
+B الخيط يعمل شغلًا سالبًا على B، فجزء من الطاقة ينتقل إلى A.|The string does negative work on B, so part of the energy goes to A.|绳对B做负功，部分能量传给A。
+C bc T=\frac{3}{2}mg,\ W=\frac{3}{2}mgh
+D bc \Delta E_{pA}=mgh
+#P-2612-48 D
+A bc T_{78}=f+ma=\frac{F}{2}
+B bc T_{32}=2f-F=0
+C bc T_{21}=f\ne 0
+#P-2512-11 B
+A bc \frac{1.5}{10\times 0.5}=0.3
+C bc \frac{1.5}{10\times 0.5}=0.3
+D bc \frac{1.5}{10\times 0.5}=0.3
+#P-2512-23 C
+Z $F\propto q_1q_2$，一个电荷加倍，力变为$2F$。
+A هذا أثر مضاعفة المسافة.|That is the effect of doubling the distance.|这是距离加倍的结果。
+B القوة تزيد مع الشحنة ولا تنقص.|The force grows with the charge; it does not fall.|电荷增大，力增大而不是减小。
+D هذا إذا تضاعفت الشحنتان معًا.|That is when both charges double.|这是两个电荷都加倍的情况。
+#P-2512-26 B
+A هذا للتوصيل على التوالي.|That is for a series connection.|这是串联的总电阻。
+C bc \frac{200\times 300}{200+300}=120
+D مكافئ التوازي أصغر من أصغر مقاومة.|A parallel total is below the smallest resistor.|并联总电阻小于最小的电阻。
+#P-2512-27 B
+A rc
+C المتساوي في التوازي هو الجهد لا التيار.|In parallel it is the voltage that is equal, not the current.|并联时相等的是电压，不是电流。
+D rc
+#P-2512-29 B
+A إشارة الأس خطأ: $10^{-9}\times 10^4=10^{-5}$.|The sign of the power is wrong: $10^{-9}\times 10^4=10^{-5}$.|指数符号错：$10^{-9}\times 10^4=10^{-5}$。
+C قُسم 6 على 3 بدل ضربهما.|6 was divided by 3 instead of multiplied.|把6除以3了，应相乘。
+D as 18\times 10^{-5}=1.8\times 10^{-4}
+#P-2512-30 A
+Z 磁感应强度的单位是特斯拉，磁通量的单位是韦伯。
+X The unit of flux density is the tesla, that of flux the weber.
+R وحدة كثافة التدفق هي التسلا، ووحدة التدفق هي الويبر.
+B sw
+C هاتان وحدتا الجهد والمقاومة.|These are the units of voltage and resistance.|这是电压和电阻的单位。
+D هاتان وحدتا التيار والجهد.|These are the units of current and voltage.|这是电流和电压的单位。
+#P-2512-32 A
+B is L
+C rc
+D p1
+#P-2512-37 D
+A bc 1.2:0.4=3:1
+B bc 1.2:0.4=3:1
+C bc 1.2:0.4=3:1
+#P-2512-38 D
+Z 两电荷在中点的场强方向相同：$2\times 3\times 10^4=6\times 10^4\u{N/C}$。
+A هذا لشحنتين متماثلتين في الإشارة.|That is for two charges of the same sign.|这是同种电荷的情况。
+B bc 2\times 3\times 10^4=6\times 10^4
+C هذا مجال شحنة واحدة فقط.|That is the field of one charge only.|这只是一个电荷的场强。
+#P-2512-41 A
+B p1
+C sg
+D bc \frac{-8\times 10^{-4}}{4\times 10^{-6}}=-200
+#P-2512-42 A
+Z 原来$\propto 32q^2$；接触后各带$+2q$，$\propto 4q^2$，为原来的$\frac{1}{8}$。
+B rc
+C bc \frac{2\times 2}{8\times 4}=\frac{1}{8}
+D bc \frac{2\times 2}{8\times 4}=\frac{1}{8}
+#P-2512-46 D
+Z 匀速时拉力等于安培力：$F=\frac{B^2L^2v}{R}$。
+A زيادة $R$ تقلل التيار والقوة المغناطيسية.|A larger $R$ lowers the current and the magnetic force.|$R$增大，电流和安培力减小。
+B القوة تتناسب مع $v$، فتزداد.|The force is proportional to $v$, so it grows.|拉力与$v$成正比，应增大。
+C القوة المغناطيسية تبطئه إذا زال السحب.|The magnetic force slows it once the pull is gone.|撤去拉力后安培力使其减速。
+#P-2512-48 D
+Z 由对称性，三个电荷在中心的场强相互抵消。
+A المجال عند D يساوي صفرًا، وليس كذلك عند F.|The field is zero at D but not at F.|D点场强为零，F点不为零。
+B النقطتان متماثلتان بالنسبة للمثلث.|The two points are symmetric in the triangle.|两点关于三角形对称。
+C القوة تتغير مع البعد، فالتسارع غير ثابت.|The force changes with distance, so the acceleration is not constant.|力随距离变化，加速度不恒定。

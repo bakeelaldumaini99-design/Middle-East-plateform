@@ -1,0 +1,192 @@
+#MM-2603-01 B
+A الصفر ليس عددًا صحيحًا موجبًا.|0 is not a positive integer.|0不是正整数。
+C bc 5>4
+D bc 5>4
+#MM-2603-02 C
+A 2 عنصر، فالرمز الصحيح $\in$.|2 is an element, so the symbol is $\in$.|2是元素，应用$\in$。
+B $\{2\}$ مجموعة، فالرمز الصحيح $\subseteq$.|$\{2\}$ is a set, so the symbol is $\subseteq$.|$\{2\}$是集合，应用$\subseteq$。
+D $\{0\}$ فيها عنصر واحد، والخالية لا عنصر فيها.|$\{0\}$ has one element; the empty set has none.|$\{0\}$有一个元素，空集没有元素。
+#MM-2603-12 B
+A لم ينعكس اتجاه المتباينة عند الضرب في $-1$.|The inequality was not reversed when multiplying by $-1$.|两边乘$-1$时没有变号。
+C الإشارات معكوسة، والحل خارج الجذرين.|The signs are reversed, and the solution lies outside the roots.|符号反了，而且解应在两根之外。
+D sg
+#MM-2603-22 A
+B الضرب في $c>0$ لا يعكس الاتجاه: $ac<bc$.|Multiplying by $c>0$ keeps the direction: $ac<bc$.|乘以$c>0$方向不变：$ac<bc$。
+C cx a=-2,\ b=-1,\ c=1:\ -\frac{1}{2}>-1
+D bc c>0:\ \frac{a}{c}<\frac{b}{c}
+#MM-2603-03 B
+A bc 0.78>0.65
+C bc 7.1>6.9:\ 7.1^5>6.9^5
+D bc 0.11<0.19:\ 0.11^{-5}>0.19^{-5}
+#MM-2603-05 D
+A op x=\pm 2
+B op x=-2
+C رمز التقاطع خطأ؛ المطلوب اتحاد، و$x=2$ مستبعد.|The intersection sign is wrong; it must be a union, and $x=2$ is excluded.|应为并集而不是交集，且$x=2$要排除。
+#MM-2603-08 A
+B bc f(-1)=3\ne f(1)=-3
+C bc f(-x)=-f(x)
+D هذا للدالة الصفرية فقط.|Only the zero function is both.|只有恒为零的函数才两者都是。
+#MM-2603-23 A
+B bc \sqrt{4-3}=1<\sqrt{7-3}=2
+C الجذر يكبر دائمًا كلما كبر $x$.|The root always grows with $x$.|$x$增大时根式总是增大。
+D يمكن تحديدها: الجذر متزايد و$2>0$.|It can be decided: the root increases and $2>0$.|可以确定：根式递增且$2>0$。
+#MM-2603-27 A
+B rc
+C bc \frac{5}{12}\times 4=\frac{5}{3}
+D bc \frac{5}{12}\times 4=\frac{5}{3}
+#MM-2603-29 A
+B bc \frac{13}{3}\times 3=13
+C bc 3+1+\frac{1}{3}=\frac{13}{3}
+D bc 3+1+\frac{1}{3}=\frac{13}{3}
+#MM-2603-41 A
+B مجالها $x\ge 0$ فليست زوجية.|Its domain is $x\ge 0$, so it is not even.|定义域为$x\ge 0$，不是偶函数。
+C فردية وليست زوجية.|It is odd, not even.|是奇函数，不是偶函数。
+D مجالها $x>0$، وهي متناقصة.|Its domain is $x>0$ and it decreases.|定义域为$x>0$，且单调递减。
+#MM-2603-07 A
+B sg
+C الربع معروف، فالإشارة موجبة فقط.|The quadrant is known, so only the positive sign.|象限已知，只取正号。
+D هذا مقدار $\sin\frac{\alpha}{2}$، والربع معروف.|That is the size of $\sin\frac{\alpha}{2}$, and the quadrant is known.|这是$\sin\frac{\alpha}{2}$的大小，而且象限已知。
+#MM-2603-09 C
+A $\frac{\pi}{2}$ يحوّل جيب التمام إلى جيب.|$\frac{\pi}{2}$ turns the cosine into a sine.|$\frac{\pi}{2}$使余弦变正弦。
+B is \cos(\pi-\alpha)
+D is \cos(\frac{\pi}{2}+\alpha)
+#MM-2603-11 C
+A الدالة تنقص ثم تزيد هنا.|It falls and then rises here.|在此区间先减后增。
+B الدالة تزيد ثم تنقص هنا.|It rises and then falls here.|在此区间先增后减。
+D هنا $\cos x$ متزايدة، فتكون $-\cos x$ متناقصة.|Here $\cos x$ increases, so $-\cos x$ decreases.|此时$\cos x$递增，$-\cos x$递减。
+#MM-2603-15 C
+A bc \cos\frac{\pi}{4}\ne 0
+B is \cos\frac{\pi}{3}
+D is \cos\frac{\pi}{6}
+#MM-2603-17 A
+B is \sin\alpha
+C sg
+D is \cos\alpha
+#MM-2603-18 D
+A bc 330°-30°=300°
+B bc 330°-150°=180°
+C bc 330°+150°=480°
+#MM-2603-20 C
+A في الربع الثاني تختلف الإشارتان.|In quadrant II the signs differ.|第二象限正弦、余弦异号。
+B في الربع الثاني تختلف الإشارتان.|In quadrant II the signs differ.|第二象限正弦、余弦异号。
+D في هذين الربعين تختلف الإشارتان.|In these quadrants the signs differ.|这两个象限正弦、余弦异号。
+#MM-2603-24 A
+B is \cos 15°
+C is \cos 30°
+D is \cos 60°
+#MM-2603-30 A
+B sg
+C bc \frac{0.5+3}{0.5-1}=-7
+D bc \frac{0.5+3}{0.5-1}=-7
+#MM-2603-34 C
+A is \sin\alpha
+B is -\sin\alpha
+D الجيب وجيب التمام سالبان معًا، فحاصل ضربهما موجب.|The sine and cosine are both negative, so the product is positive.|正弦、余弦都为负，乘积为正。
+#MM-2603-35 D
+A هذه القيمة تجعل الظل 0، وهو معرّف.|There the tangent is 0, which is defined.|此处正切为0，有定义。
+B bc x=-\frac{\pi}{4}:\ \tan\frac{\pi}{2}
+C هذه القيم تجعل الظل 0، وهو معرّف.|There the tangent is 0, which is defined.|这些点处正切为0，有定义。
+#MM-2603-36 A
+B sg
+C bc \cos^2\frac{\alpha}{2}=\frac{1-\frac{2}{3}}{2}=\frac{1}{6}
+D bc \cos^2\frac{\alpha}{2}=\frac{1-\frac{2}{3}}{2}=\frac{1}{6}
+#MM-2603-37 A
+B sg
+C sw
+D بُدّل الموضعان والإشارتان خاطئتان.|The places were swapped and the signs are wrong.|位置写反，符号也错。
+#MM-2603-38 A
+B لم يُستعمل المعامل $\frac{2}{3}$.|The coefficient $\frac{2}{3}$ was not used.|没有用到系数$\frac{2}{3}$。
+C is \frac{\pi}{\omega}
+D x2
+#MM-2603-39 A
+B sg
+C bc 2\cdot\frac{\sqrt{3}}{2}\cdot(-\frac{1}{2})=-\frac{\sqrt{3}}{2}
+D is -\cos\alpha
+#MM-2603-04 A
+B bc 2a_7=10
+C هذا رقم الحد لا قيمته.|That is the number of the term, not its value.|这是项数，不是项的值。
+D bc 2a_7=10
+#MM-2603-13 C
+A ck n=2:\ \frac{1}{3}\ne\frac{2}{3}
+B ck n=2:\ \frac{1}{5}\ne\frac{2}{3}
+D ck n=1:\ \frac{2}{3}\ne 0
+#MM-2603-16 C
+A is S_4
+B is 3^4
+D as 2\times 27=54
+#MM-2603-21 A
+B bc 3^3=27\ne 8
+C bc 4^3=64\ne 8
+D is q^3
+#MM-2603-40 A
+B as 2\times 5+1=11,\ 2\times 11+1=23
+C as 2\times 11+1=23
+D is 2a_1
+#MM-2603-44 A
+B bc \frac{3}{-1}\ne\frac{6}{2}
+C bc 0\times 2-1\times(-1)=1\ne 0
+D bc \frac{-4}{-1}\ne\frac{-8}{2}
+#MM-2603-46 C
+A عندها الجزء التخيلي 0 أيضًا، فيكون العدد 0.|Then the imaginary part is 0 too, so the number is 0.|此时虚部也为0，该数为0。
+B ck x=2:\ 4+2-2=4\ne 0
+D $x=1$ يجعل الجزء التخيلي 0، فيُستبعد.|$x=1$ makes the imaginary part 0, so it is left out.|$x=1$使虚部为0，应舍去。
+#MM-2603-47 A
+B bc 2-\frac{1}{2}=\frac{3}{2}
+C fg \frac{(n-1)^2}{2}=\frac{1}{2}
+D is a_1
+#MM-2603-06 B
+A هذا التناظر حول محور $x$.|That is the reflection in the $x$‑axis.|这是关于$x$轴的对称点。
+C هذا التناظر حول محور $y$.|That is the reflection in the $y$‑axis.|这是关于$y$轴的对称点。
+D sw
+#MM-2603-10 D
+A هذا بفرض $3a+1=0$، أي على محور $x$، مع تبديل الموضعين.|That sets $3a+1=0$, the $x$‑axis, and swaps the places.|那是令$3a+1=0$（$x$轴）并把坐标写反。
+B على محور $y$ يكون $x=0$.|On the $y$‑axis $x=0$.|在$y$轴上$x=0$。
+C sw
+#MM-2603-14 B
+A is \tan 0°
+C is \tan 45°
+D is \tan 60°
+#MM-2603-19 A
+B إشارتا المركز معكوستان.|The signs of the centre are reversed.|圆心符号反了。
+C ck (x+2)^2=x^2+4x+4
+D ck (y+3)^2=y^2+6y+9
+#MM-2603-25 B
+A ck (-1,2):\ -3+2-5\ne 0
+C ck (-1,2):\ -1-6+5=-2\ne 0
+D ck (2,1):\ 6-1+5\ne 0
+#MM-2603-26 D
+A البؤرتان على محور $x$، و$c$ هنا 6.|The foci are on the $x$‑axis, and $c=6$.|焦点在$x$轴上，且$c=6$。
+B is (\pm a,0)
+C البؤرتان على محور $x$ لأن حد $x^2$ موجب.|The foci are on the $x$‑axis, since the $x^2$ term is positive.|$x^2$项为正，焦点在$x$轴上。
+#MM-2603-28 D
+A sq
+B إشارة المركز معكوسة، ولم يؤخذ الجذر.|The sign of the centre is reversed and the root was not taken.|圆心符号反了，而且没有开方。
+C sw
+#MM-2603-31 B
+A sg
+C المحور رأسي لأن المربع على $x$.|The axis is vertical, since $x$ is squared.|平方项是$x$，焦点在$y$轴上。
+D المحور رأسي لأن المربع على $x$.|The axis is vertical, since $x$ is squared.|平方项是$x$，焦点在$y$轴上。
+#MM-2603-32 A
+B ck 1+2-1=2\ne 0
+C ck -1+0-1=-2\ne 0
+D ck 3(-1)-4-3=-10\ne 0
+#MM-2603-33 A
+B bc \frac{-3-5}{-1-3}=2
+C rc
+D لا يكون الميل غير معرف إلا إذا تساوى $x$ للنقطتين.|The slope is undefined only when both $x$ values are equal.|只有两点横坐标相等时斜率才不存在。
+#MM-2603-42 A
+B هذه جهة البؤرة $(0,3)$.|That is the side of the focus $(0,3)$.|这是焦点$(0,3)$所在一侧。
+C bc \frac{p}{2}=\frac{12}{4}=3
+D bc \frac{p}{2}=\frac{12}{4}=3
+#MM-2603-43 B
+A البؤرتان على محور $x$ لأن $4>3$.|The foci are on the $x$‑axis, since $4>3$.|$4>3$，焦点在$x$轴上。
+C bc c^2=4-3=1
+D is (\pm a,0)
+#MM-2603-45 D
+A bc k=-\frac{3}{4}
+B مستقيم رأسي بلا ميل.|It is a vertical line with no slope.|竖直线，没有斜率。
+C bc k=0
+#MM-2603-48 B
+A cm P=0.067\approx 0.1
+C bc 0.36+0.285+0.288=0.933
+D bc 0.36+0.285+0.288=0.933

@@ -1,0 +1,222 @@
+#M-2601-01 A
+B $\{6\}$ مجموعة وليست عنصرًا في $A$؛ الصحيح $\{6\}\subseteq A$.|$\{6\}$ is a set, not an element of $A$; it should be $\{6\}\subseteq A$.|$\{6\}$是集合，不是$A$的元素，应写$\{6\}\subseteq A$。
+C 6 عنصر، ومع العناصر نستعمل $\in$.|6 is an element; for elements use $\in$.|6是元素，元素与集合用$\in$。
+D $\varnothing\subseteq A$ صحيحة، لكنها ليست عنصرًا في $A$.|$\varnothing\subseteq A$ is true, but $\varnothing$ is not an element of $A$.|$\varnothing\subseteq A$成立，但$\varnothing$不是$A$的元素。
+#M-2601-02 C
+A pt
+B is A\cap B
+D pt
+#M-2601-03 A
+B in
+C sg
+D in
+#M-2601-12 A
+B ou
+C op x=2
+D ck x=-1:\ \frac{-1}{-3}>0
+#M-2601-22 B
+Z 不等式两边同加一个数，方向不变：$a+c>b+c$。
+X Adding the same number to both sides keeps the inequality: $a+c>b+c$.
+R إضافة العدد نفسه إلى الطرفين لا تغيّر المتباينة: $a+c>b+c$.
+A cx c=-1:\ -a<-b
+C cx a=1,\ b=-2:\ 1<4
+D cx a=1,\ b=-2:\ 1<2
+#M-2601-05 C
+A op x=0
+B cl x=1
+D ck x=2:\ 1-x=-1<0
+#M-2601-08 D
+A bc f(-1)=4\ne -f(1)=-4
+B تنطبق عليها إحدى الصفات: هي زوجية.|One of the descriptions does fit: it is even.|其中一项符合：它是偶函数。
+C bc f(-x)=f(x)
+#M-2601-09 A
+B sg
+C sg
+D مدى $x^3+3$ كل الأعداد الحقيقية، فلا قيد على $x$.|The range of $x^3+3$ is all real numbers, so $x$ has no restriction.|$x^3+3$的值域为$\mathbb{R}$，$x$没有限制。
+#M-2601-11 B
+A bc x<0:\ y=-x
+C bc |1|<|2|
+D bc |-2|>|-1|
+#M-2601-23 C
+A ok
+B ok
+D ok
+#M-2601-27 D
+R $y=x^{\frac{2}{3}}$ متزايدة على $(0,+\infty)$ و$2.1>1.2$، فالعبارة D صحيحة.
+A bc \frac{1}{2.1^2}<\frac{1}{1.2^2}
+B bc 0.75<1:\ 0.75^{-0.4}>0.75^{-0.2}
+C bc 2.25<3
+#M-2601-35 D
+A هما الدالة نفسها لأن $x^2+1\ne 0$ دائمًا.|They are the same function, since $x^2+1\ne 0$ always.|因$x^2+1\ne 0$恒成立，两者是同一函数。
+B cx x=-1:\ \sqrt{x^2}=1
+C المجالان مختلفان: الأولى تحتاج $x\ge 0$.|The domains differ: the first needs $x\ge 0$.|定义域不同：前者要求$x\ge 0$。
+#M-2601-41 D
+A bc f(3)
+B bc \log_a 0
+C fg 2
+#M-2601-07 B
+R $\cos 30°=\frac{\sqrt{3}}{2}$.
+A bc \sin 30°=\frac{1}{2}
+C is \cos 60°
+D bc \tan 30°=\frac{\sqrt{3}}{3}
+#M-2601-15 B
+A is \tan\alpha
+C is \cot\alpha
+D is \cos\alpha
+#M-2601-20 B
+R $\cos\alpha$ سالب في الربع الثاني: $-\sqrt{1-\frac{16}{25}}=-\frac{3}{5}$، ومنه $\tan\alpha=-\frac{4}{3}$.
+A sg
+C rc
+D sg
+#M-2601-24 B
+R $\cos\alpha=\frac{4}{5}$، و$\sin 2\alpha=2\cdot\frac{3}{5}\cdot\frac{4}{5}=\frac{24}{25}$.
+A fg 2:\ 2\sin\alpha\cos\alpha
+C is 2\sin^2\alpha
+D is \cos 2\alpha
+#M-2601-30 C
+Z $\sin(-x)=-\sin x$，正弦是奇函数，不是偶函数。
+A ok
+B ok
+D ok
+#M-2601-34 C
+A sw
+B sg
+D بُدّل الجيب وجيب التمام، والإشارة خاطئة.|Sine and cosine were swapped, and the sign is wrong.|正弦、余弦位置写反，符号也错。
+#M-2601-36 C
+A هذه قيمة $\sin\frac{\alpha}{2}$.|That is $\sin\frac{\alpha}{2}$.|这是$\sin\frac{\alpha}{2}$。
+B المقدار لـ$\sin\frac{\alpha}{2}$ لا لجيب التمام.|The size belongs to $\sin\frac{\alpha}{2}$, not to the cosine.|这是$\sin\frac{\alpha}{2}$的数值，不是余弦的。
+D $\frac{\alpha}{2}$ في الربع الثاني فجيب التمام سالب.|$\frac{\alpha}{2}$ is in quadrant II, so its cosine is negative.|$\frac{\alpha}{2}$在第二象限，余弦为负。
+#M-2601-37 B
+R $\alpha=120°$ فيكون $\frac{\alpha}{2}=60°$ و$\sin 60°=\frac{\sqrt{3}}{2}$.
+A bc \frac{\alpha}{2}=60°
+C bc \sin 60°>0
+D is \cos 60°
+#M-2601-38 D
+Z 余弦是偶函数：$\cos(-\alpha)=\cos\alpha$。
+X Cosine is an even function: $\cos(-\alpha)=\cos\alpha$.
+R جيب التمام دالة زوجية: $\cos(-\alpha)=\cos\alpha$.
+A bc \sin(\pi+\alpha)=-\sin\alpha
+B bc \cos(\pi+\alpha)=-\cos\alpha
+C bc \sin(-\alpha)=-\sin\alpha
+#M-2601-39 D
+Z $\tan(x+\pi)=\tan x$，最小正周期为$\pi$。
+X $\tan(x+\pi)=\tan x$, so the least positive period is $\pi$.
+R $\tan(x+\pi)=\tan x$، فأصغر دورة موجبة هي $\pi$.
+A bc \tan 60°=\sqrt{3}>1
+B غير معرّفة عند $x=\frac{\pi}{2}+k\pi$.|It is not defined at $x=\frac{\pi}{2}+k\pi$.|在$x=\frac{\pi}{2}+k\pi$处无定义。
+C bc \tan(-x)=-\tan x
+#M-2601-04 A
+B of n-1=99
+C of n-1=99
+D as 2+297=299
+#M-2601-13 B
+A هذا الوسط الهندسي: $\sqrt{ab}=1$.|That is the geometric mean: $\sqrt{ab}=1$.|这是等比中项的值：$\sqrt{ab}=1$。
+C هذان الوسطان الهندسيان $\pm\sqrt{ab}$.|Those are the geometric means $\pm\sqrt{ab}$.|这是等比中项$\pm\sqrt{ab}$。
+D is -\sqrt{ab}
+#M-2601-16 A
+B bc 4-2\ne 7-4
+C المتتابعة (3) حسابية أيضًا بأساس سالب $-2$.|Sequence (3) is arithmetic too, with the difference $-2$.|数列(3)也是等差数列，公差为$-2$。
+D المتتابعة (4) هندسية، و(2) فروقها 2، 3، 4.|Sequence (4) is geometric, and (2) has the differences 2, 3, 4.|(4)是等比数列，(2)的差为2、3、4。
+#M-2601-21 A
+R $a_4-a_2=2d=4$ فيكون $d=2$، و$a_1=1-2=-1$.
+B ck a_4=1+3(-2)=-5
+C ck a_2=-1-2=-3
+D ck a_2=1+2=3
+#M-2601-40 B
+A ck n=1:\ \frac{1}{5}
+C ck n=1:\ \frac{1}{5}
+D ck n=2:\ \frac{1}{8}
+#M-2601-44 B
+A bc \vec{AC}=-\vec{a}+13\vec{b}
+C bc \frac{-2}{3}\ne\frac{8}{-3}
+D bc \frac{1}{-2}\ne\frac{5}{8}
+#M-2601-46 B
+A bc |m|=\frac{4}{|t|}=2\sqrt{2}
+C bc |m|=2\sqrt{2}
+D is \pm t
+#M-2601-47 C
+A هذا مجموع بأساس $-2$ لا بالقيم المطلقة.|That sums with the ratio $-2$, not the absolute values.|这是按公比$-2$求和，没有取绝对值。
+B القيمة المطلقة تؤخذ لكل حد قبل الجمع، لا للمجموع.|The absolute value is taken of each term before adding, not of the sum.|应先对每一项取绝对值再求和。
+D ck n=1:\ -3\ne 1
+#M-2601-06 B
+A هذا انعكاس في $y=x$.|That is the reflection in $y=x$.|这是关于$y=x$的对称点。
+C هذا انعكاس في محور $y$.|That is the reflection in the $y$‑axis.|这是关于$y$轴的对称点。
+D هذا انعكاس في نقطة الأصل.|That is the reflection in the origin.|这是关于原点的对称点。
+#M-2601-10 B
+Z 第三象限两坐标都为负：$(-1,-2)$。
+X In quadrant III both coordinates are negative: $(-1,-2)$.
+R في الربع الثالث الإحداثيان سالبان: $(-1,-2)$.
+A في الربع الثاني: $(-,+)$.|It is in quadrant II: $(-,+)$.|在第二象限：$(-,+)$。
+C في الربع الأول: $(+,+)$.|It is in quadrant I: $(+,+)$.|在第一象限：$(+,+)$。
+D في الربع الرابع: $(+,-)$.|It is in quadrant IV: $(+,-)$.|在第四象限：$(+,-)$。
+#M-2601-14 C
+R الميل $\frac{1-3}{3-(-2)}=-\frac{2}{5}$.
+A sg
+B rc
+D rc
+#M-2601-17 B
+R $\sqrt{(3+5)^2+(-2+1)^2}=\sqrt{64+1}=\sqrt{65}$.
+A sq
+C as 8^2+1^2=65
+D bc 8^2+1^2=65
+#M-2601-18 B
+R الميل $\tan 45°=1$ والمقطع 2: $y=x+2$.
+A bc \tan 45°=1
+C bc \tan 45°=1
+D sg
+#M-2601-19 C
+R إكمال المربع: $(x-2)^2+y^2=7$، فالمركز $(2,0)$ ونصف القطر $\sqrt{7}$.
+A sw
+B sw
+D is r^2
+#M-2601-25 D
+R من الأولى $y=3x+8$؛ بالتعويض $7x+16=9$ فيكون $x=-1$ و$y=5$.
+A sw
+B sg
+C بُدّل الموضعان وعُكست الإشارتان.|The places were swapped and the signs reversed.|位置写反，符号也反了。
+#M-2601-26 A
+B is b
+C bc e=\frac{c}{a}=\frac{4\sqrt{5}}{8}=\frac{\sqrt{5}}{2}
+D is a
+#M-2601-28 D
+Z 圆心$(-3,2)$，$r^2=16$：$(x+3)^2+(y-2)^2=16$。
+X $(x-a)^2+(y-b)^2=r^2$ with $a=-3$, $b=2$, $r^2=16$.
+R $(x-a)^2+(y-b)^2=r^2$ حيث $a=-3$، $b=2$، $r^2=16$.
+A bc r^2=4^2=16
+B إشارتا المركز معكوستان، و$r^2=16$.|The signs of the centre are reversed, and $r^2=16$.|圆心符号反了，且$r^2=16$。
+C إشارتا المركز معكوستان.|The signs of the centre are reversed.|圆心符号反了。
+#M-2601-31 D
+A is p
+B sb
+C fg \frac{p}{2}=1
+#M-2601-32 D
+A pt
+B ck a=1:\ 2(1)+0=2\ne 0
+C ck a=1:\ 2(1)+0=2\ne 0
+#M-2601-33 B
+Z $\sqrt{(3+1)^2+(1-2)^2}=\sqrt{17}$。
+X $\sqrt{(3+1)^2+(1-2)^2}=\sqrt{17}$.
+R $\sqrt{(3+1)^2+(1-2)^2}=\sqrt{17}$.
+A bc 3-(-1)=4
+C bc 4^2+1^2=17
+D is 4+1
+#M-2601-42 A
+Z $2p=1$，$\frac{p}{2}=\frac{1}{4}$，开口向左，准线$x=\frac{1}{4}$。
+X $2p=1$, $\frac{p}{2}=\frac{1}{4}$; it opens to the left, so the directrix is $x=\frac{1}{4}$.
+R $2p=1$، $\frac{p}{2}=\frac{1}{4}$؛ يفتح يسارًا فالدليل $x=\frac{1}{4}$.
+B البؤرة في هذه الجهة، والدليل في الجهة المقابلة.|The focus is on this side; the directrix is on the other.|焦点在这一侧，准线在另一侧。
+C ne x=-p
+D is x=p
+#M-2601-43 B
+A is a
+C x2
+D bc 2a=2\times 2=4
+#M-2601-45 A
+R التقاطع $(2,-3)$، وميل العمودي 2: $2x-y-7=0$.
+B ck 2(2)+(-3)-5\ne 0
+C ck 2-2(-3)-1=7\ne 0
+D مواز للمستقيم المعطى، لا عمودي عليه.|It is parallel to the given line, not perpendicular.|与已知直线平行，不垂直。
+#M-2601-48 B
+A cm P=\frac{23}{80}
+C as 1-\frac{23}{80}=\frac{57}{80}
+D as 1-\frac{23}{80}=\frac{57}{80}

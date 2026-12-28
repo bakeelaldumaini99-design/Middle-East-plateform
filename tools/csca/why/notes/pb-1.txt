@@ -1,0 +1,291 @@
+#PB-E-21 A
+B هذه صيغة الطاقة بدلالة $v$، و$v$ غير معطاة؛ المطلوب بدلالة $h$.|That is the energy written with $v$, which is not given; the answer must use $h$.|这是用$v$表示的，题中没有给出$v$，应用$h$表示。
+C السرعة ازدادت من الصفر.|The speed grew from zero.|速度从零增大。
+D تُحسب من حفظ الطاقة: $mgh$.|Conservation of energy gives $mgh$.|由机械能守恒可得$mgh$。
+#PB-E-22 A
+Z 恒力沿位移方向做功：$W=Fs$。
+B is mv
+C fg \frac{1}{2}ma^2t^2
+D القوة والإزاحة معطيتان.|The force and the displacement are given.|力和位移都已给出。
+#PB-E-23 A
+B لا توجد قوة خارجية تضيف طاقة.|No outside force adds energy.|没有外力增加能量。
+C لا توجد مقاومة هواء تنقصها.|There is no air resistance to reduce it.|没有空气阻力使其减小。
+D الجاذبية وحدها تبذل شغلًا، فهي محفوظة.|Only gravity does work, so it is conserved.|只有重力做功，机械能守恒。
+#PB-E-24 A
+B fg \frac{1}{2}
+C h2
+D bc \frac{1}{2}\times 2\times 4^2=16
+#PB-E-25 A
+B أُهمل نقص القوة إلى النصف.|The halving of the force was left out.|没有考虑力减半。
+C أُهملت مضاعفة المسافة.|The doubling of the distance was left out.|没有考虑位移加倍。
+D bc \frac{F}{2}\times 2s=Fs
+#PB-U10-01 B
+A هذا عند العودة إلى موضع الاتزان.|That is on the way back to equilibrium.|这是返回平衡位置时的情况。
+C السرعة تنقص كلما ابتعد.|The speed falls as it moves away.|远离平衡位置时速度减小。
+D bc |a|=\frac{k|x|}{m}
+#PB-U10-02 C
+Z 波速由介质决定，频率由波源决定，波长$\lambda=\frac{v}{f}$由两者决定，质点只在原处振动。
+A الجسيمات تهتز في أماكنها ولا تنتقل.|The particles vibrate in place; they do not travel.|质点只在平衡位置附近振动，不随波迁移。
+B التردد يحدده المصدر.|The frequency is set by the source.|频率由波源决定。
+D bc \lambda=\frac{v}{f}
+#PB-U10-03 A
+B rc
+C bc \lambda=vT
+D bc \lambda=vT
+#PB-U10-04 C
+A ضُربت النسبتان بدل قسمتهما.|The ratios were multiplied instead of divided.|把两个比相乘了，应相除。
+B هذه نسبة السرعتين وحدها.|That is the ratio of the speeds alone.|这只是速度之比。
+D rc
+#PB-U10-05 A
+B bc f=\frac{v}{\lambda}=2
+C is \lambda
+D bc x=vt=4,\ f=2
+#PB-U10-06 B
+Z $f=\frac{v}{\lambda}$：$\frac{3}{2}\div\frac{2}{3}=\frac{9}{4}$。
+A ضُربت النسبتان بدل قسمتهما.|The ratios were multiplied instead of divided.|把两个比相乘了，应相除。
+C rc
+D هذه نسبة الطولين الموجيين.|That is the ratio of the wavelengths.|这是波长之比。
+#PB-U10-07 A
+B rc
+C هذه السرعة $v$.|That is the speed $v$.|这是波速$v$。
+D bc \frac{vt}{s}=1
+#PB-U10-08 B
+A rc
+C is v
+D is f
+#PB-U10-09 A
+B $2A$ هي مسافة نصف الدورة.|$2A$ is the path of half a period.|$2A$是半个周期的路程。
+C الإزاحة 0 تكون عند موضع الاتزان بعد نصف دورة.|A displacement of 0 comes at equilibrium, after half a period.|位移为0是半个周期后回到平衡位置时。
+D هذا بعد نصف دورة.|That is after half a period.|这是半个周期后的情况。
+#PB-U10-10 A
+B bc T=\frac{1}{f}=0.5
+C bc v=\lambda f=8
+D bc v=\lambda f=8,\ T=0.5
+#PB-U10-11 A
+B أُهمل أحد التغيرين.|One of the two changes was left out.|漏了其中一个变化。
+C bc \frac{1/2}{2}=\frac{1}{4}
+D bc \frac{1/2}{2}=\frac{1}{4}
+#PB-U10-12 A
+B bc f=\frac{1}{T}=0.5
+C bc T=\frac{\lambda}{v}=2
+D sw
+#PB-U10-13 C
+A bc 2.5T:\ x=-A,\ s=10A
+B bc s=2.5\times 40=100
+D bc s=2.5\times 40=100
+#PB-U10-14 A
+B bc T=\frac{1}{f}=0.5
+C bc f=\frac{v}{\lambda}=2
+D sw
+#PB-U10-15 C
+Z $f=\frac{v}{\lambda}$：$3\div\frac{2}{3}=\frac{9}{2}$。
+A bc 3\div\frac{2}{3}=\frac{9}{2}
+B ضُربت النسبتان بدل قسمتهما.|The ratios were multiplied instead of divided.|把两个比相乘了，应相除。
+D rc
+#PB-U6-01 A
+B nq
+C القوة تضعف مع البعد.|The force weakens with distance.|距离越远力越小。
+D rc
+#PB-U6-02 A
+B x2
+C p1
+D bc \frac{0.036}{0.25}=0.144
+#PB-U6-03 A
+B جُمعت القيمتان دون الإشارة السالبة.|The negative sign was ignored when adding.|相加时忽略了负号。
+C هنا قُسمت شحنة A وحدها.|Only A's charge was divided.|只平分了A的电荷。
+D الكرتان متماثلتان فتتقاسمان الشحنة بالتساوي.|The spheres are identical, so they share equally.|两球相同，应平分电荷。
+#PB-U6-04 A
+B قُسمت 4 على 2 بدل ضربهما.|4 was divided by 2 instead of multiplied.|把4除以2了，应相乘。
+C p1
+D bc 4\times 2=8,\ 10^{4-8}=10^{-4}
+#PB-U6-05 A
+B is W
+C md
+D rc
+#PB-U6-06 A
+B rc
+C md
+D sg
+#PB-U6-07 D
+A هذا تعريف للقياس؛ والمجال يحدده المصدر.|This defines how to measure it; the field is set by its source.|这只是定义式，场强由场源决定。
+B للشحنة السالبة يكون الاتجاهان متعاكسين.|For a negative charge they are opposite.|负电荷时方向相反。
+C هو في اتجاه القوة على الشحنة الموجبة.|It points along the force on a positive charge.|场强方向与正电荷受力方向相同。
+#PB-U6-08 A
+B هذا مجال $Q_2$ لا $Q_1$.|That is the field of $Q_2$, not $Q_1$.|这是$Q_2$的场强，不是$Q_1$的。
+C ضُرب المجال في 3 (الشحنة الثانية).|The field was multiplied by the 3 of the second charge.|误乘了第二个电荷的3。
+D fg Q_1=2
+#PB-U6-09 A
+B هذا قبل التلامس الأخير.|That is before the last touch.|这是最后一次接触之前的情况。
+C بعد التلامس الأخير تتساوى الشحنتان.|After the last touch the charges are equal.|最后接触后两者电荷相等。
+D تأريض B لا يفرغ A لأنهما منفصلتان.|Earthing B does not discharge A, since they are apart.|B接地时与A分开，不会使A放电。
+#PB-U6-10 D
+A هذه قوة شحنة واحدة فقط.|That is the force of one charge only.|这只是一个电荷的作用力。
+B القوتان متعاكستان فتُطرحان.|The forces are opposite, so they subtract.|两力反向，应相减。
+C bc \frac{kQ^2}{r^2}-\frac{kQ^2}{r^2}=0
+#PB-U6-11 A
+B الشحنة سالبة، فالقوة عكس المجال.|The charge is negative, so the force is opposite to the field.|负电荷受力与电场方向相反。
+C p1
+D الشحنة سالبة، والمقدار 0.01 N.|The charge is negative, and the size is 0.01 N.|电荷为负，且大小为0.01 N。
+#PB-U6-12 D
+A bc 5.4-2.7=2.7
+B bc 5.4-2.7=2.7
+C bc 5.4-2.7=2.7
+#PB-U6-13 C
+A bc \frac{Q-2Q}{2}=-\frac{Q}{2}
+B هذه شحنة B بعد التلامس الأول فقط.|That is B's charge after the first touch only.|这只是第一次接触后B的电荷。
+D هذه شحنة C قبل التلامس.|That is C's charge before the touch.|这是C接触前的电荷。
+#PB-U6-14 A
+B أُخذت المسافة دون تربيع.|The distance was not squared.|距离没有平方。
+C أُهمل تغير المسافة.|The change of distance was left out.|没有考虑距离的变化。
+D rc
+#PB-U6-15 D
+A p1
+B bc \frac{0.324}{0.09}=3.6
+C هنا قُسم على $r$ لا على $r^2$.|It was divided by $r$ instead of $r^2$.|除以了$r$，应除以$r^2$。
+#PB-U6-16 A
+B is U_{AB}
+C bc \frac{3}{1.5}=2
+D rc
+#PB-U6-17 A
+B sg
+C bc 2\times 10^{-6}\times 5=10^{-5}
+D bc 2\times 10^{-6}\times 5=10^{-5}
+#PB-U6-18 B
+A هذه قوة شحنة واحدة فقط.|That is the force of one charge only.|这只是一个电荷的作用力。
+C bc 1+1=2
+D bc 1+1=2
+#PB-U6-19 B
+A bc \frac{8-4}{2}=2,\ \frac{2+2}{2}=2
+C أُهملت شحنة B السالبة في الخطوة الأولى.|B's negative charge was left out in the first step.|第一步漏了B的负电荷。
+D bc \frac{8-4}{2}=2,\ \frac{2+2}{2}=2
+#PB-U6-20 A
+B الشحنة موجبة، فالقوة مع المجال.|The charge is positive, so the force is along the field.|正电荷受力与电场方向相同。
+C p1
+D الشحنة موجبة، والمقدار 0.012 N.|The charge is positive, and the size is 0.012 N.|电荷为正，且大小为0.012 N。
+#PB-U6-21 B
+A زيادة طاقة الوضع تعني أن المجال بذل شغلًا سالبًا.|A gain in potential energy means the field did negative work.|势能增加说明电场力做负功。
+C زيادة طاقة الوضع تعني أن المجال بذل شغلًا سالبًا.|A gain in potential energy means the field did negative work.|势能增加说明电场力做负功。
+D bc U_{AB}=\frac{W_{AB}}{q}<0
+#PB-U6-22 D
+A هذا مجال $Q_1$ وحده.|That is the field of $Q_1$ alone.|这只是$Q_1$的场强。
+B bc 4.5-2.25=2.25
+C bc 4.5-2.25=2.25
+#PB-U6-23 A
+Z $E=\frac{F}{q}$只是测量方法，$E$由场源决定，不能说"与$F$成正比"。
+B ok
+C ok
+D ok
+#PB-U6-24 C
+Z $E\propto\frac{Q}{r^2}$：$\frac{1/2}{1/4}=2$。
+A أُهمل تغير المسافة.|The change of distance was left out.|没有考虑距离的变化。
+B أُخذت المسافة دون تربيع.|The distance was not squared.|距离没有平方。
+D أُهمل نقص الشحنة.|The drop in charge was left out.|没有考虑电荷减半。
+#PB-U6-25 D
+A bc 12-6=6
+B bc 12-6=6
+C bc 12-6=6
+#PB-U6-27 C
+A المجال منتظم، فشدته متساوية.|The field is uniform, so its strength is equal.|匀强电场，场强处处相等。
+B المجال منتظم، فشدته متساوية.|The field is uniform, so its strength is equal.|匀强电场，场强处处相等。
+D bc E_p=q\varphi,\ \varphi_A>\varphi_B
+#PB-U6-28 A
+B الجهد أعلى قرب الشحنة الموجبة.|The potential is higher near a positive charge.|靠近正电荷处电势更高。
+C المجال أقوى قرب الشحنة.|The field is stronger near the charge.|靠近电荷处场强更大。
+D كلاهما أكبر عند A.|Both are larger at A.|A处两者都更大。
+#PB-U7-01 A
+B bc \frac{6}{0.3}=20
+C rc
+D p1
+#PB-U7-02 A
+B هنا أُخذت $R_2$ وحدها.|Only $R_2$ was used.|只用了$R_2$。
+C هنا أُخذت $R_1$ وحدها.|Only $R_1$ was used.|只用了$R_1$。
+D bc \frac{12}{10+20}=0.4
+#PB-U7-03 C
+A هذا للتوصيل على التوالي.|That is for a series connection.|这是串联的总电阻。
+B هذا المتوسط الحسابي.|That is the arithmetic mean.|这是算术平均值。
+D bc \frac{75}{20}=3.75
+#PB-U7-04 B
+A is I
+C هذا الجهد على $R_2$.|That is the voltage across $R_2$.|这是$R_2$两端的电压。
+D bc 2\times 2=4
+#PB-U7-05 A
+Z $\frac{1}{R}=\frac{1}{2}+\frac{1}{3}+\frac{1}{6}=1$，$R=1\u{Ω}$。
+B مكافئ التوازي أصغر من أصغر مقاومة 2.|A parallel total is below the smallest resistor 2.|并联总电阻小于最小的2。
+C مكافئ التوازي أصغر من أصغر مقاومة 2.|A parallel total is below the smallest resistor 2.|并联总电阻小于最小的2。
+D مكافئ التوازي أصغر من أصغر مقاومة 2.|A parallel total is below the smallest resistor 2.|并联总电阻小于最小的2。
+#PB-U7-06 A
+B nq
+C fg I^2=0.25
+D bc 0.25\times 10\times 10=25
+#PB-U7-07 A
+B هذه القدرة الكلية.|That is the total power.|这是总功率。
+C bc 1.2^2\times 6=8.64
+D bc 1.2^2\times 6=8.64
+#PB-U7-08 C
+A هذا تيار المقاومة 10 فقط.|That is the current in the 10 only.|这只是10欧支路的电流。
+B هذا تيار المقاومة 5 فقط.|That is the current in the 5 only.|这只是5欧支路的电流。
+D bc 1.2+0.6=1.8
+#PB-U7-09 D
+Z $R=\rho\frac{L}{S}$：$\frac{2}{1/2}=4$。
+A bc \frac{2}{1/2}=4
+B bc \frac{2}{1/2}=4
+C أُهمل أحد التغيرين.|One of the two changes was left out.|漏了其中一个变化。
+#PB-U7-10 A
+B nq
+C bc 0.25\times 20\times 300=1500
+D bc 0.25\times 20\times 300=1500
+#PB-U7-11 B
+Z $R=\frac{2}{0.2}=10\u{Ω}$，电阻是导体自身的性质，与电压无关。
+A المقاومة لا تتغير مع الجهد.|Resistance does not change with voltage.|电阻不随电压变化。
+C استُعمل الجهد الجديد مع التيار القديم.|The new voltage was used with the old current.|用了新电压和旧电流。
+D bc \frac{2}{0.2}=10
+#PB-U7-12 A
+B هذه المقاومة الثالثة وحدها.|That is the third resistor alone.|这只是第三个电阻。
+C هذا المتوسط لا المجموع.|That is the mean, not the sum.|这是平均值，不是总和。
+D هذه المقاومة الأولى وحدها.|That is the first resistor alone.|这只是第一个电阻。
+#PB-U7-13 B
+A هذا الجهد على $R_1$.|That is the voltage across $R_1$.|这是$R_1$两端的电压。
+C هذا الجهد على $R_3$.|That is the voltage across $R_3$.|这是$R_3$两端的电压。
+D هذا الجهد الكلي.|That is the total voltage.|这是总电压。
+#PB-U7-14 D
+A is I
+B is U_1
+C bc 2^2\times 2=8
+#PB-U7-15 C
+A هذا رقم النسبة لا الجهد.|That is the number in the ratio, not the voltage.|这是比例数，不是电压。
+B هذا رقم النسبة لا الجهد.|That is the number in the ratio, not the voltage.|这是比例数，不是电压。
+D هذا الجهد على $R_2$.|That is the voltage across $R_2$.|这是$R_2$两端的电压。
+#PB-U7-16 C
+A هذا الجهد على $R_1$.|That is the voltage across $R_1$.|这是$R_1$两端的电压。
+B هذا الجهد على $R_2$.|That is the voltage across $R_2$.|这是$R_2$两端的电压。
+D هذا الجهد الكلي.|That is the total voltage.|这是总电压。
+#PB-U7-17 C
+Z $P=\frac{U^2}{R}=\frac{81}{9}=9\u{W}$。
+A هذه قدرة المقاومة 3 وحدها.|That is the power of the 3 alone.|这只是3欧电阻的功率。
+B هذه قدرة المقاومة 6 وحدها.|That is the power of the 6 alone.|这只是6欧电阻的功率。
+D x2
+#PB-U7-18 A
+Z 串联电流相同，$P=I^2R\propto R$，为$1:2$。
+B هذه النسبة للتوازي.|That is the ratio for a parallel connection.|这是并联时的比。
+C رُبّعت (أُخذ مربع) المقاومة بلا داعٍ.|The resistance was squared for no reason.|误把电阻平方了。
+D bc P\propto R
+#PB-U7-19 C
+A bc \frac{12^2}{4}=36
+B هذه قدرة $R_2$.|That is the power of $R_2$.|这是$R_2$的功率。
+D bc \frac{12^2}{4}=36
+#PB-U7-21 B
+A bc 9+4.5+3=16.5
+C bc 9+4.5+3=16.5
+D x2
+#PB-U7-22 B
+A هنا استُعملت $R_1$ بدل $R_2$.|$R_1$ was used instead of $R_2$.|误用了$R_1$。
+C x2
+D bc 0.3\times 4=1.2
+#PB-U7-23 A
+B bc \frac{1}{R}=\frac{11}{18}
+C مكافئ التوازي أصغر من أصغر مقاومة 3.|A parallel total is below the smallest resistor 3.|并联总电阻小于最小的3。
+D مكافئ التوازي أصغر من أصغر مقاومة 3.|A parallel total is below the smallest resistor 3.|并联总电阻小于最小的3。
+#PB-U7-24 D
+A bc \frac{14.4}{60}=\frac{6}{25}
+B bc \frac{14.4}{60}=\frac{6}{25}
+C bc \frac{14.4}{60}=\frac{6}{25}

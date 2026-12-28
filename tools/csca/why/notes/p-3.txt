@@ -1,0 +1,381 @@
+#P-2601-05 B
+R $B=\frac{F}{IL}=\frac{1.5}{10\times 0.5}=0.3\u{T}$.
+A bc \frac{1.5}{10\times 0.5}=0.3
+C bc \frac{1.5}{10\times 0.5}=0.3
+D bc \frac{1.5}{10\times 0.5}=0.3
+#P-2601-23 A
+Z 串联$3+6=9\u{Ω}$，并联$\frac{3\times 6}{3+6}=2\u{Ω}$。
+X Series: $3+6=9\u{Ω}$; parallel: $\frac{3\times 6}{3+6}=2\u{Ω}$.
+R على التوالي $3+6=9\u{Ω}$، وعلى التوازي $\frac{3\times 6}{3+6}=2\u{Ω}$.
+B sw
+C مكافئ التوازي أصغر من أصغر مقاومة.|A parallel total is below the smallest resistor.|并联总电阻小于最小的电阻。
+D مكافئ التوالي هو المجموع.|A series total is the sum.|串联总电阻是各电阻之和。
+#P-2601-24 C
+A bc r=\frac{3-2}{1}=1
+B هذه المقاومة الخارجية.|That is the external resistance.|这是外电阻。
+D bc r=\frac{3-2}{1}=1
+#P-2601-27 D
+R $q=It=1.6\times 0.5=0.8\u{C}$.
+A is I
+B bc 1.6\times 0.5=0.8
+C جُمعت القيمتان تقريبًا بدل ضربهما.|The values were added, not multiplied.|把应相乘的量相加了。
+#P-2601-30 A
+B الجهد يتغير مع الارتفاع على طول المجال.|The potential changes with height along the field.|电势沿电场方向随高度变化。
+C الإشارتان معكوستان بالنسبة لاتجاه المجال في الشكل.|The signs do not match the direction of the field in the figure.|极板正负与图中电场方向不符。
+D المجال بين اللوحين منتظم، فشدته متساوية.|The field between the plates is uniform, so its strength is equal.|两板间为匀强电场，场强相等。
+#P-2601-31 B
+R $F=BIL\sin 30°=0.4\times 2\times 0.5\times 0.5=0.2\u{N}$.
+A تكون صفرًا فقط إذا كان السلك موازيًا للمجال.|It is 0 only when the wire is along the field.|只有导线与磁场平行时才为零。
+C استُعمل $\cos 30°$ بدل $\sin 30°$.|$\cos 30°$ was used instead of $\sin 30°$.|误用了$\cos 30°$，应为$\sin 30°$。
+D fg \sin 30°
+#P-2601-32 C
+R $\Phi=BS\cos 60°=0.8\times 0.5\times 0.5=0.2\u{Wb}$.
+A is B
+B fg \cos 60°
+D bc 0.8\times 0.5\times 0.5=0.2
+#P-2601-34 A
+Z 电场线越密，场强越大，所以$E_a>E_b$。
+B خطوط المجال المنتظم متوازية ومتساوية البعد.|A uniform field has parallel, evenly spaced lines.|匀强电场的电场线平行且等间距。
+C الكثافة عند a وb مختلفة.|The lines are not equally dense at a and b.|a、b两处疏密不同。
+D sg
+#P-2601-43 C
+A bc \frac{19}{4}:\frac{5}{2}=\frac{19}{10}
+B جُمع تأثيرا الشحنتين قبل التلامس، وهما متعاكسان.|The two effects before contact were added, but they are opposite.|接触前两电荷作用相反，不能相加。
+D bc \frac{19}{4}:\frac{5}{2}=\frac{19}{10}
+#P-2601-46 C
+Z 匀速运动时拉力与安培力平衡：$F=\frac{B^2L^2v}{R}$。
+X Moving uniformly, the pull balances the magnetic force: $F=\frac{B^2L^2v}{R}$.
+R في الحركة المنتظمة يوازن السحبُ القوةَ المغناطيسية: $F=\frac{B^2L^2v}{R}$.
+A القوة المغناطيسية تبطئه إذا زال السحب.|The magnetic force slows it once the pull is gone.|撤去拉力后安培力使其减速。
+B زيادة $R$ تقلل التيار والقوة المغناطيسية.|A larger $R$ lowers the current and the magnetic force.|$R$增大，电流和安培力减小。
+D القوة تتناسب مع $v$، فتزداد.|The force is proportional to $v$, so it grows.|拉力与$v$成正比，应增大。
+#P-2603-10 A
+B bc \frac{2}{10\times 0.5}=0.4
+C bc \frac{2}{10\times 0.5}=0.4
+D h2
+#P-2603-26 B
+A rc
+C هذا الجهد؛ أما الميل فهو التيار $\frac{q}{t}$.|That is the voltage; the slope is the current $\frac{q}{t}$.|这是电压，斜率是电流$\frac{q}{t}$。
+D fg U
+#P-2603-27 B
+A معدل التغير ثابت، فالقوة الدافعة ثابتة.|The rate of change is constant, so the emf is constant.|变化率恒定，电动势恒定。
+C التدفق يتغير، فتوجد قوة دافعة.|The flux is changing, so there is an emf.|磁通量在变化，有感应电动势。
+D الذي ينقص هو التدفق، لا القوة الدافعة.|It is the flux that falls, not the emf.|减小的是磁通量，不是电动势。
+#P-2603-29 D
+A النسبة مقلوبة، ونُسي التربيع.|The ratio is upside down and was not squared.|比值颠倒，而且没有平方。
+B rc
+C nq
+#P-2603-30 A
+B هذا البعد العمودي على المجال، ولا فرق جهد فيه.|That is the distance across the field, which gives no potential difference.|这是垂直电场方向的距离，没有电势差。
+C هذا إذا كان القضيب موازيًا للمجال.|That is when the rod is along the field.|这是杆与电场平行的情况。
+D هذا إذا كان القضيب عموديًا على المجال.|That is when the rod is across the field.|这是杆与电场垂直的情况。
+#P-2603-33 C
+A ممكنة بزاوية 30°: $0.20\times\frac{1}{2}$.|Possible at 30°: $0.20\times\frac{1}{2}$.|夹角30°时可以：$0.20\times\frac{1}{2}$。
+B ممكنة إذا كان السلك موازيًا للمجال.|Possible when the wire is along the field.|导线与磁场平行时可以。
+D ممكنة إذا كان السلك عموديًا على المجال.|Possible when the wire is across the field.|导线与磁场垂直时可以。
+#P-2603-34 D
+Z 电场线越密，场强越大，所以$E_b>E_a$。
+A sg
+B الكثافة عند a وb مختلفة.|The lines are not equally dense at a and b.|a、b两处疏密不同。
+C خطوط المجال المنتظم متوازية ومتساوية البعد.|A uniform field has parallel, evenly spaced lines.|匀强电场的电场线平行且等间距。
+#P-2603-35 D
+Z 开关保持闭合，电流和磁通量不变，没有感应电动势。
+A يغيّر التيار فيتغير التدفق، فينحرف المؤشر.|It changes the current and so the flux, and the needle moves.|电流改变，磁通量改变，指针偏转。
+B التيار ينشأ فجأة، فيتغير التدفق.|The current starts suddenly, so the flux changes.|电流突然出现，磁通量改变。
+C التيار ينقطع فجأة، فيتغير التدفق.|The current stops suddenly, so the flux changes.|电流突然消失，磁通量改变。
+#P-2603-41 B
+A هنا ضُربت المسافة في 2 بدل قسمتها.|The distance was doubled instead of halved.|把距离当成加倍了，其实是减半。
+C rc
+D bc \frac{4kQ^2}{3kQ^2}\cdot F
+#P-2603-42 A
+B الشحنة المتحركة هي $q$، فطاقتها $qU$ لا $QU$.|The moving charge is $q$, so its energy is $qU$, not $QU$.|移动的是$q$，能量为$qU$，不是$QU$。
+C الشحنة المتحركة هي $q$، والتقريب من $+Q$ يزيد طاقتها.|The moving charge is $q$, and moving nearer to $+Q$ raises its energy.|移动的是$q$，靠近$+Q$时势能增加。
+D الشغل الخارجي يساوي زيادة الطاقة $qU$.|The external work equals the gain in energy $qU$.|外力做功等于势能增加量$qU$。
+#P-2603-43 D
+A bc \frac{18}{3}=6
+B هذه المقاومة المكافئة نفسها.|That is the equivalent resistance itself.|这是等效电阻本身。
+C هذا إذا كانت 9 هي أكبر قيمة (على التوالي).|That is when 9 is the largest value (in series).|这是9为最大值（串联）的情况。
+#P-2603-47 D
+A القوة المغناطيسية تبطئه إذا زال السحب.|The magnetic force slows it once the pull is gone.|撤去拉力后安培力使其减速。
+B زيادة $R$ تقلل التيار والقوة المغناطيسية.|A larger $R$ lowers the current and the magnetic force.|$R$增大，电流和安培力减小。
+C القوة تتناسب مع $v$، فتزداد.|The force is proportional to $v$, so it grows.|拉力与$v$成正比，应增大。
+#P-2606-08 C
+Z 电荷守恒，总电荷量不变。
+A تُحدَّد بقانون حفظ الشحنة.|Conservation of charge settles it.|由电荷守恒定律可以确定。
+B ما يفقده جسم يكسبه الآخر.|What one body loses the other gains.|一个物体失去的正是另一个得到的。
+D ما يفقده جسم يكسبه الآخر.|What one body loses the other gains.|一个物体失去的正是另一个得到的。
+#P-2606-22 A
+Z $AC=BC=\sqrt{2}d$，$E_A=\frac{kQ}{2d^2}$，$E_B=\frac{kQ}{d^2}$，互相垂直，合场强$\frac{\sqrt{5}kQ}{2d^2}$。
+B bc \sqrt{\left(\frac{1}{2}\right)^2+1^2}=\frac{\sqrt{5}}{2}
+C is E_B
+D المجالان متعامدان، فلا يلغي أحدهما الآخر.|The two fields are perpendicular, so they cannot cancel.|两场强互相垂直，不能抵消。
+#P-2606-24 D
+A bc 80\times\frac{0.8}{0.1}=640
+B bc 80\times\frac{0.8}{0.1}=640
+C fg n=80
+#P-2606-27 C
+Z 完全在磁场中时磁通量不变，没有感应电流；进入时$I=\frac{BLv}{R}$，安培力阻碍运动。
+A القوة تعاكس الحركة دائمًا (لنز).|The force always opposes the motion (Lenz).|安培力总是阻碍运动（楞次定律）。
+B التدفق يزيد عند الدخول وينقص عند الخروج، فالاتجاهان متعاكسان.|The flux grows on entering and falls on leaving, so the directions are opposite.|进入时磁通量增大，离开时减小，电流方向相反。
+D bc I=\frac{BLv}{R}
+#P-2606-28 D
+Z $F=qvB$相同；$r$、$a$、$T$都与质量有关。
+A bc r=\frac{mv}{qB}
+B bc a=\frac{qvB}{m}
+C bc T=\frac{2\pi m}{qB}
+#P-2606-30 D
+Z $E$由电场本身决定，与试探电荷无关；同一电荷$F=qE$，$E$越大力越大。
+A المجال موجود سواء وُجدت شحنة الاختبار أم لا.|The field is there with or without a test charge.|有无试探电荷，电场都存在。
+B المجال لا يعتمد على شحنة الاختبار.|The field does not depend on the test charge.|场强与试探电荷无关。
+C هذا للشحنة الموجبة فقط؛ والسالبة قوتها معاكسة.|That holds for a positive charge only; for a negative one it is opposite.|只对正电荷成立，负电荷受力方向相反。
+#P-2606-31 D
+Z $E=\frac{F}{q}$是普遍定义；没有试探电荷时场强仍存在。
+A هذا تعريف عام لكل مجال؛ أما $\frac{kQ}{r^2}$ فللشحنة النقطية.|It is a general definition; it is $\frac{kQ}{r^2}$ that is for a point charge.|这是普遍定义，$\frac{kQ}{r^2}$才只适用于点电荷。
+B المقدار واحد، لكن الاتجاه شعاعي ويختلف من نقطة إلى أخرى.|The size is the same, but the radial direction differs from point to point.|大小相同，但方向沿半径，各点不同。
+C الشدة تعتمد على مقدار الشحنة لا على إشارتها.|The strength depends on the size of the charge, not its sign.|场强大小取决于电荷量，与正负无关。
+#P-2606-35 A
+Z $P=\frac{U^2}{R}$：$\frac{3600}{100}=36\u{W}$，$\frac{3600}{120}=30\u{W}$。
+B هذه قيم التيار بالأمبير.|Those are the currents in amperes.|这是电流的安培值。
+C المقاومتان مختلفتان، فالقدرتان مختلفتان.|The resistances differ, so the powers differ.|电阻不同，功率不同。
+D sw
+#P-2606-37 A
+Z $\Phi=BS\sin 30°$，$S=0.25\u{m^2}$，边长0.5 m，周长2 m。
+B هذا طول الضلع.|That is the side.|这是边长。
+C هذا مجموع ثلاثة أضلاع.|That is only three sides.|只算了三条边。
+D x2
+#P-2606-39 B
+Z 沿电场线电势降低，$E_p=q\varphi$：正电荷势能减小，负电荷势能增大。
+A الجهد ينخفض على امتداد خطوط المجال.|The potential falls along the field lines.|沿电场线电势降低。
+C الشغل سالب إذا كانت الشحنة سالبة.|The work is negative for a negative charge.|负电荷时电场力做负功。
+D تزداد إذا كانت الشحنة سالبة.|It rises for a negative charge.|负电荷时势能增大。
+#P-2606-41 B
+Z 摩擦起电只有电子转移，玻璃棒失去电子而带正电。
+A الإلكترونات شحنتها سالبة دائمًا.|Electrons are always negative.|电子总是带负电。
+C النوى لا تنتقل في الاحتكاك.|Nuclei do not move in friction.|摩擦时原子核不转移。
+D النوى لا تنتقل في الاحتكاك.|Nuclei do not move in friction.|摩擦时原子核不转移。
+#P-2606-43 A
+Z 原来$\frac{2kQ^2}{r^2}$；接触后各带$+\frac{Q}{2}$，$\frac{kQ^2}{4r^2}=\frac{F}{8}$。
+B بعد التلامس تكون القوة $\frac{1}{4}kQ^2$، لكن الأصلية 2 لا 1.|After contact it is $\frac{1}{4}$ in units of $\frac{kQ^2}{r^2}$, but the original was 2, not 1.|接触后为$\frac{1}{4}$（单位$\frac{kQ^2}{r^2}$），而原来是2，不是1。
+C الشحنتان تغيرتا بعد التلامس.|The charges changed on contact.|接触后电荷量改变了。
+D bc \frac{1}{4}\div 2=\frac{1}{8}
+#P-2606-44 D
+Z 发热功率$P=I^2R=9\times 2=18\u{W}$。
+A هذه القدرة الكلية $UI$.|That is the total power $UI$.|这是总功率$UI$。
+B is UI\times 3
+C is UR
+#P-2606-48 C
+Z 感应电流的磁场总是阻碍引起它的磁通量的变化。
+A فقط عندما ينقص التدفق.|Only when the flux is falling.|只有磁通量减小时才相同。
+B لو قوّاه لازداد التيار بلا نهاية ومن دون طاقة.|If it did, the current would grow without limit and without energy.|若加强变化，就违背能量守恒。
+D فقط عندما يزداد التدفق.|Only when the flux is rising.|只有磁通量增大时才相反。
+#P-2611-27 C
+Z 摩擦只是电子转移，电荷守恒，总量不变。
+A تُحدَّد بقانون حفظ الشحنة.|Conservation of charge settles it.|由电荷守恒定律可以确定。
+B ما يفقده جسم يكسبه الآخر.|What one body loses the other gains.|一个物体失去的正是另一个得到的。
+D ما يفقده جسم يكسبه الآخر.|What one body loses the other gains.|一个物体失去的正是另一个得到的。
+#P-2611-28 A
+Z $F\propto\frac{1}{r^2}$，距离变为$\frac{1}{3}$，力变为9倍。
+B nq
+C rc
+D النسبة مقلوبة، ونُسي التربيع.|The ratio is upside down and was not squared.|比值颠倒，而且没有平方。
+#P-2611-29 A
+Z 相同导体接触后平分电荷，各带$+2q$。
+B الشحنة تتوزع على الكرتين.|The charge is shared by both.|电荷要由两者平分。
+C B صار مشحونًا بالتلامس.|B is charged by the contact.|B接触后已带电。
+D الشحنة المنقولة لها إشارة شحنة A.|The charge passed on has the sign of A's charge.|转移的电荷与A同号。
+#P-2611-30 D
+A هذا دون قسمة 16.2 على 8.1.|The division $16.2\div 8.1$ was left out.|漏了$16.2\div 8.1$的计算。
+B bc \frac{1.62\times 10^4}{8.1\times 10^{-3}}=2\times 10^6
+C p1
+#P-2611-31 C
+A p1
+B قُسمت 4 على 2 بدل ضربهما.|4 was divided by 2 instead of multiplied.|把4除以2了，应相乘。
+D bc 4.0\times 2.0=8.0
+#P-2611-32 B
+A bc \frac{12^2}{6}=24
+C هذه شدة التيار 2 A.|That is the current, 2 A.|这是电流2 A。
+D fg \div R
+#P-2611-33 A
+B rc
+C المتساوي في التوازي هو الجهد لا التيار.|In parallel it is the voltage that is equal, not the current.|并联时相等的是电压，不是电流。
+D bc \frac{12}{8}=\frac{3}{2}
+#P-2611-34 A
+B التيار في المقام لأن $F=BIL$.|The current goes below the line, since $F=BIL$.|由$F=BIL$，电流应在分母。
+C الطول في المقام لأن $F=BIL$.|The length goes below the line, since $F=BIL$.|由$F=BIL$，长度应在分母。
+D rc
+#P-2611-35 C
+A is B
+B قُسمت B على S بدل ضربهما.|$B$ was divided by $S$ instead of multiplied.|把$B$除以$S$了，应相乘。
+D p1
+#P-2611-36 D
+A is UI\times 3
+B هذه القدرة الكلية $UI$.|That is the total power $UI$.|这是总功率$UI$。
+C is UR
+#P-2611-41 C
+Z 由定义$E=\frac{F}{q}$，也等于$\frac{kQ}{r^2}$。
+A القوة على $q$، فنقسم على $q$.|The force is on $q$, so divide by $q$.|力作用在$q$上，应除以$q$。
+B الشحنة المصدر هي $Q$ لا $q$.|The source charge is $Q$, not $q$.|场源电荷是$Q$，不是$q$。
+D القوة $F$ ليست صفرًا، فالمجال ليس صفرًا.|The force $F$ is not zero, so the field is not zero.|力$F$不为零，场强不为零。
+#P-2611-42 B
+A bc \frac{6}{-3}\times 10^2=-200
+C sg
+D bc \frac{6}{-3}\times 10^2=-200
+#P-2611-43 B
+A bc \frac{9\times 4}{16}=\frac{9}{4}
+C rc
+D هنا أُهمل تغير المسافة.|The change of distance was left out.|没有考虑距离的变化。
+#P-2611-44 A
+B bc x=\frac{v}{2}\cdot\frac{v}{g}
+C فيها السرعة النهائية بدل المتوسطة $\frac{v}{2}$.|The final speed was used instead of the average $\frac{v}{2}$.|用了末速度，应用平均速度$\frac{v}{2}$。
+D h2
+#P-2611-45 B
+A p1
+C هنا قُسم على $\tan 30°$ أو استُعمل الأس الخطأ؛ الصحيح $qE=mg\tan 30°$.|It must be $qE=mg\tan 30°$ with the right power of 10.|应为$qE=mg\tan 30°$，并注意10的幂。
+D هنا قُسم على $\tan 30°$ بدل ضربه.|It was divided by $\tan 30°$ instead of multiplied.|误除以了$\tan 30°$，应相乘。
+#P-2611-48 A
+B المسافة الأفقية $r$ معطاة مباشرة، فلا عامل 4.|The distance $r$ is given directly, so there is no factor 4.|水平距离就是$r$，没有系数4。
+C يجب القسمة على $\sin\theta$: $T\sin\theta=F$.|Divide by $\sin\theta$: $T\sin\theta=F$.|应除以$\sin\theta$：$T\sin\theta=F$。
+D المسافة الأفقية $r$ معطاة مباشرة، فلا عامل 4.|The distance $r$ is given directly, so there is no factor 4.|水平距离就是$r$，没有系数4。
+#P-2612-28 C
+A القوة على $q$، فنقسم على $q$.|The force is on $q$, so divide by $q$.|力作用在$q$上，应除以$q$。
+B الشحنة المصدر هي $Q$ لا $q$.|The source charge is $Q$, not $q$.|场源电荷是$Q$，不是$q$。
+D القوة $F$ ليست صفرًا، فالمجال ليس صفرًا.|The force $F$ is not zero, so the field is not zero.|力$F$不为零，场强不为零。
+#P-2612-29 B
+A الجهد ينخفض مع اتجاه المجال، والمجال من N إلى M.|The potential falls along the field, which points from N to M.|沿电场线电势降低，电场由N指向M。
+C bc \varphi_M<\varphi_N
+D الخطوط أكثف عند M.|The lines are denser at M.|M处电场线更密。
+#P-2612-30 D
+A bc \frac{L/2}{2S}=\frac{1}{4}\cdot\frac{L}{S}
+B هذا أثر الطول وحده؛ والمساحة تضاعفت أيضًا.|That is the effect of the length alone; the area doubled too.|这只是长度的影响，横截面积也加倍了。
+C bc \frac{L/2}{2S}=\frac{1}{4}\cdot\frac{L}{S}
+#P-2612-31 D
+A rc
+B bc \frac{8}{0.02}=400
+C p1
+#P-2612-32 C
+A القوة تنقص عندما تزيد المسافة.|The force falls when the distance grows.|距离增大，力减小。
+B القوة تتغير مع المسافة.|The force changes with the distance.|力随距离变化。
+D nq
+#P-2612-33 C
+A قُسم الجهد على الشحنة بدل ضربهما.|The voltage was divided by the charge instead of multiplied.|把电压除以电荷了，应相乘。
+B sg
+D قُسم الجهد على الشحنة بدل ضربهما.|The voltage was divided by the charge instead of multiplied.|把电压除以电荷了，应相乘。
+#P-2612-34 B
+A sg
+C المجال منتظم: الخطوط متوازية ومتساوية البعد.|The field is uniform: the lines are parallel and evenly spaced.|电场线平行等距，是匀强电场。
+D المجال منتظم: الخطوط متوازية ومتساوية البعد.|The field is uniform: the lines are parallel and evenly spaced.|电场线平行等距，是匀强电场。
+#P-2612-35 B
+A النسبة مقلوبة، ونُسي التربيع.|The ratio is upside down and was not squared.|比值颠倒，而且没有平方。
+C nq
+D rc
+#P-2612-36 C
+A bc 10^{-2}\times 4\times 0.5=2\times 10^{-2}
+B p1
+D bc 10^{-2}\times 4\times 0.5=2\times 10^{-2}
+#P-2612-38 A
+B bc r=\frac{mv}{qB},\ r_M>r_N
+C القوة عمودية على السرعة، فلا تبذل شغلًا.|The force is perpendicular to the velocity, so it does no work.|洛伦兹力与速度垂直，不做功。
+D bc T=\frac{2\pi m}{qB}
+#P-2612-39 D
+A p1
+B قُسم الجهد على التيار بدل ضربهما.|The voltage was divided by the current instead of multiplied.|把电压除以电流了，应相乘。
+C هذه المقاومة بالأوم $\frac{U}{I}$.|That is the resistance in ohms $\frac{U}{I}$.|这是电阻$\frac{U}{I}$的欧姆值。
+#P-2612-43 D
+A bc y_a=y_b\Rightarrow t_a=t_b
+B السرعة الرأسية واحدة، لكن b أسرع أفقيًا.|The vertical speed is equal, but b is faster horizontally.|竖直分速度相同，但b的水平速度更大。
+C bc y_c<y_b\Rightarrow t_c<t_b
+#P-2512-28 D
+Z 玻意耳定律：$pV$不变，压强减小，体积增大。
+A هذا إذا زاد الضغط.|That is when the pressure rises.|这是压强增大的情况。
+B bc pV=C
+C قانون بويل يحدد الاتجاه: $pV$ ثابت.|Boyle's law fixes it: $pV$ is constant.|由玻意耳定律$pV$不变即可确定。
+#P-2512-33 D
+A bc 1.5\times\frac{400}{300}=2
+B bc 1.5\times\frac{400}{300}=2
+C الحجم يزداد مع الحرارة عند ثبوت الضغط.|The volume grows with temperature at constant pressure.|等压下体积随温度增大。
+#P-2601-25 B
+A الحجم ثابت، فلا شغل.|The volume is constant, so there is no work.|体积不变，不做功。
+C الحرارة تنخفض دون شغل، فالغاز يطرد حرارة.|The temperature falls with no work, so the gas gives off heat.|温度降低且不做功，气体放热。
+D bc \frac{p}{T}=C
+#P-2601-28 D
+Z 玻意耳定律：$pV$不变，压强减小，体积增大。
+X Boyle's law: $pV$ is constant, so a lower pressure means a larger volume.
+R قانون بويل: $pV$ ثابت، فنقص الضغط يعني زيادة الحجم.
+A قانون بويل يحدد الاتجاه: $pV$ ثابت.|Boyle's law fixes it: $pV$ is constant.|由玻意耳定律$pV$不变即可确定。
+B bc pV=C
+C هذا إذا زاد الضغط.|That is when the pressure rises.|这是压强增大的情况。
+#P-2603-25 D
+A قانون بويل يحدد الاتجاه: $pV$ ثابت.|Boyle's law fixes it: $pV$ is constant.|由玻意耳定律$pV$不变即可确定。
+B هذا إذا زاد الضغط.|That is when the pressure rises.|这是压强增大的情况。
+C bc pV=C
+#P-2603-32 B
+A في الجزء الثاني يزيد $p$ مع ثبات $T$، فينقص $V$.|In the second part $p$ rises at constant $T$, so $V$ falls.|第二段$T$不变$p$增大，$V$减小。
+C bc \frac{p}{T}=C\Rightarrow V=C
+D الترتيب معكوس.|The order is reversed.|顺序反了。
+#P-2606-02 A
+Z $1\u{Pa}=1\u{N/m^2}$，是压强的单位。
+B وحدتها الجول J.|Its unit is the joule J.|单位是焦耳J。
+C وحدتها النيوتن N.|Its unit is the newton N.|单位是牛顿N。
+D وحدتها الواط W.|Its unit is the watt W.|单位是瓦特W。
+#P-2606-36 C
+Z $p\propto\frac{T}{V}$，$\frac{1.5}{1.5}=1$，压强不变。
+A ضُربت النسبتان بدل قسمتهما.|The ratios were multiplied instead of divided.|把两个比值相乘了，应相除。
+B bc \frac{1.5}{1.5}=1
+D أُهملت زيادة الحجم.|The increase of volume was left out.|没有考虑体积增大。
+#P-2611-37 D
+A أُهمل تغير الحجم، والنسبة مقلوبة.|The change of volume was left out and the ratio is upside down.|没有考虑体积变化，比值也颠倒了。
+B أُهمل تغير الحرارة.|The change of temperature was left out.|没有考虑温度变化。
+C rc
+#P-2612-37 A
+B المحور $\frac{1}{V}$ يتغير، فالحجم يتغير.|$\frac{1}{V}$ changes along the graph, so the volume changes.|图中$\frac{1}{V}$在变化，体积在变。
+C الكثافة $\frac{m}{V}$ تتغير مع الحجم.|The density $\frac{m}{V}$ changes with the volume.|密度$\frac{m}{V}$随体积变化。
+D الضغط يتغير على امتداد الخط.|The pressure changes along the line.|压强沿直线变化。
+#P-2512-20 A
+B bc \frac{\sin 60°}{\sin 30°}=\sqrt{3}\approx 1.73
+C bc \frac{\sin 60°}{\sin 30°}=\sqrt{3}\approx 1.73
+D bc \frac{\sin 60°}{\sin 30°}=\sqrt{3}\approx 1.73
+#P-2512-31 B
+A bc 30°+30°=60°
+C bc 30°+30°=60°
+D هذه زاوية السقوط وحدها.|That is the angle of incidence alone.|这只是入射角。
+#P-2601-16 D
+Z $n=\frac{\sin 60°}{\sin 30°}=\sqrt{3}$。
+X $n=\frac{\sin 60°}{\sin 30°}=\sqrt{3}$.
+R $n=\frac{\sin 60°}{\sin 30°}=\sqrt{3}$.
+A bc \sqrt{3}\approx 1.73
+B bc \sqrt{3}\approx 1.73
+C bc \sqrt{3}\approx 1.73
+#P-2601-35 A
+B bc \frac{\sin 60°}{\sin 30°}=\sqrt{3}
+C rc
+D is \sin 60°
+#P-2603-16 B
+A bc \sqrt{3}\approx 1.73
+C bc \sqrt{3}\approx 1.73
+D bc \sqrt{3}\approx 1.73
+#P-2603-28 D
+A هذا إذا سقط الشعاع عموديًا على المرآة.|That is when the ray hits the mirror head‑on.|这是光线垂直镜面入射的情况。
+B هذه الزاوية مع سطح المرآة، لا مع العمود المقام.|That is the angle with the mirror, not with the normal.|这是与镜面的夹角，不是与法线的夹角。
+C bc 90°-30°=60°
+#P-2603-31 A
+B bc \sin 30°=\frac{1}{2}\ne\frac{1}{\sqrt{2}}
+C bc \sin 60°=\frac{\sqrt{3}}{2}\ne\frac{1}{\sqrt{2}}
+D يحدث لأن الزجاج أكثف ضوئيًا من الهواء.|It can: glass is optically denser than air.|玻璃是光密介质，可以发生全反射。
+#P-2606-23 C
+Z 必须由光密介质射向光疏介质，且入射角大于临界角。
+A يلزم الانتقال من وسط أكثف ضوئيًا إلى أقل.|The light must go from an optically denser medium to a rarer one.|必须由光密介质射向光疏介质。
+B المهم الكثافة الضوئية (معامل الانكسار)، لا كثافة الكتلة.|What counts is optical density (refractive index), not mass density.|关键是光密（折射率），不是质量密度。
+D العكس، ويلزم تجاوز الزاوية الحرجة.|It is the other way round, and the critical angle must be passed.|方向反了，而且入射角要大于临界角。
+#P-2606-38 A
+Z 进入光密介质，折射光线靠近法线，$r<30°$，$n\approx 1.33$时$r\approx 22°$。
+B هذا إذا لم ينكسر الضوء.|That means no bending.|这表示没有折射。
+C الشعاع يقترب من العمود المقام، فالزاوية أصغر من 30°.|The ray bends toward the normal, so the angle is below 30°.|光线靠近法线，折射角小于30°。
+D الشعاع يقترب من العمود المقام، فالزاوية أصغر من 30°.|The ray bends toward the normal, so the angle is below 30°.|光线靠近法线，折射角小于30°。
+#P-2611-38 C
+A rc
+B bc \frac{\sin 60°}{\sin 45°}=\sqrt{\frac{3}{2}}
+D bc \frac{\sin 60°}{\sin 45°}=\sqrt{\frac{3}{2}}
+#P-2612-41 B
+A الشعاع القادم على CO ينكسر على OA فقط، وينعكس جزء منه داخل الماء.|A ray along CO refracts along OA only; the reflected part stays in the water.|沿CO入射时只沿OA折射，反射光留在水中。
+C الضوء قادم من الهواء على AO، وOB هو المنعكس.|The light comes along AO; OB is the reflected ray.|光沿AO入射，OB是反射光线。
+D زاويتا السقوط والانعكاس تقاسان من العمود المقام.|Both angles are measured from the normal.|入射角和反射角应从法线量起。

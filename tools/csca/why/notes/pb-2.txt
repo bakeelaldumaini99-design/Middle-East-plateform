@@ -1,0 +1,358 @@
+#PB-U8-01 B
+Z $B=\frac{F}{IL}=\frac{1}{2\times 0.5}=1\u{T}$。
+A is L
+C is I
+D bc \frac{1}{2\times 0.5}=1
+#PB-U8-02 D
+Z 磁感线永不相交：若相交，交点处$B$会有两个方向。
+A ok
+B ok
+C ok
+#PB-U8-03 A
+B x2
+C fg L
+D p1
+#PB-U8-04 A
+B fg \sin 30^\circ
+C bc 0.5\times 3\times 0.2\times 0.5=0.15
+D bc 0.5\times 3\times 0.2\times 0.5=0.15
+#PB-U8-05 C
+Z 左手定则：磁感线穿入手心，四指沿电流（垂直纸面向外），拇指指向上。
+A هذا اتجاه المجال، والقوة عمودية عليه.|That is the direction of the field; the force is perpendicular to it.|这是磁场方向，安培力与磁场垂直。
+B القوة عمودية على المجال الأفقي.|The force is perpendicular to the horizontal field.|安培力与水平磁场垂直。
+D هذا إذا كان التيار داخلًا إلى الصفحة.|That is for a current into the page.|这是电流垂直纸面向里的情况。
+#PB-U8-06 B
+Z 磁感线穿入手心，四指沿电流方向，拇指为安培力方向。
+A المجال يدخل راحة اليد.|The field enters the palm.|磁场穿入手心。
+C القوة يبينها الإبهام.|The thumb shows the force.|拇指指向安培力方向。
+D الحركة تخص قاعدة اليد اليمنى.|Motion belongs to the right‑hand rule.|运动方向用于右手定则。
+#PB-U8-07 A
+Z 左手手心迎向磁场（朝纸面外），四指向上，拇指指向左。
+B هذا إذا انعكس التيار أو المجال.|That is if the current or the field is reversed.|这是电流或磁场反向时的情况。
+C القوة عمودية على التيار الرأسي.|The force is perpendicular to the vertical current.|安培力与竖直电流垂直。
+D القوة عمودية على التيار الرأسي.|The force is perpendicular to the vertical current.|安培力与竖直电流垂直。
+#PB-U8-08 B
+A استُعمل $\cos 60^\circ$ بدل $\sin 60^\circ$.|$\cos 60^\circ$ was used instead of $\sin 60^\circ$.|误用了$\cos 60^\circ$，应为$\sin 60^\circ$。
+C fg \sin 60^\circ
+D x2
+#PB-U8-09 A
+Z 同向电流相互吸引，反向电流相互排斥。
+B هذا للتيارين المتعاكسين.|That is for opposite currents.|这是反向电流的情况。
+C كل سلك في مجال الآخر، فتوجد قوة.|Each wire is in the field of the other, so there is a force.|每根导线都处在另一根的磁场中，有力的作用。
+D تُحدَّد بقاعدة اليد اليسرى.|The left‑hand rule settles it.|用左手定则可以判断。
+#PB-U8-10 A
+Z 导线与磁场平行，$\sin 0^\circ=0$，$F=0$。
+B هذه القيمة إذا كان السلك عموديًا على المجال.|That is the value for a wire perpendicular to the field.|这是导线与磁场垂直时的值。
+C bc \sin 0^\circ=0
+D bc \sin 0^\circ=0
+#PB-U8-11 A
+Z 磁感线穿入手心，四指为电流方向，拇指为受力方向。
+B بُدّل موضعا التيار والقوة.|The current and the force are swapped.|电流和力的位置写反了。
+C بُدّل موضعا التيار والمجال.|The current and the field are swapped.|电流和磁场的位置写反了。
+D الطريقة A صحيحة.|Method A is correct.|A的方法正确。
+#PB-U8-12 B
+A h2
+C x2
+D is I
+#PB-U8-13 D
+Z $F\propto IL$：$2\times 3=6$。
+A أُهمل تغير التيار.|The change of current was left out.|没有考虑电流的变化。
+B أُهمل تغير الطول.|The change of length was left out.|没有考虑长度的变化。
+C ad
+#PB-U8-14 D
+Z $F=BIL\sin\theta$，$\theta=90^\circ$时$\sin\theta$最大。
+A bc \sin 0^\circ=0
+B bc \sin 30^\circ=0.5<1
+C bc \sin 60^\circ\approx 0.87<1
+#PB-U8-15 B
+Z 右手定则：拇指为导体运动方向，四指为感应电流方向。
+A المجال يدخل راحة اليد.|The field enters the palm.|磁场穿入手心。
+C القوة تخص قاعدة اليد اليسرى.|The force belongs to the left‑hand rule.|安培力用左手定则判断。
+D الحركة يبينها الإبهام.|The thumb shows the motion.|拇指表示运动方向。
+#PB-U8-16 C
+Z 感应电流的磁场总是阻碍原磁通量的变化："增反减同"。
+A فقط عندما ينقص التدفق.|Only when the flux is falling.|只有磁通量减小时才相同。
+B فقط عندما يزداد التدفق.|Only when the flux is rising.|只有磁通量增大时才相反。
+D العبارة C صحيحة.|Statement C is correct.|C正确。
+#PB-U8-17 C
+A يكون أعظميًا عندما يوازي المستوى المجال.|It is greatest when the plane is parallel to the field.|线圈平面与磁场平行时才最大。
+B معدل تغير التدفق هنا صفر تمامًا.|The rate of change of flux is exactly zero here.|此时磁通量变化率恰好为零。
+D يُحدَّد: هذا هو المستوى المحايد.|It is settled: this is the neutral plane.|可以确定：这是中性面。
+#PB-U8-19 A
+Z $v\perp B$时，洛伦兹力$F=qvB$。
+B القوة تزيد مع السرعة.|The force grows with the speed.|力随速度增大。
+C القوة تزيد مع المجال.|The force grows with the field.|力随磁感应强度增大。
+D القوة تزيد مع السرعة والمجال.|The force grows with both speed and field.|力随速度和磁感应强度增大。
+#PB-U8-20 C
+A القوة عمودية على $B$.|The force is perpendicular to $B$.|安培力与$B$垂直。
+B هذا تعريف للقياس؛ والمجال لا يتغير بالسلك.|This defines how to measure it; the wire does not change the field.|这是定义式，$B$与导线无关。
+D الشدة تبينها كثافة الخطوط لا الاتجاه على طولها.|The strength is shown by the density of the lines, not by moving along them.|强弱看磁感线疏密，不是沿线方向。
+#PB-U8-21 A
+B is L
+C is B
+D is I
+#PB-U8-22 D
+Z 由$B=\frac{F}{IL}$和$\Phi=BS$可知，三种写法都等价。
+A صحيحة، لكن B وC صحيحتان أيضًا.|True, but B and C are true too.|正确，但B、C也正确。
+B صحيحة، لكن A وC صحيحتان أيضًا.|True, but A and C are true too.|正确，但A、C也正确。
+C صحيحة، لكن A وB صحيحتان أيضًا.|True, but A and B are true too.|正确，但A、B也正确。
+#PB-U9-01 B
+A h2
+C bc 0.4\times 0.5=0.2
+D is B
+#PB-U9-02 B
+A هذا عندما $\theta=90^\circ$ فقط.|Only when $\theta=90^\circ$.|只有$\theta=90^\circ$时成立。
+C هذا إذا قيست الزاوية من العمود على المستوى.|That is when the angle is measured from the normal.|这是夹角从法线量起的情况。
+D المركبة العمودية هي $B\sin\theta$.|The perpendicular component is $B\sin\theta$.|垂直分量为$B\sin\theta$。
+#PB-U9-03 C
+A التدفق انتقل من $BS$ إلى 0، فقد تغيّر.|The flux went from $BS$ to 0, so it changed.|磁通量由$BS$变为0，发生了变化。
+B sg
+D x2
+#PB-U9-04 B
+Z 法拉第电磁感应定律：$E=n\frac{\Delta\Phi}{\Delta t}$；$BLv$只是导体棒切割的特例。
+A حالة خاصة لقضيب متحرك.|A special case for a moving rod.|只是导体棒切割磁感线的特例。
+C قانون جول للحرارة.|Joule's law of heating.|这是焦耳定律。
+D صيغة الطاقة الكهربائية.|A formula for electric energy.|这是电能公式。
+#PB-U9-05 B
+A bc 100\times\frac{0.04}{0.2}=20
+C استُعمل التدفق النهائي بدل التغير.|The final flux was used instead of the change.|用了末磁通量，应用变化量。
+D bc 100\times\frac{0.04}{0.2}=20
+#PB-U9-06 A
+Z $E=50\times\frac{0.05}{0.5}=5\u{V}$。
+B استُعمل التدفق الابتدائي بدل التغير.|The initial flux was used instead of the change.|用了初磁通量，应用变化量。
+C bc 50\times\frac{0.05}{0.5}=5
+D bc 50\times\frac{0.05}{0.5}=5
+#PB-U9-07 B
+A h2
+C bc 10\times 0.2\times 0.5=1
+D x2
+#PB-U9-08 B
+A h2
+C bc 0.4\times 0.5\times 2=0.4
+D x2
+#PB-U9-09 B
+A h2
+C bc 1.2\times 0.5=0.6
+D fg \sin 30^\circ
+#PB-U9-10 B
+A h2
+C استُعمل المجال النهائي 0.3 بدل التغير 0.2.|The final field 0.3 was used instead of the change 0.2.|用了末磁场0.3，应用变化量0.2。
+D x2
+#PB-U9-11 B
+A h2
+C bc 20\times 0.02=0.4
+D x2
+#PB-U9-12 C
+A bc \frac{0.36}{0.6}=0.6
+B bc \frac{0.36}{0.6}=0.6
+D bc \frac{0.36}{0.6}=0.6
+#PB-U9-13 B
+A h2
+C x2
+D bc 0.4\times 0.5\times 2=0.4
+#PB-U9-15 B
+A استُعمل $\cos 60^\circ$ بدل $\sin 60^\circ$.|$\cos 60^\circ$ was used instead of $\sin 60^\circ$.|误用了$\cos 60^\circ$，应为$\sin 60^\circ$。
+C fg \sin 60^\circ
+D x2
+#PB-U9-16 A
+B x2
+C bc 100\times\frac{0.015}{0.1}=15
+D bc 100\times\frac{0.015}{0.1}=15
+#PB-U11-01 C
+A هذا شغل: ضغط الهواء.|That is work: the air is compressed.|这是做功：压缩空气。
+B هذا شغل ضد الاحتكاك.|That is work against friction.|这是克服摩擦做功。
+D هذا شغل ضد الاحتكاك.|That is work against friction.|这是克服摩擦做功。
+#PB-U11-02 A
+Z 冰融化吸热，温度不变但内能增加；凝固放热，蒸发带走热量，气体膨胀对外做功内能减小。
+B التجمد يطرد حرارة، فتنقص.|Freezing gives off heat, so it falls.|凝固放热，内能减小。
+C التبخر يأخذ الحرارة من السائل الباقي.|Evaporation takes heat from the liquid left behind.|蒸发带走剩余液体的热量。
+D الغاز يبذل شغلًا دون حرارة، فتنقص.|The gas does work with no heat, so it falls.|气体对外做功又不吸热，内能减小。
+#PB-U11-03 A
+Z 热传递的三种方式：传导、对流、辐射。
+B هذه طرق تغيير الطاقة الداخلية، لا طرق النقل.|These are ways to change internal energy, not kinds of heat transfer.|这是改变内能的方式，不是热传递方式。
+C هذه تغيرات في الحالة.|These are changes of state.|这是物态变化。
+D هذه كميات فيزيائية لا طرق.|These are quantities, not ways.|这是物理量，不是方式。
+#PB-U11-04 A
+B عند الانصهار تزداد الطاقة والحرارة ثابتة.|During melting the energy grows at constant temperature.|熔化时内能增加而温度不变。
+C عند الانصهار تتغير الطاقة والحرارة ثابتة.|During melting the energy changes at constant temperature.|熔化时温度不变而内能改变。
+D ثبات الطاقة لا يعني ثبات الحرارة دائمًا، فالحالة قد تتغير.|A constant energy does not always mean a constant temperature.|内能不变，温度不一定不变。
+#PB-U11-05 A
+Z $\Delta U=Q+W$，吸热$Q>0$，外界对系统做功$W>0$。
+B هذه صيغة أخرى يكون فيها $W$ شغل الغاز نفسه؛ والاتفاق هنا شغل المحيط على النظام.|That form takes $W$ as work done BY the gas; here $W$ is work done ON the system.|那是把$W$规定为系统对外做功的写法，这里$W$是外界对系统做功。
+C sg
+D sg
+#PB-U11-06 A
+B sg
+C جُمع الشغل مع أن الغاز هو الذي بذله.|The work was added, although the gas did it.|气体对外做功，应减去而不是相加。
+D bc \Delta U=200-150=+50
+#PB-U11-07 B
+Z 外界对气体做功（$W>0$），内能增加。
+A الغاز يبذل شغلًا، فتنقص طاقته.|The gas does work, so its energy falls.|气体对外做功，内能减小。
+C فقدان الحرارة ينقصها.|Losing heat lowers it.|放热使内能减小。
+D طاقة الغاز المثالي تنقص مع الحرارة.|The energy of an ideal gas falls with its temperature.|理想气体温度降低，内能减小。
+#PB-U11-08 A
+Z 理想气体状态方程：$pV=nRT$。
+B هذه لمول واحد فقط.|That holds for one mole only.|这只适用于1 mol。
+C bc pV\propto T
+D bc pV\propto T
+#PB-U11-09 B
+Z 玻意耳定律：$pV$不变，$p$增大，$V$减小。
+A bc pV=C
+C bc pV=C
+D قانون بويل يحدد الاتجاه.|Boyle's law settles it.|由玻意耳定律可以确定。
+#PB-U11-10 A
+Z 等容时$\frac{p}{T}$不变，温度升高，压强增大。
+B bc \frac{p}{T}=C
+C bc \frac{p}{T}=C
+D ثبات الحجم يكفي للحكم.|The constant volume is enough to decide.|体积不变即可确定。
+#PB-U11-11 A
+Z 理想气体状态方程；$p_1V_1=p_2V_2$只在等温时成立。
+B درجة الحرارة في المقام لا في البسط.|The temperature goes below the line, not above it.|温度应在分母。
+C الحجم في البسط لا في المقام.|The volume goes above the line, not below it.|体积应在分子。
+D هذا عند ثبوت الحرارة فقط.|That holds only at constant temperature.|只有温度不变时成立。
+#PB-U11-12 B
+A هذا إذا نقص الحجم إلى النصف.|That is when the volume is halved.|这是体积减半的情况。
+C bc pV=C
+D bc pV=C
+#PB-U11-13 A
+Z $V\propto\frac{T}{p}=\frac{2}{2}=1$，$V=V_0$。
+B أُهمل تغير الضغط.|The change of pressure was left out.|没有考虑压强的变化。
+C أُهمل تغير الحرارة.|The change of temperature was left out.|没有考虑温度的变化。
+D ضُربت النسبتان بدل قسمتهما.|The ratios were multiplied instead of divided.|把两个比值相乘了，应相除。
+#PB-U11-14 A
+B المتوسط هو الذي يزداد، لا كل جزيء.|It is the average that rises, not every molecule.|增大的是平均值，不是每个分子。
+C الطاقة الكلية تعتمد على عدد الجزيئات أيضًا.|The total also depends on the number of molecules.|总动能还与分子数有关。
+D طاقة الوضع تعتمد على المسافات بين الجزيئات.|The potential energy depends on the distances between molecules.|分子势能取决于分子间距离。
+#PB-U11-15 B
+A جزيئات السائل لا تُرى؛ المرئي هو الدقائق المعلقة.|The liquid molecules are not seen; what we see are the particles.|看到的是悬浮微粒，不是液体分子。
+C تزداد الحركة مع الحرارة.|It becomes stronger as the temperature rises.|温度越高越明显。
+D كلما صغرت الدقائق كانت أوضح.|The smaller the particles, the clearer it is.|微粒越小越明显。
+#PB-U11-16 A
+Z 等压时$\frac{V}{T}$不变，温度升高体积增大。
+B bc \frac{V}{T}=C
+C bc \frac{V}{T}=C
+D bc \frac{V}{T}=C
+#PB-U11-17 A
+B bc Q=\Delta U-W>0
+C الحجم ازداد، فالغاز بذل شغلًا.|The volume grew, so the gas did work.|体积增大，气体对外做功。
+D الغاز يتمدد، فهو الذي يبذل الشغل.|The gas expands, so it is the gas that does work.|气体膨胀，是气体对外做功。
+#PB-U11-18 C
+Z 花香扩散是分子的无规则运动，其余是宏观物体随气流运动。
+A أجسام كبيرة يحركها الهواء.|Large objects moved by the air.|是宏观物体随气流运动。
+B أجسام كبيرة تسقط بالجاذبية.|Large objects falling by gravity.|是宏观物体受重力下落。
+D الغبار دقائق كبيرة يحملها الهواء.|Dust is large grains carried by the air.|灰尘是被气流带动的宏观颗粒。
+#PB-U11-19 C
+Z 引力和斥力同时存在，合力表现由分子间距离决定。
+A التنافر موجود أيضًا ويمنع الانضغاط.|Repulsion is there too and resists compression.|还有斥力，使物体难以压缩。
+B التجاذب موجود أيضًا ويمسك المادة.|Attraction is there too and holds matter together.|还有引力，使物质聚在一起。
+D القوتان موجودتان وإن تعادلتا عند مسافة معينة.|Both exist, even where they balance.|两力都存在，只是在某距离处平衡。
+#PB-U11-20 A
+Z $Q=0$，$W>0$，$\Delta U>0$，温度升高。
+B bc \Delta U=W>0
+C bc \Delta U=W>0
+D يُحدَّد من القانون الأول.|The first law settles it.|由热力学第一定律可以确定。
+#PB-U12-01 B
+Z 反射定律：反射角等于入射角。
+A زاوية الانعكاس تساوي زاوية السقوط دائمًا.|The angle of reflection always equals the angle of incidence.|反射角总等于入射角。
+C هذه حال زاوية الانكسار في الماء، لا الانعكاس.|That describes the refraction angle in water, not reflection.|这是水中折射角的情况，不是反射角。
+D قانون الانعكاس يحددها.|The law of reflection settles it.|由反射定律可以确定。
+#PB-U12-02 B
+A هذه الزاوية مع سطح المرآة، لا مع العمود المقام.|That is the angle with the mirror, not with the normal.|这是与镜面的夹角，不是与法线的夹角。
+C bc 90^\circ-30^\circ=60^\circ
+D هذه الزاوية بين الشعاعين.|That is the angle between the two rays.|这是两光线的夹角。
+#PB-U12-03 D
+Z 只要物体发出、反射或折射的光进入眼睛，我们就能看见它。
+A صحيح للمصابيح، لكنه ليس الحالة الوحيدة.|True for lamps, but not the only case.|对光源成立，但不是唯一情况。
+B صحيح لمعظم الأجسام، لكنه ليس الحالة الوحيدة.|True for most objects, but not the only case.|对多数物体成立，但不是唯一情况。
+C صحيح لما نراه في الماء، لكنه ليس الحالة الوحيدة.|True for things under water, but not the only case.|对水中物体成立，但不是唯一情况。
+#PB-U12-04 A
+Z 光线沿法线入射，入射角$0^\circ$，反射角$0^\circ$。
+B bc r=i=0^\circ
+C هذه الزاوية مع سطح المرآة، لا مع العمود المقام.|That is the angle with the mirror, not with the normal.|这是与镜面的夹角，不是与法线的夹角。
+D الشعاع يعود على نفسه، لكن الزاوية تقاس من العمود المقام.|The ray turns back, but the angle is measured from the normal.|光线原路返回，但角度应从法线量起。
+#PB-U12-05 D
+A هذه الزاوية مع سطح المرآة.|That is the angle with the mirror.|这是与镜面的夹角。
+B هذه زاوية السقوط وحدها.|That is the angle of incidence alone.|这只是入射角。
+C ضُوعفت الزاوية مع المرآة بدل زاوية السقوط.|The angle with the mirror was doubled instead of the angle of incidence.|误把与镜面的夹角加倍了。
+#PB-U12-06 B
+Z 反射角等于入射角，两者同时减小。
+A زاوية الانعكاس تنقص مع زاوية السقوط.|The angle of reflection shrinks with the angle of incidence.|反射角随入射角减小。
+C زاوية الانعكاس تتبع زاوية السقوط.|The angle of reflection follows the angle of incidence.|反射角随入射角变化。
+D قانون الانعكاس يحددها.|The law of reflection settles it.|由反射定律可以确定。
+#PB-U12-07 A
+Z 三线共面，两光线分居法线两侧，反射角等于入射角。
+B الشعاعان على جانبين متقابلين من العمود المقام.|The rays are on opposite sides of the normal.|两光线分居法线两侧。
+C الثلاثة في مستوى واحد.|All three lie in one plane.|三线在同一平面内。
+D الثلاثة في مستوى واحد، والشعاعان على جانبين متقابلين.|All three lie in one plane, with the rays on opposite sides.|三线共面，且两光线分居法线两侧。
+#PB-U12-10 C
+Z 由光疏介质进入光密介质，折射光线靠近法线，折射角小于入射角。
+A هذا عند الخروج من الماء إلى الهواء.|That is for light going from water to air.|这是光从水射向空气的情况。
+B هذا عند السقوط العمودي فقط.|That is only for perpendicular incidence.|只有垂直入射时相等。
+D قانون الانكسار يحددها.|The law of refraction settles it.|由折射定律可以确定。
+#PB-U12-11 A
+Z 由光密介质进入光疏介质，折射光线远离法线，折射角大于入射角。
+B هذا عند السقوط العمودي فقط.|That is only for perpendicular incidence.|只有垂直入射时相等。
+C هذا عند الدخول من الهواء إلى الماء.|That is for light going from air to water.|这是光从空气射入水的情况。
+D قانون الانكسار يحددها.|The law of refraction settles it.|由折射定律可以确定。
+#PB-U12-12 B
+A bc \sqrt{3}\approx 1.73
+C is \frac{1}{\sin 30^\circ}
+D bc \sqrt{3}\approx 1.73
+#PB-U12-13 A
+B هذه $\frac{n_B}{n_A}$، والمطلوب عكسها.|That is $\frac{n_B}{n_A}$; the question asks for the inverse.|这是$\frac{n_B}{n_A}$，题目求的是倒数。
+C is \sin 30^\circ
+D is \frac{1}{\sin 30^\circ}
+#PB-U12-14 B
+A يلزم الانتقال من وسط أكثف ضوئيًا إلى أقل.|The light must go from an optically denser medium to a rarer one.|必须由光密介质射向光疏介质。
+C الشرطان كلاهما خاطئان.|Both conditions are wrong.|两个条件都不对。
+D تحت الزاوية الحرجة ينكسر الضوء.|Below the critical angle the light refracts.|小于临界角时发生折射。
+#PB-U12-15 A
+Z $n=\frac{\sin i}{\sin r}$，$i$为空气中的角。
+B rc
+C القانون بالجيب لا بجيب التمام.|The law uses sines, not cosines.|折射定律用正弦，不用余弦。
+D القانون بالجيب لا بجيب التمام.|The law uses sines, not cosines.|折射定律用正弦，不用余弦。
+#PB-U12-16 A
+B rc
+C يجب أن تُختصر القوة $10^{8}$؛ فالمعامل بلا وحدة.|The power $10^{8}$ cancels; the index has no unit.|$10^{8}$应约去，折射率没有单位。
+D bc n=\frac{c}{v}
+#PB-U12-17 A
+Z 沿法线入射，光线不偏折，折射角为$0^\circ$。
+B bc \sin 0^\circ=0
+C هذه الزاوية مع السطح، لا مع العمود المقام.|That is the angle with the surface, not with the normal.|这是与界面的夹角，不是与法线的夹角。
+D الزاوية تقاس من العمود المقام.|The angle is measured from the normal.|角度应从法线量起。
+#PB-U12-18 A
+B bc \frac{\sin 45^\circ}{\sin 30^\circ}=\sqrt{2}
+C is \frac{1}{\sin 30^\circ}
+D bc \sqrt{2}\approx 1.41
+#PB-U12-19 A
+B rc
+C is \frac{1}{\sin 30^\circ}
+D is \sin 30^\circ
+#PB-U12-20 A
+B rc
+C is \frac{1}{\sin 30^\circ}
+D is \sin 30^\circ
+#PB-U12-21 A
+Z 全反射仍是反射，遵守反射定律。
+B الانعكاس الكلي يتبع قانون الانعكاس نفسه.|Total reflection follows the same law of reflection.|全反射同样遵守反射定律。
+C الانعكاس الكلي يتبع قانون الانعكاس نفسه.|Total reflection follows the same law of reflection.|全反射同样遵守反射定律。
+D الانعكاس الكلي يتبع قانون الانعكاس نفسه.|Total reflection follows the same law of reflection.|全反射同样遵守反射定律。
+#PB-U12-22 A
+Z 只有由光密介质射向光疏介质才可能发生，临界角由$n$决定。
+B العكس: من الأكثف ضوئيًا إلى الأقل.|It is the other way round: from denser to rarer.|反了：应由光密射向光疏。
+C يلزم شرطان: الاتجاه وتجاوز الزاوية الحرجة.|Two conditions are needed: the direction and passing the critical angle.|需要两个条件：方向和大于临界角。
+D bc \sin C=\frac{1}{n}
+#PB-U12-23 B
+Z 条件之一是由光密介质射向光疏介质，另一条件是入射角不小于临界角。
+A العكس: من الأكثف ضوئيًا إلى الأقل.|It is the other way round: from denser to rarer.|反了：应由光密射向光疏。
+C يجب أن تكون أكبر من الحرجة أو تساويها.|It must be equal to or above the critical angle.|入射角应大于或等于临界角。
+D لا يوجد شعاع منكسر أصلًا، ولا زاوية انكسار فوق $90^\circ$.|There is no refracted ray at all, and no refraction angle above $90^\circ$.|此时没有折射光线，折射角也不会超过$90^\circ$。
+#PB-U12-24 A
+B يخرج معظم الضوء منكسرًا؛ والانعكاس جزئي.|Most of the light refracts out; the reflection is partial.|大部分光折射出去，只有部分反射。
+C bc 45^\circ<48.8^\circ
+D التشتت اللوني فصل الضوء الأبيض إلى ألوان.|Dispersion is the splitting of white light into colours.|色散是白光分解成各色光。
+#PB-U12-25 B
+Z 全反射时光全部反射，没有折射光线。
+A هذا قبل بلوغ الزاوية الحرجة.|That is before the critical angle is reached.|这是未达到临界角时的情况。
+C هذا قبل بلوغ الزاوية الحرجة.|That is before the critical angle is reached.|这是未达到临界角时的情况。
+D كلمة «كلي» تعني أن الضوء كله ينعكس.|"Total" means that all the light is reflected.|"全"反射即光全部反射。

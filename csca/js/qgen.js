@@ -561,22 +561,22 @@
   G['z-pinyin'] = [
     r => { const p = r.pick(Z.poly), which = r.int(0, 1), w = which ? p[3] : p[1], ans = which ? p[4] : p[2], other = which ? p[2] : p[4];
       const vowels = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-      const base = vowels(ans), tones = ['̄', '́', '̌', '̀'];
-      const variants = tones.map(tn => base.replace(/[aeiouü]/, m => (m + tn).normalize('NFC'))).filter(x => x !== ans && x !== other);
+      const base = vowels(ans), tones = ['̄', '́', '̌', '̀'], at = /[ae]/.test(base) ? base.search(/[ae]/) : base.includes('ou') ? base.indexOf('o') : Math.max(...['i', 'o', 'u', 'ü'].map(v => base.lastIndexOf(v))); // the mark goes on a or e, on the o of ou, or on the last vowel
+      const variants = tones.map(tn => base.slice(0, at) + (base[at] + tn).normalize('NFC') + base.slice(at + 1)).filter(x => x !== ans && x !== other);
       return ZQ('“' + w + '”中的“' + p[0] + '”怎么读？', 'How is ' + p[0] + ' read in ' + w + '?', 'كيف يُقرأ ' + p[0] + ' في ' + w + '؟', ans, [other].concat(variants).slice(0, 3), T(p[0] + ' is read ' + ans + ' in ' + w + ' (and ' + other + ' in ' + (which ? p[1] : p[3]) + ').', p[0] + ' يُقرأ ' + ans + ' في ' + w + ' و ' + other + ' في ' + (which ? p[1] : p[3]) + '.', '“' + w + '”中读 ' + ans + '。')); },
     r => { const ws = r.shuf(Z.words).slice(0, 4), w = ws[0];
       return ZQ('“' + w[0] + '”的拼音是：', 'Pinyin of ' + w[0] + '?', 'ما البينيين للكلمة ' + w[0] + '؟', w[1], ws.slice(1).map(x => x[1]), T(w[0] + ' = ' + w[1] + ' (' + w[2] + ').', w[0] + ' = ' + w[1] + ' (' + w[3] + ').', w[0] + '：' + w[1] + '。')); }
   ];
   G['z-char'] = [
     r => { const R = r.shuf(Z.radicals).slice(0, 4), g = R[0], c = r.pick(g[3].split(' ')), others = R.slice(1).map(x => r.pick(x[3].split(' ')));
-      return ZQ('下列哪个汉字的意思与“' + g[1].split(' ')[0] + '”（部首' + g[0] + '）有关？', 'Which character relates to “' + g[1] + '” (radical ' + g[0] + ')?', 'أي حرف يرتبط بمعنى «' + g[2] + '» (الجذر ' + g[0] + ')؟', c, others, T(c + ' contains ' + g[0] + ' (' + g[1] + ').', c + ' يحتوي الجذر ' + g[0] + ' (' + g[2] + ').', c + ' 的部首是 ' + g[0] + '。')); },
-    r => { const S = [['明白', '白', ['百', '自', '目']], ['标准', '准', ['推', '谁', '难']], ['不同', '同', ['问', '间', '回']], ['学习', '学', ['字', '觉', '完']], ['休息', '休', ['体', '你', '他']], ['清楚', '清', ['请', '晴', '情']], ['认真', '认', ['让', '议', '计']], ['时间', '间', ['问', '闻', '同']], ['电脑', '脑', ['恼', '胸', '胖']], ['考试', '试', ['式', '诗', '识']]], [w, c, o] = r.pick(S);
-      return ZQ('“' + w.replace(c, '____') + '”（' + w + '）中应填的汉字是：', 'Fill the character in ' + w.replace(c, '__') + ' (' + w + ').', 'املأ الحرف الناقص في ' + w.replace(c, '__') + '.', c, o, T('The word is ' + w + '.', 'الكلمة هي ' + w + '.', '正确词语是“' + w + '”。')); }
+      return ZQ('下列哪个汉字的部首是“' + g[0] + '”（' + g[1].split(' ')[0] + '）？', 'Which character has the radical ' + g[0] + ' (' + g[1] + ')?', 'أي حرف جذره ' + g[0] + ' («' + g[2] + '»)؟', c, others, T(c + ' contains ' + g[0] + ' (' + g[1] + ').', c + ' يحتوي الجذر ' + g[0] + ' (' + g[2] + ').', c + ' 的部首是 ' + g[0] + '。')); },
+    r => { const S = [['明白', '白', ['百', '自', '目'], 'míngbai', 'to understand', 'يفهم'], ['标准', '准', ['推', '谁', '难'], 'biāozhǔn', 'standard', 'معيار'], ['不同', '同', ['问', '间', '回'], 'bùtóng', 'different', 'مختلف'], ['学习', '学', ['字', '觉', '完'], 'xuéxí', 'to study', 'يدرس'], ['休息', '休', ['体', '你', '他'], 'xiūxi', 'to rest', 'يستريح'], ['清楚', '清', ['请', '晴', '情'], 'qīngchu', 'clear', 'واضح'], ['认真', '认', ['让', '议', '计'], 'rènzhēn', 'serious, careful', 'جادّ'], ['时间', '间', ['问', '闻', '同'], 'shíjiān', 'time', 'وقت'], ['电脑', '脑', ['恼', '胸', '胖'], 'diànnǎo', 'computer', 'حاسوب'], ['考试', '试', ['式', '诗', '识'], 'kǎoshì', 'exam', 'امتحان']], [w, c, o, py, me, ma] = r.pick(S);
+      return ZQ('“' + w.replace(c, '____') + '”（' + py + '）中应填的汉字是：', 'Fill in the character: ' + w.replace(c, '__') + ' (' + py + ', “' + me + '”).', 'املأ الحرف الناقص: ' + w.replace(c, '__') + ' (' + py + '، «' + ma + '»).', c, o, T('The word is ' + w + '.', 'الكلمة هي ' + w + '.', '正确词语是“' + w + '”。')); }
   ];
   G['z-vocab'] = [
     r => { const ws = r.shuf(Z.words.filter(w => w[4] !== 's')).slice(0, 4), w = ws[0];
       return ZQ('“' + w[0] + '”的意思是：', 'What does ' + w[0] + ' (' + w[1] + ') mean?', 'ما معنى ' + w[0] + ' (' + w[1] + ')؟', T(w[2], w[3], w[2]), ws.slice(1).map(x => T(x[2], x[3], x[2])), T(w[0] + ' = ' + w[2] + '.', w[0] + ' = ' + w[3] + '.', w[0] + '：' + w[1] + '。')); },
-    r => { const C = [['缓解', '____压力', '避免|享受|参观'], ['避免', '____事故', '缓解|享受|提高'], ['提高', '____水平', '缓解|避免|参观'], ['参观', '____博物馆', '享受|提高|避免'], ['享受', '____生活', '避免|缓解|提高'], ['保护', '____环境', '保留|关注|坚持'], ['实施', '____计划', '享受|参观|避免'], ['交流', '____经验', '缓解|避免|参观'], ['申请', '____奖学金', '参观|享受|避免'], ['解决', '____问题', '享受|参观|缓解']], [a, s, o] = r.pick(C);
+    r => { const C = [['缓解', '____压力', '申请|享受|参观'], ['避免', '____事故', '缓解|享受|提高'], ['提高', '____水平', '缓解|避免|参观'], ['参观', '____博物馆', '享受|提高|避免'], ['享受', '____生活', '避免|缓解|提高'], ['保护', '____环境', '保留|参观|坚持'], ['实施', '____计划', '享受|参观|避免'], ['交流', '____经验', '缓解|避免|参观'], ['申请', '____奖学金', '参观|缓解|避免'], ['解决', '____问题', '享受|参观|申请']], [a, s, o] = r.pick(C);
       return ZQ('选择合适的词语：' + s.replace('____', '＿＿'), 'Choose the word that collocates: ' + s.replace('____', '__'), 'اختر الكلمة المتلازمة: ' + s.replace('____', '__'), a, o.split('|'), T(a + s.replace('____', '') + ' is a fixed collocation.', a + s.replace('____', '') + ' تلازم لفظي ثابت.', '“' + a + s.replace('____', '') + '”是固定搭配。'), 2); },
     r => { const m = r.pick(Z.measure), others = r.shuf([...new Set(Z.measure.map(x => x[1]).filter(x => x !== m[1]))]).slice(0, 3);
       return ZQ('一____' + m[0], 'Measure word: 一__' + m[0], 'المصنّف المناسب: 一__' + m[0], m[1], others, T('一' + m[1] + m[0] + ' — ' + m[1] + ' is the measure word for ' + m[0] + '.', '一' + m[1] + m[0] + ' — المصنّف ' + m[1] + '.', '“' + m[0] + '”用量词“' + m[1] + '”。')); }
@@ -594,7 +594,7 @@
   G['z-order'] = [
     r => { const g = r.pick(Z.grammar.filter(x => x[1].includes('…'))), o = g[1].split('|');
       return ZQ(g[0], 'Choose the correct pair of connectives.', 'اختر زوج أدوات الربط الصحيح.', o[g[2]], o.filter((_, i) => i !== g[2]), T(g[3], g[4], g[3]), 2); },
-    r => { const S = [['我昨天在图书馆看书。', ['我在图书馆昨天看书。', '昨天我看书在图书馆。', '我看书昨天在图书馆。'], 'Time/place come before the verb.', 'الزمن والمكان قبل الفعل.'], ['他每天坐地铁去学校。', ['他坐地铁每天去学校。', '他去学校每天坐地铁。', '每天他去学校坐地铁。'], 'Frequency word, then means, then verb.', 'كلمة التكرار ثم الوسيلة ثم الفعل.'], ['我把作业交给老师了。', ['我交作业把给老师了。', '我把老师交给作业了。', '把我作业交给老师了。'], '把 + object + verb + complement.', 'تركيب 把 + مفعول + فعل + متمم.'], ['这本书被同学借走了。', ['这本书同学被借走了。', '被这本书同学借走了。', '这本书借走被同学了。'], '被 + agent + verb.', 'تركيب 被 + الفاعل + الفعل.']], [right, wrong, en, ar] = r.pick(S);
+    r => { const S = [['我昨天在图书馆看书。', ['我在图书馆昨天看书。', '昨天我看书在图书馆。', '我看书昨天在图书馆。'], 'Time/place come before the verb.', 'الزمن والمكان قبل الفعل.'], ['他每天坐地铁去学校。', ['他坐地铁每天去学校。', '他去每天学校坐地铁。', '每天他地铁坐去学校。'], 'Frequency word, then means, then verb.', 'كلمة التكرار ثم الوسيلة ثم الفعل.'], ['我把作业交给老师了。', ['我交作业把给老师了。', '我把老师交给作业了。', '把我作业交给老师了。'], '把 + object + verb + complement.', 'تركيب 把 + مفعول + فعل + متمم.'], ['这本书被同学借走了。', ['这本书同学被借走了。', '被这本书同学借走了。', '这本书借走被同学了。'], '被 + agent + verb.', 'تركيب 被 + الفاعل + الفعل.']], [right, wrong, en, ar] = r.pick(S);
       return ZQ('下列句子语序正确的是：', 'Which sentence has correct word order?', 'أي جملة ترتيبها صحيح؟', right, wrong, T(en, ar, en), 2); }
   ];
   G['z-read'] = [
@@ -603,7 +603,7 @@
       const P = n + '每天早上' + t1 + '点起床，吃完早饭以后，' + t2 + '点' + tr2[0] + '去' + place[0] + '。他觉得这样很方便，也很健康。';
       return Object.assign(ZQ(P + '\n问：' + (ask ? n + '怎么去' + place[0] + '？' : n + '几点去' + place[0] + '？'), ask ? 'How does ' + n + ' get to the ' + place[1] + '?' : 'When does ' + n + ' go to the ' + place[1] + '?', ask ? 'كيف يذهب ' + n + ' إلى ' + place[2] + '؟' : 'متى يذهب ' + n + ' إلى ' + place[2] + '؟',
         ask ? tr2[0] : t2 + '点', ask ? ['坐地铁', '骑自行车', '走路', '坐公共汽车'].filter(x => x !== tr2[0]) : [t1 + '点', (t2 + 1) + '点', (t1 - 1) + '点'], T('Stated directly in the passage.', 'مذكور صراحة في النص.', '原文直接给出。'), 1), {}); },
-    r => { const topic = r.pick([['高铁', 'high‑speed rail', 'القطار السريع', '安全', '舒适', '快'], ['图书馆', 'library', 'المكتبة', '安静', '免费', '方便'], ['网上购物', 'online shopping', 'التسوق الإلكتروني', '方便', '便宜', '快']]);
+    r => { const topic = r.pick([['高铁', 'high‑speed rail', 'القطار السريع', '安全', '舒适', '快'], ['图书馆', 'library', 'المكتبة', '安静', '舒适', '方便'], ['网上购物', 'online shopping', 'التسوق الإلكتروني', '方便', '便宜', '快']]);
       const P = '现在，' + topic[0] + '越来越受欢迎。首先，它很' + topic[3] + '；其次，它很' + topic[4] + '；另外，它也很' + topic[5] + '。总之，' + topic[0] + '给人们的生活带来了很多好处。';
       return ZQ(P + '\n问：这段话主要说的是：', 'What is the passage mainly about?', 'عمّ يتحدث النص أساسًا؟', topic[0] + '的好处', [topic[0] + '的缺点', topic[0] + '的历史', topic[0] + '的价格'], T('总之 sums up: the benefits of ' + topic[1] + '.', 'كلمة 总之 تلخص: فوائد ' + topic[2] + '.', '“总之”句点明主旨。'), 2); }
   ];
@@ -650,12 +650,14 @@
     return Q(T('Which is a ' + (k ? 'chemical' : 'physical') + ' change?', 'أيها تغير ' + (k ? 'كيميائي' : 'فيزيائي') + '؟', '下列属于' + (k ? '化学' : '物理') + '变化的是'), r.pick(k ? chem : phys), r.shuf(k ? phys : chem).slice(0, 3), T('A chemical change makes new substances.', 'التغير الكيميائي ينتج مواد جديدة.', '化学变化有新物质生成。'), 1); });
   (function () {
     const subj = [['我', 'I', 'أنا'], ['他', 'he', 'هو'], ['她', 'she', 'هي'], ['我们', 'we', 'نحن'], ['小王', 'Xiao Wang', 'شياو وانغ']];
-    const P = [['虽然', '但是', '天气很冷', '还是去跑步了', 'concession'], ['因为', '所以', '下雨了', '没有去公园', 'cause'], ['只要', '就', '每天练习', '能说好汉语', 'condition'], ['不但', '而且', '会说汉语', '会写汉字', 'progression'], ['如果', '就', '明天有时间', '去看电影', 'hypothesis'], ['即使', '也', '工作很忙', '坚持学习', 'concession']];
-    G['z-order'].push(r => { const s = r.pick(subj), p = r.pick(P), others = r.shuf(P.filter(x => x[0] !== p[0])).slice(0, 3).map(x => x[0] + '…' + x[1]);
-      return ZQ('____' + s[0] + p[2] + '，' + s[0] + '____' + p[3] + '。', 'Choose the connective pair.', 'اختر زوج أدوات الربط.', p[0] + '…' + p[1], others, T(p[0] + '…' + p[1] + ' expresses ' + p[4] + '.', p[0] + '…' + p[1] + ' يعبّر عن علاقة ' + { concession: 'التنازل', cause: 'السببية', condition: 'الشرط', progression: 'التدرج', hypothesis: 'الافتراض' }[p[4]] + '.', '“' + p[0] + '……' + p[1] + '”表示' + { concession: '让步', cause: '因果', condition: '条件', progression: '递进', hypothesis: '假设' }[p[4]] + '关系。'), 2); });
+    // the last field: pairs that do not fit the sentence. Pairs that would also be right (如果 for 只要, 虽然 for 即使…) are never offered
+    const P = [['虽然', '但是', s => '____天气很冷，____' + s + '还是去跑步了。', 0, 'concession', '因为…所以|不但…而且|只要…就'], ['因为', '所以', s => '____昨天下雨了，____' + s + '没有去公园。', 0, 'cause', '虽然…但是|不但…而且|即使…也'], ['只要', '就', s => '____' + s + '每天练习，____能说好汉语。', 0, 'condition', '虽然…但是|不但…而且|即使…也'], ['不但', '而且', s => s + '____会说汉语，____会写汉字。', 0, 'progression', '虽然…但是|因为…所以|即使…也'], ['如果', '就', s => '____明天有时间，' + s + '____去看电影。', 0, 'hypothesis', '虽然…但是|不但…而且|即使…也'], ['即使', '也', s => '____工作很忙，' + s + '____要坚持学习。', 0, 'concession', '因为…所以|如果…就|只要…就']];
+    G['z-order'].push(r => { const s = r.pick(subj), p = r.pick(P), others = p[5].split('|');
+      return ZQ(p[2](s[0]), 'Choose the connective pair.', 'اختر زوج أدوات الربط.', p[0] + '…' + p[1], others, T(p[0] + '…' + p[1] + ' expresses ' + p[4] + '.', p[0] + '…' + p[1] + ' يعبّر عن علاقة ' + { concession: 'التنازل', cause: 'السببية', condition: 'الشرط', progression: 'التدرج', hypothesis: 'الافتراض' }[p[4]] + '.', '“' + p[0] + '……' + p[1] + '”表示' + { concession: '让步', cause: '因果', condition: '条件', progression: '递进', hypothesis: '假设' }[p[4]] + '关系。'), 2); });
   })();
   /* ---------- assemble ---------- */
-  function finalize(lid, s, k, raw) {
+  const meta = {}; // question id -> template and, for each option, its place in the template's list of wrong answers (used by tools/csca/why)
+  function finalize(lid, s, k, raw, ti) {
     const r = RNG(hash(lid + ':opt:' + k));
     const seen = new Set(), wrong = [];
     const key = x => JSON.stringify(x);
@@ -664,8 +666,9 @@
     if (wrong.length < 3) return null;
     const opts = r.shuf([raw.right].concat(wrong));
     const a = opts.findIndex(x => key(x) === key(raw.right));
-    const wrapOpt = x => s === 'chinese' ? x : opt(x);
-    return { id: 'T-' + lid + '-' + String(k + 1).padStart(3, '0'), s, l: lid, d: raw.d, src: { k: 'trial' }, q: raw.stem, o: opts.map(wrapOpt), a, e: raw.expl };
+    const wrapOpt = x => s === 'chinese' ? x : opt(x), id = 'T-' + lid + '-' + String(k + 1).padStart(3, '0');
+    meta[id] = { t: lid + '/' + ti, w: opts.map((x, i) => i === a ? -1 : raw.wrong.findIndex(z => z != null && key(z) === key(x))) };
+    return { id, s, l: lid, d: raw.d, src: { k: 'trial' }, q: raw.stem, o: opts.map(wrapOpt), a, e: raw.expl };
   }
 
   function build() {
@@ -684,10 +687,10 @@
       const fill = (id, upto) => {
         const gens = G[id], made = madeBy[id] = madeBy[id] || new Set(); let k = kBy[id] || 0, tries = triesBy[id] || 0; const stop = tries + Math.max(40, (upto - made.size) * 40);
         while (made.size < upto && tries < stop) {
-          const r = RNG(hash(id + ':' + tries)); const g = gens[tries % gens.length]; tries++;
+          const r = RNG(hash(id + ':' + tries)); const ti = tries % gens.length, g = gens[ti]; tries++;
           let raw; try { raw = g(r); } catch (e) { continue; }
           const sig = JSON.stringify(raw.stem); if (made.has(sig)) continue;
-          const q = finalize(id, sub.id, k, raw); if (!q) continue;
+          const q = finalize(id, sub.id, k, raw, ti); if (!q) continue;
           if (raw.zhstem && sub.id === 'chinese') q.q = { zh: raw.stem.zh, en: raw.stem.en, ar: raw.stem.ar };
           made.add(sig); out.push(q); k++;
         }
@@ -702,5 +705,5 @@
     });
     return out;
   }
-  window.QGEN = { build, TARGET };
+  window.QGEN = { build, TARGET, meta };
 })();

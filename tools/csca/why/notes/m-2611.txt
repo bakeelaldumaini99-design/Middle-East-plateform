@@ -1,0 +1,225 @@
+#M-2611-01 A
+B cx -1\in\mathbb{Z},\ -1\notin\mathbb{N}
+C cx \frac{1}{2}\in\mathbb{Q},\ \frac{1}{2}\notin\mathbb{Z}
+D cx \frac{1}{2}\in\mathbb{Q},\ \frac{1}{2}\notin\mathbb{N}
+#M-2611-02 D
+A is U
+B is \complement_U U
+C is A
+#M-2611-03 B
+A sg
+C cl x=-4,\ x=2
+D sg
+#M-2611-06 B
+A الإشارات معكوسة، والحل بين الجذرين.|The signs are reversed, and the solution lies between the roots.|符号反了，而且解应在两根之间。
+C sg
+D ou
+#M-2611-11 A
+B op x=2
+C ck x=0:\ \frac{1}{-2}<0
+D ck x=0:\ \frac{1}{-2}<0
+#M-2611-25 A
+Z 两边同乘正数$c$，不等号方向不变：$ac<bc$。
+B جمع العدد نفسه لا يعكس المتباينة: $a+c<b+c$.|Adding the same number keeps the direction: $a+c<b+c$.|同加一个数方向不变：$a+c<b+c$。
+C تنعكس المتباينة فقط إذا كان $c<0$.|The direction flips only if $c<0$.|只有$c<0$时才变号。
+D bc c>0:\ \frac{a}{c}<\frac{b}{c}
+#M-2611-04 C
+A op x=0
+B op x=0
+D الجذر التكعيبي معرف للأعداد السالبة أيضًا.|A cube root exists for negative numbers too.|负数也有立方根。
+#M-2611-08 D
+A خُلط بين المدخل والمخرج.|The input and the output were mixed up.|混淆了自变量与函数值。
+B is x
+C هذا لدالة زوجية.|That would be for an even function.|那是偶函数的情况。
+#M-2611-09 D
+Z $x=\frac{y+6}{5}$，交换得$y=\frac{x+6}{5}$。
+A sw
+B sg
+C sw
+#M-2611-10 A
+Z 一次函数$y=x-10$斜率$1>0$，在$\mathbb{R}$上递增。
+B غير معرفة عند 0 وتتناقص على كل فترة.|It is undefined at 0 and falls on each interval.|在0处无定义，且在各区间上递减。
+C الميل $-2<0$ فهي متناقصة.|The slope $-2<0$, so it decreases.|斜率$-2<0$，单调递减。
+D bc 2(-2)^2=8>2(0)^2=0
+#M-2611-26 C
+A ok
+B ok
+D ok
+#M-2611-30 A
+Z $\log_{12}(3\times 48)=\log_{12}144=2$。
+B bc 12^2=144
+C bc 12^2=144
+D bc 12^2=144
+#M-2611-35 A
+Z 对任意实数$\sqrt{x^2}=|x|$，A与原函数相同。
+B تساوي $x+1$ ولا تُعرف عند $x=0$.|It equals $x+1$ and is undefined at $x=0$.|等于$x+1$，且在$x=0$处无定义。
+C bc \sqrt[3]{x^3}=x
+D مجالها $x\ge 0$ فقط.|Its domain is only $x\ge 0$.|定义域只有$x\ge 0$。
+#M-2611-37 A
+Z 令$3x-1=8$，$x=3$，$f(8)=3+2=5$。
+B is x
+C عُوّض $x=8$ مباشرة؛ بينما $3x-1=8$.|$x=8$ was put in directly, but it is $3x-1$ that equals 8.|直接代入了$x=8$，其实是$3x-1=8$。
+D هذا المدخل نفسه.|That is the input itself.|这是自变量的值。
+#M-2611-41 C
+A op x=0
+B cl x=4.5
+D op x=0
+#M-2611-07 C
+Z $\tan 30°=\frac{1/2}{\sqrt{3}/2}=\frac{\sqrt{3}}{3}$。
+A is \cos 30°
+B is \tan 60°
+D is \sin 30°
+#M-2611-15 A
+Z $r=\sqrt{2+1}=\sqrt{3}$，$\sin\alpha=\frac{1}{\sqrt{3}}=\frac{\sqrt{3}}{3}$。
+B bc y=1>0
+C is \tan\alpha
+D is \cos\alpha
+#M-2611-21 A
+Z $\cos 2\alpha=2\cos^2\alpha-1=2\cdot\frac{2}{36}-1=-\frac{8}{9}$。
+B is -2\cos\alpha
+C sg
+D is 2\cos\alpha
+#M-2611-22 D
+Z 分子分母同除以$\cos\alpha$：$\frac{-2+1}{-2-1}=\frac{1}{3}$。
+A sg
+B rc
+C نسبة مقلوبة وإشارة خاطئة.|The ratio is upside down and the sign is wrong.|比值颠倒，符号也错。
+#M-2611-27 A
+Z $\cos\alpha=\frac{2\sqrt{2}}{3}$，$\sin 2\alpha=2\cdot\frac{1}{3}\cdot\frac{2\sqrt{2}}{3}=\frac{4\sqrt{2}}{9}$。
+B is -2\sin\alpha
+C الزاوية في الربع الأول، فالإشارة موجبة فقط.|The angle is in quadrant I, so only the positive sign.|$\alpha$在第一象限，只取正号。
+D is 2\sin\alpha
+#M-2611-31 A
+Z $T=\frac{2\pi}{\omega}=\frac{2\pi}{3}$。
+B is \frac{\pi}{\omega}
+C لم يُستعمل المعامل 3.|The coefficient 3 was not used.|没有用到系数3。
+D bc T=\frac{2\pi}{3}
+#M-2611-34 C
+Z $\sin 105°=\sin(60°+45°)=\frac{\sqrt{6}+\sqrt{2}}{4}$。
+A is \cos 105°
+B sg
+D is \sin 15°
+#M-2611-36 B
+Z $\cos\alpha=\frac{1}{3}$，$\sin\frac{\alpha}{2}=\sqrt{\frac{1-\frac{1}{3}}{2}}=\frac{\sqrt{3}}{3}$。
+A is \frac{1}{2}\cos\alpha
+C is \cos\frac{\alpha}{2}
+D is \frac{1}{2}\sin\alpha
+#M-2611-38 A
+Z $-40°$在第四象限，余弦为正；$260°$在第三象限，正弦、余弦都为负。
+B $260°$ في الربع الثالث، والجيب فيه سالب.|$260°$ is in quadrant III, where the sine is negative.|$260°$在第三象限，正弦为负。
+C $260°$ في الربع الثالث، وجيب التمام فيه سالب.|$260°$ is in quadrant III, where the cosine is negative.|$260°$在第三象限，余弦为负。
+D $-40°$ في الربع الرابع، والجيب فيه سالب.|$-40°$ is in quadrant IV, where the sine is negative.|$-40°$在第四象限，正弦为负。
+#M-2611-39 B
+Z $\tan(-3x)=-\tan 3x$，是奇函数。
+A bc f(0)=\tan\frac{\pi}{5}\ne 0
+C bc f(0)=-5\ne 0
+D bc f(0)=1\ne 0
+#M-2611-12 B
+A of \frac{3+15}{2}=9
+C of \frac{3+15}{2}=9
+D of \frac{3+15}{2}=9
+#M-2611-16 D
+Z 只有D的公差恒为$-4$。
+A هندسية بأساس 2؛ الفروق 1، 2، 4.|It is geometric with ratio 2; the differences are 1, 2, 4.|是公比为2的等比数列，差为1、2、4。
+B الفرق يتغير: $+5$ ثم $-5$.|The difference changes: $+5$, then $-5$.|差在变化：先$+5$后$-5$。
+C الفرق يتغير: $-6$ ثم $+6$.|The difference changes: $-6$, then $+6$.|差在变化：先$-6$后$+6$。
+#M-2611-17 B
+Z 首项为正，符号用$(-1)^{n-1}$，绝对值为$\frac{1}{2^n}$。
+A ck n=1:\ -\frac{1}{2}\ne\frac{1}{2}
+C ck n=1:\ 1\ne\frac{1}{2}
+D ck n=2:\ \frac{1}{4}\ne -\frac{1}{4}
+#M-2611-23 B
+Z $q^2=\frac{12}{3}=4$，$q=\pm 2$。
+A is \pm q^2
+C is q^2
+D الأساس السالب ممكن أيضًا: $(-2)^2=4$.|The negative ratio works too: $(-2)^2=4$.|负公比也成立：$(-2)^2=4$。
+#M-2611-24 A
+Z $d=2$，$a_5=1+4\times 2=9$。
+B is a_3
+C of n-1=4
+D is a_4
+#M-2611-40 C
+Z $a_3=2\times 3+3\times 1=9$，$a_4=2\times 9+3\times 3=27$。
+A as 18+9=27
+B as 18+9=27
+D as 18+9=27
+#M-2611-44 A
+Z $\vec{BD}=\vec{AD}-\vec{AB}=(6,-4)$，$\vec{BP}=\frac{1}{2}\vec{BD}=(3,-2)$。
+B is \vec{PB}
+C is \vec{AP}
+D is \vec{AC}
+#M-2611-45 A
+B هذه المسافة من النقطة $(1,0)$، والأقرب هي $(0,1)$.|That is the distance from $(1,0)$; the closest point is $(0,1)$.|这是到点$(1,0)$的距离，最近点是$(0,1)$。
+C أقل من أصغر مسافة ممكنة.|It is smaller than any possible distance.|小于可能的最小距离。
+D هذا أقرب نقطة في القرص كله، لكن $z$ على القطعتين فقط.|That is for the whole disc, but $z$ lies only on the two segments.|这是整个圆盘的最小距离，而$z$只在两条线段上。
+#M-2611-46 B
+A sg
+C as 1+4+16+64=85
+D as 1+4+16+64=85
+#M-2611-47 A
+Z $3\vec{a}-2\vec{b}=(9,-15)-(-2,4)=(11,-19)$。
+B is 3\vec{a}-\vec{b}
+C is 3\vec{a}+2\vec{b}
+D is 2\vec{a}+\vec{b}
+#M-2611-05 A
+B في الربع الأول.|It is in quadrant I.|在第一象限。
+C في الربع الثاني.|It is in quadrant II.|在第二象限。
+D في الربع الثالث.|It is in quadrant III.|在第三象限。
+#M-2611-13 A
+Z $\tan\theta=-\sqrt{3}$，$0°\le\theta<180°$，所以$\theta=120°$。
+B bc \tan 30°=\frac{\sqrt{3}}{3}
+C sg
+D bc \tan 150°=-\frac{\sqrt{3}}{3}
+#M-2611-14 A
+Z $k=\frac{3-1}{2-(-1)}=\frac{2}{3}$。
+B rc
+C sg
+D rc
+#M-2611-18 D
+Z 在$x$轴上$y=0$，$|x|=2$，所以$P(\pm 2,0)$。
+A هذه على محور $y$.|That is on the $y$‑axis.|该点在$y$轴上。
+B هذه على محور $y$.|Those are on the $y$‑axis.|这些点在$y$轴上。
+C pt
+#M-2611-19 B
+Z $y=kx+b$，$k=5$，$b=-3$，即$y=5x-3$。
+A sw
+C sg
+D sw
+#M-2611-20 C
+A as r^2=1+1-1=1
+B as r^2=1+1-1=1
+D fg -1:\ r^2=1+1-1
+#M-2611-28 A
+Z 两式相加：$4x=8$，$x=2$，$y=3$。
+B ck 3\cdot 4-2\cdot 2=8\ne 0
+C ck 3(-2)-2\cdot 5=-16\ne 0
+D ck 4+2\cdot 6-8=8\ne 0
+#M-2611-29 C
+Z $a^2=4$，$c^2=12$，$e=\frac{2\sqrt{3}}{2}=\sqrt{3}$。
+A bc c^2=4+8=12
+B bc c^2=4+8=12
+D h2
+#M-2611-32 B
+Z $2p=32$，$\frac{p}{2}=8$，开口向左，焦点$(-8,0)$。
+A المحور أفقي لأن المربع على $y$.|The axis is horizontal, since $y$ is squared.|平方项是$y$，对称轴为$x$轴。
+C للقطع المكافئ بؤرة واحدة.|A parabola has only one focus.|抛物线只有一个焦点。
+D للقطع المكافئ بؤرة واحدة.|A parabola has only one focus.|抛物线只有一个焦点。
+#M-2611-33 A
+Z 斜率都为$-4$且截距不同，所以平行。
+B bc k=-\frac{1}{4}
+C bc k=4
+D ميله $\frac{1}{4}$: عمودي لا مواز.|Its slope is $\frac{1}{4}$: perpendicular, not parallel.|斜率为$\frac{1}{4}$，是垂直不是平行。
+#M-2611-42 B
+Z $c=2$，$a=\frac{c}{e}=\sqrt{6}$，$b^2=6-4=2$。
+A bc e=\frac{2}{\sqrt{8}}=\frac{\sqrt{2}}{2}
+C bc e=\frac{2}{4}=\frac{1}{2}
+D bc e=\frac{2}{\sqrt{10}}\ne\frac{\sqrt{6}}{3}
+#M-2611-43 C
+Z $c=2$，$a=3$，$b^2=5$，焦点在$y$轴上，$a^2$在$y^2$下。
+A bc a^2=9
+B البؤرتان على محور $y$ فيكون $a^2$ تحت $y^2$.|The foci are on the $y$‑axis, so $a^2$ goes under $y^2$.|焦点在$y$轴上，$a^2$应在$y^2$下。
+D bc a^2=9
+#M-2611-48 D
+A هذا جزء واحد فقط من الحالات.|That covers only part of the cases.|只算了部分情形。
+B h2
+C هذا احتمال خسارة مباراة بيتية في الأربع الأولى قبل جمع بقية الحالات.|That is only the case of losing one home game among the first four.|这只是前四场输一个主场的情形。
