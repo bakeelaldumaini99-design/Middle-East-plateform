@@ -166,6 +166,7 @@ html[data-theme="dark"] .qt-b.on { color: var(--gold-a); }
 .asst { position: fixed; z-index: 70; inset-block: 0; inset-inline-end: 0; inset-inline-start: auto; bottom: 0; top: 0; width: 400px; height: auto; max-height: none; border-radius: 0; border: 0; border-inline-start: 1px solid var(--line); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; background: var(--card); }
 .asst[hidden] { display: none; }
 @media (min-width: 1200px) { html.asst-open .main { margin-inline-end: 400px; } }
+@media (min-width: 1200px) and (max-width: 1560px) { html.asst-open .user-chip > span:not(.ph) { display: none; } }
 .asst-h { padding: 12px 14px; gap: 10px; background: var(--navy); color: #fff; border: 0; flex-wrap: wrap; }
 .asst-t { display: flex; align-items: center; gap: 8px; flex: 1; }
 .asst-t .i { color: var(--gold-a); }
