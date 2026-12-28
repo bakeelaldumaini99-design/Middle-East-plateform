@@ -129,6 +129,7 @@
       if (twin) el.querySelector('#scTw').appendChild(M().questionCard(twin, { num: 1 }));
       const sm = C().pick(c, 5), sb = el.querySelector('#scSim'); if (sm.length) { sb.insertAdjacentHTML('beforeend', '<p>' + T(N(c.qs.length) + ' سؤال في البنك على هذه الفكرة.', c.qs.length + ' bank questions share this concept.', '题库中有' + c.qs.length + '题考查该考点。') + '</p><button type="button" class="btn gold">' + ic('bolt') + ' ' + T('تدرّب على ' + N(Math.min(10, c.qs.length)) + ' منها', 'Practise ' + Math.min(10, c.qs.length), '练习' + Math.min(10, c.qs.length) + '题') + '</button>'); sb.querySelector('button').onclick = () => { M().setSession(C().pick(c, 10)); location.hash = '#/practice?ids=1&n=10&t=' + Date.now().toString(36) + '&back=' + encodeURIComponent('#/scan'); }; } else sb.remove();
       const g = S.make(c.id), st = el.querySelector('#scSt'); if (g) window.MEEP_QXP.studio(st, g); else st.remove();
+      if (window.MEEP_SEND) MEEP_SEND.mount(el, { text, opts: opts.slice(), c, twin, show });
       /* hints: what is given → which law → the worked solution, only when it was checked */
       const hs = [], hb = el.querySelector('.sc-hints'), nx = el.querySelector('#scN'); const qs = V.quantities(text);
       if (qs.length) hs.push('<b>' + T('المعطيات: ', 'Given: ', '已知：') + '</b>' + qs.map(q => R3('$' + (q.sym ? q.sym.replace(/_(\w+)$/, '_{$1}') + '=' : '') + (S.dec(q.x, 6) || q.x) + S.U(q.u) + '$')).join(T('، ', ', ', '，')) + (b ? '<br><b>' + T('المطلوب: ', 'Asked: ', '所求：') + '</b>' + esc(b.t.R.v[b.ask].n[lg()]) : ''));

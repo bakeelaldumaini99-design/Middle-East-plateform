@@ -160,7 +160,7 @@
     }
     function draw() {
       if (i >= pool.length) {
-        out.innerHTML = '<div class="card empty">' + ic(score >= pool.length * .8 ? 'award' : 'chart') + '<h2 class="num">' + N(score) + ' / ' + N(pool.length) + '</h2>' + (wrong.length ? '<p>' + T('راجع هذه الكلمات:', 'Review these words:', '复习这些词：') + '</p><div class="vc-wl">' + wrong.map(w => '<span><b class="zh" lang="zh">' + esc(w.zh) + '</b> <small>' + esc(w.py) + ' · ' + esc(mean(w)) + '</small></span>').join('') + '</div>' : '') + '<div class="row" style="gap:8px;justify-content:center;margin-top:12px"><button type="button" class="btn" id="vcAgain">' + T('جولة أخرى', 'Another round', '再来一轮') + '</button><a class="btn ghost" href="' + base + 'm=home">' + T('اليوم', 'Today', '今日') + '</a></div></div>';
+        out.innerHTML = '<div class="card empty">' + ic(score >= pool.length * .8 ? 'award' : 'chart') + '<h2 class="num">' + N(score) + ' / ' + N(pool.length) + '</h2>' + (wrong.length ? '<p>' + T('راجع هذه الكلمات:', 'Review these words:', '复习这些词：') + '</p><div class="vc-wl">' + wrong.map(w => '<span><b class="zh" lang="zh">' + esc(w.zh) + '</b> <small><span class="py">' + esc(w.py) + ' · </span>' + esc(mean(w)) + '</small></span>').join('') + '</div>' : '') + '<div class="row" style="gap:8px;justify-content:center;margin-top:12px"><button type="button" class="btn" id="vcAgain">' + T('جولة أخرى', 'Another round', '再来一轮') + '</button><a class="btn ghost" href="' + base + 'm=home">' + T('اليوم', 'Today', '今日') + '</a></div></div>';
         out.querySelector('#vcAgain').onclick = () => mcq(out, list, base, kind);
         return;
       }
@@ -178,7 +178,7 @@
         out.querySelectorAll('.vc-o').forEach((y, k) => { y.disabled = true; if (o[k] === w) y.classList.add('right'); });
         if (!ok) { b.classList.add('wrong'); wrong.push(w); } else score++;
         quizAnswer(w, ok);
-        out.querySelector('#vcFb').innerHTML = '<div class="vc-fb ' + (ok ? 'ok' : 'no') + '"><b class="zh" lang="zh">' + esc(w.zh) + '</b> ' + esc(w.py) + ' — ' + esc(mean(w)) + sayBtn(w.zh) + '</div><button type="button" class="btn" id="vcN">' + M().t('next') + '</button>';
+        out.querySelector('#vcFb').innerHTML = '<div class="vc-fb ' + (ok ? 'ok' : 'no') + '"><b class="zh" lang="zh">' + esc(w.zh) + '</b> <span class="py">' + esc(w.py) + '</span> — ' + esc(mean(w)) + sayBtn(w.zh) + '</div><button type="button" class="btn" id="vcN">' + M().t('next') + '</button>';
         bindSay(out); if (dir !== 'listen' && voice) say(w.zh);
         out.querySelector('#vcN').onclick = () => { i++; draw(); }; out.querySelector('#vcN').focus();
       });

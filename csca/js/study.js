@@ -198,7 +198,7 @@
     const meta = (M().DATA.simMeta || {}), sims = window.SIMS || {};
     const keys = Object.keys(sims);
     const want = params.get('sim');
-    const subjOfSim = k => { const ls = (meta[k] || {}).l || []; const l = ls.map(x => M().CUR.lessonById[x]).find(Boolean); return l ? l.s : 'physics'; };
+    const subjOfSim = k => { const ls = (meta[k] || {}).l || []; const l = ls.map(x => M().CUR.lessonById[x]).find(Boolean); return l ? l.s : (((window.SIM_GUIDE || {})[k] || [])[0] || '')[0] === 'm' ? 'math' : 'physics'; };
     const title = k => { const t = (meta[k] || {}).t; if (t) return typeof t === 'string' ? t : M().L(t); const l = ((meta[k] || {}).l || []).map(x => M().CUR.lessonById[x]).find(Boolean); return l ? M().L(l.title) : k; };
     let cur = want && sims[want] ? want : null, filt = params.get('s') || '', q = '';
     function draw() {
@@ -212,15 +212,16 @@
       v.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filt = b.dataset.f; draw(); });
     }
     function open(k) {
-      const ls = ((meta[k] || {}).l || []).map(x => M().CUR.lessonById[x]).filter(Boolean), l = ls[0], s = l ? l.s : subjOfSim(k), c = l ? (window.LESSONS || {})[l.id] || {} : {};
+      const G = (window.SIM_GUIDE || {})[k], gl = G && G[0].split('.')[0], ls = [...new Set(((meta[k] || {}).l || []).concat(gl || []))].map(x => M().CUR.lessonById[x]).filter(Boolean).sort((a, b) => (b.id === gl) - (a.id === gl)), l = ls[0], s = l ? l.s : subjOfSim(k), c = l ? (window.LESSONS || {})[l.id] || {} : {};
       const ctx = l ? (l.ctx || ({ math: 'math', physics: 'phys', chemistry: 'chem' })[l.s]) : 'phys';
       v.innerHTML = crumbs('<a href="#/lab">' + T('المختبر', 'Lab', '实验室') + '</a> / ' + esc(title(k))) +
         '<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><h1 style="margin:0">' + esc(title(k)) + '</h1><div class="row" style="gap:8px"><button type="button" class="btn ghost sm" id="lbReset">' + ic('refresh') + ' ' + T('إعادة ضبط', 'Reset', '重置') + '</button><a class="btn ghost sm" href="#/lab">' + T('كل التجارب', 'All experiments', '全部实验') + '</a></div></div>' +
-        '<div class="dg dg-2" style="margin-top:14px"><section class="card"><div id="labMount" class="lsim"></div></section><section class="card">' +
-        '<h2 class="h3">' + ic('target') + ' ' + T('هدف التجربة', 'Objective', '实验目的') + '</h2><p>' + (l ? T('فهم «', 'Understand “', '理解「') + esc(M().L(l.title)) + T('» بتغيير المتغيرات ومشاهدة أثرها.', '” by changing the variables and watching their effect.', '」：改变变量并观察效果。') : T('استكشف العلاقة بين المتغيرات.', 'Explore how the variables relate.', '探索变量关系。')) + '</p>' +
+        '<div class="dg lb-pg" style="margin-top:14px"><section class="card"><div id="labMount" class="lsim"></div></section><section class="card lb-in">' +
+        (G ? '<h2 class="h3">' + ic('target') + ' ' + T('جرّب هذا', 'Try this', '试一试') + '</h2><p class="lb-try">' + esc(T(G[1], G[2], G[3])) + '</p><p class="muted" style="font-size:13px">' + T('حرّك المنزلقات أو غيّر الاختيارات، وراقب الرسم والقيم في اللوحة. زر «إعادة ضبط» يعيد القيم الأولى.', 'Move the sliders or change the choices, and watch the drawing and the values in the panel. “Reset” brings back the first values.', '拖动滑块或更改选项，观察图形与面板数值。“重置”恢复初始值。') + '</p>' : '') +
+        '<h2 class="h3">' + ic('book') + ' ' + T('هدف التجربة', 'Objective', '实验目的') + '</h2><p>' + (l ? T('فهم «', 'Understand “', '理解「') + esc(M().L(l.title)) + T('» بتغيير المتغيرات ومشاهدة أثرها.', '” by changing the variables and watching their effect.', '」：改变变量并观察效果。') : T('استكشف العلاقة بين المتغيرات.', 'Explore how the variables relate.', '探索变量关系。')) + '</p>' +
         (c.f && c.f.length ? '<h2 class="h3">' + ic('sigma') + ' ' + T('القانون', 'The law', '公式') + '</h2><div class="asst-f">' + c.f.slice(0, 4).map(f => '<div>' + MathR.renderMath(f.m, { lang: lg(), ctx }) + (f.l ? ' <small class="muted">' + esc(M().L(f.l)) + '</small>' : '') + '</div>').join('') + '</div>' : '') +
         (c.tip ? '<p class="muted" style="margin-top:10px">' + ic('bulb') + ' ' + M().R(M().L(c.tip), ctx) + '</p>' : '') +
-        (l ? '<h2 class="h3" style="margin-top:14px">' + ic('help') + ' ' + T('سؤال بعد التجربة', 'Follow-up question', '实验后提问') + '</h2><div id="labQ"></div><div class="row" style="gap:8px;margin-top:10px"><a class="btn sm" href="#/lesson/' + l.id + '">' + ic('book') + ' ' + T('افتح الدرس', 'Open the lesson', '打开课程') + '</a><a class="btn ghost sm" href="#/adaptive?l=' + l.id + '">' + ic('bolt') + ' ' + T('تدرّب', 'Practise', '练习') + '</a></div>' : '') + '</section></div>';
+        (l ? '<h2 class="h3" style="margin-top:14px">' + ic('help') + ' ' + T('سؤال بعد التجربة', 'Follow-up question', '实验后提问') + '</h2><div id="labQ"></div><div class="row" style="gap:8px;margin-top:10px"><a class="btn sm" href="#/lesson/' + l.id + '">' + ic('book') + ' ' + T('افتح الدرس', 'Open the lesson', '打开课程') + '</a><a class="btn ghost sm" href="#/adaptive?l=' + l.id + '">' + ic('bolt') + ' ' + T('تدرّب على الدرس', 'Practise the lesson', '练习本课') + '</a>' + (G ? '<a class="btn ghost sm" href="#/concept/' + G[0] + '">' + ic('network') + ' ' + T('أسئلة هذه الفكرة', 'Questions on this idea', '本考点题目') + '</a>' : '') + '</div>' : '') + '</section></div>';
       let stop = null;
       const mount = () => {
         if (stop) { try { stop(); } catch (e) { } stop = null; }
@@ -231,8 +232,8 @@
       mount(); M().setCleanup(() => { if (stop) try { stop(); } catch (e) { } });
       v.querySelector('#lbReset').onclick = mount;
       if (l) {
-        const load = () => { const pool = M().BANK.filter(x => x.l === l.id && (x.d || 2) <= 2); const qq = pool[Math.floor(Math.random() * pool.length)]; if (qq) v.querySelector('#labQ').appendChild(M().questionCard(qq, { num: '?' })); };
-        if (window.CSCA && !CSCA.ready({ units: [l.u] })) CSCA.need({ units: [l.u] }).then(load, () => { }); else load();
+        const load = () => { const of = window.MEEP_CONCEPTS && G ? M().BANK.filter(x => x.l === l.id && (x.d || 2) <= 2 && (MEEP_CONCEPTS.of(x) || {}).id === G[0]) : [], any = M().BANK.filter(x => x.l === l.id), low = any.filter(x => (x.d || 2) <= 2), pool = of.length ? of : low.length ? low : any; const qq = pool[Math.floor(Math.random() * pool.length)]; if (qq) v.querySelector('#labQ').appendChild(M().questionCard(qq, { num: '?' })); };
+        CSCA.need({ units: [l.u], ch: ['concepts'] }).then(() => MEEP_CONCEPTS.load()).then(load, () => { });
       }
     }
     draw();
@@ -338,6 +339,13 @@
     d.plan = Object.assign(np, { start, days: kept.concat(np.days), n: kept.length + np.days.length, done, adjusted: Date.now() });
     M().save();
   }
+  /* once a day, before anything is done today: lessons that were planned for past days and not finished move into the days that remain */
+  function catchUp() {
+    const d = M().data(), p = d.plan; if (!p || p.v !== 2) return 0; const idx = M().planDayIndex(); if (idx < 1 || idx >= p.n - 1 || (p.adjusted && new Date(p.adjusted).toDateString() === new Date().toDateString())) return 0;
+    if (Object.keys(p.done || {}).some(k => k.split(/[^0-9]/)[0] === String(idx))) return 0;
+    const ahead = new Set(p.days.slice(idx).flatMap(x => x.tasks).filter(x => x.type === 'lesson').map(x => x.id)), miss = new Set(p.days.slice(0, idx).flatMap(x => x.tasks).filter(x => x.type === 'lesson' && !d.les[x.id] && !ahead.has(x.id)).map(x => x.id));
+    if (!miss.size) return 0; adjust(); return miss.size;
+  }
   const TL = x => {
     const L = M().L;
     if (x.type === 'lesson') { const l = M().CUR.lessonById[x.id]; return l ? [ic('book'), T('درس: ', 'Lesson: ', '课程：') + L(l.title), '#/lesson/' + x.id, subjName(l.s)] : null; }
@@ -423,7 +431,7 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'csca-plan.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
 
-  window.MEEP_PLAN = { create, adjust, TL }; window.MEEP_CATS = CATS;
+  window.MEEP_PLAN = { create, adjust, catchUp, TL }; window.MEEP_CATS = CATS;
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, {
     adaptive: vAdaptive, notebook: vNb, 'review-due': vNb, saved: vNb, weekly: vWeekly, week: vWeek, lab: vLab, placement: vPlacement, plan: vPlan
   });

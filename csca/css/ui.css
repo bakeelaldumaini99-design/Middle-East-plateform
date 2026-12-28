@@ -31,7 +31,7 @@
 .gauge svg { width: 104px; height: 104px; }
 .gauge-tx { position: absolute; top: 0; width: 104px; height: 104px; display: grid; place-content: center; text-align: center; }
 .gauge-tx b { font-size: 26px; line-height: 1; }
-.gauge-tx small { font-size: 10.5px; color: #C9D4E5; max-width: 80px; line-height: 1.3; margin-top: 3px; }
+.gauge-tx small { font-size: 11.5px; color: #C9D4E5; max-width: 80px; line-height: 1.3; margin-top: 3px; }
 .gauge-sub { font-size: 11px; color: #C9D4E5; text-align: center; margin-top: 4px; max-width: 150px; line-height: 1.35; }
 .card .gauge { color: var(--ink); }
 .card .gauge-tx small, .card .gauge-sub { color: var(--muted); }
@@ -248,7 +248,7 @@ html[data-theme="dark"] .chip.on { background: var(--gold-a); color: var(--navy)
 .cal-g > b { font-size: 11.5px; color: var(--muted); text-align: center; font-weight: 600; padding-bottom: 4px; }
 .cal-d { min-height: 48px; border-radius: 8px; padding: 4px; display: grid; align-content: start; gap: 1px; font-size: 12px; color: var(--muted); text-decoration: none; position: relative; }
 .cal-d i { font-style: normal; font-family: var(--font-num); }
-.cal-d small { font-size: 10.5px; font-family: var(--font-num); }
+.cal-d small { font-size: 11.5px; font-family: var(--font-num); }
 .cal-d em { position: absolute; inset-inline-end: 3px; top: 3px; color: var(--gold-ink); }
 .cal-d em .i { width: 12px; height: 12px; }
 .cal-d.in { background: var(--card-2); color: var(--ink); }
@@ -449,3 +449,22 @@ html[data-theme="dark"] .vc-tabs a.on { background: var(--gold-a); color: var(--
 .qa-n { margin-bottom: 14px; } .qa-n .chip { display: inline-flex; align-items: center; gap: 6px; } .qa-b { gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .qa-r { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; display: grid; gap: 6px; } .qa-r.bad { background: var(--bad-soft); border-color: var(--bad); } .qa-r.mid { background: var(--gold-soft); border-color: var(--gold); } .qa-r.ok { background: var(--ok-soft); border-color: var(--ok); } .qa-r ul { margin: 0; padding-inline-start: 18px; }
 .qa-v ol { padding-inline-start: 20px; display: grid; gap: 14px; } .qa-v li p { margin: 6px 0; } .qa-g .ok { color: var(--ok); font-weight: 700; } .qa-q { white-space: pre-line; margin: 8px 0; } .qa-d ul { max-height: 260px; overflow: auto; } .qa-d a { overflow-wrap: anywhere; }
+
+/* experiment page: the picture gets the width, the notes and the question sit under it */
+.lb-pg { grid-template-columns: minmax(0, 1fr); max-width: 1080px; }
+.lb-try { font-weight: 600; line-height: 1.9; }
+/* the previous/next row of a question sits above the tab bar on phones; in exam and focus mode there is no tab bar */
+@media (max-width: 760px) { html:not(.cbt-on):not(.focus-on) .qnav { bottom: calc(64px + env(safe-area-inset-bottom)); padding-bottom: 10px; } }
+
+/* dashboard: records and the readiness explanation */
+.dh-rec { grid-template-columns: repeat(3, 1fr); } .dh-rec a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: inherit; text-decoration: none; min-height: 64px; } .dh-rec a > .i { width: 22px; height: 22px; flex: none; color: var(--gold-ink); } .dh-rec a > span { flex: 1; min-width: 0; display: grid; } .dh-rec small { color: var(--muted); } .dh-rec a > .num { font-size: 22px; } .dh-rec a:hover { border-color: var(--gold-a); }
+.dh-how { margin: 0 0 16px; } .dh-how summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; gap: 8px; } .dh-how p { line-height: 1.9; }
+@media (max-width: 700px) { .dh-rec { grid-template-columns: 1fr; gap: 8px; } }
+
+.dsj-h { flex-wrap: wrap; } .dsj-h > b { overflow-wrap: normal; word-break: keep-all; flex: 1 0 auto; }
+
+/* narrow phones and small text */
+.chap-l { grid-template-columns: minmax(0, 1fr); } .chap-l li a:first-child b { min-width: 0; overflow-wrap: anywhere; } .chap-l .chap-p { flex: none; }
+#view .seg:not(.vc-tabs) { flex-wrap: wrap; max-width: 100%; } .chip small, th small { font-size: 12px; } #view ruby rt { font-size: 12px; }
+.opt > span:not(.L) { min-width: 0; } .card.kpi .btn { white-space: normal; height: auto; }
+.nbk-item > *, .nbk-item .row > .row { min-width: 0; max-width: 100%; } .nbk-item .pill { max-width: 100%; white-space: normal; } .nbk-tag { max-width: 100%; }

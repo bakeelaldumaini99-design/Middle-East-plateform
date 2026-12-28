@@ -24,7 +24,7 @@
   async function token() {
     if (typeof window.MEEP_ADMIN_TOKEN === 'function') return window.MEEP_ADMIN_TOKEN();
     if (!window.MEEP_ACADEMY) return null;
-    await MEEP_ACADEMY.ready(); const c = MEEP_ACADEMY.client(); if (!c) return null;
+    await MEEP_ACADEMY.ready(); const c = MEEP_ACADEMY.client(); if (!c || !c.auth) return null;
     const r = await c.auth.getSession(); return r && r.data && r.data.session ? r.data.session.access_token : null;
   }
   async function api(path, opt) {
@@ -41,9 +41,9 @@
     : /forbidden|permission|row-level|42501|401|403/i.test(String(e && (e.message || e.status))) ? T('هذا الحساب ليس حساب مشرف.', 'This account is not an admin account.', '该账号不是管理员。') : /content policy/i.test(e && e.message) ? T('رُفض المحتوى لأنه يخالف سياسة المحتوى في المنصة.', 'Rejected by the platform\'s content policy.', '内容违反平台政策，已拒绝。') : (e && e.message) || String(e);
 
   /* ---------------------------------------------------------------- page */
-  const NEED = { reports: 'reports', bank: 'questions', questions: 'questions', 'import': 'questions', exams: 'exams', ann: 'announcements' };
+  const NEED = { reports: 'reports', bank: 'questions', questions: 'questions', 'import': 'questions', uploads: 'questions', exams: 'exams', ann: 'announcements' };
   let ME = null; // what the server says about this account; null until it answers, or when only the older tables exist
-  const TABS = () => (ME ? window.MEEP_CENTER.tabs(ME) : []).concat([['overview', 'chart', T('نظرة عامة', 'Overview', '概览')], ['reports', 'flag', T('بلاغات الأسئلة', 'Question reports', '题目报告')], ['bank', 'shield', T('جودة البنك', 'Bank quality', '题库质量')], ['questions', 'layers', T('أسئلة الأكاديمية', 'Academy questions', '学院题目')], ['import', 'upload', T('استيراد الأسئلة', 'Import centre', '批量导入')], ['exams', 'timer', T('الاختبارات', 'Exams', '考试')], ['ann', 'megaphone', T('الإعلانات', 'Announcements', '公告')], ['content', 'book', T('المحتوى', 'Content', '内容')]].filter(t => !ME || ME.founder || !NEED[t[0]] || ME.perms.includes(NEED[t[0]])));
+  const TABS = () => (ME ? window.MEEP_CENTER.tabs(ME) : []).concat([['overview', 'chart', T('نظرة عامة', 'Overview', '概览')], ['reports', 'flag', T('بلاغات الأسئلة', 'Question reports', '题目报告')], ['bank', 'shield', T('جودة البنك', 'Bank quality', '题库质量')], ['questions', 'layers', T('أسئلة الأكاديمية', 'Academy questions', '学院题目')], ['uploads', 'camera', T('أسئلة الطلاب', 'Student questions', '学生提交')], ['import', 'upload', T('استيراد الأسئلة', 'Import centre', '批量导入')], ['exams', 'timer', T('الاختبارات', 'Exams', '考试')], ['ann', 'megaphone', T('الإعلانات', 'Announcements', '公告')], ['content', 'book', T('المحتوى', 'Content', '内容')]].filter(t => !ME || ME.founder || !NEED[t[0]] || ME.perms.includes(NEED[t[0]])));
   async function vAdmin(v, params) {
     if (!ME && CFG.supabaseUrl) { v.innerHTML = '<div class="ld"><span class="ld-ring"></span></div>'; try { if (await token()) { const m = await window.MEEP_CENTER.me(); if (m && m.admin) ME = m; else if (m) { v.innerHTML = '<div class="card ad-err">' + ic('shield') + ' ' + T('هذا الحساب ليس حساب مشرف.', 'This account is not an admin account.', '该账号不是管理员。') + '</div><p><a class="btn" href="#/home">' + T('لوحتي', 'Dashboard', '主页') + '</a></p>'; return; } } } catch (e) { } }
     const tab = params.get('t') || (ME && ME.founder ? 'founder' : 'overview'), CT = window.MEEP_CENTER;
@@ -54,7 +54,7 @@
     try {
       const tk = await token();
       if (!tk) return signin(out, v, params);
-      await ({ overview, reports, bank: (o, p) => window.MEEP_QUALITY.page(o, p), questions, 'import': bulk, exams, ann, content, founder: CT.founder, picks: CT.picks, gen: CT.gen, certs: CT.certs, team: CT.team, log: CT.log, backup: CT.backup }[tab] || overview)(out, params, ME || { admin: false, founder: false, perms: [] });
+      await ({ overview, reports, bank: (o, p) => window.MEEP_QUALITY.page(o, p), questions, uploads: (o, p) => window.MEEP_UPLOADS.page(o, p), 'import': bulk, exams, ann, content, founder: CT.founder, picks: CT.picks, gen: CT.gen, certs: CT.certs, team: CT.team, log: CT.log, backup: CT.backup }[tab] || overview)(out, params, ME || { admin: false, founder: false, perms: [] });
     } catch (e) {
       if (e && e.code === 'signin') return signin(out, v, params);
       out.innerHTML = '<div class="card ad-err">' + ic('alert') + ' ' + esc(errText(e)) + '</div>';
@@ -105,7 +105,7 @@
     if (subs.length) await CSCA.need({ subj: subs }).catch(() => { });
     out.innerHTML = '<div class="chips" style="margin-bottom:12px">' + [['open', T('مفتوحة', 'Open', '待处理')], ['fixed', T('صُحّحت', 'Fixed', '已修正')], ['rejected', T('مرفوضة', 'Rejected', '已驳回')]].map(x => '<a class="chip' + (x[0] === st ? ' on' : '') + '" href="#/admin?t=reports&s=' + x[0] + '">' + x[1] + '</a>').join('') + '</div>' +
       (list.length ? '<div class="ad-list">' + list.map(r => { const q = M().QBY[r.qid];
-        return '<article class="card ad-rep" data-q="' + esc(r.qid) + '" data-r="' + esc(r.reason) + '"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><div><a href="#/q/' + esc(r.qid) + '"><b>' + esc(r.qid) + '</b></a> · <span class="pill">' + esc(REASON()[r.reason] || r.reason) + '</span> · <b class="num">' + N(r.n) + '</b> ' + T('بلاغ', 'reports', '次') + '</div><small class="muted">' + fmtD(r.first_at) + ' → ' + fmtD(r.last_at) + '</small></div>' +
+        return '<article class="card ad-rep" data-q="' + esc(r.qid) + '" data-r="' + esc(r.reason) + '"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><div><a href="' + (/^SCAN-/.test(r.qid) ? '#/concept/' + esc(r.qid.slice(5)) : '#/q/' + esc(r.qid)) + '"><b>' + esc(r.qid) + '</b></a> · <span class="pill">' + esc(REASON()[r.reason] || r.reason) + '</span> · <b class="num">' + N(r.n) + '</b> ' + T('بلاغ', 'reports', '次') + '</div><small class="muted">' + fmtD(r.first_at) + ' → ' + fmtD(r.last_at) + '</small></div>' +
           (q ? '<p class="ad-stem">' + esc(String(L(q.q)).slice(0, 220)) + '</p>' : '') +
           ((r.notes || []).length ? '<ul class="ad-notes">' + r.notes.map(x => '<li><small class="muted">' + esc((x.lang || '').toUpperCase()) + ' · ' + fmtD((x.t || 0) * 1000) + '</small> ' + esc(x.text) + '</li>').join('') + '</ul>' : '') +
           '<div class="row" style="gap:8px;flex-wrap:wrap">' + (st !== 'fixed' ? '<button type="button" class="btn sm" data-a="fixed">' + ic('check') + ' ' + T('صُحّح', 'Mark fixed', '标记已修正') + '</button>' : '') + (st !== 'rejected' ? '<button type="button" class="btn ghost sm" data-a="rejected">' + T('ارفض', 'Reject', '驳回') + '</button>' : '') + (st !== 'open' ? '<button type="button" class="btn ghost sm" data-a="open">' + T('أعد فتحه', 'Reopen', '重新打开') + '</button>' : '') + '<a class="btn ghost sm" href="#/q/' + esc(r.qid) + '">' + T('افتح السؤال', 'Open question', '打开题目') + '</a></div></article>'; }).join('') + '</div>'

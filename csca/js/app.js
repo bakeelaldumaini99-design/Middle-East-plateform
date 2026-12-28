@@ -189,7 +189,7 @@
     h.lang = prefs.lang; h.dir = prefs.lang === 'ar' ? 'rtl' : 'ltr';
     if (prefs.theme === 'auto') h.removeAttribute('data-theme'); else h.setAttribute('data-theme', prefs.theme);
     document.title = t('brand') + ' | ' + t('brandSub');
-    h.style.setProperty('--fs', prefs.fs || 1); h.classList.toggle('focus-on', !!prefs.focus);
+    h.style.setProperty('--fs', prefs.fs || 1); h.classList.toggle('focus-on', !!prefs.focus); h.classList.toggle('py-off', prefs.py === 0);
   }
   function langPills() {
     return '<div class="lang-pills" role="group" aria-label="Language">' +
@@ -427,12 +427,15 @@
   function readMenu(btn) {
     const old = $('#readMenu'); if (old) { old.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
     const m = document.createElement('div'); m.id = 'readMenu'; m.className = 'read-menu';
-    m.innerHTML = '<b>' + T3('حجم الخط', 'Text size', '字号') + '</b><div class="row"><button type="button" class="btn ghost sm" data-d="-1" aria-label="' + T3('تصغير الخط', 'Smaller text', '缩小') + '">A−</button><output class="num"></output><button type="button" class="btn ghost sm" data-d="1" aria-label="' + T3('تكبير الخط', 'Larger text', '放大') + '">A+</button><button type="button" class="btn ghost sm" data-d="0">' + T3('الأصلي', 'Reset', '默认') + '</button></div>' +
+    m.innerHTML = '<b>' + T3('حجم الخط', 'Text size', '字号') + '</b><div class="row"><button type="button" class="btn ghost sm" data-d="-1" dir="ltr" aria-label="' + T3('تصغير الخط', 'Smaller text', '缩小') + '">A−</button><output class="num"></output><button type="button" class="btn ghost sm" data-d="1" dir="ltr" aria-label="' + T3('تكبير الخط', 'Larger text', '放大') + '">A+</button><button type="button" class="btn ghost sm" data-d="0">' + T3('الأصلي', 'Reset', '默认') + '</button></div>' +
+      '<button type="button" class="btn ghost sm" data-py aria-pressed="' + (prefs.py !== 0) + '">' + ICO('hanzi') + ' <span></span></button>' +
       '<button type="button" class="btn sm" data-f>' + ICO('book') + ' ' + T3('وضع القراءة والتركيز', 'Reading and focus mode', '阅读专注模式') + '</button>' +
       '<button type="button" class="btn ghost sm read-view">' + ICO(desk() ? 'phone' : 'desktop') + ' ' + (desk() ? T3('عرض الجوال', 'Phone view', '手机视图') : T3('عرض الكمبيوتر', 'Computer view', '电脑视图')) + '</button>';
     $('.read-view', m).onclick = () => $('#viewBtn').click();
     const show = () => { $('output', m).textContent = N(Math.round((prefs.fs || 1) * 100)) + '%'; };
     $$('[data-d]', m).forEach(b => b.onclick = () => { setSize(+b.dataset.d); show(); });
+    const pyB = $('[data-py]', m), pyS = () => { pyB.setAttribute('aria-pressed', String(prefs.py !== 0)); $('span', pyB).textContent = prefs.py === 0 ? T3('أظهر نطق Pinyin', 'Show pinyin', '显示拼音') : T3('أخفِ نطق Pinyin', 'Hide pinyin', '隐藏拼音'); }; pyS();
+    pyB.onclick = () => { prefs.py = prefs.py === 0 ? 1 : 0; savePrefs(); applyPrefs(); pyS(); };
     $('[data-f]', m).onclick = () => { m.remove(); setFocus(true); };
     btn.parentNode.appendChild(m); btn.setAttribute('aria-expanded', 'true'); show();
     const off = e => { if (!m.contains(e.target) && e.target !== btn) { m.remove(); btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('click', off); } };
@@ -475,6 +478,10 @@
       case 'home': case 'mocks': case 'plan': case 'settings': case 'about': case 'courses': case 'course': case 'watch': case 'start': case 'learn': case 'week': return null;
       case 'admin': return { admin: true };
       case 'adaptive': { const l = CUR.lessonById[params.get('l')]; if (l) return { units: [l.u], les: [l.s] }; return { subj: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all'), les: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all') }; }
+      case 'mastery': { // the page of one concept needs its chapter and those of the ideas it builds on
+        const l = CUR.lessonById[(params.get('c') || '').split('.')[0]]; if (!l) return { ch: ['mastery'] }; const us = [l.u], C = window.MEEP_CONCEPTS, c = C && C.byId(params.get('c')); ((c && c.pre) || []).forEach(p => { const z = CUR.lessonById[p.split('.')[0]]; if (z && !us.includes(z.u)) us.push(z.u); });
+        return { units: us, ch: ['mastery'] };
+      }
       case 'offline': return { ch: ['offpage'] };
       case 'notebook': case 'review-due': case 'saved': { // only the chapters that hold these questions
         const ids = Object.keys(D.nb || {}).concat(Object.keys(D.sv || {})), us = unitsFor(ids), sj = us && [...new Set(us.map(u => DATA.units[u].s))];
@@ -495,6 +502,7 @@
       }
       case 'report': return { subj: s && SUBJ[s] ? [s] : 'all', ch: gen([].concat(...(D.mocks || []).map(m => m.ids || []))) };
       case 'studio': return { les: ['math'] };
+      case 'insights': return { ch: ['insights'] };
       case 'freq': case 'concepts': return { ch: ['concepts'] };
       case 'syllabus': case 'series': return { ch: ['series'] };
       case 'concept': { const l = CUR.lessonById[(parts[1] || '').split('.')[0]]; return l ? { units: [l.u], ch: ['concepts'], words: true } : { ch: ['concepts'] }; }
@@ -523,6 +531,7 @@
     return '<div class="ld" role="status" aria-live="polite"><span class="ld-ring" aria-hidden="true"></span><span>' + (prefs.lang === 'ar' ? 'جارٍ تحميل المحتوى…' : prefs.lang === 'zh' ? '正在加载内容…' : 'Loading content…') + '</span><small class="ld-fd">' + MEEP_FOUNDER.say('founded', prefs.lang) + '</small></div>';
   }
   function route() {
+    document.documentElement.classList.toggle('py-keep', /^#\/lesson\/z-pinyin/.test(location.hash)); // the lesson on pinyin always shows it
     if (!user) return;
     if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
     const h = location.hash.replace(/^#\/?/, '') || 'home';
@@ -591,7 +600,7 @@
     if (q.img) { const u = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(q.img) ? q.img : ''; h += '<img class="q-img" alt="' + (prefs.lang === 'ar' ? 'شكل السؤال' : prefs.lang === 'zh' ? '题目配图' : 'Figure for the question') + '"' + (u ? ' src="' + u + '"' : ' data-qimg="' + esc(q.id) + '" hidden') + '>'; if (!u) setTimeout(qImgs, 0); }
     if (q.g && window.MEEP_GRAPH) h += '<div class="qg" dir="ltr">' + MEEP_GRAPH(q.g, prefs.lang) + '</div>';
     if (q.fig) h += '<div style="margin:12px 0;max-width:420px">' + (window.FIGS && FIGS[q.fig] ? FIGS[q.fig](prefs.lang) : '') + '</div>';
-    if (prefs.lang !== 'en' && q.q.en && q.src && q.src.k !== 'trial') h += '<details class="lang-orig"><summary>' + (prefs.lang === 'ar' ? 'النص الأصلي (English)' : 'Original (English)') + '</summary><div dir="ltr">' + MathR.renderText(q.q.en, { lang: 'en', ctx }) + '</div></details>';
+    if (prefs.lang !== 'en' && q.q.en && q.src && q.src.k !== 'trial') h += '<details class="lang-orig"><summary>' + T3('النص الأصلي (English)', 'Original (English)', '原文（英文）') + '</summary><div dir="ltr">' + MathR.renderText(q.q.en, { lang: 'en', ctx }) + '</div></details>';
     return h;
   }
   function solHTML(q) {
@@ -770,7 +779,7 @@
   function taskLabel(x) {
     if (window.MEEP_PLAN && (x.type === 'adaptive' || x.type === 'night' || (x.type === 'review' && !x.s) || (x.type === 'mock' && x.short))) { const tl = MEEP_PLAN.TL(x); return tl ? tl[0] + ' ' + esc(tl[1]) : ''; }
     if (x.type === 'lesson') { const l = CUR.lessonById[x.id]; return l ? '📘 ' + L(SUBJ[l.s].name) + ' — ' + L(l.title) : ''; }
-    if (x.type === 'practice') return '✍️ ' + t('randomPractice') + ': ' + L(SUBJ[x.s].name) + (x.l ? ' — ' + L(CUR.lessonById[x.l].title) : '') + ' (' + N(x.n) + ')';
+    if (x.type === 'practice') return '✍️ ' + (x.l ? T3('تدريب', 'Practice', '练习') : t('randomPractice')) + ': ' + L(SUBJ[x.s].name) + (x.l ? ' — ' + L(CUR.lessonById[x.l].title) : '') + ' (' + N(x.n) + ')';
     if (x.type === 'mock') return '⏱ ' + t('mocks') + ': ' + L(SUBJ[x.s].name);
     if (x.type === 'review') return '🔁 ' + (prefs.lang === 'ar' ? 'مراجعة الأخطاء' : prefs.lang === 'zh' ? '错题复习' : 'Review mistakes') + ': ' + L(SUBJ[x.s].name);
     return '';
@@ -851,7 +860,7 @@
           ${c.lead ? '<p class="lead">' + R(L(c.lead), ctx) + '</p>' : ''}
           ${list.length ? '<div class="card" id="s-ki"><h3>✦ ' + t('keyIdeas') + '</h3><ul class="ki">' + list.map(x => '<li>' + R(x, ctx) + '</li>').join('') + '</ul></div>' : ''}
           ${c.f && c.f.length ? '<div class="card" id="s-f"><h3>∑ ' + t('formulas') + '</h3><div class="formula">' + c.f.map(f => '<div class="f">' + MathR.renderMath(f.m, { lang: prefs.lang, digits: prefs.digits, ctx: f.ctx || ctx }) + (f.l ? '<small>' + esc(L(f.l)) + '</small>' : '') + '</div>').join('') + '</div></div>' : ''}
-          ${l.sim && window.SIMS && SIMS[l.sim] ? '<div class="card" id="s-sim"><h3>◉ ' + t('interactive') + '</h3><div id="simMount"></div></div>' : ''}
+          ${l.sim && window.SIMS && SIMS[l.sim] ? '<div class="card" id="s-sim"><h3>◉ ' + t('interactive') + '</h3>' + ((window.SIM_GUIDE || {})[l.sim] ? '<p class="muted">' + esc(T3(...SIM_GUIDE[l.sim].slice(1))) + '</p>' : '') + '<div id="simMount"></div>' + moreSims(lid) + '</div>' : ''}
           ${c.ex ? '<div class="card" id="s-ex"><h3>✎ ' + t('example') + '</h3><div class="callout ex"><span class="ic">❓</span><div>' + R(L(c.ex.q), ctx) + '</div></div><div style="margin-top:12px">' + exSteps(L(c.ex.s), ctx) + '</div></div>' : ''}
           ${lsecHTML(lid, c, ctx, s)}
           ${c.extra ? '<div class="card">' + (typeof c.extra === 'function' ? c.extra(prefs.lang) : R(L(c.extra), ctx)) + '</div>' : ''}
@@ -1124,6 +1133,8 @@
       <div class="grid g2" style="margin-top:18px"><div class="card"><h3>⚠️ ${t('weakTopics')}</h3>${weak.length ? weak.map(topicBar).join('') : '<p class="muted">' + t('noData') + '</p>'}</div>
       <div class="card"><h3>🏆 ${t('strongTopics')}</h3>${strong.length ? strong.map(topicBar).join('') : '<p class="muted">' + t('noData') + '</p>'}</div></div>`;
   }
+  /* other experiments of the lesson */
+  function moreSims(lid) { const S0 = DATA.simMeta || {}, l = CUR.lessonById[lid], used = new Set(((LESSON_CONTENT[lid] || {}).sec || []).map(x => x.sim).concat(l.sim)), k = Object.keys(S0).filter(x => S0[x].l.includes(lid) && !used.has(x) && S0[x].t); return k.length ? '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><b>' + T3('تجارب أخرى للدرس:', 'More experiments:', '更多实验：') + '</b>' + k.map(x => '<a class="pill" href="#/lab?sim=' + x + '">' + esc(L(S0[x].t)) + '</a>').join('') + '</div>' : ''; }
   function topicBar(x) {
     return '<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between;font-size:14px"><a href="#/lesson/' + x.l.id + '">' + esc(L(x.l.title)) + '</a><b>' + N(Math.round(x.st.acc * 100)) + '%</b></div><div class="bar"><i style="width:' + x.st.acc * 100 + '%;background:' + SUBJ[x.l.s].color + '"></i></div><a class="muted" style="font-size:12.5px" href="#/practice?s=' + x.l.s + '&l=' + x.l.id + '&n=10">' + t('practiceThese') + ' →</a></div>';
   }
@@ -1136,6 +1147,7 @@
         <div class="row" style="justify-content:space-between"><b>${t('digits')}</b><div class="seg" id="dg"><button data-v="ea" class="${prefs.digits === 'ea' ? 'on' : ''}">${t('digitsEA')}</button><button data-v="w" class="${prefs.digits === 'w' ? 'on' : ''}">${t('digitsW')}</button></div></div>
         ${prefs.lang === 'ar' ? '<div class="row" style="justify-content:space-between"><b>كتابة المعادلات</b><div class="seg" id="eqd"><button data-v="intl" class="' + (prefs.eq !== 'ar' ? 'on' : '') + '">كما في الاختبار (x = 2)</button><button data-v="ar" class="' + (prefs.eq === 'ar' ? 'on' : '') + '">بالرموز العربية (س = ٢)</button></div></div>' : ''}
         <div class="row" style="justify-content:space-between"><b>${T3('حجم الخط', 'Text size', '字号')}</b><div class="seg" id="fsz">${SIZES.map(k => '<button data-v="' + k + '" class="' + ((prefs.fs || 1) === k ? 'on' : '') + '">' + N(Math.round(k * 100)) + '%</button>').join('')}</div></div>
+        <div class="row" style="justify-content:space-between"><b>${T3('نطق الكلمات الصينية (Pinyin)', 'Pinyin of Chinese words', '中文词语拼音')}</b><div class="seg" id="pyn">${[[1, T3('ظاهر', 'Shown', '显示')], [0, T3('مخفي', 'Hidden', '隐藏')]].map(k => '<button data-v="' + k[0] + '" class="' + ((prefs.py !== 0) === !!k[0] ? 'on' : '') + '">' + k[1] + '</button>').join('')}</div></div>
         <div class="row" style="justify-content:space-between"><b>${t('theme')}</b><div class="seg" id="th">${['auto', 'light', 'dark'].map(k => '<button data-v="' + k + '" class="' + (prefs.theme === k ? 'on' : '') + '">' + t(k) + '</button>').join('')}</div></div>
         <div class="card" style="background:var(--card-2);box-shadow:none">${MathR.renderMath('f(x)=\\frac{2x^2-3}{\\sqrt{x+1}}, \\ \\sin^2 \\theta+\\cos^2 \\theta=1', { lang: prefs.lang, digits: prefs.digits, ctx: 'math' })}<br>${MathR.renderMath('v=v_0+at, \\ F=ma=60\\u{N}', { lang: prefs.lang, digits: prefs.digits, ctx: 'phys' })}</div>
         <div><label class="row" style="gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="shr" ${prefs.share === false ? '' : 'checked'} style="width:auto;margin-top:4px"><span><b>${T3('شارك إحصاءات مجهولة الهوية', 'Share anonymous statistics', '分享匿名统计')}</b><br><small class="muted">${T3('نرسل إلى الأكاديمية رقم السؤال، وهل كانت الإجابة صحيحة، والوقت بالثواني، ورقم الدرس الذي فتحته؛ دون اسمك أو حسابك أو جهازك. نستعملها لمعرفة الأسئلة الأصعب وتحسين الشروح.', 'We send the question id, whether the answer was right, the seconds spent and the lesson you opened — never your name, account or device. It shows the academy which questions are hardest so the explanations can improve.', '只发送题号、对错、用时和打开的课程编号，不含姓名、账号或设备信息，用于找出最难的题并改进讲解。')}</small></span></label></div>
@@ -1148,6 +1160,7 @@
     $$('#eqd button', v).forEach(b => b.onclick = () => { prefs.eq = b.dataset.v; MathR.sym = prefs.eq; savePrefs(); vSettings(v); });
     $$('#dg button', v).forEach(b => b.onclick = () => { prefs.digits = b.dataset.v; savePrefs(); vSettings(v); });
     $$('#th button', v).forEach(b => b.onclick = () => { prefs.theme = b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
+    $$('#pyn button', v).forEach(b => b.onclick = () => { prefs.py = +b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
     $$('#fsz button', v).forEach(b => b.onclick = () => { prefs.fs = +b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
     $('#shr', v).onchange = e => { prefs.share = e.target.checked; savePrefs(); if (!prefs.share) safeSet('meep:tally', { q: [], l: [] }); toast('✓'); };
     $('#rs', v).onclick = () => { if (confirm(t('resetConfirm'))) { try { localStorage.removeItem(dataKey()); } catch (e) { } loadData(); saveData(); if (window.MEPAccount && user && user.cloud) MEPAccount.pushNow('csca'); toast('✓'); } };

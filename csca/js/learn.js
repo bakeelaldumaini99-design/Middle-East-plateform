@@ -28,7 +28,7 @@
 
   function ensure() {
     const d = D(); if (!d) return null;
-    ['nb', 'sv', 'notes', 'lsv', 'qt', 'vocab', 'badges', 'wk', 'place', 'lo', 'award'].forEach(k => { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; });
+    ['nb', 'sv', 'notes', 'lsv', 'qt', 'vocab', 'badges', 'wk', 'place', 'lo', 'award', 'lab'].forEach(k => { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; });
     if (!d.goal) d.goal = { q: 20, min: 30, words: 10, t: 0 };
     return d;
   }
@@ -207,7 +207,7 @@
     if (due.length && (session.n || 0) % 4 === 0) {
       const e = due.sort((a, b) => a.due - b.due)[0], q = M().QBY[e.id];
       const days = Math.max(1, Math.round((now() - (e.last || e.add)) / DAY));
-      return { q, kind: 'review', reason: T('مراجعة مجدولة: أخطأت في هذا السؤال قبل ' + days + ' يوم — الإجابة الصحيحة الآن تنقله إلى المرحلة التالية من المراجعة.', 'Scheduled review: you missed this ' + days + ' day(s) ago — a correct answer moves it to the next review stage.', '计划复习：你 ' + days + ' 天前做错了这道题，答对后进入下一复习阶段。') };
+      return { q, kind: 'review', reason: T('مراجعة مجدولة: أخطأت في هذا السؤال قبل ' + M().N(days) + ' يوم — الإجابة الصحيحة الآن تنقله إلى المرحلة التالية من المراجعة.', 'Scheduled review: you missed this ' + days + ' day(s) ago — a correct answer moves it to the next review stage.', '计划复习：你 ' + days + ' 天前做错了这道题，答对后进入下一复习阶段。') };
     }
     const pick = pickLesson(subjects, session.per); if (!pick) return null;
     const { l, x } = pick; const lv = x.lv;
@@ -226,9 +226,9 @@
     const pct = Math.round(x.m * 100), title = M().L(l.title), dn = [, T('سهل', 'easy', '简单'), T('متوسط', 'medium', '中等'), T('صعب', 'hard', '较难'), T('من مستوى التحدي', 'challenge', '挑战')][q.d || 2];
     let reason, kind;
     if (x.n === 0) { kind = 'new'; reason = T('موضوع لم تتدرّب عليه بعد: «' + title + '». نبدأ بسؤال ' + dn + ' لقياس مستواك فيه.', 'A topic you have not practised yet: “' + title + '”. Starting with an ' + dn + ' question to measure your level.', '你还没练过的主题：「' + title + '」。先用一道' + dn + '题测一测。'); }
-    else if (levelIndex(lv) <= 1) { kind = 'weak'; reason = T('إتقانك في «' + title + '» حوالي ' + pct + '% (' + levelName(lv) + '). سؤال ' + dn + ' لتثبيت الأساس قبل رفع الصعوبة.', 'Your mastery of “' + title + '” is about ' + pct + '% (' + levelName(lv) + '). An ' + dn + ' question to build the base before raising difficulty.', '你在「' + title + '」的掌握度约 ' + pct + '%（' + levelName(lv) + '）。先做一道' + dn + '题打好基础。'); }
-    else if (td >= 3) { kind = 'stretch'; reason = T('أداؤك جيد في «' + title + '» (' + pct + '%). سؤال صعب من مستوى الاختبار لترفع مستواك.', 'You are doing well in “' + title + '” (' + pct + '%). A hard, exam-level question to push further.', '你在「' + title + '」表现不错（' + pct + '%）。来一道考试难度的题。'); }
-    else { kind = 'weak'; reason = T('«' + title + '» من أكثر المواضيع التي تحتاج تدريبًا الآن (إتقان ' + pct + '%، مستوى ' + levelName(lv) + ').', '“' + title + '” is one of the topics that needs practice most right now (' + pct + '% mastery, ' + levelName(lv) + ').', '「' + title + '」是你现在最需要练习的主题之一（掌握度 ' + pct + '%，' + levelName(lv) + '）。'); }
+    else if (levelIndex(lv) <= 1) { kind = 'weak'; reason = T('إتقانك في «' + title + '» حوالي ' + M().N(pct) + '% (' + levelName(lv) + '). سؤال ' + dn + ' لتثبيت الأساس قبل رفع الصعوبة.', 'Your mastery of “' + title + '” is about ' + pct + '% (' + levelName(lv) + '). An ' + dn + ' question to build the base before raising difficulty.', '你在「' + title + '」的掌握度约 ' + pct + '%（' + levelName(lv) + '）。先做一道' + dn + '题打好基础。'); }
+    else if (td >= 3) { kind = 'stretch'; reason = T('أداؤك جيد في «' + title + '» (' + M().N(pct) + '%). سؤال صعب من مستوى الاختبار لترفع مستواك.', 'You are doing well in “' + title + '” (' + pct + '%). A hard, exam-level question to push further.', '你在「' + title + '」表现不错（' + pct + '%）。来一道考试难度的题。'); }
+    else { kind = 'weak'; reason = T('«' + title + '» من أكثر المواضيع التي تحتاج تدريبًا الآن (إتقان ' + M().N(pct) + '%، مستوى ' + levelName(lv) + ').', '“' + title + '” is one of the topics that needs practice most right now (' + pct + '% mastery, ' + levelName(lv) + ').', '「' + title + '」是你现在最需要练习的主题之一（掌握度 ' + pct + '%，' + levelName(lv) + '）。'); }
     return { q, kind, reason, lesson: l, level: lv };
   }
 
@@ -236,13 +236,15 @@
   function recommendations(subjects) {
     const d = ensure(), out = [];
     const due = nbList({ due: true }).filter(x => subjects.includes(x.s)).length;
-    if (due) out.push({ ico: 'refresh', href: '#/notebook?due=1', text: T('راجع ' + due + ' سؤالًا حان موعد مراجعته في دفتر الأخطاء', 'Review ' + due + ' question(s) due in your mistake notebook', '复习错题本中到期的 ' + due + ' 道题'), why: T('المراجعة في موعدها تثبّت ما تعلّمته وتمنع تكرار الخطأ.', 'Reviewing on time locks in what you learned.', '按时复习能巩固所学。') });
+    if (due) out.push({ ico: 'refresh', href: '#/notebook?due=1', text: T('راجع ' + M().N(due) + ' سؤالًا حان موعد مراجعته في دفتر الأخطاء', 'Review ' + due + ' question(s) due in your mistake notebook', '复习错题本中到期的 ' + due + ' 道题'), why: T('المراجعة في موعدها تثبّت ما تعلّمته وتمنع تكرار الخطأ.', 'Reviewing on time locks in what you learned.', '按时复习能巩固所学。') });
+    const labDue = Object.values(d.lab || {}).filter(r => r.due && r.due <= now() + 3600000).length;
+    if (labDue) out.push({ ico: 'target', href: '#/mastery', text: T('ثبّت ' + M().N(labDue) + ' من الأفكار التي أتقنتها قبل أن تُنسى', 'Refresh ' + labDue + ' mastered idea(s) before they fade', '巩固 ' + labDue + ' 个已掌握考点'), why: T('مراجعة من ثلاثة أسئلة لكل فكرة في موعدها.', 'Three questions per idea, on schedule.', '每个考点三道题，按期复习。') });
     const weak = [];
     subjects.forEach(s => lessonsOf(s).forEach(l => { const x = mastery(l.id); if (x.n >= 3 && levelIndex(x.lv) <= 1) weak.push({ l, x }); }));
-    weak.sort((a, b) => a.x.m - b.x.m).slice(0, 2).forEach(({ l, x }) => out.push({ ico: 'target', href: '#/adaptive?l=' + l.id, text: T('تدرّب على «' + M().L(l.title) + '» — إتقانك ' + Math.round(x.m * 100) + '%', 'Practise “' + M().L(l.title) + '” — ' + Math.round(x.m * 100) + '% mastery', '练习「' + M().L(l.title) + '」— 掌握度 ' + Math.round(x.m * 100) + '%'), why: T('من أضعف مواضيعك حسب إجاباتك (' + x.n + ' إجابة).', 'One of your weakest topics, from ' + x.n + ' answers.', '根据你的 ' + x.n + ' 次作答，这是较弱的主题。') }));
+    weak.sort((a, b) => a.x.m - b.x.m).slice(0, 2).forEach(({ l, x }) => out.push({ ico: 'target', href: '#/adaptive?l=' + l.id, text: T('تدرّب على «' + M().L(l.title) + '» — إتقانك ' + M().N(Math.round(x.m * 100)) + '%', 'Practise “' + M().L(l.title) + '” — ' + Math.round(x.m * 100) + '% mastery', '练习「' + M().L(l.title) + '」— 掌握度 ' + Math.round(x.m * 100) + '%'), why: T('من أضعف مواضيعك حسب إجاباتك (' + M().N(x.n) + ' إجابة).', 'One of your weakest topics, from ' + x.n + ' answers.', '根据你的 ' + x.n + ' 次作答，这是较弱的主题。') }));
     const lastMock = (d.mocks || []).slice(-1)[0];
     const days = lastMock ? Math.floor((now() - lastMock.date) / DAY) : null;
-    if (days == null || days >= 7) out.push({ ico: 'timer', href: '#/mocks', text: days == null ? T('جرّب أول اختبار تجريبي كامل بالوقت', 'Take your first full timed mock exam', '完成第一次完整计时模考') : T('آخر اختبار تجريبي كان قبل ' + days + ' يومًا — حان وقت اختبار جديد', 'Your last mock was ' + days + ' days ago — time for a new one', '距上次模考已 ' + days + ' 天'), why: T('الاختبار الكامل يقيس سرعتك وتحمّلك، لا معرفتك فقط.', 'A full exam measures pace and stamina, not only knowledge.', '完整模考检验速度与耐力。') });
+    if (days == null || days >= 7) out.push({ ico: 'timer', href: '#/mocks', text: days == null ? T('جرّب أول اختبار تجريبي كامل بالوقت', 'Take your first full timed mock exam', '完成第一次完整计时模考') : T('آخر اختبار تجريبي كان قبل ' + M().N(days) + ' يومًا — حان وقت اختبار جديد', 'Your last mock was ' + days + ' days ago — time for a new one', '距上次模考已 ' + days + ' 天'), why: T('الاختبار الكامل يقيس سرعتك وتحمّلك، لا معرفتك فقط.', 'A full exam measures pace and stamina, not only knowledge.', '完整模考检验速度与耐力。') });
     subjects.some(s => { const l = lessonsOf(s).find(x => !d.les[x.id]); if (l) { out.push({ ico: 'book', href: '#/lesson/' + l.id, text: T('ابدأ الدرس التالي: «' + M().L(l.title) + '»', 'Start the next lesson: “' + M().L(l.title) + '”', '开始下一课：「' + M().L(l.title) + '」'), why: T('حسب ترتيب المنهج في ' + M().L(M().SUBJ[s].name) + '.', 'Next in the ' + M().L(M().SUBJ[s].name) + ' syllabus order.', '按' + M().L(M().SUBJ[s].name) + '大纲顺序。') }); return true; } return false; });
     if (!Object.keys(d.place || {}).length) out.push({ ico: 'target', href: '#/placement', text: T('اختبر مستواك مجانًا لتحصل على خطة مناسبة لك', 'Take the free placement test for a plan that fits you', '参加免费水平测试，获得适合你的计划'), why: T('عشرة أسئلة لكل مادة تكفي لبداية دقيقة.', 'Ten questions per subject are enough for a good start.', '每科十道题即可。') });
     return out.slice(0, 4);
@@ -291,7 +293,7 @@
   function mergeMaps(a, b) { const o = Object.assign({}, b || {}); Object.keys(a || {}).forEach(k => { o[k] = newer(a[k], o[k]); }); return o; }
   function merge(o, a, b) {
     a = a || {}; b = b || {};
-    ['nb', 'sv', 'notes', 'lsv', 'vocab', 'place', 'wk', 'lo', 'award'].forEach(k => { o[k] = mergeMaps(a[k], b[k]); });
+    ['nb', 'sv', 'notes', 'lsv', 'vocab', 'place', 'wk', 'lo', 'award', 'lab'].forEach(k => { o[k] = mergeMaps(a[k], b[k]); });
     o.qt = Object.assign({}, b.qt || {}); Object.keys(a.qt || {}).forEach(k => { if (!o.qt[k] || (a.qt[k][1] || 0) > (o.qt[k][1] || 0)) o.qt[k] = a.qt[k]; });
     const done = x => !Object.keys(x.ans || {}).length || x.nbMig;           // a copy from the older version still has mistakes to carry over
     o.nbMig = done(a) && done(b) ? Math.max(a.nbMig || 0, b.nbMig || 0) : 0;

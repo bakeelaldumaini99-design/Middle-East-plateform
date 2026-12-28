@@ -141,6 +141,7 @@ if (process.env.CSCA_CLS) fs.writeFileSync(process.env.CSCA_CLS, JSON.stringify(
 const MK = require('./mocks.js')(ALL, paperInfo), DONE = require('./completed.js')(ALL, paperInfo, win.EXAMS);
 const mockBody = JSON.stringify({ v: 1, papers: MK.papers, stat: MK.stat, done: DONE }), mockRel = 'data/mocks.' + hash(mockBody) + '.json'; put(mockRel, mockBody);
 const simsOf = {}; CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { const a = simsOf[l.id] = new Set(l.sim ? [l.sim] : []); (((win.LESSONS || {})[l.id] || {}).sec || []).forEach(x => { if (x.sim) a.add(x.sim); }); })));
+Object.keys(win.SIMS || {}).forEach(k => ((win.SIMS[k].les) || []).forEach(l => simsOf[l] && simsOf[l].add(k)));
 { const K = { unique: 'u', multi: 'm', reverse: 'r', concept: 'c', numeric: 'n', exact: 'x' }; IQ.data.cls = {}; Object.keys(idx).forEach(l => { IQ.data.cls[l] = idx[l].map(x => K[CLS[x[0]]]).join(''); }); IQ.data.clsN = require('./classes.js').NAMES; }
 const QUAL = require('./quality.js')({ ALL, IQ, Y, QKEY, MK, CUR, LESSONS: win.LESSONS || {}, solvedIds, review, failed, curated, generated, fresh, CLS, simsOf, topics: require('./bank/zh.js').topics, LEVELS, dir: path.join(__dirname, 'bank') });
 const qualBody = JSON.stringify(QUAL), qualRel = 'data/quality.' + hash(qualBody) + '.json'; put(qualRel, qualBody);
@@ -213,10 +214,12 @@ const N = {
 };
 const simLesson = {}; CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { if (l.sim) (simLesson[l.sim] = simLesson[l.sim] || []).push(l.id); })));
 Object.keys(win.LESSONS || {}).forEach(lid => ((win.LESSONS[lid].sec) || []).forEach(x => { if (x.sim) (simLesson[x.sim] = simLesson[x.sim] || []).includes(lid) || simLesson[x.sim].push(lid); }));
+Object.keys(win.SIMS || {}).forEach(k => ((win.SIMS[k].les) || []).forEach(l => { const a = (simLesson[k] = simLesson[k] || []); if (!a.includes(l)) a.push(l); }));
 // each simulation's title, read from its own source (title: tr(api, ar, en, zh)), for the lab page
 const simTitle = k => { const m = String(win.SIMS[k].mount || '').match(/title:\s*(?:tr|T)\(\s*api\s*,\s*(['"`])((?:(?!\1).)*)\1\s*,\s*(['"`])((?:(?!\3).)*)\3\s*,\s*(['"`])((?:(?!\5).)*)\5/); return m ? { ar: m[2], en: m[4], zh: m[6] } : null; };
 const simMeta = {}; Object.keys(win.SIMS || {}).forEach(k => { const s = win.SIMS[k]; simMeta[k] = { t: s.title || simTitle(k), l: simLesson[k] || [] }; });
 
+{ const G = win.SIM_GUIDE || {}, cs = new Set(IQ.data.c.map(c => c.id)), bad = Object.keys(win.SIMS).filter(k => !G[k] || G[k].length !== 4 || !cs.has(G[k][0])).concat(Object.keys(G).filter(k => !win.SIMS[k])); if (bad.length) throw new Error('experiments without a guide or with an unknown concept: ' + bad.join(', ')); }
 /* ---------- 5. core bundle ---------- */
 /* what a download costs: [bytes stored on the device, bytes sent over the network] for every content file */
 const zlib = require('zlib'), sizes = {}; const szOf = f => { const b = fs.readFileSync(path.join(ROOT, f)); sizes[f] = [b.length, zlib.gzipSync(b, { level: 6 }).length]; };

@@ -61,7 +61,7 @@ module.exports = C => {
     ['سؤال بـ 什么 أو 为什么 أو 怎么 عن شيء مذكور.', 'A what, why or how question about something stated.', '问文中提到的什么、为什么、怎么。'],
     ['الإجابة من المعرفة العامة لا من النص.', 'Answering from general knowledge instead of the text.', '凭常识而不是根据文章作答。'],
     ['خذ كلمة مميزة من السؤال وابحث عنها في النص.', 'Take a distinctive word from the question and find it in the text.', '用题中的关键词到文中定位。'], { last: 1 });
-  C('z-gram', 'ba', ['جملتا 把 و被', 'The 把 and 被 sentences', '“把”字句与“被”字句'], 'S+把+O+V+\\text{…}', /把|被/,
+  C('z-gram', 'ba', ['جملتا 把 و被', 'The 把 and 被 sentences', '“把”字句与“被”字句'], 'S+把+O+V+…', /把|被/,
     ['وجود 把 أو 被 في الخيارات.', '把 or 被 appears in the options.', '选项中有“把”或“被”。'],
     ['ترك الفعل وحده بعد 把 دون تكملة.', 'Leaving a bare verb after 把.', '“把”字句的动词后没有其他成分。'],
     ['بعد 把 يأتي المفعول ثم الفعل ثم نتيجة أو اتجاه.', 'After 把: object, verb, then a result or direction.', '“把”后依次为宾语、动词、结果或趋向。']);

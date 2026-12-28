@@ -33,7 +33,9 @@
   },
   "sims": [
     "js/sims.js",
-    "js/sims_math.js"
+    "js/sims_math.js",
+    "js/sims_more.js",
+    "js/sims_guide.js"
   ],
   "bank": [
     "js/bank/chinese_2026_03.js",
@@ -96,7 +98,8 @@
   "admin": [
     "js/admin.js",
     "js/center.js",
-    "js/quality.js"
+    "js/quality.js",
+    "js/uploads.js"
   ],
   "features": {
     "concepts": [
@@ -121,6 +124,7 @@
     "scan": [
       "js/reader.js",
       "js/scan.js",
+      "js/send.js",
       "css/scan.css"
     ],
     "offpage": [
@@ -168,12 +172,29 @@
       "js/idea.js",
       "css/idea.css"
     ],
+    "mastery": [
+      "js/mastery.js",
+      "css/mastery.css"
+    ],
+    "insights": [
+      "js/insights.js",
+      "css/mastery.css",
+      "css/insights.css"
+    ],
     "series": [
       "js/series.js",
       "css/series.css"
     ]
   },
   "featureDeps": {
+    "insights": [
+      "concepts"
+    ],
+    "mastery": [
+      "studio",
+      "idea",
+      "concepts"
+    ],
     "tutor": [
       "idea",
       "concepts",

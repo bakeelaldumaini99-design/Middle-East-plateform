@@ -433,34 +433,35 @@
   const F = window.MEEP_FEATURES;
   if (F) {
     Object.assign(F.views, { courses: vCourses, course: vCourse, watch: vWatch, studio: vStudio });
-    const nav0 = F.nav; F.nav = () => [['courses', '🎓', 'الدورات']].concat(nav0());
+    const nav0 = F.nav; F.nav = () => [['courses', '🎓', X3('الدورات', 'Courses', '课程')]].concat(nav0());
   }
+  const X3 = (a, e, z) => { const l = window.MEEP ? MEEP.prefs().lang : 'ar'; return l === 'ar' ? a : l === 'zh' ? z : e; };
   /* Email + password sign-in (Supabase Auth). onDone(user) runs after a session exists. */
   function emailForm(onDone, title) {
     const box = document.createElement('div'); box.className = 'ac-login';
     box.innerHTML = (title ? '<div class="ac-or"><span>' + title + '</span></div>' : '') +
-      '<input class="eN hidden" placeholder="الاسم (للحساب الجديد)" autocomplete="name">' +
-      '<input class="eE" type="email" dir="ltr" placeholder="البريد الإلكتروني" autocomplete="email">' +
-      '<input class="eP" type="password" dir="ltr" placeholder="كلمة المرور (٨ أحرف على الأقل)" autocomplete="current-password">' +
-      '<button class="btn eGo" type="button" style="width:100%;justify-content:center">دخول</button>' +
-      '<button class="btn ghost eMode" type="button" style="width:100%;justify-content:center">ليس لديك حساب؟ أنشئ حسابًا</button><p class="gate-note eMsg" style="color:var(--bad);margin:0"></p>';
+      '<input class="eN hidden" placeholder="' + X3('الاسم (للحساب الجديد)', 'Name (for a new account)', '姓名（新账号）') + '" autocomplete="name">' +
+      '<input class="eE" type="email" dir="ltr" placeholder="' + X3('البريد الإلكتروني', 'E-mail', '电子邮箱') + '" autocomplete="email">' +
+      '<input class="eP" type="password" dir="ltr" placeholder="' + X3('كلمة المرور (٨ أحرف على الأقل)', 'Password (at least 8 characters)', '密码（至少8个字符）') + '" autocomplete="current-password">' +
+      '<button class="btn eGo" type="button" style="width:100%;justify-content:center">' + X3('دخول', 'Sign in', '登录') + '</button>' +
+      '<button class="btn ghost eMode" type="button" style="width:100%;justify-content:center">' + X3('ليس لديك حساب؟ أنشئ حسابًا', 'No account? Create one', '没有账号？注册') + '</button><p class="gate-note eMsg" style="color:var(--bad);margin:0"></p>';
     const q = c => box.querySelector('.' + c);
     let signup = false;
-    q('eMode').onclick = () => { signup = !signup; q('eN').classList.toggle('hidden', !signup); q('eGo').textContent = signup ? 'إنشاء الحساب' : 'دخول'; q('eMode').textContent = signup ? 'لديك حساب؟ سجّل الدخول' : 'ليس لديك حساب؟ أنشئ حسابًا'; };
+    q('eMode').onclick = () => { signup = !signup; q('eN').classList.toggle('hidden', !signup); q('eGo').textContent = signup ? X3('إنشاء الحساب', 'Create the account', '注册账号') : X3('دخول', 'Sign in', '登录'); q('eMode').textContent = signup ? X3('لديك حساب؟ سجّل الدخول', 'Have an account? Sign in', '已有账号？登录') : X3('ليس لديك حساب؟ أنشئ حسابًا', 'No account? Create one', '没有账号？注册'); };
     const go = async () => {
       const msg = q('eMsg'), email = q('eE').value.trim(), password = q('eP').value;
-      if (!email || password.length < 8) { msg.textContent = 'أدخل البريد وكلمة مرور من ٨ أحرف على الأقل.'; return; }
+      if (!email || password.length < 8) { msg.textContent = X3('أدخل البريد وكلمة مرور من ٨ أحرف على الأقل.', 'Enter your e-mail and a password of at least 8 characters.', '请输入邮箱和至少8个字符的密码。'); return; }
       msg.textContent = '…'; q('eGo').disabled = true;
       try {
-        await ready(); if (!sb) throw new Error('الخدمة غير متاحة الآن');
+        await ready(); if (!sb) throw new Error(X3('الخدمة غير متاحة الآن', 'The service is not available right now', '服务暂不可用'));
         const name = q('eN').value.trim();
         const r = signup ? await sb.auth.signUp({ email, password, options: { data: { full_name: name } } }) : await sb.auth.signInWithPassword({ email, password });
         if (r.error) throw r.error;
-        if (!r.data.session) { msg.style.color = 'var(--ok)'; msg.textContent = 'تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول.'; q('eGo').disabled = false; return; }
+        if (!r.data.session) { msg.style.color = 'var(--ok)'; msg.textContent = X3('تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول.', 'Check your e-mail to confirm the account, then sign in.', '请到邮箱确认账号后再登录。'); q('eGo').disabled = false; return; }
         const u = r.data.user; onDone({ sub: u.id, name: name || (u.user_metadata && u.user_metadata.full_name) || u.email, email: u.email, picture: '' });
       } catch (e) {
         q('eGo').disabled = false;
-        msg.textContent = /Invalid login/i.test(e.message) ? 'البريد أو كلمة المرور غير صحيحة.' : /already/i.test(e.message) ? 'هذا البريد مسجّل مسبقًا — سجّل الدخول.' : (e.message || 'تعذّر الدخول');
+        msg.textContent = /Invalid login/i.test(e.message) ? X3('البريد أو كلمة المرور غير صحيحة.', 'Wrong e-mail or password.', '邮箱或密码错误。') : /already/i.test(e.message) ? X3('هذا البريد مسجّل مسبقًا — سجّل الدخول.', 'This e-mail already has an account — sign in.', '该邮箱已注册，请登录。') : (e.message || X3('تعذّر الدخول', 'Could not sign in', '登录失败'));
       }
     };
     q('eGo').onclick = go; q('eP').onkeydown = e => { if (e.key === 'Enter') go(); };
@@ -470,7 +471,7 @@
     ready().then(() => {
       const card = $('.gate-card');
       if (mode !== 'supabase' || !card || $('#emailBox')) return;
-      const box = emailForm(u => window.MEEP_SIGNIN(u), 'أو بالبريد الإلكتروني'); box.id = 'emailBox';
+      const box = emailForm(u => window.MEEP_SIGNIN(u), X3('أو بالبريد الإلكتروني', 'or with e-mail', '或使用邮箱')); box.id = 'emailBox';
       const anchor = $('#gbtn', card) || $('.gate-or', card) || $('#previewBox', card);
       if (anchor && anchor.id === 'gbtn') anchor.insertAdjacentElement('afterend', box);
       else if (anchor) anchor.insertAdjacentElement('beforebegin', box);

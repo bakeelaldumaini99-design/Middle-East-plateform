@@ -140,25 +140,25 @@
   }
  },
  "idx": "data/idx.420eef2371.json",
- "concepts": "data/concepts.f074634624.json",
+ "concepts": "data/concepts.9439961779.json",
  "match": "data/match.e06f3380f5.json",
  "pass": "data/passages.4516f0ffc8.json",
  "deep": "data/deep.011a7594d9.json",
  "mocks": "data/mocks.41f21b164e.json",
- "quality": "data/quality.44531b1b35.json",
- "sizes": "data/sizes.1567909b1c.json",
+ "quality": "data/quality.45496a4d1f.json",
+ "sizes": "data/sizes.9b88bc233d.json",
  "chunks": {
   "les-math": "dist/les-math.08ba25d161.js",
   "les-physics": "dist/les-physics.bd4b2df3b7.js",
   "les-chemistry": "dist/les-chemistry.f2d3cfb4ff.js",
   "les-chinese": "dist/les-chinese.9067ed4ed4.js",
-  "sims": "dist/sims.74a4cb021d.js",
+  "sims": "dist/sims.5bf00c5c64.js",
   "zh": "dist/zh.25253f78da.js",
-  "admin": "dist/admin.1df0c6bfe6.js",
-  "concepts": "dist/concepts.ea2eefc255.js",
+  "admin": "dist/admin.a1e6368fad.js",
+  "concepts": "dist/concepts.166bbd578c.js",
   "expr": "dist/expr.4036863372.js",
   "studio": "dist/studio.46eab1cf63.js",
-  "scan": "dist/scan.746b327334.js",
+  "scan": "dist/scan.3ff29f325b.js",
   "offpage": "dist/offpage.2b8556a6b3.js",
   "tutor": "dist/tutor.1dd1477dd5.js",
   "bulk": "dist/bulk.dcfca7f674.js",
@@ -170,10 +170,20 @@
   "tools": "dist/tools.f0a1c75b03.js",
   "unis": "dist/unis.faf79342fc.js",
   "idea": "dist/idea.36fc53ba75.js",
+  "mastery": "dist/mastery.b23b99df74.js",
+  "insights": "dist/insights.8c6e9ceafa.js",
   "series": "dist/series.acc693f950.js",
   "words": "dist/words.eb709d3b1c.js"
  },
  "deps": {
+  "insights": [
+   "concepts"
+  ],
+  "mastery": [
+   "studio",
+   "idea",
+   "concepts"
+  ],
   "tutor": [
    "idea",
    "concepts",
@@ -548,7 +558,7 @@
   },
   "lessons": 59,
   "lessonContent": 59,
-  "sims": 75,
+  "sims": 85,
   "words": 287,
   "papers": 20,
   "uniq": 10140,
@@ -1257,9 +1267,9 @@
   },
   "seqprop": {
    "t": {
-    "ar": "خاصية الأدلة: إذا m + n = p + q فإن aₘ + aₙ = aₚ + a_q",
-    "en": "Index property: m + n = p + q ⇒ aₘ + aₙ = aₚ + a_q",
-    "zh": "下标和性质：m+n=p+q ⇒ aₘ+aₙ=aₚ+a_q"
+    "ar": "خاصية الأدلة: إذا m + n = p + q فإن aₘ + aₙ = aₚ + a(q)",
+    "en": "Index property: m + n = p + q ⇒ aₘ + aₙ = aₚ + a(q)",
+    "zh": "下标和性质：m+n=p+q ⇒ aₘ+aₙ=aₚ+a(q)"
    },
    "l": [
     "m-seq"
@@ -1303,6 +1313,107 @@
    },
    "l": [
     "m-vec"
+   ]
+  },
+  "motion": {
+   "t": {
+    "ar": "رسوم الحركة: الموضع والسرعة مع الزمن",
+    "en": "Motion graphs: position and velocity against time",
+    "zh": "运动图像：x–t 与 v–t"
+   },
+   "l": [
+    "p-kin"
+   ]
+  },
+  "freefall": {
+   "t": {
+    "ar": "السقوط الحر والقذف الرأسي",
+    "en": "Free fall and vertical throw",
+    "zh": "自由落体与竖直上抛"
+   },
+   "l": [
+    "p-kin"
+   ]
+  },
+  "worknrg": {
+   "t": {
+    "ar": "الشغل والطاقة: شغل القوة والاحتكاك",
+    "en": "Work and energy: the force and the friction",
+    "zh": "功与动能：拉力做功与摩擦"
+   },
+   "l": [
+    "p-energy"
+   ]
+  },
+  "lens": {
+   "t": {
+    "ar": "العدسة الرقيقة: أين تتكوّن الصورة؟",
+    "en": "Thin lens: where is the image?",
+    "zh": "薄透镜成像"
+   },
+   "l": [
+    "p-geo"
+   ]
+  },
+  "limiting": {
+   "t": {
+    "ar": "المتفاعل المحدِّد: أي مادة تنفد أولًا؟",
+    "en": "Limiting reagent: which runs out first?",
+    "zh": "限量反应物：谁先用完？"
+   },
+   "l": [
+    "c-mole"
+   ]
+  },
+  "balance": {
+   "t": {
+    "ar": "وازن المعادلة: عدّ الذرات",
+    "en": "Balance the equation: count the atoms",
+    "zh": "配平方程式：数原子"
+   },
+   "l": [
+    "c-mole",
+    "c-ionic"
+   ]
+  },
+  "titration": {
+   "t": {
+    "ar": "معايرة حمض قوي بقاعدة قوية",
+    "en": "Titration: strong acid with strong base",
+    "zh": "强酸强碱中和滴定"
+   },
+   "l": [
+    "c-acid"
+   ]
+  },
+  "conicmove": {
+   "t": {
+    "ar": "حرّك القطع: المركز والمحاور والبؤرتان",
+    "en": "Move the conic: centre, axes and foci",
+    "zh": "平移圆锥曲线：中心、轴与焦点"
+   },
+   "l": [
+    "m-conic"
+   ]
+  },
+  "spring": {
+   "t": {
+    "ar": "النابض: الحركة التوافقية والطاقة",
+    "en": "Spring: harmonic motion and energy",
+    "zh": "弹簧振子：简谐运动与能量"
+   },
+   "l": [
+    "p-wave"
+   ]
+  },
+  "battery": {
+   "t": {
+    "ar": "بطارية حقيقية: المقاومة الداخلية",
+    "en": "A real battery: internal resistance",
+    "zh": "实际电源：内阻"
+   },
+   "l": [
+    "p-circuit"
    ]
   }
  },

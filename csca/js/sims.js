@@ -11,8 +11,11 @@
 
   /* generic lab: sliders + canvas + live output */
   function lab(el, api, o) {
-    el.innerHTML = '<div class="sim"><div class="sim-h"><span class="dot"></span>' + o.title + '</div><div class="sim-body"><div class="sim-stage"><canvas width="' + (o.w || 640) + '" height="' + (o.h || 380) + '"></canvas></div><div class="sim-ctrl"></div></div></div>';
+    el.innerHTML = '<div class="sim"><div class="sim-h"><span class="dot"></span>' + o.title + '</div><div class="sim-body"><div class="sim-stage"><canvas dir="ltr" width="' + (o.w || 640) + '" height="' + (o.h || 380) + '"></canvas></div><div class="sim-ctrl"></div></div></div>';
     const cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), ctrl = el.querySelector('.sim-ctrl');
+    /* drawn in its own units (640 wide) on a sharper canvas; letters grow when the picture is shown small, as on a phone */
+    const W0 = o.w || 640, H0 = o.h || 380; let k = 0;
+    function fit() { const w = cv.getBoundingClientRect().width || W0; FS = Math.max(1, Math.min(1.55, W0 / w * 0.8)); const q = Math.max(1, Math.min(2.5, w / W0 * (window.devicePixelRatio || 1))); if (Math.abs(q - k) > 0.05) { k = q; cv.width = Math.round(W0 * k); cv.height = Math.round(H0 * k); } ctx.setTransform(k, 0, 0, k, 0, 0); }
     const v = {};
     (o.ctrls || []).forEach(c => {
       if (c.type === 'select') {
@@ -33,7 +36,7 @@
     const outBox = document.createElement('div'); outBox.className = 'out'; ctrl.appendChild(outBox);
     let t0 = performance.now(), raf = null, stopped = false;
     function draw() {
-      const W = cv.width, H = cv.height;
+      const W = W0, H = H0; fit();
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = css('--card'); ctx.fillRect(0, 0, W, H);
       const t = (performance.now() - t0) / 1000;
@@ -43,10 +46,12 @@
     function loop() { if (stopped) return; draw(); raf = requestAnimationFrame(loop); }
     v._reset = () => { t0 = performance.now(); };
     if (o.anim) loop(); else draw();
-    if (o.click) cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); o.click(v, (e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height); if (!o.anim) draw(); });
-    return () => { stopped = true; if (raf) cancelAnimationFrame(raf); };
+    const ro = window.ResizeObserver && !o.anim ? new ResizeObserver(() => draw()) : null; if (ro) ro.observe(cv.parentNode);
+    if (o.click) cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); o.click(v, (e.clientX - r.left) * W0 / r.width, (e.clientY - r.top) * H0 / r.height); if (!o.anim) draw(); });
+    return () => { stopped = true; if (raf) cancelAnimationFrame(raf); if (ro) ro.disconnect(); };
   }
   /* drawing helpers */
+  var FS = 1;
   function grid(ctx, W, H, ox, oy, sc, opts) {
     opts = opts || {};
     ctx.strokeStyle = css('--line'); ctx.lineWidth = 1;
@@ -54,7 +59,7 @@
     for (let y = oy % sc; y < H; y += sc) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
     ctx.strokeStyle = css('--ink'); ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
-    if (opts.labels !== false) { ctx.fillStyle = css('--muted'); ctx.font = '11px Manrope,sans-serif'; for (let i = -10; i <= 10; i++) { if (!i) continue; const x = ox + i * sc; if (x > 0 && x < W) ctx.fillText(i, x - 3, oy + 13); const y = oy - i * sc; if (y > 0 && y < H) ctx.fillText(i, ox + 4, y + 4); } }
+    if (opts.labels !== false) { ctx.fillStyle = css('--muted'); ctx.font = Math.round(11 * FS) + 'px Manrope,sans-serif'; for (let i = -10; i <= 10; i++) { if (!i) continue; const x = ox + i * sc; if (x > 0 && x < W) ctx.fillText(i, x - 3, oy + 13); const y = oy - i * sc; if (y > 0 && y < H) ctx.fillText(i, ox + 4, y + 4); } }
   }
   function plot(ctx, f, ox, oy, sc, W, color, lw) {
     ctx.strokeStyle = color; ctx.lineWidth = lw || 3; ctx.beginPath(); let pen = false;
@@ -66,10 +71,10 @@
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     const a = Math.atan2(y2 - y1, x2 - x1), h = 11;
     ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - h * Math.cos(a - 0.4), y2 - h * Math.sin(a - 0.4)); ctx.lineTo(x2 - h * Math.cos(a + 0.4), y2 - h * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill();
-    if (label) { ctx.font = 'bold 14px Manrope,sans-serif'; ctx.fillText(label, x2 + 6, y2 - 6); }
+    if (label) { ctx.font = 'bold ' + Math.round(14 * FS) + 'px Manrope,sans-serif'; ctx.fillText(label, x2 + 6, y2 - 6); }
   }
   const C = { red: '#b0263a', blue: '#2f5fb3', gold: '#c9a24a', green: '#0f8a7a', violet: '#7a3fc4', orange: '#d9822b' };
-  const txt = (ctx, s, x, y, color, size, align) => { ctx.fillStyle = color || css('--ink'); ctx.font = (size || 14) + 'px "IBM Plex Sans Arabic",Manrope,"Noto Sans SC",sans-serif'; ctx.textAlign = align || 'left'; ctx.fillText(s, x, y); ctx.textAlign = 'left'; };
+  const txt = (ctx, s, x, y, color, size, align) => { ctx.fillStyle = color || css('--ink'); ctx.font = Math.round((size || 14) * (size > 17 ? 1 : FS)) + 'px "IBM Plex Sans Arabic",Manrope,"Noto Sans SC",sans-serif'; ctx.textAlign = align || 'left'; ctx.fillText(s, x, y); ctx.textAlign = 'left'; };
 
   Object.defineProperty(S, '_h', { value: { lab, grid, plot, arrow, C, txt, tr, fx, css }, enumerable: false });
 
@@ -81,9 +86,7 @@
       const r = 110, cx = W / 2, cy = H / 2, ax = cx - v.d / 2, bx = cx + v.d / 2;
       const inA = (x, y) => (x - ax) ** 2 + (y - cy) ** 2 < r * r, inB = (x, y) => (x - bx) ** 2 + (y - cy) ** 2 < r * r;
       const f = [(a, b) => a || b, (a, b) => a && b, (a, b) => a && !b, (a, b) => b && !a, a => !a, (a, b) => !(a || b)][v.op];
-      const img = ctx.getImageData(0, 0, W, H), col = [176, 38, 58];
-      for (let y = 20; y < H - 20; y += 2) for (let x = 20; x < W - 20; x += 2) if (f(inA(x, y), inB(x, y))) for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) { const i = ((y + dy) * W + x + dx) * 4; img.data[i] = col[0]; img.data[i + 1] = col[1]; img.data[i + 2] = col[2]; img.data[i + 3] = 90; }
-      ctx.putImageData(img, 0, 0);
+      ctx.fillStyle = 'rgba(176,38,58,.35)'; for (let y = 20; y < H - 20; y += 2) { let x0 = -1; for (let x = 20; x <= W - 20; x += 2) { const on = x < W - 20 && f(inA(x, y), inB(x, y)); if (on && x0 < 0) x0 = x; if (!on && x0 >= 0) { ctx.fillRect(x0, y, x - x0, 2); x0 = -1; } } }
       ctx.strokeStyle = css('--ink'); ctx.lineWidth = 2; ctx.strokeRect(20, 20, W - 40, H - 40);
       ctx.beginPath(); ctx.arc(ax, cy, r, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(bx, cy, r, 0, 7); ctx.stroke();
       txt(ctx, 'A', ax - r * 0.6, cy - r * 0.6, C.blue, 22); txt(ctx, 'B', bx + r * 0.5, cy - r * 0.6, C.green, 22); txt(ctx, 'U', 30, 44, css('--muted'), 18);
@@ -149,7 +152,7 @@
       plot(ctx, x => (x < 0 || x > 2 * Math.PI) ? NaN : Math.sin(v.w * x), gx, cy, sx, W, C.red, 2.5);
       ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = css('--muted'); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(gx + th * sx, cy - Math.sin(v.w * th) * sx); ctx.stroke(); ctx.restore();
       ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(gx + th * sx, cy - Math.sin(v.w * th) * sx, 6, 0, 7); ctx.fill();
-      txt(ctx, '2π/ω', gx + 2 * Math.PI / v.w * sx - 12, cy + 18, css('--muted'), 12);
+      txt(ctx, '2π/ω', Math.min(W - 62, gx + 2 * Math.PI / v.w * sx - 12), cy + 20, css('--muted'), 12);
     },
     out: v => api.R('$\\theta=' + Math.round((v.th || 0) * 180 / Math.PI) + '°$<br><span style="color:' + C.red + '">$\\sin\\theta=' + fx(Math.sin(v.th || 0)) + '$</span><br><span style="color:' + C.blue + '">$\\cos\\theta=' + fx(Math.cos(v.th || 0)) + '$</span><br>$T=\\frac{2\\pi}{' + v.w + '}$')
   }) };
@@ -406,7 +409,7 @@
     title: tr(api, 'شحنة في مجال مغناطيسي: مسار دائري', 'Charge in a magnetic field: circular path', '带电粒子在磁场中做圆周运动'), anim: true,
     ctrls: [{ id: 'v', label: 'v', min: 1, max: 5, step: 0.5, val: 3 }, { id: 'B', label: 'B', min: 0.5, max: 3, step: 0.1, val: 1.5 }, { id: 'q', type: 'select', label: 'q', opts: ['+', '−'] }],
     draw(ctx, v, t, W, H) {
-      ctx.fillStyle = css('--muted'); for (let x = 30; x < W; x += 40) for (let y = 30; y < H; y += 40) { ctx.font = '14px sans-serif'; ctx.fillText('×', x, y); }
+      ctx.fillStyle = css('--muted'); for (let x = 30; x < W; x += 40) for (let y = 30; y < H; y += 40) { ctx.font = Math.round(14 * FS) + 'px sans-serif'; ctx.fillText('×', x, y); }
       const r = v.v / v.B * 40, w = v.v / r * 40 * 0.6, sg = v.q === 0 ? 1 : -1, cx = W / 2, cy = H / 2 + sg * r;
       ctx.strokeStyle = v.q === 0 ? C.red : C.blue; ctx.setLineDash([5, 5]); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); ctx.setLineDash([]);
       const a = -sg * Math.PI / 2 + sg * w * t, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
@@ -510,9 +513,9 @@
       const cx = 200, cy = H / 2; ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(cx, cy, 10, 0, 7); ctx.fill();
       for (let k = 1; k <= 6; k++) { ctx.strokeStyle = k === v.n ? C.gold : k === v.m ? C.blue : css('--line'); ctx.lineWidth = k === v.n || k === v.m ? 2.5 : 1; ctx.beginPath(); ctx.arc(cx, cy, k * 26, 0, 7); ctx.stroke(); }
       const m = Math.min(v.m, v.n - 1), ph = (t * 0.7) % 1, r = (ph < 0.5 ? v.n : m) * 26; ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(cx + r * Math.cos(t * 2), cy + r * Math.sin(t * 2), 6, 0, 7); ctx.fill();
-      const E = n => -13.6 / n / n, x0 = 400, sc = 17; ctx.strokeStyle = css('--ink'); ctx.lineWidth = 1.5;
-      for (let k = 1; k <= 6; k++) { const y = 40 - E(k) * sc; ctx.strokeStyle = k === v.n || k === m ? C.gold : css('--muted'); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + 180, y); ctx.stroke(); txt(ctx, 'n=' + k + '  ' + fx(E(k)) + ' eV', x0 + 186, y + 4, css('--muted'), 11); }
-      arrow(ctx, x0 + 90, 40 - E(v.n) * sc, x0 + 90, 40 - E(m) * sc, C.red, 2.5);
+      const E = n => -13.6 / n / n, x0 = 385, sc = 17; ctx.strokeStyle = css('--ink'); ctx.lineWidth = 1.5;
+      for (let k = 1; k <= 6; k++) { const y = 40 - E(k) * sc; ctx.strokeStyle = k === v.n || k === m ? C.gold : css('--muted'); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + 120, y); ctx.stroke(); if (k < 4) txt(ctx, 'n=' + k + '  ' + fx(E(k)) + ' eV', x0 + 126, y + 5, css('--muted'), 12); } txt(ctx, 'n = 4, 5, 6 …', x0 + 20, 26, css('--muted'), 12);
+      arrow(ctx, x0 + 60, 40 - E(v.n) * sc, x0 + 60, 40 - E(m) * sc, C.red, 2.5);
     },
     out: v => { const m = Math.min(v.m, v.n - 1), dE = 13.6 * (1 / m / m - 1 / v.n / v.n), lam = 1240 / dE;
       return api.R('$h\\nu=E_n-E_m=' + fx(dE) + '\\u{eV}$<br>$\\lambda=' + fx(lam, 0) + '\\u{nm}$<br>' + tr(api, 'عدد الخطوط من n', 'lines from n', '谱线条数') + ': $C_{' + v.n + '}^2=' + v.n * (v.n - 1) / 2 + '$', 'optics'); }
@@ -538,8 +541,8 @@
     ctrls: [{ id: 's', type: 'select', label: tr(api, 'المادة', 'Substance', '物质'), opts: ['H₂ (2)', 'O₂ (32)', 'H₂O (18)', 'CO₂ (44)', 'NaCl (58.5)', 'CaCO₃ (100)'] }, { id: 'm', label: 'm', min: 1, max: 200, val: 44, unit: ' g' }],
     draw(ctx, v, t, W, H) {
       const M = [2, 32, 18, 44, 58.5, 100][v.s], n = v.m / M, k = Math.min(60, Math.round(n * 20));
-      const steps = [['m', fx(v.m) + ' g'], ['n', fx(n) + ' mol'], ['N', (n * 6.02).toFixed(2) + '×10²³'], ['V', [0, 1, 3].includes(v.s) ? fx(n * 22.4) + ' L' : '—']];
-      steps.forEach(([a, b], i) => { const x = 30 + i * 150; ctx.fillStyle = [C.blue, C.green, C.violet, C.gold][i]; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, 40, 130, 70, 14) : ctx.rect(x, 40, 130, 70); ctx.fill(); txt(ctx, a, x + 12, 66, '#fff', 18); txt(ctx, b, x + 12, 96, '#fff', 15); if (i < 3) arrow(ctx, x + 132, 75, x + 148, 75, css('--ink'), 2); });
+      const steps = [['m', fx(v.m) + ' g'], ['n', fx(n) + ' mol'], ['N', (e => (n * 6.02 / Math.pow(10, e)).toFixed(2) + '×10' + String(23 + e).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]))(Math.floor(Math.log10(Math.max(1e-9, n * 6.02))))], ['V', [0, 1, 3].includes(v.s) ? fx(n * 22.4) + ' L' : '—']];
+      steps.forEach(([a, b], i) => { const x = 30 + i * 150; ctx.fillStyle = [C.blue, C.green, C.violet, C.gold][i]; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, 40, 130, 70, 14) : ctx.rect(x, 40, 130, 70); ctx.fill(); txt(ctx, a, x + 12, 66, '#fff', 18); txt(ctx, b, x + 8, 96, '#fff', 13); if (i < 3) arrow(ctx, x + 132, 75, x + 148, 75, css('--ink'), 2); });
       for (let i = 0; i < k; i++) { ctx.fillStyle = C.green; ctx.beginPath(); ctx.arc(60 + (i % 15) * 36, 160 + Math.floor(i / 15) * 36, 12, 0, 7); ctx.fill(); }
     },
     out: v => { const M = [2, 32, 18, 44, 58.5, 100][v.s]; return api.R('$n=\\frac{m}{M}=\\frac{' + v.m + '}{' + M + '}=' + fx(v.m / M) + '\\u{mol}$<br>$N=nN_A$<br>' + tr(api, 'الحجم للغازات فقط: V = 22.4 n', 'Volume only for gases: V = 22.4 n', '气体体积 V=22.4n'), 'chem'); }

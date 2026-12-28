@@ -203,7 +203,7 @@ html[lang="en"] .formula .f small { font-family: var(--font-en); }
 .sim-h .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); animation: pulse 1.6s infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 7px transparent; } }
 .sim-body { display: grid; grid-template-columns: minmax(0, 1fr) 240px; }
-.sim canvas, .sim svg.sv { width: 100%; height: auto; display: block; background: var(--card); touch-action: none; }
+.sim canvas, .sim svg.sv { width: 100%; height: auto; display: block; background: var(--card); touch-action: pan-y; }
 .sim-ctrl { padding: 14px; border-inline-start: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; background: var(--card-2); font-size: 14px; }
 .sim-ctrl label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
 .sim-ctrl label span.v { font-family: var(--font-math); color: var(--crimson); font-weight: 700; }
@@ -285,6 +285,7 @@ html[lang="en"] .formula .f small { font-family: var(--font-en); }
 .flash-b { transform: rotateY(180deg); background: var(--gold-soft); }
 .zh { font-family: var(--font-zh); }
 .py { color: var(--muted); font-family: var(--font-en); }
+html.py-off:not(.py-keep) :is(.py, .vc-py:not(.big), .cx-kw i, small[lang="zh-Latn"]) { display: none; }
 
 /* ---------- Math rendering ---------- */
 .m { font-family: var(--font-math); display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 .06em; vertical-align: middle; unicode-bidi: isolate; font-size: 1.06em; line-height: 1.5; }

@@ -95,7 +95,7 @@
       const pos = v.s < 2, inc = v.s % 2 === 1;
       ctx.fillStyle = C.gold; for (let px = 110; px < W - 10; px += 1) { const x = (px - ox) / sc, val = f(x); if (isFinite(val) && (pos ? val > 0 : val < 0)) ctx.fillRect(px, y - 4, 1.2, 8); }
       [[v.p, inc && v.p !== v.q], [v.q, false]].forEach(([r, closed]) => { ctx.beginPath(); ctx.arc(X(r), y, 6, 0, 7); ctx.fillStyle = closed ? C.gold : css('--card'); ctx.fill(); ctx.strokeStyle = C.gold; ctx.lineWidth = 2.5; ctx.stroke(); txt(ctx, api.N(r), X(r), y + 24, css('--ink'), 13, 'center'); });
-      txt(ctx, '+', 14, 120 + 70, C.green, 18); txt(ctx, '−', 34, 120 + 70, C.red, 18);
+      txt(ctx, '+', 14, 206, C.green, 18); txt(ctx, '−', 44, 206, C.red, 18);
     },
     out: v => { const op = ['>', '\\ge', '<', '\\le'][v.s]; if (v.p === v.q) return RR(api, tr(api, 'اجعل p ≠ q', 'Make p ≠ q', '令 p≠q'));
       const lo = Math.min(v.p, v.q), hi = Math.max(v.p, v.q), pos = v.s < 2, inc = v.s % 2 === 1;
@@ -425,7 +425,7 @@
 
   /* ---------- sequences: index-sum property ---------- */
   S.seqprop = { mount: (el, api) => lab(el, api, {
-    title: tr(api, 'خاصية الأدلة: إذا m + n = p + q فإن aₘ + aₙ = aₚ + a_q', 'Index property: m + n = p + q ⇒ aₘ + aₙ = aₚ + a_q', '下标和性质：m+n=p+q ⇒ aₘ+aₙ=aₚ+a_q'),
+    title: tr(api, 'خاصية الأدلة: إذا m + n = p + q فإن aₘ + aₙ = aₚ + a(q)', 'Index property: m + n = p + q ⇒ aₘ + aₙ = aₚ + a(q)', '下标和性质：m+n=p+q ⇒ aₘ+aₙ=aₚ+a(q)'),
     ctrls: [{ id: 'a1', label: 'a₁', min: -5, max: 5, val: 2 }, { id: 'd', label: 'd', min: -2, max: 3, step: 0.5, val: 1.5 }, { id: 'm', label: 'm', min: 1, max: 12, val: 2 }, { id: 'n', label: 'n', min: 1, max: 12, val: 10 }, { id: 'p', label: 'p', min: 1, max: 12, val: 5 }],
     draw(ctx, v, t, W, H) {
       const N = 12, a = i => v.a1 + (i - 1) * v.d, q = v.m + v.n - v.p, bw = (W - 60) / N, mx = Math.max(1, ...Array.from({ length: N }, (_, i) => Math.abs(a(i + 1)))), oy = H / 2 + 30, s2 = (H / 2 - 40) / mx;

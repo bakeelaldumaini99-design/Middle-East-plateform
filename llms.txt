@@ -2,7 +2,7 @@
 
 > Free trilingual (Arabic, English, Chinese) preparation for the CSCA (China Scholastic Competency Assessment, 来华留学本科入学学业水平测试) — the admission test for international undergraduate applicants to Chinese universities — plus guides to scholarships and study abroad. Independent platform; not affiliated with the CSCA organizer (China Scholarship Council).
 
-Live numbers (computed from the platform's question bank, updated 2026-12-28): 10140 questions with explanations (Mathematics 3500, Physics 2608, Chemistry 2008, Professional Chinese 2024), 21 past-session and official mock papers, 59 syllabus lessons in 23 units, 75 interactive simulations, 200 trilingual science terms. Machine-readable: https://middleeast.stream/csca/guide/stats.json
+Live numbers (computed from the platform's question bank, updated 2026-12-28): 10140 questions with explanations (Mathematics 3500, Physics 2608, Chemistry 2008, Professional Chinese 2024), 21 past-session and official mock papers, 59 syllabus lessons in 23 units, 85 interactive simulations, 200 trilingual science terms. Machine-readable: https://middleeast.stream/csca/guide/stats.json
 
 ## CSCA guide (English)
 - [The complete CSCA exam guide](https://middleeast.stream/csca/guide/en/): Everything about the CSCA (China Scholastic Competency Assessment): subjects, format, registration, plus a free bank of 10,140 solved questions and mock exams in English, Arabic and Chinese.
@@ -21,7 +21,7 @@ Live numbers (computed from the platform's question bank, updated 2026-12-28): 1
 - [Common mistakes in the CSCA](https://middleeast.stream/csca/guide/en/common-mistakes/): 58 common traps in CSCA Mathematics, Physics, Chemistry and Chinese, with a practical tip for every lesson.
 - [Free CSCA practice sets](https://middleeast.stream/csca/guide/en/free-practice/): Free practice sets built from real CSCA session questions: 10 per subject, answer key at the end, no sign-up needed.
 - [CSCA frequently asked questions](https://middleeast.stream/csca/guide/en/faq/): Sourced answers about the CSCA: subjects, language, fees, dates, results and which subjects each major needs.
-- [What the platform offers for CSCA preparation](https://middleeast.stream/csca/guide/en/about-platform/): Verified, automatically computed numbers: 10,140 explained questions, 21 papers, 59 lessons, 75 simulations, an on-device AI study assistant and three languages.
+- [What the platform offers for CSCA preparation](https://middleeast.stream/csca/guide/en/about-platform/): Verified, automatically computed numbers: 10,140 explained questions, 21 papers, 59 lessons, 85 simulations, an on-device AI study assistant and three languages.
 
 ## دليل CSCA (العربية)
 - [دليل اختبار CSCA الشامل](https://middleeast.stream/csca/guide/)
