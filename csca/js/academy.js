@@ -458,7 +458,7 @@
         const r = signup ? await sb.auth.signUp({ email, password, options: { data: { full_name: name } } }) : await sb.auth.signInWithPassword({ email, password });
         if (r.error) throw r.error;
         if (!r.data.session) { msg.style.color = 'var(--ok)'; msg.textContent = X3('تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول.', 'Check your e-mail to confirm the account, then sign in.', '请到邮箱确认账号后再登录。'); q('eGo').disabled = false; return; }
-        const u = r.data.user; onDone({ sub: u.id, name: name || (u.user_metadata && u.user_metadata.full_name) || u.email, email: u.email, picture: '' });
+        const u = r.data.user; onDone({ sub: u.id, name: name || (u.user_metadata && u.user_metadata.full_name) || (u.email || '').split('@')[0], email: u.email, picture: '' });
       } catch (e) {
         q('eGo').disabled = false;
         msg.textContent = /Invalid login/i.test(e.message) ? X3('البريد أو كلمة المرور غير صحيحة.', 'Wrong e-mail or password.', '邮箱或密码错误。') : /already/i.test(e.message) ? X3('هذا البريد مسجّل مسبقًا — سجّل الدخول.', 'This e-mail already has an account — sign in.', '该邮箱已注册，请登录。') : (e.message || X3('تعذّر الدخول', 'Could not sign in', '登录失败'));

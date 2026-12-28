@@ -139,8 +139,8 @@ html[dir="rtl"] .lp-go .i, [dir="rtl"] .lp-go .i { transform: scaleX(-1); }
 .dlg h2 { margin: 0 0 6px; font-size: 21px; }
 .dlg .x { position: absolute; inset-inline-end: 12px; top: 12px; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 6px; border-radius: 8px; }
 .dlg .x:hover { background: var(--card-2); }
-.dlg .ac-login { display: grid; gap: 10px; margin-top: 14px; }
-.dlg .ac-login input { padding: 11px 12px; }
+.dlg .ac-login { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 14px; max-width: none; }
+.dlg .ac-login input { padding: 11px 12px; width: 100%; min-width: 0; box-sizing: border-box; }
 .dlg .ac-login .hidden { display: none; }
 .dlg-sep { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; margin: 16px 0; }
 .dlg-sep::before, .dlg-sep::after { content: ""; flex: 1; height: 1px; background: var(--line); }

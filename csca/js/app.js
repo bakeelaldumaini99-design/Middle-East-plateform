@@ -22,10 +22,10 @@
   let resumedOnce = false;
   function rk(k) { return 'meep:resume:' + k + ':' + ((typeof user !== 'undefined' && user && user.sub) || 'guest'); }
   function rmKey(k) { try { localStorage.removeItem(rk(k)); } catch (e) { } safeSet(rk(k + 'End'), Date.now()); rsTouch(); }
-  function rsSet(k, v) { if (v && typeof v === 'object') v.ts = Date.now(); safeSet(rk(k), v); rsTouch(); }
-  function rsTouch() { safeSet(rk('ts'), Date.now()); cloudChanged(); }
+  function rsSet(k, v) { if (v && typeof v === 'object') v.ts = Date.now(); safeSet(rk(k), v); rsTouch(k === 'last'); }
+  function rsTouch(light) { safeSet(rk('ts'), Date.now()); cloudChanged(light); }
   addEventListener('online', () => cloudChanged());
-  function cloudChanged() { if (window.MEPAccount && typeof user !== 'undefined' && user && user.cloud) MEPAccount.changed('csca'); }
+  function cloudChanged(light) { if (typeof user === 'undefined' || !user) return; if (user.cloud) { if (window.MEPAccount) MEPAccount.changed('csca'); } else if (window.MEEP_SYNC) MEEP_SYNC.changed(light === true); }
   let scrollT = null;
   window.addEventListener('scroll', () => { if (scrollT) return; scrollT = setTimeout(() => { scrollT = null; if (typeof user !== 'undefined' && user) { rsSet(('last'), { h: location.hash, y: Math.round(window.scrollY) }); if (D) lessonPos(); } }, 400); }, { passive: true });
   function savePrefs() { safeSet(PREF_KEY, prefs); }
@@ -216,7 +216,7 @@
     <div class="gate">
       <section class="gate-art">
         <div class="row" style="justify-content:space-between;position:relative;z-index:1">
-          <div class="brand"><img src="../assets/brand/meep-mark.webp" alt="MEEP"><div><b>${t('brand')}</b><small>${t('brandSub')}</small></div></div>
+          <div class="brand"><img src="../assets/brand/meep-mark-180.webp" alt="MEEP"><div><b>${t('brand')}</b><small>${t('brandSub')}</small></div></div>
           ${langPills()}
         </div>
         <svg class="gate-orbit" viewBox="0 0 400 400" aria-hidden="true">
@@ -237,7 +237,7 @@
       </section>
       <section class="gate-form">
         <div class="gate-card">
-          <img class="logo-lg" src="../assets/brand/meep-mark.webp" alt="MEEP">
+          <img class="logo-lg" src="../assets/brand/meep-mark-180.webp" alt="MEEP">
           <h2>${t('brand')}</h2>
           <div class="muted" style="font-weight:700;color:var(--gold)">${t('brandSub')}</div>
           <div class="gate-resume"><b>${L('↩ كمّل من حيث توقفت', '↩ Pick up where you left off', '↩从上次停下的地方继续')}</b><span>${L('كل ما تحله يُحفظ تلقائياً: الدروس، والأسئلة، والاختبار الذي لم تكمله بوقته المتبقي.', 'Everything is saved automatically: lessons, questions, and any unfinished exam with its remaining time.', '一切自动保存：课程、题目，以及未完成考试的剩余时间。')}</span></div>
@@ -279,10 +279,11 @@
   function decodeJwt(tok) {
     try { const b = tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(atob(b).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''))); } catch (e) { return null; }
   }
-  function signIn(u) { user = u; safeSet('meep:session', u); loadData(); act('l', 0); saveData(); if (!location.hash || location.hash === '#/' || location.hash === '#') location.hash = '#/home'; boot(); }
+  function signIn(u) { if (!u.preview && !u.cloud && window.MEEP_UI) MEEP_UI.copyGuestTo(u.sub); user = u; safeSet('meep:session', u); loadData(); act('l', 0); saveData(); if (!location.hash || location.hash === '#/' || location.hash === '#') location.hash = '#/home'; boot(); }
   window.MEEP_SIGNIN = u => signIn(u);
+  const inAccount = () => !!(user && (user.cloud || (window.MEEP_SYNC && MEEP_SYNC.mine())));
   function signOut() {
-    if (window.MEEP_ACADEMY) MEEP_ACADEMY.onSignOut();
+    if (window.MEEP_ACADEMY) { const saved = window.MEEP_SYNC && MEEP_SYNC.mine() ? Promise.race([MEEP_SYNC.now(), new Promise(r => setTimeout(r, 6000))]) : null; if (saved) { toast(T3('جارٍ حفظ تقدمك…', 'Saving your progress…', '正在保存进度…')); saved.then(() => MEEP_ACADEMY.onSignOut()).then(localSignOut, localSignOut); return; } MEEP_ACADEMY.onSignOut(); }
     if (user && user.cloud && window.MEPAccount && MEPAccount.user()) { MEPAccount.signOut(); return; } // يكمل عبر onSignOut
     localSignOut();
   }
@@ -303,8 +304,14 @@
     ['prac', 'mock'].forEach(k => { const end = Math.max(l[k + 'End'] || 0, r[k + 'End'] || 0), v = pick(k); if (end) o[k + 'End'] = end; if (v && (v.ts || 0) > end) o[k] = v; });
     return o;
   }
+  function sinceReset(x, t) {
+    const o = { ans: {}, les: {}, act: {}, mocks: (x.mocks || []).filter(m => m.date > t), xp: 0, plan: null, last: null, prof: x.prof, goal: x.goal, rst: t };
+    Object.keys(x.ans || {}).forEach(k => { if ((x.ans[k][1] || 0) > t) o.ans[k] = x.ans[k]; });
+    return o;
+  }
   function mergeD(a, b) {
     a = a || {}; b = b || {};
+    if ((a.rst || 0) !== (b.rst || 0)) { if ((a.rst || 0) > (b.rst || 0)) b = sinceReset(b, a.rst); else a = sinceReset(a, b.rst); } // «إعادة ضبط التقدم» على جهاز تسري على بقية الأجهزة
     const o = Object.assign({}, b, a);
     o.ans = Object.assign({}, b.ans || {}); Object.keys(a.ans || {}).forEach(k => { const x = a.ans[k], y = o.ans[k]; if (!y || (x[1] || 0) >= (y[1] || 0)) o.ans[k] = x; });
     o.les = Object.assign({}, b.les || {}, a.les || {});
@@ -313,7 +320,9 @@
     o.xp = Math.max(a.xp || 0, b.xp || 0);
     o.certPass = Object.assign({}, b.certPass || {}); Object.keys(a.certPass || {}).forEach(k => { const x = a.certPass[k], y = o.certPass[k]; if (!y || x.score > y.score) o.certPass[k] = x; });
     o.at = Object.assign({}, b.at || {}); Object.keys(a.at || {}).forEach(k => { const x = a.at[k], y = o.at[k]; if (!y || (x.ts || 0) >= (y.ts || 0)) o.at[k] = x; });
-    o.plan = a.plan || b.plan || null;
+    const pt = x => x.plan ? x.plan.adjusted || x.plan.t || Date.parse(x.plan.start) || 1 : 0, px = Math.max(a.planX || 0, b.planX || 0), pn = pt(a) >= pt(b) ? a : b, po = pn === a ? b : a;
+    o.planX = px || undefined; o.plan = pt(pn) > px ? pn.plan : null;
+    if (o.plan && po.plan && po.plan.start === o.plan.start && po.plan.done) o.plan = Object.assign({}, o.plan, { done: Object.assign({}, po.plan.done, o.plan.done) });
     if (window.MEEP_ENGINE) MEEP_ENGINE.merge(o, a, b);
     return o;
   }
@@ -323,7 +332,7 @@
     if (!safeGet(key)) {
       const prevSub = user && !user.cloud ? user.sub : 'preview';
       const old = safeGet('meep:u:' + prevSub);
-      if (old) {
+      if (old && (prevSub !== 'preview' || !window.MEEP_UI || MEEP_UI.guestFree(sub, JSON.stringify(old)))) {
         safeSet(key, old);
         RES_KEYS.forEach(k => { const v = safeGet('meep:resume:' + k + ':' + prevSub); if (v != null) safeSet('meep:resume:' + k + ':' + sub, v); });
       }
@@ -332,21 +341,22 @@
     const nu = { sub, name: md.full_name || (u.email || '').split('@')[0], email: u.email || '', picture: u.picture || '', cloud: true };
     if (user && user.sub === sub) { user = nu; safeSet('meep:session', nu); }
     else { user = nu; safeSet('meep:session', nu); loadData(); if (!location.hash || location.hash === '#/' || location.hash === '#') location.hash = '#/home'; boot(); }
-    MEPAccount.register('csca', {
+    MEPAccount.register('csca', Object.assign({ onSignOut: () => { if (user && user.cloud) localSignOut(); } }, STATE));
+  }
+  /* ما يُحفظ في حساب الطالب، وكيف يُدمج مع نسخة جهاز آخر */
+  const STATE = {
       get: () => ({ d: D, r: resumeBlob() }),
-      set: o => {
+      set: (o, calm) => {
         D = Object.assign({ ans: {}, les: {}, act: {}, mocks: [], plan: null, xp: 0, last: null }, o.d || {});
         safeSet(dataKey(), D);
         const r = o.r || {}; RES_KEYS.forEach(k => { try { if (r[k] != null) localStorage.setItem(rk(k), JSON.stringify(r[k])); else localStorage.removeItem(rk(k)); } catch (e) { } });
         const h = location.hash || '';
-        if (!/^#\/mock\//.test(h)) route();
+        if (!(calm ? /^#\/(mock|practice|lesson|adaptive|placement|scan|admin|studio|vocab|settings)/ : /^#\/mock\//).test(h)) route();
       },
       merge: (l, r) => {
         return { d: mergeD(l && l.d, r && r.d), r: mergeResume(l && l.r, r && r.r) };
-      },
-      onSignOut: () => { if (user && user.cloud) localSignOut(); }
-    });
-  }
+      }
+  };
   if (window.MEPAccount) {
     MEPAccount.onChange(u => { if (u && (!user || user.sub !== 'sb:' + u.id)) cloudSignIn(u); });
     MEPAccount.ready.then(u => {
@@ -368,7 +378,7 @@
     $('#root').innerHTML = `
     <div class="shell">
       <aside class="side" id="side">
-        <a class="brand" href="#/home"><img src="../assets/brand/meep-mark.webp" alt="MEEP"><div><b>${t('brand')}</b><small>${t('brandSub')}</small></div></a>
+        <a class="brand" href="#/home"><img src="../assets/brand/meep-mark-180.webp" alt="MEEP"><div><b>${t('brand')}</b><small>${t('brandSub')}</small></div></a>
         <nav class="nav" id="nav">
           ${window.MEEP_UI ? MEEP_UI.nav() : nav.slice(0, 1).map(navItem).join('') + '<div class="nav-cap">' + t('subjects') + '</div>' + nav.slice(1, 5).map(n => navItem(n, cnt(n[3]))).join('') + '<div class="nav-cap">CSCA</div>' + nav.slice(5).map(n => navItem(n)).join('')}
         </nav>
@@ -384,10 +394,10 @@
           <div class="search"><input id="q" placeholder="${t('search')}" autocomplete="off"><div class="search-res hidden" id="qres"></div></div>
           <div class="top-right">
             ${langPills()}
-            <button type="button" class="user-chip" id="accChip" data-mep-acc style="cursor:pointer;font:inherit;color:inherit" title="${user.cloud ? esc(user.email) : (prefs.lang === 'ar' ? 'احفظ تقدمك في حساب ليظهر على كل الأجهزة' : prefs.lang === 'zh' ? '登录账户以同步进度' : 'Save your progress to an account')}">${user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ph">' + ICO(user.cloud ? 'cloud' : 'user') + '</span>'}<span>${esc(user.name)}${user.cloud ? '' : ' · ' + (prefs.lang === 'ar' ? 'احفظ تقدمك' : prefs.lang === 'zh' ? '保存进度' : 'Save progress')}</span></button>
+            <button type="button" class="user-chip" id="accChip" data-mep-acc style="cursor:pointer;font:inherit;color:inherit" title="${inAccount() ? esc(user.email) : (prefs.lang === 'ar' ? 'احفظ تقدمك في حساب ليظهر على كل الأجهزة' : prefs.lang === 'zh' ? '登录账户以同步进度' : 'Save your progress to an account')}">${user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ph">' + ICO(inAccount() ? 'cloud' : 'user') + '</span>'}<span>${esc(user.name)}${inAccount() ? '' : ' · ' + (prefs.lang === 'ar' ? 'احفظ تقدمك' : prefs.lang === 'zh' ? '保存进度' : 'Save progress')}</span></button>
             <button type="button" class="btn ghost sm asst-top" id="asstBtn" title="${prefs.lang === 'ar' ? 'المساعد' : prefs.lang === 'zh' ? '学习助手' : 'Assistant'}" aria-label="${prefs.lang === 'ar' ? 'المساعد' : prefs.lang === 'zh' ? '学习助手' : 'Assistant'}">${ICO('chat')}</button>
             <button type="button" class="btn ghost sm" id="readBtn" title="${T3('حجم الخط ووضع التركيز', 'Text size and focus mode', '字号与专注模式')}" aria-label="${T3('حجم الخط ووضع التركيز', 'Text size and focus mode', '字号与专注模式')}" aria-expanded="false">${ICO('textsize')}</button>
-            <button type="button" class="btn ghost sm" id="themeBtn" title="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}" aria-label="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}">${ICO(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}</button>
+            <button type="button" class="btn ghost sm" id="themeBtn" title="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}" aria-label="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}">${ICO((document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : '')) === 'dark' ? 'sun' : 'moon')}</button>
             <button type="button" class="btn ghost sm" id="viewBtn" title="${desk() ? (prefs.lang === 'ar' ? 'عرض الجوال' : prefs.lang === 'zh' ? '手机视图' : 'Phone view') : (prefs.lang === 'ar' ? 'عرض الكمبيوتر' : prefs.lang === 'zh' ? '电脑视图' : 'Computer view')}">${ICO(desk() ? 'phone' : 'desktop')}</button>
             <button class="btn ghost sm" id="outBtn" title="${t('signOut')}" aria-label="${t('signOut')}">${ICO('logout')}</button>
           </div>
@@ -407,7 +417,7 @@
     $('#viewBtn').onclick = () => { try { localStorage.setItem('mep-view', desk() ? 'phone' : 'desk'); } catch (e) {} location.reload(); };
     $('#accChip').onclick = () => { if (window.MEEP_UI) MEEP_UI.accountDialog(false); else if (window.MEPAccount) MEPAccount.open(); };
     $('#asstBtn').onclick = () => { if (window.Assistant && Assistant.toggle) Assistant.toggle(); };
-    $('#themeBtn').onclick = () => { const dark = document.documentElement.dataset.theme === 'dark'; prefs.theme = dark ? 'light' : 'dark'; savePrefs(); applyPrefs(); $('#themeBtn').innerHTML = ICO(dark ? 'moon' : 'sun'); };
+    $('#themeBtn').onclick = () => { const now = document.documentElement.dataset.theme, dark = now ? now === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; prefs.theme = dark ? 'light' : 'dark'; savePrefs(); applyPrefs(); $('#themeBtn').innerHTML = ICO(dark ? 'moon' : 'sun'); };
     $('#readBtn').onclick = e => { e.stopPropagation(); readMenu($('#readBtn')); };
     if (prefs.focus) focusExit();
     $('#menuBtn').onclick = () => toggleSide(true);
@@ -836,6 +846,15 @@
         </section>`).join('')}`;
   }
 
+  /* three solved examples for a lesson, easy to hard: questions solved again by an independent method first, a different idea each time */
+  function gradedExamples(qs) {
+    const con = q => (q.gen && q.gen.c) || q.c || q.id, out = [], used = {};
+    [[1], [2], [3, 4]].forEach(ds => {
+      const c = qs.filter(q => ds.includes(q.d) && !q.img && q.q && q.q[prefs.lang] !== undefined || ds.includes(q.d) && !q.img && q.q && q.q.en).filter(q => !out.includes(q)).sort((a, b) => (b.v ? 1 : 0) - (a.v ? 1 : 0) || (used[con(a)] ? 1 : 0) - (used[con(b)] ? 1 : 0) || a._i - b._i);
+      if (c.length) { out.push(c[0]); used[con(c[0])] = 1; }
+    });
+    return out;
+  }
   function vLesson(lid, v, params) {
     v = v || $('#view');
     const focusK = params && params.get ? params.get('k') : '';
@@ -847,6 +866,8 @@
     const list = c.ki ? (c.ki[prefs.lang] || c.ki.en || []) : [];
     const allL = s.units.flatMap(x => x.lessons); const idx = allL.indexOf(l);
     const qs = BANK.filter(q => q.l === lid);
+    const pick = qs.slice().sort((a, b) => (a.src && a.src.k !== 'trial' ? 0 : 1) - (b.src && b.src.k !== 'trial' ? 0 : 1)).slice(0, 5);
+    const graded = gradedExamples(qs.filter(q => !pick.includes(q)));
     const sec = [];
     const atPrev = (D.at || {})[l.s];
     const resumeP = !focusK && atPrev && atPrev.l === lid && !D.les[lid] && atPrev.p > .03 ? atPrev.p : 0, resumeSec = resumeP ? atPrev.sec : '';
@@ -865,6 +886,7 @@
           ${lsecHTML(lid, c, ctx, s)}
           ${c.extra ? '<div class="card">' + (typeof c.extra === 'function' ? c.extra(prefs.lang) : R(L(c.extra), ctx)) + '</div>' : ''}
           ${c.tip || c.trap ? '<div class="grid g2" style="margin-bottom:16px">' + (c.tip ? '<div class="callout tip"><span class="ic">💡</span><div><b>' + t('tip') + '</b><br>' + R(L(c.tip), ctx) + '</div></div>' : '') + (c.trap ? '<div class="callout trap"><span class="ic">⚠️</span><div><b>' + t('trap') + '</b><br>' + R(L(c.trap), ctx) + '</div></div>' : '') + '</div>' : ''}
+          ${graded.length ? '<div class="card" id="s-gr"><h3>✎ ' + T3('أمثلة محلولة متدرجة', 'Solved examples, step by step in level', '分级例题') + '</h3><p class="muted" style="font-size:14px">' + (graded.every(q => q.v) ? T3('حُلّ كل مثال منها آليًا بطريقة مستقلة وطابقت النتيجة الإجابة. اقرأ السؤال وحاول أولًا، ثم افتح الحل.', 'Each was solved again automatically by an independent method and the result matched. Read the question and try it first, then open the solution.', '每道例题均经独立程序复算且结果一致。先读题自己做，再看解答。') : T3('فُحصت آليًا. اقرأ السؤال وحاول أولًا، ثم افتح الحل.', 'Checked automatically. Read the question and try it first, then open the solution.', '均经自动检查。先读题自己做，再看解答。')) + '</p><div id="lgr"></div></div>' : ''}
           <div class="card" id="s-q"><div class="row" style="justify-content:space-between"><h3 style="margin:0">✍️ ${t('lessonQuiz')}</h3><span class="muted">${N(qs.length)} ${t('questions')}</span></div><div id="lq" style="margin-top:14px"></div></div>
           <div class="row" style="justify-content:space-between;margin-top:8px">
             ${idx > 0 ? '<a class="btn ghost" href="#/lesson/' + allL[idx - 1].id + '">' + (prefs.lang === 'ar' ? '→ ' : '← ') + L(allL[idx - 1].title) + '</a>' : '<span></span>'}
@@ -880,6 +902,7 @@
             ${l.sim ? '<a href="#" data-go="s-sim">◉ ' + t('interactive') + '</a>' : ''}
             ${c.ex ? '<a href="#" data-go="s-ex">✎ ' + t('example') + '</a>' : ''}
             ${(c.sec || []).map((x, i) => '<a href="#" data-go="k-' + x.k + '" class="tsec">' + N(i + 1) + '. ' + R(L(x.t), ctx) + '</a>').join('')}
+            ${graded.length ? '<a href="#" data-go="s-gr">✎ ' + T3('أمثلة متدرجة', 'Graded examples', '分级例题') + '</a>' : ''}
             <a href="#" data-go="s-q">✍️ ${t('lessonQuiz')}</a>
           </div>
           <div style="margin-top:14px">${ring(lessonStats(lid).acc, s.color)}</div>
@@ -893,7 +916,10 @@
     mountLsims(v, ctx);
     if (focusK) setTimeout(() => { const el = document.getElementById('k-' + focusK); if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('lsec-hit'); setTimeout(() => el.classList.remove('lsec-hit'), 2600); } }, 60);
     // quiz: first 5 (prefer exam questions first)
-    const pick = qs.slice().sort((a, b) => (a.src && a.src.k !== 'trial' ? 0 : 1) - (b.src && b.src.k !== 'trial' ? 0 : 1)).slice(0, 5);
+    const gr = $('#lgr'); if (gr) graded.forEach((q, i) => {
+      const x = document.createElement('details'); x.className = 'lgr'; x.innerHTML = '<summary><span class="lgr-h"><b>' + T3('مثال ', 'Example ', '例') + N(i + 1) + '</b>' + diffPill(q) + '</span><span class="lgr-q">' + qStem(q) + '</span><span class="lgr-o">' + ICO('eye') + ' ' + T3('الخيارات والحل', 'Options and solution', '选项与解答') + '</span></summary>'; gr.appendChild(x);
+      x.addEventListener('toggle', () => { if (x.open && !x.querySelector('.qcard')) x.appendChild(questionCard(q, { num: i + 1, review: { sel: null } })); });
+    });
     const box = $('#lq');
     if (!pick.length) box.innerHTML = '<p class="muted">—</p>';
     pick.forEach((q, i) => { const c2 = questionCard(q, { num: i + 1 }); c2.style.marginBottom = '12px'; box.appendChild(c2); });
@@ -1109,7 +1135,7 @@
         <div>${d.tasks.map((x, j) => taskRow(Object.assign({ key: i + ':' + j }, x))).join('')}</div></div>`; }).join('')}</div>`;
     $$('.pday .task', v).forEach(el => { el.style.padding = '6px 0'; el.style.fontSize = '13.5px'; const g = $('.btn', el); if (g) g.remove(); });
     bindTasks(v);
-    $('#rp', v).onclick = () => { if (confirm(t('resetPlan') + '?')) { D.plan = null; saveData(); vPlan(v); } };
+    $('#rp', v).onclick = () => { if (confirm(t('resetPlan') + '?')) { D.plan = null; D.planX = Date.now(); saveData(); vPlan(v); } };
     const td = $('.pday.today', v); if (td) setTimeout(() => td.scrollIntoView({ block: 'center' }), 50);
   }
 
@@ -1163,13 +1189,13 @@
     $$('#pyn button', v).forEach(b => b.onclick = () => { prefs.py = +b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
     $$('#fsz button', v).forEach(b => b.onclick = () => { prefs.fs = +b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
     $('#shr', v).onchange = e => { prefs.share = e.target.checked; savePrefs(); if (!prefs.share) safeSet('meep:tally', { q: [], l: [] }); toast('✓'); };
-    $('#rs', v).onclick = () => { if (confirm(t('resetConfirm'))) { try { localStorage.removeItem(dataKey()); } catch (e) { } loadData(); saveData(); if (window.MEPAccount && user && user.cloud) MEPAccount.pushNow('csca'); toast('✓'); } };
+    $('#rs', v).onclick = () => { if (confirm(t('resetConfirm'))) { try { localStorage.removeItem(dataKey()); } catch (e) { } loadData(); D.rst = Date.now(); saveData(); if (window.MEPAccount && user && user.cloud) MEPAccount.pushNow('csca'); else if (window.MEEP_SYNC) MEEP_SYNC.now(); toast('✓'); } };
   }
   function vAbout(v) {
     const c = bankCounts();
     const ex = Object.keys(EXAMS).map(k => ({ k, e: EXAMS[k], n: (DATA.n.byExam || {})[k] || 0 })).filter(x => x.n);
     v.innerHTML = `<div class="crumbs"><a href="#/home">${t('home')}</a> / ${t('about')}</div>
-      <div class="hero"><div class="row" style="gap:18px"><img src="../assets/brand/meep-mark.webp" alt="MEEP" style="width:86px;height:86px;object-fit:contain;position:relative"><div><h1 style="margin:0">${t('brand')}</h1><div style="color:var(--gold-2);font-weight:800">${t('brandSub')}</div><p style="margin:6px 0 0">${t('tagline')}</p></div></div></div>
+      <div class="hero"><div class="row" style="gap:18px"><img src="../assets/brand/meep-mark-180.webp" alt="MEEP" style="width:86px;height:86px;object-fit:contain;position:relative"><div><h1 style="margin:0">${t('brand')}</h1><div style="color:var(--gold-2);font-weight:800">${t('brandSub')}</div><p style="margin:6px 0 0">${t('tagline')}</p></div></div></div>
       <div class="grid g2" style="margin-top:18px">
         <div class="card"><h3>${t('designerRole')}</h3><a class="fd-card" href="..${MEEP_FOUNDER.page[prefs.lang]}">${MEEP_FOUNDER.svg(64)}<span><b>${MEEP_FOUNDER.name(prefs.lang)}</b><small>${prefs.lang === 'en' ? MEEP_FOUNDER.ar : MEEP_FOUNDER.en}</small><i>${L(MEEP_FOUNDER.title)}</i></span></a>
           <p class="muted" style="margin-top:12px">${t('founder')} · ${t('contact')}: <a href="tel:${CFG.founderPhone.replace(/\s/g, '')}" dir="ltr">${CFG.founderPhone}</a> · <a href="${CFG.founderWhatsApp}" target="_blank" rel="noopener">WhatsApp ↗</a></p>
@@ -1188,7 +1214,7 @@
     if (!user) { document.documentElement.classList.remove('has-ses'); if (!(window.MEEP_UI && MEEP_UI.landing())) renderGate(); return; }
     document.documentElement.classList.add('has-ses');
     loadData();
-    if (window.MEEP_CLOUD && !boot.cloud) { boot.cloud = 1; MEEP_CLOUD.start(); }
+    if (window.MEEP_CLOUD && !boot.cloud) { boot.cloud = 1; MEEP_CLOUD.start(); } if (window.MEEP_SYNC && user && boot.sync !== user.sub) { boot.sync = user.sub; MEEP_SYNC.start(); }
     renderShell();
     let restoreY = 0;
     if (!resumedOnce) {
@@ -1207,7 +1233,7 @@
   }
   window.addEventListener('hashchange', route);
   const weak = () => Object.values(CUR.lessonById).map(l => ({ l, st: lessonStats(l.id) })).filter(x => x.st.attempted >= 2).map(x => ({ l: x.l, acc: x.st.acc })).filter(x => x.acc < 0.7).sort((a, b) => a.acc - b.acc);
-  window.MEEP = { unitsFor: ids => unitsFor(ids), BANK, QBY, CUR, R, L, t, N, questionCard, weak, SUBJ, LESSONS: LESSON_CONTENT, prefs: () => prefs, data: () => D, save: saveData, record: recordAnswer, user: () => user,
+  window.MEEP = { state: STATE, unitsFor: ids => unitsFor(ids), BANK, QBY, CUR, R, L, t, N, questionCard, weak, SUBJ, LESSONS: LESSON_CONTENT, prefs: () => prefs, data: () => D, save: saveData, record: recordAnswer, user: () => user,
     DATA, EXAMS, MOCK_FMT, esc, $, $$, T3, ring, srcPill, diffPill, topicPill, qStem, solHTML, optText, ctxOf, lessonStats, subjectStats, streak, levelInfo, contItems, contHtml, act, today, shuffle, rng,
     rk, rsSet, rmKey, safeGet, safeSet, toast, route, signIn: u => signIn(u), signOut: () => signOut(), loadIndex, idx: () => IDX, subjOfId, heatmap, langPills, bindLang, lessonNum, renderTodayTasks, taskRow, taskHref, taskLabel, taskDone, bindTasks,
     weekCount, planDayIndex, buildPlan, savePrefs, applyPrefs, setCleanup: f => { cleanup = f; }, noteBox, reportBox, exSteps, Rtag, setSession: ids => { sessionIds = ids; }, boot: () => boot(), lessonContent: () => LESSON_CONTENT };

@@ -15,10 +15,12 @@ union all select 'مراحل المراجعة والنسخ السابقة',
   case when to_regprocedure('public.csca_versions(text)') is not null and to_regprocedure('public.csca_levels(integer)') is not null then '✅' else '❌' end
 union all select 'أسئلة الطلاب وتحليل الإجابات',
   case when to_regprocedure('public.csca_upload_add(jsonb)') is not null and to_regprocedure('public.csca_insights()') is not null then '✅' else '❌' end
+union all select 'حفظ تقدم الطلاب في حساباتهم',
+  case when exists (select 1 from pg_class where oid = to_regclass('public.csca_progress') and relrowsecurity) then '✅' else '❌' end
 union all select 'يوجد حساب مشرف',
   case when exists (select 1 from public.profiles where role = 'admin') then '✅' else '❌' end
 union all select 'حساب المؤسس محدّد',
   case when exists (select 1 from public.csca_team where founder) then '✅' else '⏳ الخطوة الأخيرة: select private.csca_make_founder(''بريد حسابك'');' end;
 """
-HEAD = "-- منصة الشرق الأوسط: الصق هذا الملف كاملًا في Supabase ← SQL Editor ← Run. مرة واحدة تكفي، وإعادة تشغيله آمنة.\n-- = supabase_content_policy.sql + supabase_csca_admin.sql + supabase_csca_founder.sql + supabase_csca_uploads.sql + فحص\n\n"
-open(os.path.join(R, 'supabase_run_once.sql'), 'w', encoding='utf8').write(HEAD + '\n'.join(rd(f) for f in ('supabase_content_policy.sql', 'supabase_csca_admin.sql', 'supabase_csca_founder.sql', 'supabase_csca_uploads.sql')) + CHECK)
+HEAD = "-- منصة الشرق الأوسط: الصق هذا الملف كاملًا في Supabase ← SQL Editor ← Run. مرة واحدة تكفي، وإعادة تشغيله آمنة.\n-- = supabase_content_policy.sql + supabase_csca_admin.sql + supabase_csca_founder.sql + supabase_csca_uploads.sql + supabase_csca_progress.sql + فحص\n\n"
+open(os.path.join(R, 'supabase_run_once.sql'), 'w', encoding='utf8').write(HEAD + '\n'.join(rd(f) for f in ('supabase_content_policy.sql', 'supabase_csca_admin.sql', 'supabase_csca_founder.sql', 'supabase_csca_uploads.sql', 'supabase_csca_progress.sql')) + CHECK)

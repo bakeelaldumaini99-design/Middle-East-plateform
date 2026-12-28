@@ -80,10 +80,12 @@
     const f = back.querySelector('input,button.btn'); if (f) setTimeout(() => f.focus(), 30);
     return { el: back.querySelector('.dlg'), close };
   }
+  function guestFree(sub, old) { const k = 'meep:guestTo', v = localStorage.getItem(k); if (v && v.split('|')[0] !== sub && v.split('|')[1] === String(old.length)) return false; localStorage.setItem(k, sub + '|' + old.length); return true; }
   function copyGuestTo(sub) {
     try {
       if (localStorage.getItem('meep:u:' + sub)) return;
-      const old = localStorage.getItem('meep:u:preview'); if (old) localStorage.setItem('meep:u:' + sub, old);
+      const old = localStorage.getItem('meep:u:preview'); if (old && !guestFree(sub, old)) return;            // a shared device: one account takes the visitor's progress, not every account
+      if (old) localStorage.setItem('meep:u:' + sub, old);
       ['last', 'prac', 'mock', 'pracEnd', 'mockEnd'].forEach(k => { const v = localStorage.getItem('meep:resume:' + k + ':preview'); if (v != null) localStorage.setItem('meep:resume:' + k + ':' + sub, v); });
     } catch (e) { }
   }
@@ -93,7 +95,8 @@
     let html = '<h2>' + (signedReal ? T('حسابك', 'Your account', '你的账户') : T('ادخل إلى حسابك', 'Sign in to your account', '登录账户')) + '</h2>';
     if (signedReal) {
       html += '<p class="dlg-note">' + esc(u.name || '') + (u.email ? ' · <span dir="ltr">' + esc(u.email) + '</span>' : '') + '</p>' +
-        '<p class="dlg-note">' + T('تقدمك محفوظ على هذا الجهاز', 'Your progress is saved on this device', '进度保存在本设备') + (u.cloud || u.sb ? T(' ويُزامَن مع حسابك.', ' and synced with your account.', '，并与账户同步。') : '.') + '</p>' +
+        (window.MEEP_SYNC && MEEP_SYNC.mine() ? '<p class="dlg-note" id="syncT" role="status">' + esc(MEEP_SYNC.text()) + '</p><button type="button" class="btn" data-a="sync">' + ic('cloud') + ' ' + T('احفظ في حسابي الآن', 'Save to my account now', '立即保存到账户') + '</button> ' :
+        '<p class="dlg-note">' + T('تقدمك محفوظ على هذا الجهاز', 'Your progress is saved on this device', '进度保存在本设备') + (u.cloud ? T('، ويُنسخ إلى مجلد التطبيق في Google Drive الخاص بك.', ' and copied to the app folder in your own Google Drive.', '，并同步到你自己的 Google Drive 应用文件夹。') : T('.', '.', '。')) + '</p>') +
         '<button type="button" class="btn ghost" data-a="out">' + ic('logout') + ' ' + T('تسجيل الخروج', 'Sign out', '退出登录') + '</button>';
     } else {
       html += '<p class="dlg-note">' + T('الحساب يحفظ تقدمك على كل أجهزتك. البريد الإلكتروني يعمل في كل الدول، ومنها الصين.', 'An account keeps your progress on all your devices. Email works everywhere, including China.', '账户可在所有设备保存进度。邮箱登录在各国（包括中国）均可使用。') + '</p>' +
@@ -104,6 +107,7 @@
     html += '<p class="fd-foot">' + MEEP_FOUNDER.svg(24) + '<span>' + esc(MEEP_FOUNDER.academy[lg()]) + '<br>' + esc(MEEP_FOUNDER.say('founded', lg())) + '</span></p>';
     const d = dialog(html);
     const q = s => d.el.querySelector(s);
+    if (q('#syncT')) { const off = MEEP_SYNC.on(() => { const t = q('#syncT'); if (!t.isConnected) return off(); t.textContent = MEEP_SYNC.text(); }); q('[data-a="sync"]').onclick = () => MEEP_SYNC.now(); }
     if (q('[data-a="out"]')) q('[data-a="out"]').onclick = () => { d.close(); M().signOut(); };
     if (q('[data-a="guest"]')) q('[data-a="guest"]').onclick = () => { d.close(); guest(); };
     if (q('[data-a="google"]')) q('[data-a="google"]').onclick = () => { d.close(); MEPAccount.available() ? MEPAccount.signIn() : MEPAccount.ready.then(() => MEPAccount.available() ? MEPAccount.signIn() : MEPAccount.open()); };
@@ -250,7 +254,7 @@
       <section class="dh">
         <div class="dh-me">${u.picture ? '<img class="dh-av" src="' + esc(u.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="dh-av">' + initial + '</span>'}
           <div><span class="dh-hi">${greet()}،</span><h1>${esc(u.name || T('طالب', 'Student', '同学'))}</h1>
-          <p>${st ? ic('flame') + ' ' + T('سلسلة إنجاز ' + N(st) + ' يومًا — حافظ عليها اليوم', N(st) + '-day streak — keep it going today', '连续学习 ' + N(st) + ' 天') : T('ابدأ اليوم أول يوم في سلسلة إنجازك', 'Start your study streak today', '今天开始你的连续学习')}</p></div></div>
+          <p>${st ? ic('flame') + ' ' + T('سلسلة إنجاز ' + (st === 1 ? 'يوم واحد' : st === 2 ? 'يومين' : N(st) + (st < 11 ? ' أيام' : ' يومًا')) + ' — حافظ عليها اليوم', N(st) + '-day streak — keep it going today', '连续学习 ' + N(st) + ' 天') : T('ابدأ اليوم أول يوم في سلسلة إنجازك', 'Start your study streak today', '今天开始你的连续学习')}</p></div></div>
         <div class="dh-side">
           <div class="dh-cd">${left == null ? '<a href="#/start">' + ic('calendar') + ' ' + T('حدّد موعد اختبارك', 'Set your exam date', '设置考试日期') + '</a>' : '<b class="num">' + N(Math.max(0, left)) + '</b><span>' + (left > 0 ? T('يومًا على اختبارك', 'days to your exam', '天后考试') : left === 0 ? T('اختبارك اليوم', 'Your exam is today', '今天考试') : T('مرّ موعد الاختبار', 'Exam date passed', '考试日期已过')) + '</span>'}</div>
           ${n0 < 20 ? gauge(null, T('جاهزية تقديرية', 'est. readiness', '预估准备度'), T('تظهر بعد ٢٠ إجابة على الأقل', 'Shown after at least 20 answers', '作答20题后显示')) : gauge(avgR, T('جاهزية تقديرية', 'est. readiness', '预估准备度'), '±' + N(Math.round(rd.reduce((a, x) => a + x.r.margin, 0) / rd.length)) + ' · ' + T('تقدير غير رسمي', 'unofficial estimate', '非官方估算'))}
@@ -349,6 +353,6 @@
     const c = window.MEEP_CLOUD, F = MEEP_FOUNDER, m = c && c.setting('founder_message'), p = c && c.setting('picks'), t = m && m.text && M().L(m.text);
     return (t ? '<section class="card dh-msg"><small>' + esc(F.sec('message', lg())) + '</small><blockquote>' + esc(t) + '</blockquote><b>' + esc(F.name(lg())) + '</b></section>' : '') + (p && (p.items || []).length ? '<a class="dh-uni" href="#/picks">' + ic('star') + '<span><b>' + esc(F.sec('picks', lg())) + '</b><small>' + N(p.items.length) + ' ' + T('اختيارات', 'picks', '项精选') + '</small></span>' + ic('chevron', 'flip') + '</a>' : '');
   }
-  window.MEEP_UI = { tgCard, tgShare, landing, accountDialog, dialog, nav, tabbar, mySubjects, daysLeft, gauge, levelChip, loading, withIndex, kpi, prof };
+  window.MEEP_UI = { guestFree, copyGuestTo, tgCard, tgShare, landing, accountDialog, dialog, nav, tabbar, mySubjects, daysLeft, gauge, levelChip, loading, withIndex, kpi, prof };
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { home: vDash, start: vStart, learn: vLearn });
 })();

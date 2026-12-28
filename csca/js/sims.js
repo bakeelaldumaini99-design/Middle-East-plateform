@@ -705,7 +705,7 @@
       '<svg viewBox="0 0 600 200" style="width:100%;height:auto" direction="ltr"><g stroke-width="6" fill="none" stroke-linecap="round">' +
       '<path d="M30,40 L130,40" stroke="' + C.red + '"/><path d="M180,140 L280,40" stroke="' + C.blue + '"/><path d="M330,80 Q370,170 430,50" stroke="' + C.green + '"/><path d="M480,40 L580,160" stroke="' + C.violet + '"/></g>' +
       '<g font-size="22" font-family="Manrope" fill="var(--ink)"><text x="60" y="190">1</text><text x="220" y="190">2</text><text x="370" y="190">3</text><text x="520" y="190">4</text></g></svg>' +
-      '<div class="grid g4" style="margin-top:10px">' + items.map((it, i) => '<button class="card" data-s="' + it[1] + '" style="cursor:pointer;text-align:center"><div class="zh" style="font-size:44px;color:' + [C.red, C.blue, C.green, C.violet][i] + '">' + it[1] + '</div><div class="py" style="font-size:20px">' + it[0] + '</div><div class="muted">' + it[2] + '</div></button>').join('') + '</div>' +
+      '<div class="grid g4" style="margin-top:10px">' + items.map((it, i) => '<button class="card" data-s="' + it[1] + '" style="cursor:pointer;text-align:center"><div class="zh" style="font-size:44px;color:color-mix(in srgb,' + [C.red, C.blue, C.green, C.violet][i] + ',#fff var(--lift))">' + it[1] + '</div><div class="py" style="font-size:20px">' + it[0] + '</div><div class="muted">' + it[2] + '</div></button>').join('') + '</div>' +
       '<p class="muted" style="margin-top:12px">' + tr(api, 'جرّب الكلمات متعددة القراءات:', 'Try polyphonic words:', '多音字：') + ' ' + window.ZH.poly.slice(0, 6).map(p => '<button class="pill" data-s="' + p[1] + '">' + p[1] + ' ' + p[2] + '</button> <button class="pill" data-s="' + p[3] + '">' + p[3] + ' ' + p[4] + '</button>').join(' ') + '</p>');
     el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => speak(b.dataset.s));
   } };
@@ -713,7 +713,7 @@
   S.radicals = { mount: (el, api) => {
     const R = window.ZH.radicals; let i = 0;
     const draw = () => { const r = R[i]; zhPanel(el, api, tr(api, 'الجذور: خمّن المعنى', 'Radicals: guess the meaning', '部首：猜意思'),
-      '<div class="row" style="justify-content:center;gap:30px"><div class="zh" style="font-size:96px;color:var(--chinese)">' + r[0] + '</div><div><div style="font-size:20px;font-weight:700">' + (api.lang === 'ar' ? r[2] : r[1]) + '</div><div class="zh" style="font-size:30px;letter-spacing:.2em">' + r[3].split(' ').map(c => '<button class="pill zh" data-s="' + c + '" style="font-size:24px">' + c + '</button>').join(' ') + '</div></div></div>' +
+      '<div class="row" style="justify-content:center;gap:30px"><div class="zh" style="font-size:96px;color:color-mix(in srgb,var(--chinese),#fff var(--lift))">' + r[0] + '</div><div><div style="font-size:20px;font-weight:700">' + (api.lang === 'ar' ? r[2] : r[1]) + '</div><div class="zh" style="font-size:30px;letter-spacing:.2em">' + r[3].split(' ').map(c => '<button class="pill zh" data-s="' + c + '" style="font-size:24px">' + c + '</button>').join(' ') + '</div></div></div>' +
       '<div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost sm" id="rp">‹</button><span class="muted">' + api.N(i + 1) + ' / ' + api.N(R.length) + '</span><button class="btn ghost sm" id="rn">›</button></div>');
       el.querySelector('#rp').onclick = () => { i = (i + R.length - 1) % R.length; draw(); }; el.querySelector('#rn').onclick = () => { i = (i + 1) % R.length; draw(); };
       el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => speak(b.dataset.s)); };

@@ -84,6 +84,7 @@
     "js/assistant.js",
     "js/features.js",
     "js/academy.js",
+    "js/sync.js",
     "js/app.js",
     "js/start.js"
   ],

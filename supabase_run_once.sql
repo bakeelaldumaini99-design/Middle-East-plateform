@@ -1,5 +1,5 @@
 -- منصة الشرق الأوسط: الصق هذا الملف كاملًا في Supabase ← SQL Editor ← Run. مرة واحدة تكفي، وإعادة تشغيله آمنة.
--- = supabase_content_policy.sql + supabase_csca_admin.sql + supabase_csca_founder.sql + supabase_csca_uploads.sql + فحص
+-- = supabase_content_policy.sql + supabase_csca_admin.sql + supabase_csca_founder.sql + supabase_csca_uploads.sql + supabase_csca_progress.sql + فحص
 
 -- =====================================================================
 -- سياسة المحتوى — منصة الشرق الأوسط التعليمية (قرار إدارة المنصة، ديسمبر 2026)
@@ -162,6 +162,7 @@ drop trigger if exists meep_policy_guard on public.csca_questions;
 create trigger meep_policy_guard before insert or update on public.csca_questions for each row execute function public.meep_policy_check();
 drop trigger if exists csca_touch on public.csca_questions;
 create trigger csca_touch before update on public.csca_questions for each row execute function public.csca_touch();
+create index if not exists csca_questions_status on public.csca_questions (status, created_at);
 
 -- ---------- exams assembled by the admins ----------
 create table if not exists public.csca_exams (
@@ -728,6 +729,33 @@ $$;
 revoke all on function public.csca_insights() from public;
 grant execute on function public.csca_insights() to anon, authenticated;
 
+-- =====================================================================
+-- CSCA Academy — a student's progress, for accounts that sign in with e-mail (Supabase)
+--   csca_progress   one row per account: answers, lessons, plan, notes and the unfinished exam, as one JSON document.
+--                   Only its owner can read, write or delete it; it is removed with the account.
+--   rev             raised by the server at every save, so two devices saving at once are merged and neither is lost
+-- Google sign-in keeps using the student's own Drive folder. Safe to run again.
+-- =====================================================================
+create table if not exists public.csca_progress (
+  user_id uuid primary key references auth.users(id) on delete cascade default auth.uid(),
+  data jsonb not null check (jsonb_typeof(data) = 'object' and octet_length(data::text) <= 4000000),
+  rev int not null default 1,
+  updated_at timestamptz not null default now()
+);
+alter table public.csca_progress enable row level security;
+drop policy if exists p_cp_own on public.csca_progress;
+create policy p_cp_own on public.csca_progress for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+revoke all on public.csca_progress from anon, authenticated;
+grant select, delete on public.csca_progress to authenticated;
+grant insert (user_id, data) on public.csca_progress to authenticated;
+grant update (data) on public.csca_progress to authenticated;
+
+create or replace function public.csca_progress_rev() returns trigger language plpgsql set search_path = '' as $$
+begin new.rev := old.rev + 1; new.updated_at := now(); return new; end $$;
+drop trigger if exists csca_progress_rev on public.csca_progress;
+create trigger csca_progress_rev before update on public.csca_progress for each row execute function public.csca_progress_rev();
+
 -- الفحص: يجب أن تكون كل الأسطر ✅
 notify pgrst, 'reload schema';
 select 'جداول لوحة الإدارة (10)' as "الفحص",
@@ -739,6 +767,8 @@ union all select 'مراحل المراجعة والنسخ السابقة',
   case when to_regprocedure('public.csca_versions(text)') is not null and to_regprocedure('public.csca_levels(integer)') is not null then '✅' else '❌' end
 union all select 'أسئلة الطلاب وتحليل الإجابات',
   case when to_regprocedure('public.csca_upload_add(jsonb)') is not null and to_regprocedure('public.csca_insights()') is not null then '✅' else '❌' end
+union all select 'حفظ تقدم الطلاب في حساباتهم',
+  case when exists (select 1 from pg_class where oid = to_regclass('public.csca_progress') and relrowsecurity) then '✅' else '❌' end
 union all select 'يوجد حساب مشرف',
   case when exists (select 1 from public.profiles where role = 'admin') then '✅' else '❌' end
 union all select 'حساب المؤسس محدّد',

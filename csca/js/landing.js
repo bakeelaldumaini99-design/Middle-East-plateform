@@ -145,7 +145,7 @@
     const subj = n.subj || {}, lessonsBy = opt.lessonsBy || {};
     const official = opt.official || 'https://www.csca.cn/';
     return '<div id="landing" class="ld-page" data-lang="' + lg + '" dir="' + x.dir + '" lang="' + (lg === 'zh' ? 'zh' : lg) + '">' +
-      '<header class="lp-top"><a class="lp-brand" href="./"><img src="../assets/brand/meep-mark.webp" alt="" width="40" height="40"><span><b>' + esc(x.brand) + '</b><small>' + esc(x.brandSub) + '</small></span></a>' +
+      '<header class="lp-top"><a class="lp-brand" href="./"><img src="../assets/brand/meep-mark-180.webp" alt="" width="40" height="40"><span><b>' + esc(x.brand) + '</b><small>' + esc(x.brandSub) + '</small></span></a>' +
       '<nav class="lp-nav" aria-label="' + esc(x.brand) + '">' + x.nav.map(a => '<a href="' + a[0] + '">' + esc(a[1]) + '</a>').join('') + '</nav>' +
       '<div class="lp-tools"><div class="lang-pills" role="group" aria-label="Language">' + [['ar', 'ع'], ['en', 'EN'], ['zh', '中']].map(([k, l]) => '<button type="button" data-lang="' + k + '" class="' + (lg === k ? 'on' : '') + '" aria-pressed="' + (lg === k) + '">' + l + '</button>').join('') + '</div>' +
       '<button type="button" class="btn ghost sm" data-act="signin" aria-label="' + esc(x.signin) + '">' + ic('user') + '<span>' + esc(x.signin) + '</span></button></div></header>' +
@@ -170,7 +170,7 @@
       '<section class="lp-sec lp-how"><div class="lp-h"><h2>' + esc(x.howH) + '</h2></div><ol>' + x.how.map((h, i) => '<li><span class="num">' + fmtN(i + 1, lg) + '</span><b>' + esc(h[0]) + '</b><p>' + esc(h[1]) + '</p></li>').join('') + '</ol></section>' +
       '<section class="lp-sec" id="faq"><div class="lp-h"><h2>' + esc(x.faqH) + '</h2></div><div class="lp-faq">' + x.faq.map(f => '<details><summary>' + esc(f[0]) + ic('chevdown') + '</summary><p>' + esc(f[1]) + '</p></details>').join('') + '</div></section>' +
       '<section class="lp-sec"><a class="lp-founder" href="..' + FD.page[lg] + '">' + FD.svg(72) + '<span><small>' + esc(x.fdH) + '</small><b' + (lg === 'ar' ? '' : ' lang="en"') + '>' + esc(FD.name(lg)) + '</b><i>' + esc(x.fdP) + '</i></span><em>' + esc(x.fdGo) + ' ' + ic('chevron') + '</em></a></section>' +
-      '<footer class="lp-foot"><div class="lp-foot-in"><div><a class="lp-brand" href="../"><img src="../assets/brand/meep-mark.webp" alt="" width="36" height="36" loading="lazy"><span><b>' + esc(x.brand) + '</b><small>' + esc(x.brandSub) + '</small></span></a><p>' + esc(x.foot.disc) + '</p></div>' +
+      '<footer class="lp-foot"><div class="lp-foot-in"><div><a class="lp-brand" href="../"><img src="../assets/brand/meep-mark-180.webp" alt="" width="36" height="36" loading="lazy"><span><b>' + esc(x.brand) + '</b><small>' + esc(x.brandSub) + '</small></span></a><p>' + esc(x.foot.disc) + '</p></div>' +
       '<nav aria-label="' + esc(x.foot.links) + '"><b>' + esc(x.foot.links) + '</b><a href="../">' + esc(x.foot.home) + '</a><a href="../opportunities/">' + esc(x.foot.opp) + '</a><a href="guide/' + (lg === 'ar' ? '' : lg + '/') + '">' + esc(x.foot.guide) + '</a><a href="https://t.me/mideast99" rel="noopener" target="_blank">' + esc(x.foot.tg) + '</a><a href="' + esc(official) + '" rel="noopener" target="_blank">' + esc(x.foot.official) + '</a><a href="../credits/">' + esc(x.foot.credits) + '</a></nav></div>' +
       '<div class="lp-copy"><span>© <span data-year>2026</span> ' + esc(x.brand) + ' — ' + esc(x.foot.rights) + '</span><span>' + esc(x.foot.design) + '</span></div></footer></div>';
   }

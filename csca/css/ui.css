@@ -93,11 +93,11 @@ html[data-theme="dark"] .lvl-found { color: #F0A194; } html[data-theme="dark"] .
 .tl2 a:hover, .ul a:hover { background: var(--card-2); }
 .tl2 small { display: block; color: var(--muted); font-size: 12px; }
 .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
-.badge { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 10px 6px; border-radius: 12px; border: 1px dashed var(--line); color: var(--muted); opacity: .6; }
-.badge .i { width: 26px; height: 26px; }
-.badge small { font-size: 11.5px; line-height: 1.35; }
+.badge { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 10px 6px; border-radius: 12px; border: 1px dashed var(--line); color: var(--muted);  }
+.badge .i { width: 26px; height: 26px; opacity: .6; }
+.badge small { font-size: 12px; line-height: 1.35; }
 .badge.on { opacity: 1; border-style: solid; border-color: rgba(212,175,55,.6); color: var(--ink); background: linear-gradient(180deg, var(--gold-soft), transparent); }
-.badge.on .i { color: var(--gold-ink); }
+.badge.on .i { color: var(--gold-ink); opacity: 1; }
 html[data-theme="dark"] .badge.on .i { color: var(--gold-a); }
 
 /* ---------- onboarding ---------- */
@@ -134,7 +134,7 @@ html[data-theme="dark"] .badge.on .i { color: var(--gold-a); }
 .chap summary::-webkit-details-marker { display: none; }
 .chap summary b { flex: 1; }
 .chap[open] summary > .i { transform: rotate(180deg); }
-.chap-n { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--c); color: var(--c); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+.chap-n { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--c); color: color-mix(in srgb, var(--c), #fff var(--lift)); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
 .chap-l { list-style: none; margin: 0; padding: 0 10px 10px; display: grid; gap: 2px; }
 .chap-l li { display: flex; align-items: center; gap: 6px; border-radius: 10px; }
 .chap-l li:hover { background: var(--card-2); }
@@ -468,3 +468,11 @@ html[data-theme="dark"] .vc-tabs a.on { background: var(--gold-a); color: var(--
 #view .seg:not(.vc-tabs) { flex-wrap: wrap; max-width: 100%; } .chip small, th small { font-size: 12px; } #view ruby rt { font-size: 12px; }
 .opt > span:not(.L) { min-width: 0; } .card.kpi .btn { white-space: normal; height: auto; }
 .nbk-item > *, .nbk-item .row > .row { min-width: 0; max-width: 100%; } .nbk-item .pill { max-width: 100%; white-space: normal; } .nbk-tag { max-width: 100%; }
+
+/* graded solved examples in a lesson */
+.lgr { border: 1px solid var(--line); border-radius: 14px; margin-top: 10px; background: var(--card); }
+.lgr > summary { cursor: pointer; list-style: none; padding: 14px 16px; display: grid; gap: 8px; }
+.lgr > summary::-webkit-details-marker { display: none; }
+.lgr-h { display: flex; align-items: center; gap: 8px; } .lgr-q { font-size: 16px; line-height: 1.9; overflow-wrap: anywhere; }
+.lgr-o { display: inline-flex; align-items: center; gap: 6px; color: var(--crimson); font-weight: 600; font-size: 14px; } .lgr-o .i { width: 18px; height: 18px; }
+.lgr[open] .lgr-q, .lgr[open] .lgr-o { display: none; } .lgr .qcard { border: 0; box-shadow: none; padding-top: 0; }

@@ -84,7 +84,7 @@
       const L = list();
       const tabs = [['due', T('مستحقة اليوم', 'Due today', '今日待复习'), due.length], ['all', T('كل الأخطاء', 'All mistakes', '全部错题'), all.filter(x => !x.sk).length], ['skip', T('تجاوزتها', 'Skipped', '跳过的题'), all.filter(x => x.sk).length], ['saved', T('المحفوظة', 'Saved', '收藏'), sv.length], ['arch', T('أتقنتها', 'Mastered', '已掌握'), arch.length]];
       v.innerHTML = crumbs(T('دفتر الأخطاء', 'Mistake notebook', '错题本')) +
-        '<h1>' + ic('notebook') + ' ' + T('دفتر الأخطاء', 'Mistake notebook', '错题本') + ' <small class="muted" style="font-size:15px">Mistake Notebook · 错题本</small></h1>' +
+        '<h1>' + ic('notebook') + ' ' + T('دفتر الأخطاء', 'Mistake notebook', '错题本') + (lg() === 'ar' ? ' <small class="muted" style="font-size:15px">Mistake Notebook · 错题本</small>' : '') + '</h1>' +
         '<p class="muted">' + T('كل سؤال تخطئ فيه يُحفظ هنا تلقائيًا ويعود إليك بعد ١ ثم ٣ ثم ٧ ثم ١٤ ثم ٣٠ يومًا. إذا أخطأت فيه مرة أخرى يرجع إلى بداية الجدول، وإذا أجبت صحيحًا في كل المراحل ينتقل إلى «أتقنتها».', 'Every question you miss is saved here and returns after 1, 3, 7, 14 and 30 days. Miss it again and it goes back to the start; answer it right at every stage and it moves to “Mastered”.', '每道错题自动保存，并在 1、3、7、14、30 天后再次出现。再次答错会重新开始；每个阶段都答对则移入“已掌握”。') + '</p>' +
         causeBar(all) +
         '<div class="seg" id="nbTabs" role="tablist">' + tabs.map(t => '<button type="button" role="tab" data-t="' + t[0] + '" class="' + (st.tab === t[0] ? 'on' : '') + '" aria-selected="' + (st.tab === t[0]) + '">' + t[1] + ' <span class="num">(' + N(t[2]) + ')</span></button>').join('') + '</div>' +

@@ -109,6 +109,7 @@ drop trigger if exists meep_policy_guard on public.csca_questions;
 create trigger meep_policy_guard before insert or update on public.csca_questions for each row execute function public.meep_policy_check();
 drop trigger if exists csca_touch on public.csca_questions;
 create trigger csca_touch before update on public.csca_questions for each row execute function public.csca_touch();
+create index if not exists csca_questions_status on public.csca_questions (status, created_at);
 
 -- ---------- exams assembled by the admins ----------
 create table if not exists public.csca_exams (

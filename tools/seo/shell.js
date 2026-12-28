@@ -26,7 +26,7 @@ function head(lg) {
   return `<link rel="icon" href="/assets/brand/logo-96.png" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/fonts/fonts.css?v=${V.fonts}">
+${lg === 'en' ? ['ibm-plex-sans-arabic-latin-400', 'ibm-plex-sans-arabic-latin-700', 'noto-kufi-arabic-latin-700'].map(f => '<link rel="preload" href="/fonts/' + f + '-normal.woff2" as="font" type="font/woff2" crossorigin>\n').join('') : ''}<link rel="stylesheet" href="/fonts/fonts.css?v=${V.fonts}">
 <link rel="stylesheet" href="/opportunities/opp.css?v=${V.opp}">
 <link rel="stylesheet" href="/opportunities/brand.css?v=${V.brand}">
 <link rel="stylesheet" href="/opportunities/meep.css?v=${V.meep}">
@@ -39,7 +39,7 @@ function top(lg, navKey) {
   const b = BRAND[lg] || BRAND.ar;
   return `<header class="mep-topbar">
   <div class="mep-wrap">
-    <a class="pg-logo" href="${lg === 'ar' ? '/' : '/' + lg + '/'}" aria-label="${lg === 'ar' ? 'الرئيسية' : lg === 'zh' ? '首页' : 'Home'}"><img class="mep-logo mep-mark" src="/assets/brand/meep-mark.webp" alt="${b.logoAlt}" width="70" height="57"></a>
+    <a class="pg-logo" href="${lg === 'ar' ? '/' : '/' + lg + '/'}" aria-label="${lg === 'ar' ? 'الرئيسية' : lg === 'zh' ? '首页' : 'Home'}"><img class="mep-logo mep-mark" src="/assets/brand/meep-mark-180.webp" alt="${b.logoAlt}" width="70" height="57"></a>
     <div class="mep-brand mep-b2">
       <div class="mep-h1"><span class="b2-ar">${b.name}</span><i class="b2-sep" aria-hidden="true"></i><b class="b2-meep" lang="en">MEEP</b></div>
       <span class="b2-sub">${b.sub}</span>

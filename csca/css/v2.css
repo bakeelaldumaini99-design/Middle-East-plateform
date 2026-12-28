@@ -5,14 +5,14 @@
 :root {
   --navy: #07182E; --navy-2: #102C4C; --navy-3: #1B416D;
   --gold-a: #D4AF37; --gold-l: #E8D39A; --gold-ink: #8A6A12;
-  --bg: #F7F9FC; --white: #FFFFFF; --success: #087F68;
+  --bg: #F7F9FC; --white: #FFFFFF; --success: #07755F;
   /* legacy names used across the app, mapped onto the new palette */
   --crimson: var(--navy-2); --crimson-2: var(--navy-3); --crimson-soft: #E7EDF6;
   --gold: #B8922B; --gold-2: var(--gold-a); --gold-soft: #FBF4DF;
   --ink: #0B1A30; --ink-2: #33425A; --muted: #5A6A80; --line: #E2E7EE; --line-2: #EDF0F5;
   --paper: var(--bg); --card: #FFFFFF; --card-2: #F1F4F9;
   --ok: var(--success); --ok-soft: #E3F3EE; --bad: #B4232B; --bad-soft: #FBEAEA; --info: #22508F; --info-soft: #E8EFF9;
-  --math: #2A5CAA; --physics: #5B43A6; --chemistry: #0E7A68; --chinese: #A73A2E;
+  --lift: 0%; --math: #2A5CAA; --physics: #5B43A6; --chemistry: #0E7A68; --chinese: #A73A2E;
   --shadow: 0 1px 2px rgba(7,24,46,.05), 0 4px 16px rgba(7,24,46,.05);
   --shadow-lg: 0 18px 48px rgba(7,24,46,.14);
   --ring: 0 0 0 3px rgba(212,175,55,.35);
@@ -26,6 +26,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --lift: 48%;
     --ink: #E9EFF7; --ink-2: #C2CDDC; --muted: #8E9DB3; --line: #1F3352; --line-2: #182A45;
     --paper: #06101E; --card: #0C1A2D; --card-2: #11233B;
     --crimson: #D4AF37; --crimson-2: #E4C565; --crimson-soft: #1A2C48; --gold: #D4AF37; --gold-soft: #2A2614; --gold-ink: #E9CF7A;
@@ -34,6 +35,7 @@
   }
 }
 :root[data-theme="dark"] {
+  --lift: 48%;
   --ink: #E9EFF7; --ink-2: #C2CDDC; --muted: #8E9DB3; --line: #1F3352; --line-2: #182A45;
   --paper: #06101E; --card: #0C1A2D; --card-2: #11233B;
   --crimson: #D4AF37; --crimson-2: #E4C565; --crimson-soft: #1A2C48; --gold: #D4AF37; --gold-soft: #2A2614; --gold-ink: #E9CF7A;
@@ -241,3 +243,5 @@ html[data-theme="dark"] .sim-ctrl input[type=range] { accent-color: var(--gold-a
   body { background: #fff; }
   .card, .qcard { box-shadow: none; break-inside: avoid; }
 }
+
+@media (max-width: 900px) { body:has(.btab) .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
