@@ -38,6 +38,7 @@
   const passages = () => M.pass ? once('pass', () => json(M.pass).then(p => { Object.assign(window.PASSAGES, p); })) : Promise.resolve();
   const X = {};
   const details = u => { const x = M.units[u]; return x && x.x ? once('x:' + u, () => json(x.x).then(d => { Object.keys(d.q).forEach(id => { const r = d.q[id], t = i => i == null || i < 0 ? null : d.t[i]; X[id] = { why: r.w.map(t), quick: t(r.k), name: t(r.n), given: (r.g || []).map(g => ({ n: t(g[0]), sym: g[1], t: g[2] })), ask: t(r.a), law: r.l || [] }; }); })) : Promise.resolve(); };
+  const DEEP = {}, deep = () => M.deep ? once('deep', () => json(M.deep).then(d => { Object.assign(DEEP, d); })) : Promise.resolve();
   function unit(u) {
     const x = M.units[u]; if (!x) return Promise.resolve();
     return once('u:' + u, () => Promise.all([json(x.f), x.s === 'chinese' ? passages() : 0]).then(r => { const arr = unpack(r[0]); questions += arr.length; addHooks.forEach(f => f(arr)); }));
@@ -84,5 +85,5 @@
     ['AMS-Regular', 'Main-Regular', 'Main-Bold', 'Main-Italic', 'Math-Italic', 'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular'].forEach(f => out.push('vendor/katex/fonts/KaTeX_' + f + '.woff2'));
     return out.filter(Boolean);
   }
-  window.CSCA = { M, X, details, need, ready, unit, chunk, index, files, unitsOf, onAdd: f => addHooks.push(f), loadedQuestions: () => questions, SUBJ };
+  window.CSCA = { M, X, DEEP, deep, details, need, ready, unit, chunk, index, files, unitsOf, onAdd: f => addHooks.push(f), loadedQuestions: () => questions, SUBJ };
 })();

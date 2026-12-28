@@ -71,7 +71,7 @@ html[data-theme="dark"] .dc-h h2 .i, html[data-theme="dark"] .card h2.h3 .i { co
 .rec > .i { color: var(--muted); }
 .dsj { --c: var(--math); text-decoration: none; color: var(--ink); display: grid; gap: 8px; border-top: 3px solid var(--c); }
 .dsj-h { display: flex; align-items: center; gap: 10px; }
-.dsj-h b { flex: 1; }
+.dsj-h { flex-wrap: wrap; } .dsj-h b { flex: 1; min-width: 0; overflow-wrap: anywhere; } .dsj-h .lvl { white-space: normal; }
 .dsj-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: var(--c); flex: none; }
 .dsj-r { display: flex; align-items: baseline; gap: 8px; }
 .dsj-r b { font-size: 28px; line-height: 1; }

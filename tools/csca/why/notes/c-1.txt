@@ -1,0 +1,317 @@
+// codes for chemistry
+%phys تغيّر أو صفة فيزيائية: لا تتكوّن مادة جديدة.|Physical: no new substance forms.|属于物理变化（性质），没有新物质生成。
+%mix هذا مزيج وليس مادة نقية.|This is a mixture, not a pure substance.|这是混合物，不是纯净物。
+%pure هذه مادة نقية وليست مزيجًا.|This is a pure substance, not a mixture.|这是纯净物，不是混合物。
+%iso هذه نظائر (ذرات)، وليست مواد متآصلة.|These are isotopes (atoms), not allotropes.|这是同位素（原子），不是同素异形体。
+%cmpd هذه مركبات، والتآصل يكون بين مواد بسيطة لعنصر واحد.|These are compounds; allotropes are simple substances of one element.|这是化合物，同素异形体必须是同种元素的单质。
+%hom المحلول متجانس، فتركيز أي جزء منه يساوي تركيز الكل.|A solution is uniform: every part has the same concentration.|溶液是均匀的，取出部分浓度不变。
+%three يحتوي على ثلاثة عناصر: {}، والأكسيد عنصران فقط.|{} has three elements; an oxide has only two.|{}含三种元素，氧化物只含两种。
+%elem {} عنصر بسيط وليس مركبًا.|{} is an element, not a compound.|{}是单质，不是化合物。
+%ox هذا أكسيد: عنصران أحدهما الأكسجين.|This is an oxide: two elements, one of them oxygen.|这是氧化物：两种元素，其中一种是氧。
+%sgl هذا تفاعل إحلال بسيط.|This is a single displacement reaction.|这是置换反应。
+%dbl هذا تفاعل إحلال مزدوج.|This is a double displacement reaction.|这是复分解反应。
+%comb هذا تفاعل اتحاد: عدة مواد تعطي مادة واحدة.|This is a combination: several substances give one.|这是化合反应：多变一。
+%dec هذا تفاعل تفكك: مادة واحدة تعطي عدة مواد.|This is a decomposition: one substance gives several.|这是分解反应：一变多。
+%name اسم هذه الصيغة {}.|The formula of that is {}.|该物质的化学式是{}。
+%sol هذا محلول وليس مستحلبًا.|This is a solution, not an emulsion.|这是溶液，不是乳浊液。
+%el {} إلكتروليت: يتأين في الماء أو عند الصهر.|{} is an electrolyte: it forms ions in water or when molten.|{}是电解质，溶于水或熔融时能电离。
+%nel لا يتأين هو نفسه، فهو غير إلكتروليت.|It does not form ions itself: a non‑electrolyte.|自身不能电离，是非电解质。
+%nei مادة بسيطة، فليست إلكتروليتًا ولا غير إلكتروليت.|It is an element, so it is neither an electrolyte nor a non‑electrolyte.|单质，既不是电解质也不是非电解质。
+%nored لا يتغير أي عدد أكسدة هنا.|No oxidation number changes here.|没有元素化合价变化。
+%redu {} عامل مختزل.|{} is a reducing agent.|{}是还原剂。
+%ppt يتكوّن راسب {}.|A precipitate of {} forms.|生成沉淀{}。
+%gas يتكوّن غاز {}.|The gas {} forms.|生成气体{}。
+%wat يتكوّن الماء: {}.|Water forms: {}.|生成水：{}。
+%ion رابطة أيونية فقط في {}.|{} has only ionic bonds.|{}只含离子键。
+%cov روابط تساهمية فقط في {}.|{} has only covalent bonds.|{}只含共价键。
+%bothb في {} رابطة أيونية وأخرى تساهمية.|{} has both ionic and covalent bonds.|{}既含离子键又含共价键。
+%flame لون لهبه: أصفر (الصوديوم).|Its flame is yellow (sodium).|钠的焰色为黄色。
+%flca لون لهبه: أحمر طوبي (الكالسيوم).|Its flame is brick‑red (calcium).|钙的焰色为砖红色。
+%flcu لون لهبه: أخضر (النحاس).|Its flame is green (copper).|铜的焰色为绿色。
+%flk لون لهبه: بنفسجي (البوتاسيوم).|Its flame is violet (potassium).|钾的焰色为紫色。
+%lih أخف من الهواء، فلا يُجمع بإزاحة الهواء إلى أعلى.|Lighter than air, so not by upward displacement of air.|密度比空气小，不能用向上排空气法。
+%nh3 شديد الذوبان في الماء، فلا يُجمع فوق الماء.|Very soluble in water, so not over water.|极易溶于水，不能用排水法。
+%co2 يذوب في الماء، فلا يُجمع عادة فوقه.|It dissolves in water, so it is not normally collected over it.|能溶于水，一般不用排水法。
+%cl2 يذوب في الماء ويتفاعل معه.|It dissolves in water and reacts with it.|能溶于水并与水反应。
+%add هذا تفاعل إضافة.|This is an addition reaction.|这是加成反应。
+%oxid هذا تفاعل أكسدة.|This is an oxidation reaction.|这是氧化反应。
+%gf الصيغة العامة مختلفة، فليسا متجانسين.|The general formulas differ, so they are not homologues.|通式不同，不是同系物。
+%func المجموعة الوظيفية مختلفة.|The functional groups differ.|官能团不同。
+%sat {} مشبع، فلا يحدث له تفاعل إضافة.|{} is saturated, so it does not add.|{}是饱和的，不能加成。
+%noc لا توجد فيه رابطة C=C أو C≡C.|It has no C=C or C≡C bond.|分子中没有碳碳双键或三键。
+%none لا يتفاعل أي منهما، فلا فرق يُلاحظ.|Neither reacts, so no difference is seen.|两者都不反应，无法区分。
+%bothr كلاهما يتفاعل، فلا فرق يُلاحظ.|Both react, so no difference is seen.|两者都反应，无法区分。
+%opp العاملان يعملان في اتجاهين متعاكسين.|The two changes act in opposite directions.|两个因素的影响方向相反。
+#C-2512-01 C
+Z 铁生锈生成了新物质（铁锈），是化学变化。
+A %phys
+B %phys
+D %phys
+#C-2512-02 C
+A %name \ce{CO2}
+B %name \ce{NaHCO3}
+D %name \ce{CuCl2}
+#C-2512-05 D
+A %mix
+B %mix
+C %mix
+#C-2512-06 C
+Z 白磷和红磷是磷元素的两种不同单质，互为同素异形体。
+A %cmpd
+B مادة واحدة في حالتين: غازية وسائلة.|One substance in two states: gas and liquid.|同一种物质的两种状态。
+D %cmpd
+#C-2512-08 A
+Z 生理盐水是NaCl均匀分散在水中形成的溶液。
+B مادة لا تذوب في الماء، وليست محلولًا.|An oil, not a solution in water.|花生油不溶于水，本身不是溶液。
+C %pure
+D هذا معلّق: دقائق صلبة تترسب.|A suspension: solid grains that settle.|这是悬浊液，固体颗粒会沉降。
+#C-2512-14 C
+A %iso
+B %cmpd
+D %cmpd
+#C-2512-18 C
+Z 溶液是均一的，取出任意体积浓度不变，仍为1 mol/L。
+A %hom
+B %hom
+D %hom
+#C-2512-23 C
+A لا يوجد عنصر بسيط بين المتفاعلات، فليس إحلالًا بسيطًا.|No element is among the reactants, so it is not single displacement.|反应物中没有单质，不是置换反应。
+B تنتج عدة مواد، فليس اتحادًا.|Several products form, so it is not a combination.|生成物有多种，不是化合反应。
+D %comb
+#C-2512-25 C
+Z 氧化物只含两种元素，其中一种是氧：$\ce{H2O}$。
+A %three \ce{NaOH}
+B %elem \ce{O2}
+D %three \ce{KClO3}
+#C-2512-40 D
+A bc 0.02\times 2=0.04\u{g}
+B هذه كمية $\ce{O2}$.|That is the amount of $\ce{O2}$.|这是$\ce{O2}$的物质的量。
+C bc 0.02\times 22.4=0.448\u{L}
+#C-2512-41 B
+A bc \frac{40}{40}=1\u{mol/L}
+C لم تُذكر الظروف القياسية، فلا يُعرف عدد المولات.|STP is not stated, so the amount is unknown.|没有说明标准状况，无法确定物质的量。
+D الحجم 1 L للماء وليس للمحلول.|The 1 L is water, not solution.|1 L是水的体积，不是溶液的体积。
+#C-2512-45 C
+A bc \frac{3.2}{16}=0.2,\ 0.2\times 80=16
+B x2
+D bc \frac{3.2}{16}=0.2,\ 0.2\times 80=16
+#C-2601-01 A
+Z 铁在潮湿空气中易生锈，表现出来要生成新物质，是化学性质。
+X Rusting makes a new substance, so this property is chemical; density, colour and glowing are physical.
+R الصدأ مادة جديدة، فالصفة كيميائية؛ أما الكثافة واللون والتوهج فصفات فيزيائية.
+B %phys
+C %phys
+D %phys
+#C-2601-02 A
+Z 量筒用于量取液体体积。
+X The measuring cylinder is graduated to measure volume.
+R المخبار المدرّج هو أداة قياس الحجم.
+B للخلط والتسخين، وتدريجه تقريبي.|For mixing and heating; its marks are only rough.|用于混合和加热，刻度只是粗略的。
+C يقيس الكتلة لا الحجم.|It measures mass, not volume.|用于称质量，不是体积。
+D لجمع الغازات.|For collecting gases.|用于收集气体。
+#C-2601-08 B
+Z 乙醇与水任意比互溶，形成均匀溶液。
+A قليل الذوبان في الماء وينفصل طبقة.|Slightly soluble; it separates into a layer.|微溶于水，会分层。
+C لا يذوب في الماء وينفصل طبقة.|Insoluble; it separates into a layer.|不溶于水，会分层。
+D صلب لا يذوب في الماء.|A solid that does not dissolve.|难溶于水的固体。
+#C-2601-09 C
+Z 铜是单质，属于纯净物；其余都是混合物。
+X Copper is one element; the others are mixtures.
+R النحاس عنصر واحد؛ أما البقية فمخاليط.
+A %mix
+B %mix
+D %mix
+#C-2601-13 D
+R $\ce{2H2 + O2 -> 2H2O}$: 1 mol من $\ce{H2}$ يعطي 1 mol من $\ce{H2O}$، أي 18 g.
+A bc 1\times 18=18
+B h2
+C bc 1\times 18=18
+#C-2601-16 D
+Z 金刚石和石墨都是碳的单质，互为同素异形体。
+X Diamond and graphite are two forms of the element carbon.
+R الألماس والجرافيت شكلان لعنصر الكربون.
+A %cmpd
+B %iso
+C %cmpd
+#C-2601-20 B
+Z 溶液均一，取出50 mL后浓度仍为1 mol/L。
+X A solution is uniform, so the 50 mL still has 1 mol/L.
+R المحلول متجانس، فتركيز 50 mL يبقى 1 mol/L.
+=C-2512-18
+#C-2601-25 D
+R $\ce{CuO + H2 -> Cu + H2O}$: $n(\ce{CuO})=\frac{4.0}{80}=0.05=n(\ce{H2})$، و$V=0.05\times 22.4=1.12\u{L}$.
+A هذا حجم 0.5 mol.|That is 0.5 mol of gas.|这是0.5 mol气体的体积。
+B هذا حجم 1 mol.|That is 1 mol of gas.|这是1 mol气体的体积。
+C x2
+#C-2601-26 C
+R الأيون $\ce{NO2-}$ اسمه nitrite، فالاسم sodium nitrite.
+A %name \ce{NH4NO3}
+B %name \ce{Na3N}
+D %name \ce{NaNO3}
+#C-2601-30 B
+Z 单质与化合物反应生成另一单质和化合物：Fe置换出Cu。
+X An element takes the place of another in a compound: Fe replaces Cu.
+R عنصر يحل محل آخر في مركبه: الحديد يحل محل النحاس.
+A %dec
+C %comb
+D احتراق (أكسدة)، والنواتج مركبات فقط.|Combustion: the products are only compounds.|燃烧（氧化）反应，生成物都是化合物。
+#C-2601-35 C
+A المحلول يبقى مشبعًا عند الحرارة نفسها.|It stays saturated at the same temperature.|温度不变，仍是饱和溶液。
+B يصبح غير مشبع، لكن كتلة المذاب لا تتغير.|It becomes unsaturated, but the solute mass is the same.|变为不饱和，但溶质质量不变。
+D المحلول مشبع، فلا يذوب المزيد.|It is saturated, so no more dissolves.|已饱和，不能再溶解。
+#C-2601-37 A
+B الهيليوم أحادي الذرة: $\frac{2}{4}=0.5\u{mol}$.|Helium is monatomic: $\frac{2}{4}=0.5\u{mol}$.|氦是单原子分子：$\frac{2}{4}=0.5\u{mol}$。
+C bc \frac{3.01\times 10^{23}}{N_A}=0.5\u{mol}
+D bc 1\times 2=2<2.5
+#C-2601-40 A
+B يحتاج إلى 0.5 mol فقط من $\ce{O2}$، والمتاح 0.8.|That uses only 0.5 mol $\ce{O2}$; 0.8 is there.|只需0.5 mol $\ce{O2}$，而有0.8 mol。
+C الأكسجين أقل من 1 mol فيُستهلك كله.|Less than 1 mol $\ce{O2}$, so none is left.|$\ce{O2}$不足1 mol，不会剩余。
+D يحتاج إلى 1 mol من $\ce{O2}$، والمتاح 0.8.|That needs 1 mol $\ce{O2}$; only 0.8 is there.|需要1 mol $\ce{O2}$，只有0.8 mol。
+#C-2601-44 B
+A bc \frac{4.0}{2.3+37.8-0.1}=10\%
+C bc \frac{4.0}{2.3+37.8-0.1}=10\%
+D x2
+#C-2603-04 B
+A الصودا الكاوية، وهي قاعدة.|Caustic soda, a base.|烧碱，是碱。
+C كبريتات الصوديوم.|Sodium sulfate.|硫酸钠。
+D الصودا (كربونات الصوديوم).|Soda ash (sodium carbonate).|纯碱（碳酸钠）。
+#C-2603-08 B
+Z 氨水是$\ce{NH3}$溶于水形成的混合物。
+A %pure
+C %pure
+D %pure
+#C-2603-11 A
+B %three \ce{CaCO3}
+C %elem \ce{O2}
+D %three \ce{NaOH}
+#C-2603-16 A
+B %iso
+C %cmpd
+D %cmpd
+#C-2603-20 D
+Z 溶液均一，取出任何部分浓度都不变，为1 mol/L。
+A %hom
+B %hom
+C %hom
+#C-2603-21 D
+Z 石灰水是$\ce{Ca(OH)2}$的水溶液，是混合物。
+A %pure
+B %pure
+C %pure
+#C-2603-28 D
+A bc 1\times 5=5<6
+B bc 1.5\times 3=4.5<6
+C bc 1.5\times 3=4.5<6
+#C-2603-31 B
+A هذه كتلة 1 mol من $\ce{CuO}$ تقريبًا.|That is about the mass of 1 mol $\ce{CuO}$.|这约是1 mol $\ce{CuO}$的质量。
+C bc 0.75\times 63.6=47.7
+D h2
+#C-2603-33 B
+Z 一种反应物生成多种生成物，$\ce{NaHCO3}$受热分解，是分解反应。
+A %comb
+C %dbl
+D %sgl
+#C-2603-34 A
+B استُعمل 0.08 mol؛ والصحيح أن كل $\ce{I2}$ يأتي من 2 NaI.|Each $\ce{I2}$ comes from 2 NaI, giving 0.04 mol, not 0.08.|每个$\ce{I2}$来自2个NaI，应为0.04 mol，不是0.08 mol。
+C bc \frac{0.04}{0.2}=0.2
+D نُسي أن كل $\ce{I2}$ يأتي من 2 NaI.|It was forgotten that each $\ce{I2}$ comes from 2 NaI.|忘记了每个$\ce{I2}$来自2个NaI。
+#C-2606-01 B
+Z 铁丝生锈要生成新物质，是化学性质；其余是物理性质。
+A %phys
+C %phys
+D %phys
+#C-2606-02 B
+Z 正确写法：$\ce{Na2O}$、$\ce{CuSO4}$、$\ce{CaCl2}$、$\ce{Ca(OH)2}$。
+A bc 2(+1)+(-2)=0\Rightarrow \ce{Na2O}
+C bc (+2)+2(-1)=0\Rightarrow \ce{CaCl2}
+D bc (+2)+2(-1)=0\Rightarrow \ce{Ca(OH)2}
+#C-2606-05 A
+Z 液氮只含$\ce{N2}$，是纯净物。
+B %mix
+C %mix
+D %mix
+#C-2606-08 A
+Z 白糖溶于水形成溶液；油形成乳浊液，面粉形成悬浊液，石灰石难溶。
+B يكوّن مستحلبًا لا محلولًا.|It gives an emulsion, not a solution.|形成乳浊液，不是溶液。
+C يكوّن معلّقًا لا محلولًا.|It gives a suspension, not a solution.|形成悬浊液，不是溶液。
+D لا يذوب في الماء.|It does not dissolve in water.|难溶于水。
+#C-2606-24 C
+Z $\ce{KOH}$含三种元素，是碱，不是氧化物。
+A %ox
+B %ox
+D %ox
+#C-2606-36 C
+Z $n(\ce{H2})=\frac{10}{2}=5\u{mol}$，$n(\ce{HCl})=10\u{mol}$，$m=10\times 36.5=365\u{g}$。
+A x2
+B bc 10\times 36.5=365
+D هذه كتلة 1 mol فقط.|That is the mass of 1 mol only.|这只是1 mol的质量。
+#C-2606-40 C
+Z $N_A$等于12 g碳‑12所含的原子数；A应为$10^{23}$，B应为$2N_A$，D中水在标准状况下不是气体。
+A rg 6.02\times 10^{23}
+B في كل ذرة Mg إلكترونان خارجيان، فالعدد $2N_A$.|Each Mg atom has 2 outer electrons, so $2N_A$.|每个Mg原子最外层有2个电子，应为$2N_A$。
+D الماء ليس غازًا عند الظروف القياسية.|Water is not a gas at STP.|标准状况下水不是气体。
+#C-2606-41 D
+Z $V$必须是溶液的体积，气体体积必须注明标准状况，只有D正确。
+A لم تُذكر الظروف القياسية.|STP is not stated.|没有说明标准状况。
+B الحجوم لا تُجمع تمامًا، فحجم المحلول ليس 10 L بالضبط.|Volumes do not add exactly, so the total is not exactly 10 L.|体积不能简单相加，总体积不正好是10 L。
+C الحجم 1 L للماء وليس للمحلول.|The 1 L is water, not solution.|1 L是水的体积，不是溶液的体积。
+#C-2606-42 B
+Z 溶解度以100 g水计：$16\times\frac{100}{25}=64\u{g}$，且必须指明温度。
+A لم تُذكر درجة الحرارة.|The temperature is not stated.|没有指明温度。
+C هذا في 25 g ماء لا 100 g، ولم تُذكر الحرارة.|That is per 25 g of water, not 100 g, and no temperature is given.|这是25 g水中的量，也没有指明温度。
+D هذا في 25 g ماء لا 100 g.|That is per 25 g of water, not 100 g.|这是25 g水中的量，不是100 g水。
+#C-2611-01 C
+Z 香蕉变黑是被氧化，生成新物质，是化学变化。
+A %phys
+B %phys
+D %phys
+#C-2611-02 B
+Z 镁离子与氢氧根结合，名称是氢氧化镁。
+A %name \ce{NaOH}
+C %name \ce{Mg(NO3)2}
+D %name \ce{MgSO4}
+#C-2611-05 A
+Z 空气、石灰水、盐酸都是混合物，纯硫酸是纯净物。
+B %mix
+C %mix
+D %mix
+#C-2611-10 D
+Z 牛奶是脂肪小液滴分散在水中的乳浊液。
+A %sol
+B %sol
+C %sol
+#C-2611-25 B
+Z 一种反应物生成两种物质，是分解反应。
+A %sgl
+C %sgl
+D مادتان متفاعلتان، فليس تفككًا.|There are two reactants, so it is not decomposition.|反应物有两种，不是分解反应。
+#C-2611-26 C
+Z 氧化物由两种元素组成，其中一种是氧：$\ce{H2O}$。
+A %three \ce{CaCO3}
+B %three \ce{Cu(OH)2}
+D %three \ce{MgSO4}
+#C-2611-29 B
+Z 称量物质质量用托盘天平。
+A لصب السوائل والترشيح.|For pouring liquids and filtering.|用于倾倒液体和过滤。
+C للخلط والتسخين.|For mixing and heating.|用于混合和加热。
+D لإجراء تفاعلات صغيرة.|For small reactions.|用于少量试剂的反应。
+#C-2611-36 B
+Z $n(\ce{MnO2})=\frac{8.7}{87}=0.1\u{mol}$，生成0.1 mol $\ce{Cl2}$，体积$0.1\times 22.4=2.24\u{L}$。
+A هذا حجم 1 mol.|That is 1 mol of gas.|这是1 mol气体的体积。
+C هذا حجم 0.5 mol.|That is 0.5 mol of gas.|这是0.5 mol气体的体积。
+D h2
+#C-2611-41 C
+Z $n=\frac{10.6}{106}=0.1\u{mol}$，$c=\frac{0.1}{0.25}=0.4\u{mol/L}$。
+A هذا عدد المولات لا التركيز.|That is the amount in mol, not the concentration.|这是物质的量，不是浓度。
+B x2
+D h2
+#C-2611-43 D
+Z 溶质$30+170\times 20\%=64\u{g}$，溶液$200\u{g}$，质量分数$32\%$。
+A h2
+B bc \frac{64}{200}=32\%
+C هذه كتلة المذاب 64 g لا النسبة.|That is the solute mass 64 g, not the percentage.|这是溶质质量64 g，不是质量分数。
+#C-2611-46 C
+Z $\ce{CO2 + 3H2 -> CH3OH + H2O}$，A与B的粒子数之比为$1:3$，不是2:7。
+A tr \ce{CO2},\ \ce{H2O}
+B التفاعل يستهلك $\ce{CO2}$، فالعبارة صحيحة.|The reaction uses up $\ce{CO2}$, so this is true.|反应消耗$\ce{CO2}$，说法正确。
+D tr \frac{16}{16}=1\u{mol\ O}\Rightarrow 0.5\u{mol}\ \ce{CO2}=22\u{g}

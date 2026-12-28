@@ -63,6 +63,10 @@ curated.forEach(q => {
   if (f.o) { let n = 0; q.o = q.o.map(x => { const en = typeof x === 'object' ? x.en : x, z = f.o[en]; if (!z) return x; n++; const w = typeof z === 'object' ? z : { zh: z }; return Object.assign(typeof x === 'object' ? Object.assign({}, x) : { en, ar: en }, w); }); if (n !== Object.keys(f.o).length) throw new Error('fixes-lang: option not found in ' + q.id); }
 });
 if (fixN !== Object.keys(FIX).length) throw new Error('fixes-lang: unknown question');
+/* why every other option is wrong, for the questions that were written before the bank stored it. The answers are worked
+   out again there from the stem; a difference stops the build. */
+const WHY = {}, WHYST = {};
+{ const Y = require('./why'), a = Y.templates(generated, win.QGEN.meta, win), b = Y.notes(curated); Object.assign(WHY, a.why, b.why); WHYST.templates = a.st.done; WHYST.replaced = a.st.replaced; WHYST.papers = b.st.done; if (b.st.part.length) throw new Error('why/notes: an option has no reason in ' + b.st.part.join(', ')); }
 /* --base: the bank without the batches of tools/csca/bank, for the tool that makes new batches */
 if (process.argv.includes('--base')) {
   const E = require('./bank/engine.js'), idx0 = {}; curated.concat(generated).forEach(q => { (idx0[q.l] = idx0[q.l] || []).push([q.id]); });
@@ -93,7 +97,7 @@ CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { unitOf[l
 const slim = q => { if (!q.gen) return q; const o = Object.assign({}, q); o.gen = { c: q.gen.c }; if (q.gen.f) o.gen.f = q.gen.f; if (q.gen.fam) o.gen.fam = q.gen.fam; o.sc = q.gen.secs; if (solvedIds.has(q.id)) o.v = 1; return o; };
 const extra = qs => {
   const T = [], at = {}, put1 = x => { if (!x) return -1; const k = JSON.stringify(x); if (!(k in at)) { at[k] = T.length; T.push(x.ar === x.en && x.en === x.zh ? x.en : x); } return at[k]; }, out = {};
-  qs.forEach(q => { const g = q.gen; if (!g) return; const r = { w: g.why.map(put1), k: put1(g.quick) }; if (g.name && g.name.en) r.n = put1(g.name); if (g.given) r.g = g.given.map(x => [put1(x.n), x.sym, x.t]); if (g.ask) r.a = put1(g.ask); if (g.law && g.law.length) r.l = g.law; out[q.id] = r; });
+  qs.forEach(q => { const g = q.gen; if (!g) { if (WHY[q.id]) out[q.id] = { w: WHY[q.id].map(put1), k: -1 }; return; } const r = { w: g.why.map(put1), k: put1(g.quick) }; if (g.name && g.name.en) r.n = put1(g.name); if (g.given) r.g = g.given.map(x => [put1(x.n), x.sym, x.t]); if (g.ask) r.a = put1(g.ask); if (g.law && g.law.length) r.l = g.law; out[q.id] = r; });
   return { t: T, q: out };
 };
 const byUnit = {}; const orphan = [];
@@ -122,14 +126,15 @@ for (const s of CUR.subjects) for (const u of s.units) {
   const body = JSON.stringify(PACK.pack(qs.map(slim))), ex = JSON.stringify(extra(qs)), xrel = 'data/x/' + u.id + '.' + hash(ex) + '.json';
   const rel = 'data/q/' + u.id + '.' + hash(body) + '.json';
   put(rel, body); keep.add(rel); units[u.id] = { s: s.id, f: rel, n: qs.length };
-  if (qs.some(q => q.gen)) { put(xrel, ex); keepX.add(xrel); units[u.id].x = xrel; }
+  if (qs.some(q => q.gen || WHY[q.id])) { put(xrel, ex); keepX.add(xrel); units[u.id].x = xrel; }
 }
 prune('data/q', keep); prune('data/x', keepX);
 const Y = require('./syllabus.js'), QKEY = {}; ALL.forEach(q => { QKEY[q.id] = BANK.key(q); });
 const typeOf = q => { const c = IQ.cid[q.id]; const r = (Y.at[c] || '').split(' ')[1]; if (r && r[0] === '1') return r; const k = q.id.startsWith('ZA-') ? q.id.split('-')[1] : ''; return { pin: '1.1', fill: '1.2', def: '1.3', mean: '1.3', odd: '1.3', cloze: '1.4', read: '1.6' }[k] || (q.passage ? '1.6' : '1.3'); };
 const DATED = new Set([].concat(...Object.values(IQ.papers)));
-const MK = require('./mocks.js')(ALL, q => ({ ref: (q.s === 'chinese' ? typeOf(q) + '|' : '') + ((Y.at[IQ.cid[q.id]] || '').split(' ')[1] || ''), type: q.s === 'chinese' ? typeOf(q) : '', key: QKEY[q.id], fam: IQ.root[q.id], dated: !!(q.src && DATED.has(q.src.exam)), ok: Y.inside(IQ.cid[q.id]) }));
-const mockBody = JSON.stringify({ v: 1, papers: MK.papers, stat: MK.stat }), mockRel = 'data/mocks.' + hash(mockBody) + '.json'; put(mockRel, mockBody);
+const paperInfo = q => ({ ref: (q.s === 'chinese' ? typeOf(q) + '|' : '') + ((Y.at[IQ.cid[q.id]] || '').split(' ')[1] || ''), type: q.s === 'chinese' ? typeOf(q) : '', key: QKEY[q.id], fam: IQ.root[q.id], dated: !!(q.src && DATED.has(q.src.exam)), ok: Y.inside(IQ.cid[q.id]) });
+const MK = require('./mocks.js')(ALL, paperInfo), DONE = require('./completed.js')(ALL, paperInfo, win.EXAMS);
+const mockBody = JSON.stringify({ v: 1, papers: MK.papers, stat: MK.stat, done: DONE }), mockRel = 'data/mocks.' + hash(mockBody) + '.json'; put(mockRel, mockBody);
 const QUAL = require('./quality.js')({ ALL, IQ, Y, QKEY, MK, CUR, LESSONS: win.LESSONS || {}, solvedIds, review, failed, curated, generated, fresh, topics: require('./bank/zh.js').topics, LEVELS, dir: path.join(__dirname, 'bank') });
 const qualBody = JSON.stringify(QUAL), qualRel = 'data/quality.' + hash(qualBody) + '.json'; put(qualRel, qualBody);
 const conBody = JSON.stringify(IQ.data), conRel = 'data/concepts.' + hash(conBody) + '.json';
@@ -139,7 +144,11 @@ put(conRel, conBody);
 const MT = require(path.join(ROOT, 'js/match.js')), IDXC = {}; IQ.data.c.forEach((c, i) => { IDXC[c.id] = i; });
 const mdocs = []; ALL.forEach(q => { const c = IQ.cid[q.id]; if (c == null) return; ['ar', 'en', 'zh'].forEach(l => { if (q.q[l]) mdocs.push({ c: IDXC[c], t: q.q[l] + ' ' + q.o.map(o => typeof o === 'object' ? o[l] || '' : o).join(' ; ') }); }); });
 IQ.data.c.forEach((c, i) => ['ar', 'en', 'zh'].forEach(l => mdocs.push({ c: i, t: [c.n[l], c.r[l], c.f.join(' ')].join(' '), w: 2 })));
-const matchStr = JSON.stringify(MT.train(mdocs, IQ.data.c.length, 200)), matchRel = 'data/match.' + hash(matchStr) + '.json'; put(matchRel, matchStr); prune('data', new Set([idxRel, conRel, matchRel, passRel, mockRel, qualRel]));
+const matchStr = JSON.stringify(MT.train(mdocs, IQ.data.c.length, 200)), matchRel = 'data/match.' + hash(matchStr) + '.json'; put(matchRel, matchStr); 
+/* the advanced level of an explanation: where the rule comes from and when it stops being valid, one text per concept */
+const DEEP = {}; fs.readFileSync(path.join(__dirname, 'concepts/deep.txt'), 'utf8').split('\n').forEach((l, i) => { if (!l.trim() || l.startsWith('//')) return; const p = l.replace(/\$[^$]*\$/g, m => m.replace(/\|/g, '\u0001')).split('|').map(x => x.replace(/\u0001/g, '|')); if (p.length !== 4 || !(p[0] in IDXC)) throw new Error('deep.txt:' + (i + 1)); DEEP[p[0]] = p.slice(1); });
+{ const no = IQ.data.c.filter(c => !DEEP[c.id]).map(c => c.id); if (no.length) throw new Error('deep.txt: no text for ' + no.join(', ')); }
+const deepBody = JSON.stringify(DEEP), deepRel = 'data/deep.' + hash(deepBody) + '.json'; put(deepRel, deepBody); prune('data', new Set([idxRel, conRel, matchRel, passRel, mockRel, qualRel, deepRel]));
 
 /* ---------- 3. lazy script chunks ---------- */
 const chunks = {}, distKeep = new Set();
@@ -202,7 +211,7 @@ const simTitle = k => { const m = String(win.SIMS[k].mount || '').match(/title:\
 const simMeta = {}; Object.keys(win.SIMS || {}).forEach(k => { const s = win.SIMS[k]; simMeta[k] = { t: s.title || simTitle(k), l: simLesson[k] || [] }; });
 
 /* ---------- 5. core bundle ---------- */
-const DATA = { units, idx: idxRel, concepts: conRel, match: matchRel, pass: passRel, mocks: mockRel, quality: qualRel, chunks, deps: Object.assign({}, SRC.featureDeps, { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }), n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
+const DATA = { units, idx: idxRel, concepts: conRel, match: matchRel, pass: passRel, deep: deepRel, mocks: mockRel, quality: qualRel, chunks, deps: Object.assign({}, SRC.featureDeps, { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }), n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
 const manifest = 'window.CSCA_DATA=' + JSON.stringify(DATA) + ';';
 put('data/manifest.json', JSON.stringify(DATA, null, 1) + '\n'); // for tools and the service worker; the app reads the copy inside core
 const coreFiles = SRC.core.concat(SRC.app);

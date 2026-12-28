@@ -14,7 +14,7 @@
     const x = CSCA.X[q.id]; if (x) return x; const g = q.gen; if (!g || !g.why) return null;
     return { why: g.why, quick: g.quick, name: g.name, given: g.given || [], ask: g.ask, law: g.law || [] };
   }
-  const load = q => CSCA.need({ ch: ['concepts'] }).then(() => C().load()).then(() => { const l = M().CUR.lessonById[q.l]; return CSCA.X[q.id] || !l || !q.gen || q.gen.why ? 0 : CSCA.details(l.u).catch(() => 0); });
+  const load = q => CSCA.need({ ch: ['concepts'] }).then(() => C().load()).then(() => { const l = M().CUR.lessonById[q.l]; return CSCA.X[q.id] || !l || (q.gen && q.gen.why) || !M().QBY[q.id] ? 0 : CSCA.details(l.u).catch(() => 0); });
   const lawHTML = (q, x, c) => { const f = x && x.law && x.law.length ? x.law : c ? c.f : []; if (!f.length) return ''; return q.s === 'chinese' ? '<div class="formula"><div class="f zh" lang="zh" dir="ltr">' + f.map(z => esc(z.replace(/\\ /g, ' '))).join('　') + '</div></div>' : '<div class="formula">' + f.map(z => '<div class="f">' + R('$' + z + '$', q) + '</div>').join('') + '</div>'; };
   /* the notes of a concept belong to its own laws; a question that uses another law of the lesson gets a note about that law */
   const nl = s => String(s).replace(/\\[,;! ]|[\s{}]/g, '').replace(/\\(left|right)(?![a-z])/g, '');
@@ -44,28 +44,60 @@
     if (Math.abs(a.v - b.v * b.v) < 1e-9 && Math.abs(b.v) > 1) return T('مربع الناتج الصحيح: نُسي الجذر.', 'The square of the right result: the root was left out.', '是正确结果的平方：忘记开方。'); if (Math.abs(a.v * a.v - b.v) < 1e-9 && b.v > 1) return T('جذر الناتج الصحيح: أُخذ جذر زائد.', 'The square root of the right result: one root too many.', '多开了一次方。');
     const l = Math.log10(Math.abs(k)); if (Math.abs(l) > 0.5 && Math.abs(l - Math.round(l)) < 1e-9) return T('الفرق قوة للعدد 10: راجع تحويل الوحدات.', 'Off by a power of 10: check the unit conversion.', '相差10的幂：检查单位换算。'); return '';
   }
-  function whyHTML(q, x) {
-    const num = E().numOf, b = num ? num(q.o[q.a]) : null;
-    const li = q.o.map((o, i) => { if (i === q.a) return ''; const w = x && x.why && x.why[i] ? L(x.why[i]) : relation(num ? num(o) : null, b); return w ? '<li><b>' + L8[i] + '</b> <span class="' + (q.s === 'chinese' ? 'zh' : '') + '">' + M().optText(o, q) + '</span> — ' + R(w, q) + '</li>' : ''; }).join('');
-    return li ? '<ul class="ss-why">' + li + '</ul>' : '';
+  /* the letter of the answer is shown in the heading, so it is left out of the text */
+  const bare = z => String(z).replace(/\s*(?:Answer [A-H]\.?|→ \(?[A-H]\)?\.?|⇒ [A-H]\.?|الإجابة:? ?\(?[A-H]\)?\.?|← \(?[A-H]\)?\.?|[，,]?\s*选\s*[A-H](?![A-Za-z])\s*。?)\s*$/, '').trim();
+  const linesOf = q => { const s = (L(q.e) || '').split('\n').map(z => bare(z) || '').filter(Boolean); return s.length ? s : (L(q.e) || '').split('\n').filter(Boolean); };
+  function whyNot(q, x, i) {
+    const num = E().numOf, w = x && x.why && x.why[i] ? L(x.why[i]) : relation(num ? num(q.o[i]) : null, num ? num(q.o[q.a]) : null);
+    return w || '';
   }
-  /* ------------------------------------------------ the structured solution */
-  function solution(q) {
-    const x = info(q), c = conceptOf(q), l = M().CUR.lessonById[q.l], ex = L(q.e) || '', ctx = q, p = x && x.given && x.given.length ? null : parts(q);
-    const lines = ex.split('\n').filter(Boolean), steps = lines.length > 1 ? '<ol class="steps">' + lines.map(z => '<li>' + R(z, ctx) + '</li>').join('') + '</ol>' : '<p>' + R(ex, ctx) + '</p>';
+  /* 🟢 / 🔴 every option with its own reason; the right one and the one the student chose are open */
+  function optionsHTML(q, x, pick) {
+    const ls = linesOf(q);
+    return '<div class="op" role="group" aria-label="' + T('تحليل كل خيار', 'Every option explained', '逐项解析') + '">' + q.o.map((o, i) => {
+      const ok = i === q.a, w = ok ? '' : whyNot(q, x, i), open = ok || i === pick;
+      const body = ok ? ls.slice(-2).map(z => '<p>' + R(z, q) + '</p>').join('') : w ? '<p>' + R(w, q) + '</p>' : '<p class="muted">' + T('لا يطابق ناتج الحل ', 'It does not match the result ', '与解答结果不符：') + '<span class="' + (q.s === 'chinese' ? 'zh' : '') + '">' + M().optText(q.o[q.a], q) + '</span>' + T('. لم يُكتب لهذا الخيار سبب خاص بعد.', '. No separate reason has been written for this option yet.', '。该选项暂无单独说明。') + '</p>';
+      return '<details class="op-i ' + (ok ? 'ok' : 'no') + (i === pick ? ' me' : '') + '"' + (open ? ' open' : '') + '><summary><span class="op-d" aria-hidden="true">' + (ok ? '🟢' : '🔴') + '</span><b>' + (ok ? T('لماذا ' + L8[i] + ' صحيحة؟', 'Why is ' + L8[i] + ' right?', '为什么 ' + L8[i] + ' 正确？') : T('لماذا ' + L8[i] + ' خاطئة؟', 'Why is ' + L8[i] + ' wrong?', '为什么 ' + L8[i] + ' 错误？')) + '</b><span class="op-t ' + (q.s === 'chinese' ? 'zh' : '') + '">' + M().optText(o, q) + '</span>' + (i === pick ? '<small class="op-m">' + T('اختيارك', 'Your choice', '你的选择') + '</small>' : '') + '</summary><div class="op-b">' + body + '</div></details>';
+    }).join('') + '</div>';
+  }
+  /* ------------------------------------------------ the structured solution, in three levels */
+  const LV = [['quick', '⚡', () => T('سريع للاختبار', 'Quick, for the exam', '考场速解')], ['full', '📘', () => T('مفصّل للمبتدئ', 'Step by step', '详细讲解')], ['deep', '🔬', () => T('متقدّم وعميق', 'Advanced', '深入理解')]];
+  const lvNow = () => { try { const k = localStorage.getItem('meep:solLv'); return LV.some(z => z[0] === k) ? k : 'full'; } catch (e) { return 'full'; } };
+  function solution(q, o) {
+    const x = info(q), c = conceptOf(q), l = M().CUR.lessonById[q.l], ctx = q, p = x && x.given && x.given.length ? null : parts(q), now = lvNow(), pick = o && o.pick != null && o.pick !== q.a ? o.pick : null;
+    const lines = linesOf(q), steps = lines.length > 1 ? '<ol class="steps">' + lines.map(z => '<li>' + R(z, ctx) + '</li>').join('') + '</ol>' : '<p>' + R(lines[0] || '', ctx) + '</p>';
     const given = x && x.given && x.given.length ? '<ul class="ss-given">' + x.given.map(g => '<li>' + R(L(g.n) + ': $' + g.sym + '=' + String(g.t).replace(/^\$|\$$/g, '') + '$', q) + '</li>').join('') + '</ul>' : p && p.given ? '<p>' + R(p.given, q) + '</p>' : '';
     const ask = x && x.ask ? '<p>' + R(L(x.ask), q) + '</p>' : p && p.ask ? '<p>' + R(p.ask, q) + '</p>' : '';
-    const ver = q.v ? T('حُلّ السؤال آليًا بطريقة مستقلة وطابقت النتيجة الإجابة', 'Solved again automatically by an independent method; the result matches', '已由独立程序重新求解，结果一致') : q.gen && q.gen.o ? T('تحقّق النظام من الإجابة عند بناء السؤال', 'Answer checked by the system when the question was built', '生成时系统已验证答案') : T('اجتاز الفحص الآلي للصياغة والمنطق', 'Passed the automatic checks of form and logic', '已通过结构与逻辑自动检查');
+    const ver = q.v ? T('حُلّ السؤال آليًا بطريقة مستقلة وطابقت النتيجة الإجابة', 'Solved again automatically by an independent method; the result matches', '已由独立程序重新求解，结果一致') : q.gen && q.gen.o ? T('تحقّق النظام من الإجابة عند بناء السؤال', 'Answer checked by the system when the question was built', '生成时系统已验证答案') : x && x.why ? T('أُعيد حل السؤال آليًا وطابقت النتيجة الإجابة، وكُتب سبب كل خيار', 'Solved again by machine review; the result matches, and each option has its reason', '已由机器重新求解并核对，逐项写明原因') : T('اجتاز الفحص الآلي للصياغة والمنطق', 'Passed the automatic checks of wording and logic', '已通过题干与逻辑的自动检查');
     const kind = isEx(q) ? L((M().EXAMS[q.src.exam] || {}).name) || q.src.exam : T('سؤال تدريبي أصلي من المنصة، وليس من اختبار رسمي', 'Original practice question of the platform, not from an official exam', '平台原创练习题，非官方试题');
-    return '<div class="sol ss-all"><h4>✦ ' + M().t('solution') + ' — ' + M().t('answer') + ': <span style="font-family:var(--font-en)">' + L8[q.a] + '</span></h4>' +
-      (given || ask ? '<div class="ss-2">' + row('list', T('المعطيات', 'Given', '已知'), given) + row('target', T('المطلوب', 'Required', '所求'), ask) + '</div>' : '') +
-      row('sigma', q.s === 'chinese' ? T('القاعدة', 'The rule', '规则') : T('القانون المستخدم', 'The law used', '所用公式'), lawHTML(q, x, c)) +
-      row('help', q.s === 'chinese' ? T('كيف تعرف أنها هذه القاعدة؟', 'How do you know it is this rule?', '怎样判断用这条规则？') : T('لماذا هذا القانون؟', 'Why this law?', '为什么用这个公式？'), reason(q, x, c).map(z => '<p>' + R(z, q) + '</p>').join('')) +
+    const law = lawHTML(q, x, c), z = q.s === 'chinese', tip = c && fits(x, c) ? '<p>' + R(L(c.t), q) + '</p>' : '', secs = secsOf(q), time = N(secs) + T(' ثانية', ' s', ' 秒');
+    const lawRow = row('sigma', z ? T('القاعدة', 'The rule', '规则') : T('القانون المستخدم', 'The law used', '所用公式'), law);
+    const quick = row('bolt', T('أسرع طريقة في الاختبار', 'The fastest way in the test', '考场最快方法'), x && x.quick ? '<p>' + R(L(x.quick), q) + '</p>' : tip || '<p>' + R(lines[lines.length - 1] || '', q) + '</p>', 'q') + lawRow + row('clock', T('الوقت المناسب', 'Time to aim for', '建议用时'), '<p>' + time + '</p>');
+    const full = (given || ask ? '<div class="ss-2">' + row('list', T('المعطيات', 'Given', '已知'), given) + row('target', T('المطلوب', 'Required', '所求'), ask) + '</div>' : '') +
+      (c ? row('bulb', T('الفكرة الأساسية', 'The key idea', '核心考点'), '<p>' + esc(L(c.n)) + '</p>') : '') + lawRow +
+      row('help', z ? T('كيف تعرف أنها هذه القاعدة؟', 'How do you know it is this rule?', '怎样判断用这条规则？') : T('لماذا هذا القانون؟', 'Why this law?', '为什么用这个公式？'), reason(q, x, c).slice(0, tip ? 1 : 2).map(y => '<p>' + R(y, q) + '</p>').join('')) +
       row('check', T('الحل خطوة بخطوة', 'Step by step', '逐步解答'), steps) +
       (x && x.quick ? row('bolt', T('طريقة الاختبار السريعة', 'Quick way in the test', '考场速解'), '<p>' + R(L(x.quick), q) + '</p>', 'q') : '') +
-      row('x', T('لماذا الخيارات الأخرى خاطئة؟', 'Why the other options are wrong', '其他选项错在哪里'), whyHTML(q, x)) +
       row('alert', T('الخطأ الشائع', 'Common mistake', '常见错误'), mistake(x, c) ? '<p>' + R(mistake(x, c), q) + '</p>' : '') +
-      '<dl class="ss-meta">' + [[T('الوقت المتوقع', 'Expected time', '建议用时'), N(secsOf(q)) + T(' ثانية', ' s', ' 秒')], [T('الصعوبة (تقدير داخلي)', 'Difficulty (our estimate)', '难度（内部评估）'), level(q.d)], [T('الدرس', 'Lesson', '课程'), l ? '<a href="#/lesson/' + l.id + (q.k ? '?k=' + q.k : '') + '">' + esc(L(l.title)) + '</a>' : '—'], [T('الفكرة', 'Concept', '考点'), c ? '<a href="#/concept/' + c.id + '">' + esc(L(c.n)) + '</a>' : '—'], [T('المصدر والنوع', 'Source and type', '来源与类型'), esc(kind) + (x && x.name ? ' · ' + esc(L(x.name)) : '')], [T('التحقق', 'Verification', '核验'), ver + T(' (مراجعة آلية)', ' (automatic review)', '（自动核验）') + (c && c.rv ? '<br><b>' + T('قيد المراجعة: الفكرة غير مذكورة في نص منهج CSCA المنشور، فالسؤال للتدريب الإضافي ولا يُحسب ضمن المعتمد.', 'Under review: this idea is not named in the published CSCA syllabus, so the question is extra practice and is not counted as approved.', '待审核：公布的CSCA大纲未列出该考点，本题仅作补充练习，不计入已核准题目。') + '</b>' : '')]].map(z => '<div><dt>' + z[0] + '</dt><dd>' + z[1] + '</dd></div>').join('') + '</dl></div>';
+      row('flag', T('قاعدة سهلة للحفظ', 'Easy rule to remember', '记忆口诀'), tip);
+    const pre = c && c.pre ? c.pre.map(id => C().byId(id)).filter(Boolean) : [];
+    const deep = (c ? '<div data-deep="' + c.id + '"><p class="muted">' + T('جارٍ التحميل…', 'Loading…', '加载中…') + '</p></div>' : '') +
+      (c && c.f && c.f.length ? row('sigma', z ? T('القاعدة وصيغها', 'The rule and its forms', '规则及形式') : T('كل صيغ القانون', 'All forms of the law', '公式的各种形式'), lawHTML(q, null, c)) : '') +
+      (c ? row('alert', T('أين يخطئ المتقدمون؟', 'Where good students still slip', '易错点'), '<p>' + R(L(c.m), q) + '</p>') : '') +
+      (pre.length ? row('route', T('أفكار تُبنى عليها هذه الفكرة', 'Ideas this one is built on', '前置考点'), '<p>' + pre.map(y => '<a class="pill" href="#/concept/' + y.id + '">' + esc(L(y.n)) + '</a>').join(' ') + '</p>') : '');
+    const pan = { quick, full, deep }, uid = 'sl' + Math.random().toString(36).slice(2, 8);
+    return '<div class="sol ss-all"><h4>✦ ' + M().t('solution') + ' — ' + M().t('answer') + ': <span style="font-family:var(--font-en)">' + L8[q.a] + '</span></h4>' + optionsHTML(q, x, pick) +
+      '<div class="lv-t no-print" role="tablist" aria-label="' + T('مستوى الشرح', 'Level of explanation', '讲解层次') + '">' + LV.map(y => '<button type="button" role="tab" id="' + uid + y[0] + '" data-lv="' + y[0] + '" aria-selected="' + (y[0] === now) + '" aria-controls="' + uid + 'p' + y[0] + '"' + (y[0] === now ? '' : ' tabindex="-1"') + '><span aria-hidden="true">' + y[1] + '</span> ' + y[2]() + '</button>').join('') + '</div>' +
+      LV.map(y => '<div class="lv-p" role="tabpanel" id="' + uid + 'p' + y[0] + '" aria-labelledby="' + uid + y[0] + '" data-lvp="' + y[0] + '"' + (y[0] === now ? '' : ' hidden') + '>' + pan[y[0]] + '</div>').join('') +
+      '<dl class="ss-meta">' + [[T('الوقت المتوقع', 'Expected time', '建议用时'), time], [T('الصعوبة (تقدير داخلي)', 'Difficulty (our estimate)', '难度（内部评估）'), level(q.d)], [T('الدرس', 'Lesson', '课程'), l ? '<a href="#/lesson/' + l.id + (q.k ? '?k=' + q.k : '') + '">' + esc(L(l.title)) + '</a>' : '—'], [T('الفكرة', 'Concept', '考点'), c ? '<a href="#/concept/' + c.id + '">' + esc(L(c.n)) + '</a>' : '—'], [T('المصدر والنوع', 'Source and type', '来源与类型'), esc(kind) + (x && x.name ? ' · ' + esc(L(x.name)) : '')], [T('التحقق', 'Verification', '核验'), ver + T(' (مراجعة آلية)', ' (automatic review)', '（自动核验）') + (c && c.rv ? '<br><b>' + T('قيد المراجعة: الفكرة غير مذكورة في نص منهج CSCA المنشور، فالسؤال للتدريب الإضافي ولا يُحسب ضمن المعتمد.', 'Under review: this idea is not named in the published CSCA syllabus, so the question is extra practice and is not counted as approved.', '待审核：公布的CSCA大纲未列出该考点，本题仅作补充练习，不计入已核准题目。') + '</b>' : '')]].map(z => '<div><dt>' + z[0] + '</dt><dd>' + z[1] + '</dd></div>').join('') + '</dl></div>';
+  }
+  /* the tabs work after the solution is in the page */
+  function wire(n, q) {
+    const tabs = [...n.querySelectorAll('[data-lv]')], c = conceptOf(q);
+    const fill = () => { const d = n.querySelector('[data-deep]'); if (!d || d._f || !c) return; d._f = 1; CSCA.deep().then(() => { const w = CSCA.DEEP[c.id]; d.innerHTML = w ? row('network', T('من أين جاءت الفكرة؟ ومتى لا تصح؟', 'Where it comes from, and when it fails', '来源与适用条件'), '<p>' + R(w[lg() === 'ar' ? 0 : lg() === 'zh' ? 2 : 1], q) + '</p>') : ''; }).catch(() => { d._f = 0; d.innerHTML = '<p class="muted">' + T('يحتاج هذا الجزء إلى اتصال في المرة الأولى.', 'This part needs a connection the first time.', '首次查看需要联网。') + '</p>'; }); };
+    const set = (k, f) => { tabs.forEach(b => { const on = b.dataset.lv === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && f) b.focus(); }); n.querySelectorAll('[data-lvp]').forEach(d => { d.hidden = d.dataset.lvp !== k; }); if (k === 'deep') fill(); };
+    tabs.forEach((b, i) => { b.onclick = () => { try { localStorage.setItem('meep:solLv', b.dataset.lv); } catch (e) { } set(b.dataset.lv); }; b.onkeydown = e => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!s) return; e.preventDefault(); const j = (i + (lg() === 'ar' ? -s : s) + tabs.length) % tabs.length; set(tabs[j].dataset.lv, 1); }; });
+    if (lvNow() === 'deep') fill();
   }
 
   /* ------------------------------------------------ another question of the pattern */
@@ -139,5 +171,5 @@
       }; step();
     };
   }
-  window.MEEP_IDEA = { load, solution, dna, repair, conceptOf, info, fits, reason, lawHTML, level, find, full, studio };
+  window.MEEP_IDEA = { load, solution, wire, whyNot, linesOf, parts, dna, repair, conceptOf, info, fits, reason, lawHTML, level, find, full, studio };
 })();

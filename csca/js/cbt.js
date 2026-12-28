@@ -3,7 +3,7 @@
    chemistry 48 multiple-choice questions in 60 minutes; Chinese 80 questions in 90 minutes; scored out of 100.
    This is a practice simulation, not an official exam.
    Modes: full (official length), short (a third, same pace), custom (questions, time, chapters, difficulty,
-   source), past paper replay. Practice-with-solutions is a separate mode and never mixes with a simulation. */
+   source), past paper replay, completed training edition of an incomplete paper. Practice-with-solutions is a separate mode and never mixes with a simulation. */
 (function () {
   'use strict';
   const M = () => window.MEEP, E = () => window.MEEP_ENGINE, U = () => window.MEEP_UI;
@@ -78,17 +78,38 @@
       '<a class="card sr-b" href="#/series"><span class="sym">' + ic('layers') + '</span><span><b>' + T(N(M().DATA.n.mocks) + ' نموذجًا كاملًا بالشكل المنشور للاختبار', M().DATA.n.mocks + ' full practice papers in the published format', M().DATA.n.mocks + ' 套完整模拟卷（按公布的考试形式）') + '</b><small>' + T('نماذج ثابتة من إعداد المنصة، بأقل تكرار ممكن بينها. ليست اختبارات رسمية ولا سابقة.', 'Fixed papers made by the platform with as little overlap as possible. Not official or past papers.', '平台自编固定试卷，重复率尽可能低。非官方试题，非历年真题。') + '</small></span><span class="go">' + (lg() === 'ar' ? '←' : '→') + '</span></a>' +
       '<div class="sec-h"><h2>' + ic('target') + ' ' + T('اختبارات موجّهة', 'Focused exams', '专项模考') + '</h2></div><div class="grid g4">' + [['exam-mode?m=mistakes', 'notebook', T('من أخطائي', 'From my mistakes', '错题模考'), T('دفتر أخطائك بصيغة اختبار مؤقت', 'Your notebook as a timed exam', '限时重做错题')], ['exam-mode?m=freq', 'flameq', T('الأفكار المتكررة', 'High-frequency', '高频考点'), T('الأكثر ظهورًا في النماذج الموثقة', 'Most seen in documented papers', '试卷中出现最多')], ['exam-mode?m=speed', 'bolt', T('اختبار السرعة', 'Speed test', '限时速练'), T('١٥ سؤالًا بزمن أضيق', '15 questions, less time', '15题，用时更紧')], ['placement', 'target', T('تحديد المستوى', 'Placement', '水平测试'), T('١٠ أسئلة لكل مادة', '10 questions per subject', '每科10题')]].map(x => '<a class="card md-c" href="#/' + x[0] + '">' + ic(x[1]) + '<b>' + x[2] + '</b><small class="muted">' + x[3] + '</small></a>').join('') + '</div>' +
       '<div id="axList"></div>' +
-      '<div class="sec-h"><h2>' + ic('star') + ' ' + T('أعد اختبارات حقيقية سابقة', 'Replay real past papers', '历年真题') + '</h2></div>' +
-      '<div class="grid g3">' + Object.keys(bySub).filter(k => bySub[k] >= 10).sort((x, y) => String((EX[y.split('|')[0]] || {}).date || '').localeCompare(String((EX[x.split('|')[0]] || {}).date || ''))).map(k => { const [ek, s] = k.split('|'), ex = EX[ek] || {};
-        return '<div class="card"><div class="row" style="justify-content:space-between"><span class="pill ' + (ex.kind === 'recalled' ? 'exam' : 'off') + '">' + esc(M().L(ex.name)) + '</span><span class="subj-dot" style="background:' + M().SUBJ[s].color + '"></span></div><h3 style="margin-top:10px">' + esc(subjName(s)) + '</h3><div class="muted num" style="font-size:14px">' + N(bySub[k]) + T(' سؤالًا', ' questions', ' 题') + '</div><p class="muted" style="font-size:13px">' + esc(M().L(ex.note) || '') + '</p>' +
-          '<div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn ghost sm" href="#/mock/' + s + '?exam=' + ek + '&new=1">' + T('محاكاة بالوقت', 'Timed simulation', '计时模考') + '</a><a class="btn ghost sm" href="#/mock/' + s + '?exam=' + ek + '&instant=1&new=1">' + T('تدريب مع الحل الفوري', 'Practice with solutions', '带解析练习') + '</a></div></div>'; }).join('') + '</div>' +
+      '<div class="sec-h"><h2>' + ic('star') + ' ' + T('نماذج الدورات السابقة', 'Papers of past sessions', '往届考试试卷') + '</h2></div>' +
+      '<p class="muted">' + T('كل نموذج مصنّف حسب مصدره وعدد أسئلته الفعلي. النماذج الناقصة تبقى كما وصلت، وبجانبها نسخة تدريبية مكتملة: الأسئلة المضافة فيها من إعداد المنصة ويظهر مصدر كل سؤال فوقه.', 'Each paper is labelled by its source and by how many questions it really has. Incomplete papers stay as they are; next to them is a completed training edition, where the added questions are written by the platform and every question shows its source.', '每套试卷按来源和实际题数标注。不完整的试卷保持原样，另附补全训练版：补充题为平台自编，每题均标明来源。') + '</p>' + paperChips(bySub) +
+      '<div class="grid g3" id="mkP">' + paperKeys(bySub).map(k => paperCard(k, bySub[k])).join('') + '</div>' +
       '<div class="sec-h"><h2>' + ic('chart') + ' ' + T('سجل محاولاتك', 'Your attempts', '历次成绩') + '</h2></div>' +
       '<div class="card">' + (hist.length ? '<table class="tbl"><thead><tr><th>' + T('المادة', 'Subject', '科目') + '</th><th>' + T('النوع', 'Type', '类型') + '</th><th>' + T('التاريخ', 'Date', '日期') + '</th><th>' + T('الدرجة /١٠٠', 'Score /100', '分数') + '</th><th></th></tr></thead><tbody>' +
         hist.map(m => '<tr><td>' + esc(subjName(m.s)) + '</td><td>' + esc(modeName(m)) + '</td><td>' + new Date(m.date).toLocaleDateString(lg() === 'zh' ? 'zh-CN' : lg()) + '</td><td class="num"><b>' + N(Math.round(m.score / m.total * 100)) + '</b> <small class="muted">(' + N(m.score) + '/' + N(m.total) + ')</small></td><td>' + (m.ids ? '<a href="#/report?s=' + m.s + '&id=' + m.date + '">' + T('التقرير', 'Report', '报告') + '</a>' : '') + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted">' + T('لم تقدّم أي اختبار بعد.', 'No attempts yet.', '暂无记录。') + '</p>') + '</div>';
     v.insertAdjacentHTML('beforeend', '<p class="sec-credit">' + MEEP_FOUNDER.svg(22) + esc(MEEP_FOUNDER.say('initiative', lg())) + '</p>');
+    v.querySelectorAll('#mkF button').forEach(b => b.onclick = () => { v.querySelectorAll('#mkF button').forEach(x => x.classList.toggle('on', x === b)); v.querySelectorAll('#mkP > .card').forEach(c => { c.hidden = !!b.dataset.pk && c.dataset.pk !== b.dataset.pk; }); });
     const dr = v.querySelector('#mkDrop'); if (dr) dr.onclick = () => { M().rmKey('mock'); vMocks(v); };
     if (window.MEEP_CLOUD) { const r = MEEP_CLOUD.exams(), el = v.querySelector('#axList'); const draw = list => { if (!el.isConnected) return; list = (list || []).filter(x => M().SUBJ[x.s] && Array.isArray(x.qids)); el.innerHTML = list.length ? '<div class="sec-h"><h2>' + ic('award') + ' ' + T('اختبارات من فريق الأكاديمية', 'Exams from the academy team', '学院组卷') + '</h2></div><div class="grid g3">' + list.map(x => '<div class="card"><div class="row" style="justify-content:space-between"><span class="pill trial">' + T('من فريق الأكاديمية', 'Academy team', '学院团队') + '</span><span class="subj-dot" style="background:' + M().SUBJ[x.s].color + '"></span></div><h3 style="margin-top:10px">' + esc(M().L(x.title)) + '</h3><div class="muted num" style="font-size:14px">' + esc(subjName(x.s)) + ' · ' + N(x.qids.length) + T(' سؤالًا · ', ' questions · ', ' 题 · ') + N(x.minutes) + T(' دقيقة', ' min', ' 分钟') + '</div><a class="btn sm" style="margin-top:10px" href="#/mock/' + x.s + '?ax=' + x.id + '&new=1">' + T('ابدأ', 'Start', '开始') + '</a></div>').join('') + '</div>' : ''; }; draw(r.now); r.later.then(draw); }
   }
+  /* what a paper is, from the registry (js/bank/exams.js) and from the number of its questions in the bank */
+  const paperKeys = bySub => Object.keys(bySub).filter(k => bySub[k] >= 10).sort((x, y) => String((M().EXAMS[y.split('|')[0]] || {}).date || '').localeCompare(String((M().EXAMS[x.split('|')[0]] || {}).date || '')));
+  function paperClass(ex, s, n) {
+    if (ex.kind === 'book') return ['book', T('من كتاب تدريبي', 'From a workbook', '教材练习')];
+    const full = n >= FMT()[s].n;
+    if (ex.kind === 'official') return full ? ['off', T('ورقة منشورة مكتملة', 'Published paper, complete', '公布试卷 · 完整')] : ['off2', T('ورقة منشورة غير مكتملة', 'Published paper, incomplete', '公布试卷 · 不完整')];
+    if (ex.kind === 'mock') return ['mock', T('نموذج تجريبي منشور', 'Published mock test', '公布模拟卷')];
+    return full ? ['rec', T('مسترجع من دورة سابقة', 'Recalled from a past session', '往届回忆卷')] : ['rec2', T('مسترجع غير مكتمل', 'Recalled, incomplete', '回忆卷 · 不完整')];
+  }
+  function paperChips(bySub) {
+    const c = {}; paperKeys(bySub).forEach(k => { const [e, s] = k.split('|'), x = paperClass(M().EXAMS[e] || {}, s, bySub[k]); c[x[0]] = [x[1], ((c[x[0]] || [])[1] || 0) + 1]; });
+    return '<div class="chips" id="mkF" role="group" aria-label="' + T('نوع النموذج', 'Kind of paper', '试卷类型') + '"><button type="button" class="chip on" data-pk="">' + T('الكل', 'All', '全部') + ' <span class="num">' + N(paperKeys(bySub).length) + '</span></button>' + Object.keys(c).map(k => '<button type="button" class="chip" data-pk="' + k + '">' + c[k][0] + ' <span class="num">' + N(c[k][1]) + '</span></button>').join('') + '</div>';
+  }
+  function paperCard(k, n) {
+    const [ek, s] = k.split('|'), ex = M().EXAMS[ek] || {}, f = FMT()[s], kl = paperClass(ex, s, n), part = ex.kind !== 'book' && n < f.n, h = '#/mock/' + s + '?exam=' + ek, cp = 'cp-' + ek + '-' + s;
+    return '<div class="card" data-pk="' + kl[0] + '"><div class="row" style="justify-content:space-between"><span class="pill ' + (ex.kind === 'official' || ex.kind === 'mock' ? 'off' : 'exam') + '">' + esc(M().L(ex.name)) + '</span><span class="subj-dot" style="background:' + M().SUBJ[s].color + '"></span></div><h3 style="margin-top:10px">' + esc(subjName(s)) + '</h3>' +
+      '<div class="muted" style="font-size:14px"><b>' + kl[1] + '</b> · <span class="num">' + (ex.kind === 'book' ? N(n) + T(' سؤالًا', ' questions', ' 题') : N(n) + ' / ' + N(f.n) + T(' سؤالًا', ' questions', ' 题')) + '</span></div><p class="muted" style="font-size:13px">' + esc(M().L(ex.note) || '') + '</p>' +
+      '<div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn ghost sm" href="' + h + '&new=1">' + T('محاكاة بالوقت', 'Timed simulation', '计时模考') + '</a><a class="btn ghost sm" href="' + h + '&instant=1&new=1">' + T('تدريب مع الحل الفوري', 'Practice with solutions', '带解析练习') + '</a></div>' +
+      (part ? '<div class="cp-b"><p>' + ic('layers') + ' <b>' + T('نسخة تدريبية مكتملة', 'Completed training edition', '补全训练版') + '</b><br><small class="muted">' + T(N(n) + ' من النموذج + ' + N(f.n - n) + ' من إعداد المنصة = ' + N(f.n) + ' سؤالًا في ' + N(f.min) + ' دقيقة', n + ' from the paper + ' + (f.n - n) + ' by the platform = ' + f.n + ' questions in ' + f.min + ' minutes', '原卷 ' + n + ' 题 + 平台补充 ' + (f.n - n) + ' 题 = ' + f.n + ' 题，' + f.min + ' 分钟') + '</small></p><a class="btn sm" href="#/mock/' + s + '?mode=done&x=' + cp + '&new=1">' + T('ابدأ النسخة المكتملة', 'Start the completed edition', '开始补全版') + '</a></div>' : '') + '</div>';
+  }
+  const doneName = p => { const e = (M().EXAMS[p.exam] || {}).name || {}, S = M().SUBJ[p.s].name; return { ar: 'نسخة تدريبية مكتملة — ' + S.ar + ' · ' + e.ar + ' (' + p.own + ' + ' + p.add + ' من المنصة)', en: 'Completed training edition — ' + S.en + ' · ' + e.en + ' (' + p.own + ' + ' + p.add + ' by the platform)', zh: '补全训练版 — ' + S.zh + ' · ' + e.zh + '（' + p.own + ' + 平台补充 ' + p.add + '）' }; };
   function modeName(m) {
     if (m.title) return M().L(m.title);
     if (m.exam) return M().L((M().EXAMS[m.exam] || {}).name) || m.exam;
@@ -141,12 +162,12 @@
       return run(v, s, { mode: 'academy', title: x.title, ids: qs.map(q => q.id), min: x.minutes });
     }
     /* one of the 200 full exams made by the platform: the list of questions is fixed, so a paper is the same for everyone */
-    if (mode === 'series') {
+    if (mode === 'series' || mode === 'done') {
       const x = params.get('x'); v.innerHTML = '<div class="ld" role="status"><span class="ld-ring" aria-hidden="true"></span></div>'; const h = location.hash;
       fetch(CSCA.M.mocks).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
-        if (location.hash !== h || !v.isConnected) return; const p = d.papers.find(z => z.id === x && z.s === s); if (!p) return vMocks(v);
+        if (location.hash !== h || !v.isConnected) return; const cp = mode === 'done', p = (cp ? d.done || [] : d.papers).find(z => z.id === x && z.s === s); if (!p) return vMocks(v);
         const by = {}; M().BANK.forEach(q => { by[q._i] = q; }); const ids = p.q.map(i => by[i] && by[i].id).filter(Boolean); if (ids.length !== p.q.length) throw new Error('paper ' + x);
-        run(v, s, { mode: 'series', tag: x, title: seriesName(p), ids, min: p.min });
+        run(v, s, { mode, tag: x, title: cp ? doneName(p) : seriesName(p), ids, min: p.min });
       }).catch(e => { console.error(e); v.innerHTML = '<div class="card empty">' + ic('timer') + '<p>' + T('تعذّر فتح النموذج. تحقّق من الاتصال ثم أعد المحاولة.', 'Could not open this paper. Check your connection and try again.', '无法打开试卷，请检查网络后重试。') + '</p><a class="btn" href="#/series?s=' + s + '">' + T('النماذج', 'Papers', '试卷') + '</a></div>'; });
       return;
     }

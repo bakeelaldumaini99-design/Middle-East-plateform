@@ -1,0 +1,354 @@
+#C-2512-09 C
+Z 钠元素的焰色是黄色。
+A هذا ليس لون الصوديوم المميز.|That is not the colour of sodium.|这不是钠的特征焰色。
+B هذا لون لهب الهيدروجين أو الكبريت، لا الصوديوم.|That is the flame of burning hydrogen, not sodium.|这是氢气燃烧的颜色，不是钠。
+D هذا لون النحاس.|That is the colour of copper.|这是铜的焰色。
+#C-2512-17 C
+A %lih
+B %nh3
+D %co2
+#C-2512-19 C
+A صحيحة: هذا التركيز الأفضل للتعقيم.|True: this is the best strength for disinfecting.|说法正确：75%是消毒最佳浓度。
+B صحيحة: يحترق ويعطي حرارة.|True: it burns and gives heat.|说法正确：能燃烧放热。
+D صحيحة: الأكسجين يساعد على الاحتراق.|True: oxygen supports combustion.|说法正确：氧气能支持燃烧。
+#C-2512-21 D
+Z 浓硫酸有吸水性，吸收空气中的水蒸气，溶液质量增大。
+A الحمض غير متطاير ويمتص الماء.|The acid is not volatile and it absorbs water.|浓硫酸不挥发，而且吸水。
+B كتلة الحمض نفسها ثابتة؛ المتغير هو الماء.|The mass of the acid is constant; it is the water that changes.|溶质质量不变，增加的是水。
+C كتلة الماء تزداد ولا تنقص.|The mass of water rises, it does not fall.|水的质量增加，不是减少。
+#C-2512-47 D
+A لا يعطيان غازًا مع الحمض.|They give no gas with acid.|加酸不产生气体。
+B كلاهما لا يذوب في الماء.|Neither dissolves in water.|两者都不溶于水。
+C مع HCl يترسب $\ce{AgCl}$ ولا يذوب الكل.|With HCl, $\ce{AgCl}$ forms, so not all dissolves.|加盐酸生成$\ce{AgCl}$沉淀，不能全溶。
+#C-2601-03 D
+A الحمض المركز يخمّل الحديد ولا يعطي $\ce{H2}$.|The concentrated acid passivates iron and gives no $\ce{H2}$.|浓硫酸使铁钝化，不产生$\ce{H2}$。
+B حمض مؤكسد يعطي أكاسيد النيتروجين.|An oxidising acid: it gives nitrogen oxides.|氧化性酸，产生氮的氧化物。
+C النحاس لا يتفاعل مع الحمض المخفف.|Copper does not react with the dilute acid.|铜不与稀硫酸反应。
+#C-2601-07 A
+Z 蓝色钴玻璃可滤去钠的黄光，便于观察钾的紫色。
+X Blue cobalt glass absorbs the yellow light of sodium, which would hide the violet of potassium.
+R الزجاج الأزرق يمتص الضوء الأصفر للصوديوم الذي يخفي بنفسجي البوتاسيوم.
+B هو مرشح للضوء، لا وسيلة حماية.|It is a light filter, not a protection.|它是滤光片，不是防护用具。
+C لا يقوّي البنفسجي، بل يزيل الأصفر.|It does not strengthen violet; it takes yellow away.|不是增强紫光，而是滤去黄光。
+D لا علاقة له بحرارة اللهب.|It has nothing to do with the flame temperature.|与火焰温度无关。
+#C-2601-19 C
+A أثقل من الهواء ويذوب في الماء.|Denser than air and soluble in water.|密度比空气大，且能溶于水。
+B كثافته قريبة من الهواء، فلا يُجمع بإزاحته.|Its density is close to that of air, so air cannot be displaced.|密度与空气接近，不能用排空气法。
+D %nh3
+#C-2601-22 A
+B يتفاعل مع HCl فقط.|It reacts with HCl only.|只与盐酸反应。
+C يتفاعل مع NaOH فقط.|It reacts with NaOH only.|只与NaOH反应。
+D لا يتفاعل مع أي منهما.|It reacts with neither.|与两者都不反应。
+#C-2601-32 D
+A مؤكسد لكنه لا يُستعمل مبيّضًا للأصباغ في الماء.|An oxidant, but not a bleach for dyes in water.|有氧化性，但不作漂白剂。
+B الكلور الجاف لا يبيّض؛ يلزم الماء ليتكوّن HClO.|Dry chlorine does not bleach; water is needed to make HClO.|干燥氯气不能漂白，需要水生成HClO。
+C ملح لا يبيّض.|A salt that does not bleach.|盐，没有漂白性。
+#C-2601-39 D
+A التجفيف أولًا ثم المحلول المائي يعيد بخار الماء.|Drying first and then using a solution brings the water back.|先干燥再通入溶液，又带出水蒸气。
+B المحلول المائي في النهاية يعيد بخار الماء.|The solution at the end brings the water back.|最后通入溶液，又带出水蒸气。
+C لا يزيل $\ce{NH3}$: القواعد لا تمتصه.|This does not remove $\ce{NH3}$: bases do not absorb it.|碱性物质不能吸收$\ce{NH3}$。
+#C-2601-41 C
+A يحوّل $\ce{Na2CO3}$ إلى $\ce{NaHCO3}$: العكس.|This turns $\ce{Na2CO3}$ into $\ce{NaHCO3}$: the opposite.|会把$\ce{Na2CO3}$变成$\ce{NaHCO3}$，适得其反。
+B للمادة الصلبة يضيف شائبة NaOH.|For a solid it adds NaOH as an impurity.|对固体会引入NaOH杂质。
+D يتفاعل مع $\ce{Na2CO3}$ أيضًا.|It also reacts with $\ce{Na2CO3}$.|也会与$\ce{Na2CO3}$反应。
+#C-2601-46 D
+Z $\ce{Na2CO3}$可溶，$\ce{BaCO3}$不溶；盐酸使两者都溶解并放出$\ce{CO2}$，硫酸与$\ce{BaCO3}$生成不溶的$\ce{BaSO4}$。
+X $\ce{Na2CO3}$ dissolves and $\ce{BaCO3}$ does not; HCl dissolves both with $\ce{CO2}$, but $\ce{H2SO4}$ leaves $\ce{BaSO4}$.
+R $\ce{Na2CO3}$ يذوب و$\ce{BaCO3}$ لا يذوب؛ وHCl يذيبهما مع $\ce{CO2}$، أما $\ce{H2SO4}$ فيترك $\ce{BaSO4}$.
+=C-2512-47
+#C-2603-02 C
+A أملاح الأمونيوم تذوب.|Ammonium salts dissolve.|铵盐都可溶。
+B أملاح الصوديوم تذوب.|Sodium salts dissolve.|钠盐都可溶。
+D أملاح البوتاسيوم تذوب.|Potassium salts dissolve.|钾盐都可溶。
+#C-2603-19 C
+A $\ce{Cl2}$ أصفر مخضر وله رائحة.|$\ce{Cl2}$ is yellow‑green and has a smell.|$\ce{Cl2}$是黄绿色有刺激性气味。
+B كلاهما له رائحة نفاذة.|Both have a sharp smell.|两者都有刺激性气味。
+D $\ce{NO2}$ بني محمر.|$\ce{NO2}$ is red‑brown.|$\ce{NO2}$是红棕色。
+#C-2603-22 B
+A يبيّض بالأكسدة مثل الآخرين.|It bleaches by oxidation, like the others.|与其他一样靠氧化漂白。
+C يبيّض بالأكسدة مثل الآخرين.|It bleaches by oxidation, like the others.|与其他一样靠氧化漂白。
+D يبيّض بالأكسدة مثل الآخرين.|It bleaches by oxidation, like the others.|与其他一样靠氧化漂白。
+#C-2603-23 D
+A الحديد يُخمَّل في الحمض المركز البارد.|Iron is passivated by the cold concentrated acid.|铁在冷的浓硝酸中钝化。
+B الألومنيوم يُخمَّل في الحمض المركز البارد.|Aluminium is passivated by the cold concentrated acid.|铝在冷的浓硫酸中钝化。
+C النحاس لا يتفاعل مع الحمض المخفف.|Copper does not react with the dilute acid.|铜不与稀硫酸反应。
+#C-2603-30 B
+Z 干燥气体利用的是吸水性；脱水性是从化合物中按水的比例脱去H和O。
+A الحموضة لا تزيل بخار الماء.|Acidity does not remove water vapour.|酸性不能除去水蒸气。
+C النزع هو أخذ H وO من المركبات نفسها كالسكر.|Dehydration takes H and O out of compounds such as sugar.|脱水性是从糖等化合物中脱去H和O。
+D الأكسدة تفاعل مع الفلزات وغيرها لا تجفيف.|Oxidation is a reaction with metals and so on, not drying.|氧化性表现为与金属等反应，不是干燥。
+#C-2603-32 B
+Z $\ce{CO2 + Ca(OH)2 -> CaCO3 + H2O}$，石灰水变浑浊。
+A هذا اختبار الأكسجين.|That is the test for oxygen.|这是检验氧气的方法。
+C $\ce{CO2}$ لا يعطي راسبًا مع $\ce{BaCl2}$.|$\ce{CO2}$ gives no solid with $\ce{BaCl2}$.|$\ce{CO2}$与$\ce{BaCl2}$不产生沉淀。
+D هذا اختبار الغازات المختزلة مثل CO و$\ce{H2}$.|That is for reducing gases such as CO and $\ce{H2}$.|这是检验CO、$\ce{H2}$等还原性气体的方法。
+#C-2603-47 B
+=C-2512-47
+#C-2606-09 B
+Z 钾的焰色为紫色（透过蓝色钴玻璃观察）。
+A %flame
+C %flca
+D %flcu
+#C-2606-10 C
+Z 铜的焰色为绿色。
+A %flame
+B %flk
+D %flca
+#C-2606-19 C
+Z 浓硫酸有脱水性，能使蔗糖炭化；空气中含量最多的是氮气（78%）。
+A هو غاز الدفيئة الرئيسي.|It is the main greenhouse gas.|它是主要的温室气体。
+B يعطي احتراقه $\ce{SO2}$ وأكاسيد النيتروجين ودخانًا.|Burning them gives $\ce{SO2}$, nitrogen oxides and soot.|燃烧产生$\ce{SO2}$、氮氧化物和烟尘。
+D الأكثر هو النيتروجين (78%).|Nitrogen is the most abundant (78%).|含量最多的是氮气（78%）。
+#C-2606-43 B
+Z $\ce{2Fe^3+ + Fe -> 3Fe^2+}$，不引入新杂质。
+A لا يتفاعل مع $\ce{Fe^3+}$.|It does not react with $\ce{Fe^3+}$.|不与$\ce{Fe^3+}$反应。
+C يرسّب $\ce{Cl-}$ ولا يزيل $\ce{Fe^3+}$.|It precipitates $\ce{Cl-}$ and leaves $\ce{Fe^3+}$.|只沉淀$\ce{Cl-}$，不能除去$\ce{Fe^3+}$。
+D يؤكسد $\ce{Fe^2+}$ فيزيد $\ce{Fe^3+}$.|It oxidises $\ce{Fe^2+}$, giving more $\ce{Fe^3+}$.|会把$\ce{Fe^2+}$氧化，$\ce{Fe^3+}$反而增多。
+#C-2606-46 B
+Z 浓硫酸不挥发，不会产生白雾；打开浓盐酸才会产生白雾。
+A الوصف صحيح.|This description is correct.|描述正确。
+C الوصف صحيح: يتكوّن MgO الأبيض.|Correct: white MgO forms.|描述正确：生成白色MgO。
+D الوصف صحيح: يتكوّن $\ce{NH4Cl}$ الصلب.|Correct: solid $\ce{NH4Cl}$ forms.|描述正确：生成$\ce{NH4Cl}$固体小颗粒。
+#C-2606-48 B
+Z 黄绿色气体$Z_2$是$\ce{Cl2}$，UZ为HCl（U是H）；$VW_2$是$\ce{CO2}$（V是C，W是O）；$VU_4$是$\ce{CH4}$。
+A الغاز الأصفر المخضر كلور، فيجب أن يكون Z هو Cl.|The yellow‑green gas is chlorine, so Z must be Cl.|黄绿色气体是氯气，Z应为Cl。
+C أبسط مركب عضوي هو $\ce{CH4}$، فالعنصر V كربون لا كبريت.|The simplest organic compound is $\ce{CH4}$, so V is C, not S.|最简单的有机物是$\ce{CH4}$，V是C不是S。
+D UZ حمض يحوي H وCl، فالعنصر U هو H وZ هو Cl.|UZ is HCl, so U is H and Z is Cl.|UZ为HCl，U是H，Z是Cl。
+#C-2611-04 D
+Z 氢气是$\ce{H2}$。
+A هذا النيتروجين.|That is nitrogen.|这是氮气。
+B هذا الماء.|That is water.|这是水。
+C هذا الميثان.|That is methane.|这是甲烷。
+#C-2611-06 C
+Z 钾的焰色为紫色；铜绿色，钙砖红色，钠黄色。
+A %flcu
+B %flca
+D %flame
+#C-2611-11 C
+Z 钠的焰色为黄色；焰色试验是物理变化，只有观察钾时才需要蓝色钴玻璃。
+A اختبار اللهب تغيّر فيزيائي.|The flame test is a physical change.|焰色试验是物理变化。
+B لونه أصفر لا أزرق.|The colour is yellow, not blue.|是黄色，不是蓝色。
+D الزجاج الأزرق للبوتاسيوم فقط.|Cobalt glass is for potassium only.|只有观察钾时才用蓝色钴玻璃。
+#C-2611-15 C
+A الكبريت في أعلى حالة (+6)، فلا يكون مختزلًا.|S is at its highest state (+6), so it cannot be a reductant.|S为最高价（+6），不能表现还原性。
+B الكبريت في أعلى حالة (+6)، فلا يكون مختزلًا.|S is at its highest state (+6), so it cannot be a reductant.|S为最高价（+6），不能表现还原性。
+D الكبريت في أدنى حالة (−2)، فلا يكون مؤكسدًا.|S is at its lowest state (−2), so it cannot be an oxidant.|S为最低价（−2），不能表现氧化性。
+#C-2611-18 A
+Z $\ce{SO2}$靠化合漂白，$\ce{Na2O2}$和$\ce{H2O2}$靠氧化漂白，小苏打没有漂白性。
+B يبيّض بالاتحاد مع الصبغة.|It bleaches by combining with the dye.|靠与色素化合漂白。
+C يبيّض بالأكسدة.|It bleaches by oxidation.|靠氧化漂白。
+D يبيّض بالأكسدة.|It bleaches by oxidation.|靠氧化漂白。
+#C-2611-19 D
+Z 氯气是黄绿色，$\ce{NO2}$是红棕色。
+A عديم اللون.|Colourless.|无色。
+B بني محمر.|Red‑brown.|红棕色。
+C عديم اللون.|Colourless.|无色。
+#C-2611-22 C
+Z $\ce{SO2}$是酸性气体，不与浓硫酸反应；氨气会反应；只有浓的酸才能使铁、铝钝化。
+A الأمونيا قاعدة فتتفاعل معه.|Ammonia is a base and reacts with it.|氨气是碱性气体，会与之反应。
+B التخميل يحتاج إلى الحمض المركز.|Passivation needs the concentrated acid.|钝化需要浓酸。
+D التخميل يحتاج إلى الحمض المركز.|Passivation needs the concentrated acid.|钝化需要浓酸。
+#C-2611-24 D
+Z 向上排空气法要求密度比空气大，排水法要求难溶于水，氧气两者都符合。
+A %lih
+B %co2
+C %cl2
+#C-2611-44 D
+Z $\ce{2Cu + O2 -> 2CuO}$，除去氧气，而氮气不与热铜反应。
+A لا يتفاعل $\ce{O2}$ مع NaOH.|$\ce{O2}$ does not react with NaOH.|$\ce{O2}$不与NaOH反应。
+B $\ce{O2}$ قليل الذوبان في الماء.|$\ce{O2}$ is only slightly soluble in water.|$\ce{O2}$难溶于水。
+C يزيل بخار الماء فقط.|This removes only water vapour.|只能除去水蒸气。
+#C-2612-20 C
+A يتفاعل مع بعض الفلزات مثل النحاس.|It reacts with some metals such as copper.|会与铜等金属反应。
+B NaOH يتفاعل مع $\ce{SiO2}$ فيلتصق السداد؛ يُستعمل المطاط.|NaOH reacts with $\ce{SiO2}$ and the stopper sticks; use rubber.|NaOH与玻璃中的$\ce{SiO2}$反应使瓶塞粘住，应用橡胶塞。
+D يتفاعل بعنف مع الماء؛ يُحفظ في الكيروسين.|It reacts violently with water; keep it in kerosene.|与水剧烈反应，应保存在煤油中。
+#C-2612-21 D
+A حمض قوي يتأين كليًا.|It is a strong acid, fully ionised.|是强酸，完全电离。
+B هذه صفة $\ce{H2SO4}$ المركز.|That is a property of concentrated $\ce{H2SO4}$.|这是浓硫酸的性质。
+C يتفكك بالضوء والحرارة، فيُحفظ في زجاجة بنية.|It breaks down in light and heat, so it is kept in a brown bottle.|见光受热易分解，应保存在棕色瓶中。
+#C-2612-30 D
+=C-2611-24
+#C-2612-32 C
+A آخرها في سلسلة النشاط.|Last of the four in the activity series.|在活动性顺序中最靠后。
+B يأتي بعد المغنيسيوم.|It comes after magnesium.|排在镁之后。
+D يأتي بعد الحديد.|It comes after iron.|排在铁之后。
+#C-2612-47 D
+A (1) صحيحة و(2) خاطئة: $\ce{CO3^2-}$ أكثر تميؤًا.|(1) is right and (2) wrong: $\ce{CO3^2-}$ hydrolyses more.|(1)对(2)错：$\ce{CO3^2-}$水解程度更大。
+B (3) خاطئة: $\ce{Na2CO3}$ ثابت بالتسخين.|(3) is wrong: $\ce{Na2CO3}$ is stable on heating.|(3)错：$\ce{Na2CO3}$受热稳定。
+C الأحكام الأربعة كلها معكوسة.|All four marks are reversed.|四个判断全部相反。
+#C-2512-03 A
+B هذه الصيغة صحيحة: إيثين.|This pairing is correct: ethene.|对应正确：乙烯。
+C هذه الصيغة صحيحة: إيثاين.|This pairing is correct: ethyne.|对应正确：乙炔。
+D هذه الصيغة صحيحة: إيثان.|This pairing is correct: ethane.|对应正确：乙烷。
+#C-2512-22 C
+Z 乙烷和丙烷都是烷烃，相差一个$\ce{CH2}$。
+X Ethane and propane are both alkanes, differing by one $\ce{CH2}$.
+R الإيثان والبروبان ألكانان يختلفان بوحدة $\ce{CH2}$ واحدة.
+A %gf
+B %gf
+D %gf
+#C-2512-38 C
+Z 光照下Cl取代甲烷中的H：$\ce{CH4 + Cl2 -> CH3Cl + HCl}$。
+X In light, Cl replaces an H of methane: $\ce{CH4 + Cl2 -> CH3Cl + HCl}$.
+R بالضوء يحل Cl محل H في الميثان: $\ce{CH4 + Cl2 -> CH3Cl + HCl}$.
+A %add
+B %add
+D %add
+#C-2512-39 A
+B الميثان مثلًا ليس له متشكلات.|Methane, for example, has no isomers.|例如甲烷没有同分异构体。
+C كثير منها يحوي O وN والهالوجينات.|Many also contain O, N or halogens.|很多还含O、N、卤素等。
+D اليوريا أول مركب عضوي حُضّر صناعيًا.|Urea was the first of many to be synthesised.|尿素早已人工合成。
+#C-2512-43 B
+Z 乙醛含醛基，与新制$\ce{Cu(OH)2}$加热生成砖红色$\ce{Cu2O}$。
+A لا توجد فيه مجموعة ألدهيد.|It has no aldehyde group.|不含醛基。
+C حمض يذيب $\ce{Cu(OH)2}$ فقط.|An acid: it only dissolves the $\ce{Cu(OH)2}$.|是酸，只能溶解$\ce{Cu(OH)2}$。
+D لا توجد فيه مجموعة ألدهيد.|It has no aldehyde group.|不含醛基。
+#C-2512-46 D
+A $\ce{Zn(OH)2}$ متذبذب فيذوب في فائض NaOH.|$\ce{Zn(OH)2}$ is amphoteric and dissolves in excess NaOH.|$\ce{Zn(OH)2}$有两性，溶于过量NaOH。
+B يتميأ الملح فينتج $\ce{Al(OH)3}$.|The salt hydrolyses and gives $\ce{Al(OH)3}$.|盐水解，得到$\ce{Al(OH)3}$。
+C الحمض يذيب النحاس أيضًا.|The acid dissolves the copper too.|硝酸也会溶解铜。
+#C-2601-04 C
+Z 乙酸的官能团是羧基：$\ce{CH3COOH}$。
+X Acetic acid has a carboxyl group –COOH.
+R لحمض الأسيتيك مجموعة كربوكسيل –COOH.
+A هذا الإيثانول.|That is ethanol.|这是乙醇。
+B هذا ثنائي ميثيل الإيثر.|That is dimethyl ether.|这是二甲醚。
+D هذا الأسيتالدهيد.|That is acetaldehyde.|这是乙醛。
+#C-2601-10 C
+A هذا على صيغة $C_nH_{2n}$.|This fits $C_nH_{2n}$.|符合$C_nH_{2n}$。
+B هذا على صيغة $C_nH_{2n+2}$.|This fits $C_nH_{2n+2}$.|符合$C_nH_{2n+2}$。
+D هذا على صيغة $C_nH_{2n-6}$.|This fits $C_nH_{2n-6}$.|符合$C_nH_{2n-6}$。
+#C-2601-43 C
+Z 酯化反应是可逆反应，反应物不能完全转化。
+A العبارة صحيحة.|This statement is true.|说法正确。
+B العبارة صحيحة.|This statement is true.|说法正确。
+D العبارة صحيحة.|This statement is true.|说法正确。
+#C-2603-03 B
+Z 含两个碳原子和一个羟基：乙醇。
+A %name \ce{CH3COOH}
+C %name \ce{CH3CHO}
+D %name \ce{CH3COOCH2CH3}
+#C-2603-05 B
+A %func
+C %gf
+D %gf
+#C-2603-15 D
+Z 酯能水解生成酸和醇：$\ce{CH3COOC2H5 + H2O <=> CH3COOH + C2H5OH}$。
+A هيدروكربون لا يتميأ.|A hydrocarbon; it does not hydrolyse.|是烃，不能水解。
+B هيدروكربون لا يتميأ.|A hydrocarbon; it does not hydrolyse.|是烃，不能水解。
+C كحول: يختلط بالماء ولا يتميأ.|An alcohol: it mixes with water but does not hydrolyse.|是醇，与水互溶但不水解。
+#C-2603-17 C
+Z 光照下$\ce{CH4 + Cl2 -> CH3Cl + HCl}$。
+A لا يتفاعل مع الميثان بالضوء.|It does not react with methane in light.|光照下不与甲烷反应。
+B لا يتفاعل مع الميثان بالضوء.|It does not react with methane in light.|光照下不与甲烷反应。
+D يحترق الميثان فيه: أكسدة لا استبدال.|Methane burns in it: oxidation, not substitution.|甲烷在其中燃烧，是氧化不是取代。
+#C-2603-37 D
+Z $n(\ce{H2})=0.5\u{mol}$，需1 mol活泼氢；46 g为1 mol，$M=46$，是乙醇。
+A لا يتفاعل مع الصوديوم.|It does not react with sodium.|不与钠反应。
+B لا يتفاعل مع الصوديوم لعدم وجود –OH.|It has no –OH and does not react with sodium.|没有羟基，不与钠反应。
+C bc \frac{46}{18}\approx 2.6\u{mol}\Rightarrow 28.6\u{L}
+#C-2603-39 D
+A حمض الكربونيك أقوى من الفينول.|Carbonic acid is stronger than phenol.|碳酸的酸性比苯酚强。
+B يتفاعل مع البروم ويعطي راسبًا أبيض، فلا يستخلصه.|It reacts with bromine to a white solid, so it cannot extract it.|与溴反应生成白色沉淀，不能萃取。
+C مجموعته هي الهيدروكسيل.|Its group is hydroxyl.|官能团是羟基。
+#C-2603-40 B
+Z 乙烯含C=C，能与$\ce{Br2}$加成使溶液褪色，乙烷不能。
+A %none
+C %none
+D %none
+#C-2603-44 A
+B bc \ce{C4H10}:\ C:H=1:2.5
+C bc \ce{CH4}:\ C:H=1:4
+D bc \ce{C3H8}:\ C:H\approx 1:2.7
+#C-2606-03 D
+Z 四个碳，双键在C2和C3之间：2‑丁烯。
+A البيوتاين فيه رابطة ثلاثية.|Butyne has a triple bond.|丁炔含三键。
+B البروبين فيه 3 ذرات كربون.|Propene has 3 carbons.|丙烯只有3个碳。
+C البيوتان ليس فيه رابطة مزدوجة.|Butane has no double bond.|丁烷没有双键。
+#C-2606-11 C
+Z 乙酸与乙醇形成的酯：$\ce{CH3COOCH2CH3}$。
+A هذا حمض الأسيتيك.|That is acetic acid.|这是乙酸。
+B هذا الإيثانول.|That is ethanol.|这是乙醇。
+D هذا الأسيتالدهيد.|That is acetaldehyde.|这是乙醛。
+#C-2606-22 C
+Z 丁烷和丙烷都是烷烃，相差一个$\ce{CH2}$。
+A %gf
+B عدد مجموعات –OH مختلف.|The number of –OH groups differs.|羟基数目不同。
+D %func
+#C-2606-35 D
+Z 乙炔和乙烯都含不饱和键，能发生加成反应。
+A الرابطة C=O في الحمض والإستر لا تضيف عادة.|The C=O of acids and esters does not normally add.|羧酸和酯中的C=O一般不加成。
+B البروبان مشبع.|Propane is saturated.|丙烷是饱和烃。
+C الإيثانول مشبع.|Ethanol is saturated.|乙醇是饱和的。
+#C-2606-38 B
+Z $\ce{CH2=CH2 + H2 -> CH3CH3}$，是加成反应。
+A %oxid
+C %oxid
+D هذا استبدال.|This is substitution.|这是取代反应。
+#C-2606-39 A
+Z 丙烯含C=C，能与$\ce{Br2}$加成而褪色。
+B %noc
+C %noc
+D %noc
+#C-2611-03 D
+Z 丙烯有3个碳和一个C=C：$\ce{CH3CH=CH2}$；A是2‑丁烯，B是丙炔。
+A هذا 2-بيوتين.|That is 2‑butene.|这是2‑丁烯。
+B هذا بروباين (رابطة ثلاثية).|That is propyne (a triple bond).|这是丙炔（三键）。
+C هذا بروموإيثان.|That is bromoethane.|这是溴乙烷。
+#C-2611-08 A
+Z 乙酸与乙醇形成的酯：$\ce{CH3COOCH2CH3}$。
+=C-2606-11
+#C-2611-23 A
+Z 苯$\ce{C6H6}$与甲苯$\ce{C7H8}$结构相似，相差一个$\ce{CH2}$。
+B يحوي Br، فالفرق ليس $\ce{CH2}$.|It contains Br, so the difference is not $\ce{CH2}$.|含Br，相差的不是$\ce{CH2}$。
+C يحوي Cl، فالفرق ليس $\ce{CH2}$.|It contains Cl, so the difference is not $\ce{CH2}$.|含Cl，相差的不是$\ce{CH2}$。
+D %gf
+#C-2611-30 A
+Z 乙醛把$\ce{Ag+}$还原为银；$\ce{CO2}$使石灰水变浑浊；乙醇不与新制$\ce{Cu(OH)2}$反应；氧气助燃但不能燃烧。
+B يجعله عكرًا لا صافيًا.|It makes it milky, not clear.|使其变浑浊，不是变澄清。
+C الإيثانول لا يتفاعل معه.|Ethanol does not react with it.|乙醇不与其反应。
+D الأكسجين يساعد على الاحتراق ولا يحترق.|Oxygen supports burning but does not burn.|氧气助燃，但不能燃烧。
+#C-2611-35 B
+Z 苯的硝化是H被$\ce{-NO2}$取代；A、C是氧化反应，D是加成反应。
+A %oxid
+C %oxid
+D %add
+#C-2611-38 B
+Z 乙醛的C=O能与$\ce{H2}$加成，氯乙烯的C=C也能加成；丙烷和乙醇是饱和的，酸和酯中的C=O一般不加成。
+A البروبان مشبع.|Propane is saturated.|丙烷是饱和烃。
+C الإيثانول مشبع.|Ethanol is saturated.|乙醇是饱和的。
+D الرابطة C=O في الحمض والإستر لا تضيف عادة.|The C=O of acids and esters does not normally add.|羧酸和酯中的C=O一般不加成。
+#C-2611-39 C
+Z 甲苯的侧链被氧化使$\ce{KMnO4}$褪色，苯不能；A、B都不反应，D两者都反应。
+A %none
+B %none
+D %bothr
+#C-2611-40 C
+Z 两者都与水互溶，没有区别；银氨溶液和新制$\ce{Cu(OH)2}$只与乙醛反应，钠与乙醇反应放出$\ce{H2}$。
+A يعطي مرآة فضية مع الأسيتالدهيد فقط، فيميّز.|It gives a silver mirror with acetaldehyde only, so it does distinguish.|只有乙醛产生银镜，能区分。
+B يعطي $\ce{H2}$ مع الإيثانول، فيميّز.|It gives $\ce{H2}$ with ethanol, so it does distinguish.|与乙醇反应放出$\ce{H2}$，能区分。
+D يعطي راسبًا أحمر مع الأسيتالدهيد فقط، فيميّز.|It gives a red solid with acetaldehyde only, so it does distinguish.|只有乙醛产生砖红色沉淀，能区分。
+#C-2612-22 A
+B %func
+C %gf
+D %gf
+#C-2612-28 D
+A إحلال بين فلز وملح، ولا يحدث: الفضة أقل نشاطًا من النحاس.|A metal with a salt, and it does not happen: Ag is less reactive than Cu.|金属与盐的反应，且银不如铜活泼，不能发生。
+B تحضير الهيدروجين.|This prepares hydrogen.|这是制取氢气的反应。
+C ترسيب $\ce{AgCl}$، لا فضة.|This precipitates $\ce{AgCl}$, not silver.|生成的是$\ce{AgCl}$沉淀，不是银。
+#C-2612-37 C
+A %oxid
+B %add
+D تعادل حمض مع قاعدة.|Neutralisation of an acid with a base.|这是中和反应。
+#C-2612-38 D
+A لا يعطي فروقًا واضحة بين الثلاثة.|It shows no clear difference between the three.|三者没有明显区别。
+B يميّز الحمض فقط، لا الإيثانول من الأسيتالدهيد.|It picks out only the acid, not ethanol from acetaldehyde.|只能鉴别乙酸，不能区分乙醇和乙醛。
+C الثلاثة تختلط بالماء.|All three mix with water.|三者都与水互溶。
+#C-2612-39 A
+B %oxid
+C %oxid
+D %add
+#C-2612-40 D
+A %bothr
+B %none
+C %none

@@ -91,3 +91,7 @@ html.focus-on .toc { display: none; } html.focus-on .lesson { display: block; }
 .qtext .zh, .lang-orig .zh, .hint .zh, .formula .zh { direction: ltr; text-align: left; } .opt .zh, bdi.zh { direction: ltr; unicode-bidi: isolate; }
 @media (max-width: 560px) { .sol { padding: 12px 13px 14px; } }
 .formula { min-width: 0; } .formula .f { max-width: 100%; min-width: 0; overflow-x: auto; }
+
+/* completed training edition of an incomplete paper */
+.cp-b { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--gold-a); } .cp-b p { margin: 0 0 8px; line-height: 1.6; } #mkF { margin: 0 0 14px; } #mkP > .card[hidden] { display: none; }
+#mkP .pill { white-space: normal; min-width: 0; line-height: 1.6; } #mkP .subj-dot { flex: none; } #mkP .row { flex-wrap: nowrap; } #mkP .row + .row, #mkP p ~ .row { flex-wrap: wrap; }

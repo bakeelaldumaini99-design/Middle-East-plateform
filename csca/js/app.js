@@ -525,7 +525,7 @@
     $$('#nav a, .btab a').forEach(a => { const on = path === a.dataset.r || (parts[0] === 'subject' && a.dataset.r === path) || (parts[0] === 'lesson' && CUR.lessonById[parts[1]] && a.dataset.r === 'subject/' + CUR.lessonById[parts[1]].s); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     toggleSide(false);
     const v = $('#view');
-    const views = { home: vHome, subject: () => vSubject(parts[1]), lesson: (v2, p2) => vLesson(parts[1], v2, p2), bank: vBank, practice: vPractice, mocks: vMocks, mock: () => vMockRun(parts[1], params), plan: vPlan, progress: vProgress, settings: vSettings, about: vAbout, q: () => vSingle(parts[1]) };
+    const views = { home: vHome, subject: () => vSubject(parts[1]), lesson: (v2, p2) => vLesson(parts[1], v2, p2), bank: vBank, practice: vPractice, plan: vPlan, progress: vProgress, settings: vSettings, about: vAbout, q: () => vSingle(parts[1]) };
     if (window.MEEP_FEATURES) Object.assign(views, MEEP_FEATURES.views);
     if (window.MEEP_VIEWS) Object.assign(views, MEEP_VIEWS);
     const seq = ++routeSeq;
@@ -1030,103 +1030,7 @@
 
   /* --------------------------------------------------------------- mock exams */
   const MOCK_FMT = { math: { n: 48, min: 60 }, physics: { n: 48, min: 60 }, chemistry: { n: 48, min: 60 }, chinese: { n: 80, min: 90 } };
-  function vMocks(v) {
-    const bySub = Object.assign({}, DATA.n.paper || {});
-    v.innerHTML = `
-      <div class="crumbs"><a href="#/home">${t('home')}</a> / ${t('mocks')}</div>
-      <h1>⏱ ${t('mockTitle')}</h1><p class="muted">${t('mockDesc')}</p>
-      ${(() => { const sv = safeGet(rk('mock')); if (!sv || !sv.sig) return ''; const [ss, ee] = sv.sig.split('|'); if (!SUBJ[ss]) return ''; const href = '#/mock/' + ss + (ee ? '?exam=' + ee : ''); const done = (sv.sel || []).filter(x => x != null).length; const ar = prefs.lang === 'ar', zh = prefs.lang === 'zh';
-        return '<div class="card" style="border:2px solid var(--gold,#d97b1f);margin-bottom:16px"><h3>↩ ' + (ar ? 'لديك اختبار غير مكتمل' : zh ? '你有未完成的模考' : 'You have an unfinished exam') + '</h3><p class="muted">' + L(SUBJ[ss].name) + ' — ' + (ar ? 'أجبت ' : '') + N(done) + ' ' + t('of') + ' ' + N((sv.ids || []).length) + ' — ' + (ar ? 'بقي ' : '') + N(Math.ceil((sv.left || 0) / 60000)) + ' ' + t('minutes') + '</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="' + href + '">' + (ar ? 'أكمل من حيث توقفت' : zh ? '继续' : 'Continue') + '</a><a class="btn ghost" href="' + href + (ee ? '&' : '?') + 'new=1">' + (ar ? 'ابدأ اختباراً جديداً' : zh ? '重新开始' : 'Start a new one') + '</a></div></div>'; })()}
-      <div class="grid g4">${CUR.subjects.map(s => `<div class="card subj-card"><span class="sym" style="background:${s.color}">${ICO(s.ico)}</span><h3>${L(s.name)}</h3>
-        <div class="muted">${N(MOCK_FMT[s.id].n)} ${t('questions')} · ${N(MOCK_FMT[s.id].min)} ${t('minutes')}</div>
-        <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="#/mock/${s.id}">${t('startMock')}</a><a class="btn ghost" href="#/mock/${s.id}?instant=1">${(prefs.lang === 'ar' ? '⚡ مع الحل الفوري' : prefs.lang === 'zh' ? '⚡ 即时解析' : '⚡ Instant solutions')}</a></div></div>`).join('')}</div>
-      <div class="sec-h"><h2>★ ${prefs.lang === 'ar' ? 'محاكاة اختبارات حقيقية سابقة' : prefs.lang === 'zh' ? '历年真题模考' : 'Replay real past exams'}</h2></div>
-      <div class="grid g3">${Object.keys(bySub).filter(k => bySub[k] >= 10).sort((x, y) => String((EXAMS[y.split('|')[0]] || {}).date || '').localeCompare(String((EXAMS[x.split('|')[0]] || {}).date || ''))).map(k => { const [ek, s] = k.split('|'); const ex = EXAMS[ek]; return `<div class="card"><div class="row" style="justify-content:space-between"><span class="pill ${ex.kind === 'recalled' ? 'exam' : 'off'}">★ ${esc(L(ex.name))}</span><span class="subj-dot" style="background:${SUBJ[s].color}"></span></div>
-        <h3 style="margin-top:10px">${L(SUBJ[s].name)}</h3><div class="muted" style="font-size:14px">${N(bySub[k])} ${t('questions')} · ${esc(ex.date || '')}</div><p class="muted" style="font-size:13px">${esc(L(ex.note) || '')}</p>
-        <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn ghost" href="#/mock/${s}?exam=${ek}">${t('startMock')}</a><a class="btn gold" href="#/mock/${s}?exam=${ek}&instant=1">${(prefs.lang === 'ar' ? '⚡ مع الحل الفوري' : prefs.lang === 'zh' ? '⚡ 即时解析' : '⚡ Instant solutions')}</a></div></div>`; }).join('')}</div>
-      <div class="sec-h"><h2>${t('mockHistory')}</h2></div>
-      <div class="card">${D.mocks.length ? '<table style="width:100%;border-collapse:collapse">' + D.mocks.slice().reverse().slice(0, 20).map(m => '<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px">' + L(SUBJ[m.s].name) + (m.exam ? ' · ' + esc(L((EXAMS[m.exam] || {}).name)) : '') + '</td><td>' + esc(new Date(m.date).toLocaleString(prefs.lang === 'zh' ? 'zh-CN' : prefs.lang)) + '</td><td><b>' + N(m.score) + '/' + N(m.total) + '</b></td><td>' + N(Math.round(m.score / m.total * 100)) + '%</td></tr>').join('') + '</table>' : '<p class="muted">' + t('noData') + '</p>'}</div>`;
-  }
-  function vMockRun(sid, params) {
-    const v = $('#view');
-    const s = SUBJ[sid]; if (!s) return vMocks(v);
-    const fmt = MOCK_FMT[sid]; const exam = params.get('exam');
-    let qs;
-    if (exam) qs = BANK.filter(q => q.s === sid && q.src && q.src.exam === exam).sort((a, b) => (a.src.n || 0) - (b.src.n || 0));
-    else {
-      // balanced across lessons, mix exam + trial
-      const pool = shuffle(BANK.filter(q => q.s === sid));
-      const byL = {}; pool.forEach(q => (byL[q.l] = byL[q.l] || []).push(q));
-      const ls = Object.keys(byL); qs = []; let k = 0;
-      while (qs.length < fmt.n && ls.some(l => byL[l].length)) { const l = ls[k++ % ls.length]; if (byL[l].length) qs.push(byL[l].pop()); }
-    }
-    const sig = sid + '|' + (exam || '');
-    if (params.get('new')) { try { history.replaceState(null, '', location.pathname + location.search + location.hash.replace(/[?&]new=1/, '')); } catch (e) { } }
-    const sv = safeGet(rk('mock'));
-    let resumed = false;
-    if (sv && sv.sig === sig && !params.get('new') && Array.isArray(sv.ids)) { const rq = sv.ids.map(id => QBY[id]).filter(Boolean); if (rq.length === sv.ids.length) { qs = rq; resumed = true; } }
-    const total = qs.length; const minutes = exam ? Math.round(fmt.min * total / fmt.n) || fmt.min : fmt.min;
-    const sel = resumed ? sv.sel : new Array(total).fill(null), flags = resumed ? sv.flags : new Array(total).fill(false);
-    let cur = resumed ? sv.cur || 0 : 0, end = Date.now() + (resumed ? sv.left : minutes * 60000), finished = false, instant = resumed ? !!sv.instant : params.get('instant') === '1';
-    // الوقت يتجمّد عند الخروج ويكمل من نفس النقطة عند العودة
-    function persist() { if (!finished) rsSet(('mock'), { sig, ids: qs.map(q => q.id), sel, flags, cur, instant, left: Math.max(0, end - Date.now()) }); }
-    if (resumed) setTimeout(() => toast(prefs.lang === 'ar' ? '↩ أكملت اختبارك من حيث توقفت' : prefs.lang === 'zh' ? '↩ 继续上次的模考' : '↩ Continuing your unfinished exam'), 300);
-    function pal(review) {
-      return '<div class="palette">' + qs.map((q, i) => '<button data-i="' + i + '" class="' + (review ? (sel[i] === q.a ? 'r-ok' : 'r-no') : (sel[i] != null ? (instant ? (sel[i] === q.a ? 'r-ok ' : 'r-no ') : 'ans ') : '') + (flags[i] ? 'flag ' : '')) + (i === cur ? ' cur' : '') + '">' + (i + 1) + '</button>').join('') + '</div>';
-    }
-    function draw() {
-      v.innerHTML = `<div class="crumbs"><a href="#/mocks">${t('mocks')}</a> / ${L(s.name)}${exam ? ' · ' + esc(L(EXAMS[exam].name)) : ''}</div>
-        <div class="mock-grid"><div id="mq"></div>
-        <aside class="mock-side card"><div class="muted" style="text-align:center">${t('timeLeft')}</div><div class="timer" id="tm"></div>
-        <div class="muted" style="text-align:center;font-size:13px;margin:6px 0 12px">${N(sel.filter(x => x != null).length)}/${N(total)}${instant ? ' · ✓ ' + N(sel.filter((x, i) => x === qs[i].a).length) : ''}</div>
-        <label class="instant-tg"><input type="checkbox" id="inst" ${instant ? 'checked' : ''}> ${(prefs.lang === 'ar' ? '⚡ مع الحل الفوري' : prefs.lang === 'zh' ? '⚡ 即时解析' : '⚡ Instant solutions')}</label>${pal(false)}
-        <div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn ghost sm" id="fl">⚑ ${t('flag')}</button><button class="btn sm" id="sb">${t('submit')}</button></div></aside></div>`;
-      const c = instant && sel[cur] != null ? questionCard(qs[cur], { num: cur + 1, review: { sel: sel[cur] } }) : questionCard(qs[cur], { num: cur + 1, mock: { sel: sel[cur], onSelect: i => { sel[cur] = i; draw(); } } });
-      $('#mq').appendChild(c);
-      $('#mq').insertAdjacentHTML('beforeend', '<div class="qnav"><button class="btn ghost" id="pv" ' + (cur ? '' : 'disabled') + '>' + t('prev') + '</button><button class="btn" id="nx" ' + (cur < total - 1 ? '' : 'disabled') + '>' + t('next') + '</button></div>');
-      $('#pv').onclick = () => { cur--; draw(); }; $('#nx').onclick = () => { cur++; draw(); };
-      $$('.palette button', v).forEach(b => b.onclick = () => { cur = +b.dataset.i; draw(); });
-      { const pc = $('.palette .cur', v), pp = pc && pc.parentNode; if (pp && pp.scrollWidth > pp.clientWidth) pp.scrollLeft = pc.offsetLeft - pp.clientWidth / 2 + pc.offsetWidth / 2; }
-      $('#fl').onclick = () => { flags[cur] = !flags[cur]; draw(); };
-      $('#inst').onchange = e => { instant = e.target.checked; draw(); };
-      persist();
-      $('#sb').onclick = () => { if (confirm(t('confirmSubmit') + (sel.includes(null) ? '\n' + t('unanswered') + ': ' + sel.filter(x => x == null).length : ''))) finish(); };
-      tick();
-    }
-    function tick() {
-      const el = $('#tm'); if (!el) return;
-      const left = Math.max(0, end - Date.now()); const m = Math.floor(left / 60000), sec = Math.floor(left % 60000 / 1000);
-      el.textContent = String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0'); el.classList.toggle('low', left < 5 * 60000);
-      if (sec % 5 === 0) persist();
-      if (left <= 0 && !finished) finish();
-    }
-    const iv = setInterval(tick, 1000);
-    const onHide = () => persist();
-    window.addEventListener('pagehide', onHide); document.addEventListener('visibilitychange', onHide);
-    cleanup = () => { persist(); clearInterval(iv); window.removeEventListener('pagehide', onHide); document.removeEventListener('visibilitychange', onHide); };
-    function finish() {
-      if (finished) return; finished = true; clearInterval(iv); rmKey('mock');
-      let score = 0; qs.forEach((q, i) => { if (sel[i] != null) { const ok = sel[i] === q.a; if (ok) score++; recordAnswer(q, ok, { sel: sel[i], mock: true }); } });
-      D.mocks.push({ s: sid, exam, score, total, date: Date.now(), dur: minutes * 60000 - Math.max(0, end - Date.now()) }); D.xp += 50; saveData();
-      // per-lesson breakdown
-      const by = {}; qs.forEach((q, i) => { by[q.l] = by[q.l] || [0, 0]; by[q.l][1]++; if (sel[i] === q.a) by[q.l][0]++; });
-      cur = 0;
-      function rdraw() {
-        v.innerHTML = `<div class="crumbs"><a href="#/mocks">${t('mocks')}</a> / ${L(s.name)}</div>
-        <div class="grid g2"><div class="card" style="text-align:center"><div class="muted">${t('score')}</div><div class="score-big">${N(score)}<span style="font-size:24px;color:var(--muted)">/${N(total)}</span></div><p>${t('accuracy')}: <b>${N(Math.round(score / total * 100))}%</b> · ${t('unanswered')}: ${N(sel.filter(x => x == null).length)}</p>
-          <div class="row" style="justify-content:center"><a class="btn" href="#/mocks">${t('mocks')}</a><a class="btn ghost" href="#/progress">${t('progress')}</a></div></div>
-        <div class="card"><h3>${t('topic')}</h3>${Object.keys(by).map(l => '<div style="margin-bottom:8px"><div class="row" style="justify-content:space-between;font-size:14px"><span>' + esc(L((CUR.lessonById[l] || {}).title)) + '</span><b>' + N(by[l][0]) + '/' + N(by[l][1]) + '</b></div><div class="bar"><i style="width:' + (by[l][0] / by[l][1] * 100) + '%"></i></div></div>').join('')}</div></div>
-        <div class="sec-h"><h2>${t('review')}</h2></div>
-        <div class="mock-grid"><div id="rq"></div><aside class="mock-side card">${pal(true)}</aside></div>`;
-        $('#rq').appendChild(questionCard(qs[cur], { num: cur + 1, review: { sel: sel[cur] } }));
-        $$('.palette button', v).forEach(b => b.onclick = () => { cur = +b.dataset.i; rdraw(); $('#rq').scrollIntoView({ behavior: 'smooth' }); });
-      }
-      rdraw();
-    }
-    if (!total) { v.innerHTML = '<p>' + t('noData') + '</p>'; return; }
-    draw();
-  }
-
+  /* the exam pages (mocks, mock, report) live in cbt.js */
   /* ------------------------------------------------------------------ study plan */
   function planDayIndex() { if (!D.plan) return -1; const s = new Date(D.plan.start + 'T00:00:00'); const n = new Date(today() + 'T00:00:00'); return Math.round((n - s) / 86400000); }
   function buildPlan(days, track, hours, examDate) {

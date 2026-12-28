@@ -25,7 +25,7 @@
   /* the full solution replaces the short one as soon as its file arrives; a review list opens it on request */
   function deep(card, q, foot, o) {
     if (!CSCA.M.chunks.idea) return; const sol = foot.querySelector('.sol'); if (!sol) return;
-    const run = () => idea().then(I => I.load(q).then(() => { if (!sol.isConnected) return; const link = sol.querySelector('.idea-link'), w = document.createElement('div'); w.innerHTML = I.solution(q); const n = w.firstChild; if (link) n.appendChild(link); sol.replaceWith(n); if (o.bare) return; const d = document.createElement('div'); d.className = 'dna-w'; n.after(d); if (o.wrong) I.repair(q, d); I.dna(q, d, { used: o.chain }); })).catch(e => { console.error(e); });
+    const run = () => idea().then(I => I.load(q).then(() => { if (!sol.isConnected) return; const link = sol.querySelector('.idea-link'), w = document.createElement('div'); w.innerHTML = I.solution(q, { pick: o.review ? o.review.sel : card._sel }); const n = w.firstChild; I.wire(n, q); if (link) n.appendChild(link); sol.replaceWith(n); if (o.bare) return; const d = document.createElement('div'); d.className = 'dna-w'; n.after(d); if (o.wrong) I.repair(q, d); I.dna(q, d, { used: o.chain }); })).catch(e => { console.error(e); });
     if (!o.review) return run(); const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost sm no-print'; b.innerHTML = ic('steps') + ' ' + T('الشرح المفصّل وتدريب الفكرة', 'Full explanation and idea practice', '详细解析与考点练习'); b.onclick = () => { b.remove(); run(); }; sol.appendChild(b);
   }
   window.MEEP_QX = function (card, q, foot, o) {

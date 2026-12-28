@@ -1,0 +1,400 @@
+#Z-2603-11 F
+A 「避免」: يتجنّب (أمرًا سيئًا). المطلوب هنا فعل يقترن بـ交通压力.|「避免」: to avoid (something bad). Here we need a verb that goes with 交通压力.|“避免”指不让坏事发生；这里需要能与“交通压力”搭配的动词。
+B 「享受」: يستمتع. المطلوب هنا فعل يقترن بـ交通压力.|「享受」: to enjoy. Here we need a verb that goes with 交通压力.|“享受”指感到满足、快乐；这里需要能与“交通压力”搭配的动词。
+C 「足够」: كافٍ. المطلوب هنا فعل يقترن بـ交通压力.|「足够」: enough. Here we need a verb that goes with 交通压力.|“足够”指数量够；这里需要能与“交通压力”搭配的动词。
+D 「提高」: يرفع، يحسّن. المطلوب هنا فعل يقترن بـ交通压力.|「提高」: to raise, improve. Here we need a verb that goes with 交通压力.|“提高”指使水平变高；这里需要能与“交通压力”搭配的动词。
+E 「参观」: يزور مكانًا. المطلوب هنا فعل يقترن بـ交通压力.|「参观」: to visit a place. Here we need a verb that goes with 交通压力.|“参观”指到某地去看；这里需要能与“交通压力”搭配的动词。
+#Z-2603-12 A
+Z “避免事故”是固定搭配，意思是没有让事故发生。
+B 「享受」: يستمتع. المطلوب هنا فعل يقترن بـ事故 (حادث).|「享受」: to enjoy. Here we need a verb that goes with 事故 (an accident).|“享受”指感到满足、快乐；这里需要能与“事故”搭配的动词。
+C 「足够」: كافٍ. المطلوب هنا فعل يقترن بـ事故 (حادث).|「足够」: enough. Here we need a verb that goes with 事故 (an accident).|“足够”指数量够；这里需要能与“事故”搭配的动词。
+D 「提高」: يرفع، يحسّن. المطلوب هنا فعل يقترن بـ事故 (حادث).|「提高」: to raise, improve. Here we need a verb that goes with 事故 (an accident).|“提高”指使水平变高；这里需要能与“事故”搭配的动词。
+E 「参观」: يزور مكانًا. المطلوب هنا فعل يقترن بـ事故 (حادث).|「参观」: to visit a place. Here we need a verb that goes with 事故 (an accident).|“参观”指到某地去看；这里需要能与“事故”搭配的动词。
+F 「缓解」: يخفّف. المطلوب هنا فعل يقترن بـ事故 (حادث).|「缓解」: to relieve. Here we need a verb that goes with 事故 (an accident).|“缓解”指使程度减轻；这里需要能与“事故”搭配的动词。
+#Z-2603-13 E
+Z “参观活动”：去现场看、学到知识的活动。
+A 「避免」: يتجنّب (أمرًا سيئًا). المطلوب هنا كلمة تصف نوع النشاط 活动.|「避免」: to avoid (something bad). Here we need a word that names the kind of 活动.|“避免”指不让坏事发生；这里需要说明是什么“活动”的词。
+B 「享受」: يستمتع. المطلوب هنا كلمة تصف نوع النشاط 活动.|「享受」: to enjoy. Here we need a word that names the kind of 活动.|“享受”指感到满足、快乐；这里需要说明是什么“活动”的词。
+C 「足够」: كافٍ. المطلوب هنا كلمة تصف نوع النشاط 活动.|「足够」: enough. Here we need a word that names the kind of 活动.|“足够”指数量够；这里需要说明是什么“活动”的词。
+D 「提高」: يرفع، يحسّن. المطلوب هنا كلمة تصف نوع النشاط 活动.|「提高」: to raise, improve. Here we need a word that names the kind of 活动.|“提高”指使水平变高；这里需要说明是什么“活动”的词。
+F 「缓解」: يخفّف. المطلوب هنا كلمة تصف نوع النشاط 活动.|「缓解」: to relieve. Here we need a word that names the kind of 活动.|“缓解”指使程度减轻；这里需要说明是什么“活动”的词。
+#Z-2603-14 C
+Z “足够的空间”表示空间够用。
+A 「避免」: يتجنّب (أمرًا سيئًا). المطلوب هنا صفة تصف 活动空间 (المساحة).|「避免」: to avoid (something bad). Here we need an adjective for 活动空间 (space).|“避免”指不让坏事发生；这里需要修饰“活动空间”的词。
+B 「享受」: يستمتع. المطلوب هنا صفة تصف 活动空间 (المساحة).|「享受」: to enjoy. Here we need an adjective for 活动空间 (space).|“享受”指感到满足、快乐；这里需要修饰“活动空间”的词。
+D 「提高」: يرفع، يحسّن. المطلوب هنا صفة تصف 活动空间 (المساحة).|「提高」: to raise, improve. Here we need an adjective for 活动空间 (space).|“提高”指使水平变高；这里需要修饰“活动空间”的词。
+E 「参观」: يزور مكانًا. المطلوب هنا صفة تصف 活动空间 (المساحة).|「参观」: to visit a place. Here we need an adjective for 活动空间 (space).|“参观”指到某地去看；这里需要修饰“活动空间”的词。
+F 「缓解」: يخفّف. المطلوب هنا صفة تصف 活动空间 (المساحة).|「缓解」: to relieve. Here we need an adjective for 活动空间 (space).|“缓解”指使程度减轻；这里需要修饰“活动空间”的词。
+#Z-2603-15 D
+Z “提高能力”是固定搭配。
+A 「避免」: يتجنّب (أمرًا سيئًا). المطلوب هنا فعل يقترن بـ能力 (قدرة).|「避免」: to avoid (something bad). Here we need a verb that goes with 能力 (ability).|“避免”指不让坏事发生；这里需要能与“能力”搭配的动词。
+B 「享受」: يستمتع. المطلوب هنا فعل يقترن بـ能力 (قدرة).|「享受」: to enjoy. Here we need a verb that goes with 能力 (ability).|“享受”指感到满足、快乐；这里需要能与“能力”搭配的动词。
+C 「足够」: كافٍ. المطلوب هنا فعل يقترن بـ能力 (قدرة).|「足够」: enough. Here we need a verb that goes with 能力 (ability).|“足够”指数量够；这里需要能与“能力”搭配的动词。
+E 「参观」: يزور مكانًا. المطلوب هنا فعل يقترن بـ能力 (قدرة).|「参观」: to visit a place. Here we need a verb that goes with 能力 (ability).|“参观”指到某地去看；这里需要能与“能力”搭配的动词。
+F 「缓解」: يخفّف. المطلوب هنا فعل يقترن بـ能力 (قدرة).|「缓解」: to relieve. Here we need a verb that goes with 能力 (ability).|“缓解”指使程度减轻；这里需要能与“能力”搭配的动词。
+#Z-2603-16 B
+Z 书架上摆的是书，“书籍”是书的总称。
+R ما يوضع على رفوف المكتبة كتب: 书籍.
+X Books stand on library shelves: 书籍.
+A 「美好」: جميل، طيّب. المطلوب هنا اسم لشيء يوضع على الرف 书架.|「美好」: beautiful, fine. Here we need a noun: what stands on a 书架 (bookshelf).|“美好”指好的、令人愉快的；这里需要书架上摆放的东西（名词）。
+C 「跳舞」: يرقص. المطلوب هنا اسم لشيء يوضع على الرف 书架.|「跳舞」: to dance. Here we need a noun: what stands on a 书架 (bookshelf).|“跳舞”指跳舞蹈；这里需要书架上摆放的东西（名词）。
+D 「艺术」: فن. المطلوب هنا اسم لشيء يوضع على الرف 书架.|「艺术」: art. Here we need a noun: what stands on a 书架 (bookshelf).|“艺术”指艺术；这里需要书架上摆放的东西（名词）。
+E 「动人」: مؤثّر. المطلوب هنا اسم لشيء يوضع على الرف 书架.|「动人」: moving, touching. Here we need a noun: what stands on a 书架 (bookshelf).|“动人”指让人感动；这里需要书架上摆放的东西（名词）。
+F 「充满」: يمتلئ بـ. المطلوب هنا اسم لشيء يوضع على الرف 书架.|「充满」: to be full of. Here we need a noun: what stands on a 书架 (bookshelf).|“充满”指到处都是；这里需要书架上摆放的东西（名词）。
+#Z-2603-17 A
+Z “美好的事物”是常用搭配。
+B 「书籍」: كتب. المطلوب هنا صفة تقترن بـ事物 (الأشياء).|「书籍」: books. Here we need an adjective that goes with 事物 (things).|“书籍”指书的总称；这里需要修饰“事物”的形容词。
+C 「跳舞」: يرقص. المطلوب هنا صفة تقترن بـ事物 (الأشياء).|「跳舞」: to dance. Here we need an adjective that goes with 事物 (things).|“跳舞”指跳舞蹈；这里需要修饰“事物”的形容词。
+D 「艺术」: فن. المطلوب هنا صفة تقترن بـ事物 (الأشياء).|「艺术」: art. Here we need an adjective that goes with 事物 (things).|“艺术”指艺术；这里需要修饰“事物”的形容词。
+E 「动人」: مؤثّر. المطلوب هنا صفة تقترن بـ事物 (الأشياء).|「动人」: moving, touching. Here we need an adjective that goes with 事物 (things).|“动人”指让人感动；这里需要修饰“事物”的形容词。
+F 「充满」: يمتلئ بـ. المطلوب هنا صفة تقترن بـ事物 (الأشياء).|「充满」: to be full of. Here we need an adjective that goes with 事物 (things).|“充满”指到处都是；这里需要修饰“事物”的形容词。
+#Z-2603-18 F
+Z “充满快乐”表示心里都是快乐。
+A 「美好」: جميل، طيّب. المطلوب هنا فعل يأخذ 快乐 مفعولًا.|「美好」: beautiful, fine. Here we need a verb with 快乐 as its object.|“美好”指好的、令人愉快的；这里需要能带宾语“快乐”的动词。
+B 「书籍」: كتب. المطلوب هنا فعل يأخذ 快乐 مفعولًا.|「书籍」: books. Here we need a verb with 快乐 as its object.|“书籍”指书的总称；这里需要能带宾语“快乐”的动词。
+C 「跳舞」: يرقص. المطلوب هنا فعل يأخذ 快乐 مفعولًا.|「跳舞」: to dance. Here we need a verb with 快乐 as its object.|“跳舞”指跳舞蹈；这里需要能带宾语“快乐”的动词。
+D 「艺术」: فن. المطلوب هنا فعل يأخذ 快乐 مفعولًا.|「艺术」: art. Here we need a verb with 快乐 as its object.|“艺术”指艺术；这里需要能带宾语“快乐”的动词。
+E 「动人」: مؤثّر. المطلوب هنا فعل يأخذ 快乐 مفعولًا.|「动人」: moving, touching. Here we need a verb with 快乐 as its object.|“动人”指让人感动；这里需要能带宾语“快乐”的动词。
+#Z-2603-19 E
+Z “动人的歌曲”指让人感动的歌。
+A 「美好」: جميل، طيّب. المطلوب هنا صفة تقترن بـ歌曲 (الأغاني).|「美好」: beautiful, fine. Here we need an adjective that goes with 歌曲 (songs).|“美好”指好的、令人愉快的；这里需要修饰“歌曲”的形容词。
+B 「书籍」: كتب. المطلوب هنا صفة تقترن بـ歌曲 (الأغاني).|「书籍」: books. Here we need an adjective that goes with 歌曲 (songs).|“书籍”指书的总称；这里需要修饰“歌曲”的形容词。
+C 「跳舞」: يرقص. المطلوب هنا صفة تقترن بـ歌曲 (الأغاني).|「跳舞」: to dance. Here we need an adjective that goes with 歌曲 (songs).|“跳舞”指跳舞蹈；这里需要修饰“歌曲”的形容词。
+D 「艺术」: فن. المطلوب هنا صفة تقترن بـ歌曲 (الأغاني).|「艺术」: art. Here we need an adjective that goes with 歌曲 (songs).|“艺术”指艺术；这里需要修饰“歌曲”的形容词。
+F 「充满」: يمتلئ بـ. المطلوب هنا صفة تقترن بـ歌曲 (الأغاني).|「充满」: to be full of. Here we need an adjective that goes with 歌曲 (songs).|“充满”指到处都是；这里需要修饰“歌曲”的形容词。
+#Z-2603-20 D
+Z “艺术修养”是常用搭配，舞蹈是一种艺术。
+A 「美好」: جميل، طيّب. المطلوب هنا اسم يقترن بـ修养 (الثقافة والذوق).|「美好」: beautiful, fine. Here we need a noun that goes with 修养 (accomplishment).|“美好”指好的、令人愉快的；这里需要与“修养”搭配的名词。
+B 「书籍」: كتب. المطلوب هنا اسم يقترن بـ修养 (الثقافة والذوق).|「书籍」: books. Here we need a noun that goes with 修养 (accomplishment).|“书籍”指书的总称；这里需要与“修养”搭配的名词。
+C 「跳舞」: يرقص. المطلوب هنا اسم يقترن بـ修养 (الثقافة والذوق).|「跳舞」: to dance. Here we need a noun that goes with 修养 (accomplishment).|“跳舞”指跳舞蹈；这里需要与“修养”搭配的名词。
+E 「动人」: مؤثّر. المطلوب هنا اسم يقترن بـ修养 (الثقافة والذوق).|「动人」: moving, touching. Here we need a noun that goes with 修养 (accomplishment).|“动人”指让人感动；这里需要与“修养”搭配的名词。
+F 「充满」: يمتلئ بـ. المطلوب هنا اسم يقترن بـ修养 (الثقافة والذوق).|「充满」: to be full of. Here we need a noun that goes with 修养 (accomplishment).|“充满”指到处都是；这里需要与“修养”搭配的名词。
+#Z-2603-22 D
+Z “实施措施”是固定搭配。
+A 「英雄」: بطل. المطلوب هنا فعل يقترن بـ措施 (إجراءات).|「英雄」: hero. Here we need a verb that goes with 措施 (measures).|“英雄”指勇敢了不起的人；这里需要能与“措施”搭配的动词。
+B 「书法」: فن الخط. المطلوب هنا فعل يقترن بـ措施 (إجراءات).|「书法」: calligraphy. Here we need a verb that goes with 措施 (measures).|“书法”指写字的艺术；这里需要能与“措施”搭配的动词。
+C 「条款」: بند في عقد. المطلوب هنا فعل يقترن بـ措施 (إجراءات).|「条款」: clause of a contract. Here we need a verb that goes with 措施 (measures).|“条款”指合同中的条目；这里需要能与“措施”搭配的动词。
+E 「古典」: كلاسيكي. المطلوب هنا فعل يقترن بـ措施 (إجراءات).|「古典」: classical. Here we need a verb that goes with 措施 (measures).|“古典”指古代的、经典的；这里需要能与“措施”搭配的动词。
+F 「屏幕」: شاشة. المطلوب هنا فعل يقترن بـ措施 (إجراءات).|「屏幕」: screen. Here we need a verb that goes with 措施 (measures).|“屏幕”指显示画面的部分；这里需要能与“措施”搭配的动词。
+#Z-2603-24 F
+Z “超大的屏幕”看视频效果更好。
+R الجزء الذي نشاهد عليه الفيديو في الهاتف هو الشاشة: 屏幕.
+A 「英雄」: بطل. المطلوب هنا جزء من الهاتف نشاهد عليه الفيديو.|「英雄」: hero. Here we need a part of a phone on which we watch video.|“英雄”指勇敢了不起的人；这里需要手机上用来看视频的部分。
+B 「书法」: فن الخط. المطلوب هنا جزء من الهاتف نشاهد عليه الفيديو.|「书法」: calligraphy. Here we need a part of a phone on which we watch video.|“书法”指写字的艺术；这里需要手机上用来看视频的部分。
+C 「条款」: بند في عقد. المطلوب هنا جزء من الهاتف نشاهد عليه الفيديو.|「条款」: clause of a contract. Here we need a part of a phone on which we watch video.|“条款”指合同中的条目；这里需要手机上用来看视频的部分。
+D 「实施」: ينفّذ (سياسة أو إجراء). المطلوب هنا جزء من الهاتف نشاهد عليه الفيديو.|「实施」: to implement. Here we need a part of a phone on which we watch video.|“实施”指执行政策、措施；这里需要手机上用来看视频的部分。
+E 「古典」: كلاسيكي. المطلوب هنا جزء من الهاتف نشاهد عليه الفيديو.|「古典」: classical. Here we need a part of a phone on which we watch video.|“古典”指古代的、经典的；这里需要手机上用来看视频的部分。
+#Z-2603-25 C
+Z 合同里的每一条叫“条款”。
+A 「英雄」: بطل. المطلوب هنا ما يوجد في العقد 合同.|「英雄」: hero. Here we need what a contract (合同) contains.|“英雄”指勇敢了不起的人；这里需要合同里的内容。
+B 「书法」: فن الخط. المطلوب هنا ما يوجد في العقد 合同.|「书法」: calligraphy. Here we need what a contract (合同) contains.|“书法”指写字的艺术；这里需要合同里的内容。
+D 「实施」: ينفّذ (سياسة أو إجراء). المطلوب هنا ما يوجد في العقد 合同.|「实施」: to implement. Here we need what a contract (合同) contains.|“实施”指执行政策、措施；这里需要合同里的内容。
+E 「古典」: كلاسيكي. المطلوب هنا ما يوجد في العقد 合同.|「古典」: classical. Here we need what a contract (合同) contains.|“古典”指古代的、经典的；这里需要合同里的内容。
+F 「屏幕」: شاشة. المطلوب هنا ما يوجد في العقد 合同.|「屏幕」: screen. Here we need what a contract (合同) contains.|“屏幕”指显示画面的部分；这里需要合同里的内容。
+#Z-2603-21 E
+Z 四大名著是明清时期的古典小说。
+A 「英雄」: بطل. المطلوب هنا صفة لروايات عهدي مينغ وتشينغ.|「英雄」: hero. Here we need an adjective for novels of the Ming and Qing.|“英雄”指勇敢了不起的人；这里需要修饰明清时期“小说”的词。
+B 「书法」: فن الخط. المطلوب هنا صفة لروايات عهدي مينغ وتشينغ.|「书法」: calligraphy. Here we need an adjective for novels of the Ming and Qing.|“书法”指写字的艺术；这里需要修饰明清时期“小说”的词。
+C 「条款」: بند في عقد. المطلوب هنا صفة لروايات عهدي مينغ وتشينغ.|「条款」: clause of a contract. Here we need an adjective for novels of the Ming and Qing.|“条款”指合同中的条目；这里需要修饰明清时期“小说”的词。
+D 「实施」: ينفّذ (سياسة أو إجراء). المطلوب هنا صفة لروايات عهدي مينغ وتشينغ.|「实施」: to implement. Here we need an adjective for novels of the Ming and Qing.|“实施”指执行政策、措施；这里需要修饰明清时期“小说”的词。
+F 「屏幕」: شاشة. المطلوب هنا صفة لروايات عهدي مينغ وتشينغ.|「屏幕」: screen. Here we need an adjective for novels of the Ming and Qing.|“屏幕”指显示画面的部分；这里需要修饰明清时期“小说”的词。
+#Z-2603-23 B
+Z “书法”是用毛笔写汉字的艺术。
+A 「英雄」: بطل. المطلوب هنا اسم فن صيني قديم.|「英雄」: hero. Here we need the name of an old Chinese art.|“英雄”指勇敢了不起的人；这里需要中国一门古老艺术的名称。
+C 「条款」: بند في عقد. المطلوب هنا اسم فن صيني قديم.|「条款」: clause of a contract. Here we need the name of an old Chinese art.|“条款”指合同中的条目；这里需要中国一门古老艺术的名称。
+D 「实施」: ينفّذ (سياسة أو إجراء). المطلوب هنا اسم فن صيني قديم.|「实施」: to implement. Here we need the name of an old Chinese art.|“实施”指执行政策、措施；这里需要中国一门古老艺术的名称。
+E 「古典」: كلاسيكي. المطلوب هنا اسم فن صيني قديم.|「古典」: classical. Here we need the name of an old Chinese art.|“古典”指古代的、经典的；这里需要中国一门古老艺术的名称。
+F 「屏幕」: شاشة. المطلوب هنا اسم فن صيني قديم.|「屏幕」: screen. Here we need the name of an old Chinese art.|“屏幕”指显示画面的部分；这里需要中国一门古老艺术的名称。
+#Z-2603-34 B
+A 「丰富」: غني، متنوّع. المطلوب هنا فعل مفعوله 美好生活.|「丰富」: rich, varied. Here we need a verb with 美好生活 as its object.|“丰富”指多种多样；这里需要能带宾语“美好生活”的动词。
+C 「交流」: يتبادل، يتواصل. المطلوب هنا فعل مفعوله 美好生活.|「交流」: to exchange. Here we need a verb with 美好生活 as its object.|“交流”指互相沟通；这里需要能带宾语“美好生活”的动词。
+D 「内容」: محتوى. المطلوب هنا فعل مفعوله 美好生活.|「内容」: content. Here we need a verb with 美好生活 as its object.|“内容”指里面的东西；这里需要能带宾语“美好生活”的动词。
+E 「真实」: حقيقي. المطلوب هنا فعل مفعوله 美好生活.|「真实」: real, true. Here we need a verb with 美好生活 as its object.|“真实”指不假；这里需要能带宾语“美好生活”的动词。
+#Z-2603-35 E
+A 「丰富」: غني، متنوّع. المطلوب هنا صفة توازي 鲜活 (حيّ).|「丰富」: rich, varied. Here we need an adjective next to 鲜活 (vivid).|“丰富”指多种多样；这里需要与“鲜活”并列的形容词。
+B 「记录」: يسجّل. المطلوب هنا صفة توازي 鲜活 (حيّ).|「记录」: to record. Here we need an adjective next to 鲜活 (vivid).|“记录”指写下、录下；这里需要与“鲜活”并列的形容词。
+C 「交流」: يتبادل، يتواصل. المطلوب هنا صفة توازي 鲜活 (حيّ).|「交流」: to exchange. Here we need an adjective next to 鲜活 (vivid).|“交流”指互相沟通；这里需要与“鲜活”并列的形容词。
+D 「内容」: محتوى. المطلوب هنا صفة توازي 鲜活 (حيّ).|「内容」: content. Here we need an adjective next to 鲜活 (vivid).|“内容”指里面的东西；这里需要与“鲜活”并列的形容词。
+#Z-2603-36 D
+Z “分享……的内容”，空格处需要名词。
+A 「丰富」: غني، متنوّع. المطلوب هنا اسم لما يشاركه المستخدمون.|「丰富」: rich, varied. Here we need a noun: what users share.|“丰富”指多种多样；这里需要用户“分享”的东西（名词）。
+B 「记录」: يسجّل. المطلوب هنا اسم لما يشاركه المستخدمون.|「记录」: to record. Here we need a noun: what users share.|“记录”指写下、录下；这里需要用户“分享”的东西（名词）。
+C 「交流」: يتبادل، يتواصل. المطلوب هنا اسم لما يشاركه المستخدمون.|「交流」: to exchange. Here we need a noun: what users share.|“交流”指互相沟通；这里需要用户“分享”的东西（名词）。
+E 「真实」: حقيقي. المطلوب هنا اسم لما يشاركه المستخدمون.|「真实」: real, true. Here we need a noun: what users share.|“真实”指不假；这里需要用户“分享”的东西（名词）。
+#Z-2603-37 C
+Z “交流空间”：供各国网友沟通的地方。
+A 「丰富」: غني، متنوّع. المطلوب هنا ما يصف الفضاء 空间 بين الناس عبر الحدود.|「丰富」: rich, varied. Here we need what a cross‑border 空间 is for.|“丰富”指多种多样；这里需要说明跨国“空间”的用途。
+B 「记录」: يسجّل. المطلوب هنا ما يصف الفضاء 空间 بين الناس عبر الحدود.|「记录」: to record. Here we need what a cross‑border 空间 is for.|“记录”指写下、录下；这里需要说明跨国“空间”的用途。
+D 「内容」: محتوى. المطلوب هنا ما يصف الفضاء 空间 بين الناس عبر الحدود.|「内容」: content. Here we need what a cross‑border 空间 is for.|“内容”指里面的东西；这里需要说明跨国“空间”的用途。
+E 「真实」: حقيقي. المطلوب هنا ما يصف الفضاء 空间 بين الناس عبر الحدود.|「真实」: real, true. Here we need what a cross‑border 空间 is for.|“真实”指不假；这里需要说明跨国“空间”的用途。
+#Z-2603-39 B
+Z “观众群体”指看电影的人们。
+A 「创新」: ابتكار. المطلوب هنا اسم يقترن بـ群体 (فئة من الناس).|「创新」: innovation. Here we need a noun that goes with 群体 (a group of people).|“创新”指创造新的；这里需要与“群体”搭配的名词。
+C 「表演」: أداء، عرض. المطلوب هنا اسم يقترن بـ群体 (فئة من الناس).|「表演」: performance. Here we need a noun that goes with 群体 (a group of people).|“表演”指演出；这里需要与“群体”搭配的名词。
+D 「认识」: يتعرّف على. المطلوب هنا اسم يقترن بـ群体 (فئة من الناس).|「认识」: to know. Here we need a noun that goes with 群体 (a group of people).|“认识”指知道、了解；这里需要与“群体”搭配的名词。
+E 「传统」: تقليدي. المطلوب هنا اسم يقترن بـ群体 (فئة من الناس).|「传统」: traditional. Here we need a noun that goes with 群体 (a group of people).|“传统”指历史上传下来的；这里需要与“群体”搭配的名词。
+#Z-2603-40 D
+Z “认识和了解中国”，两个动词意思相近。
+A 「创新」: ابتكار. المطلوب هنا فعل يوازي 了解 (يفهم).|「创新」: innovation. Here we need a verb next to 了解 (to understand).|“创新”指创造新的；这里需要与“了解”并列的动词。
+B 「观众」: جمهور. المطلوب هنا فعل يوازي 了解 (يفهم).|「观众」: audience. Here we need a verb next to 了解 (to understand).|“观众”指看节目的人；这里需要与“了解”并列的动词。
+C 「表演」: أداء، عرض. المطلوب هنا فعل يوازي 了解 (يفهم).|「表演」: performance. Here we need a verb next to 了解 (to understand).|“表演”指演出；这里需要与“了解”并列的动词。
+E 「传统」: تقليدي. المطلوب هنا فعل يوازي 了解 (يفهم).|「传统」: traditional. Here we need a verb next to 了解 (to understand).|“传统”指历史上传下来的；这里需要与“了解”并列的动词。
+#Z-2603-41 C
+Z “功夫表演形式”指功夫的演出方式。
+A 「创新」: ابتكار. المطلوب هنا ما يصف 形式 في أفلام الكونغ فو.|「创新」: innovation. Here we need what kind of 形式 (form) in kung‑fu films.|“创新”指创造新的；这里需要功夫电影的哪种“形式”。
+B 「观众」: جمهور. المطلوب هنا ما يصف 形式 في أفلام الكونغ فو.|「观众」: audience. Here we need what kind of 形式 (form) in kung‑fu films.|“观众”指看节目的人；这里需要功夫电影的哪种“形式”。
+D 「认识」: يتعرّف على. المطلوب هنا ما يصف 形式 في أفلام الكونغ فو.|「认识」: to know. Here we need what kind of 形式 (form) in kung‑fu films.|“认识”指知道、了解；这里需要功夫电影的哪种“形式”。
+E 「传统」: تقليدي. المطلوب هنا ما يصف 形式 في أفلام الكونغ فو.|「传统」: traditional. Here we need what kind of 形式 (form) in kung‑fu films.|“传统”指历史上传下来的；这里需要功夫电影的哪种“形式”。
+#Z-2603-42 A
+Z “话语表达的创新”指表达方式有新的变化。
+B 「观众」: جمهور. المطلوب هنا اسم في تركيب 在…的…上.|「观众」: audience. Here we need a noun in the pattern 在…的…上.|“观众”指看节目的人；这里需要“在……的……上”中的名词。
+C 「表演」: أداء، عرض. المطلوب هنا اسم في تركيب 在…的…上.|「表演」: performance. Here we need a noun in the pattern 在…的…上.|“表演”指演出；这里需要“在……的……上”中的名词。
+D 「认识」: يتعرّف على. المطلوب هنا اسم في تركيب 在…的…上.|「认识」: to know. Here we need a noun in the pattern 在…的…上.|“认识”指知道、了解；这里需要“在……的……上”中的名词。
+E 「传统」: تقليدي. المطلوب هنا اسم في تركيب 在…的…上.|「传统」: traditional. Here we need a noun in the pattern 在…的…上.|“传统”指历史上传下来的；这里需要“在……的……上”中的名词。
+#Z-2603-43 E
+Z “中华优秀传统文化”是固定说法。
+A 「创新」: ابتكار. المطلوب هنا صفة تقترن بـ文化 بعد 优秀.|「创新」: innovation. Here we need an adjective before 文化 after 优秀.|“创新”指创造新的；这里需要“优秀”与“文化”之间的词。
+B 「观众」: جمهور. المطلوب هنا صفة تقترن بـ文化 بعد 优秀.|「观众」: audience. Here we need an adjective before 文化 after 优秀.|“观众”指看节目的人；这里需要“优秀”与“文化”之间的词。
+C 「表演」: أداء، عرض. المطلوب هنا صفة تقترن بـ文化 بعد 优秀.|「表演」: performance. Here we need an adjective before 文化 after 优秀.|“表演”指演出；这里需要“优秀”与“文化”之间的词。
+D 「认识」: يتعرّف على. المطلوب هنا صفة تقترن بـ文化 بعد 优秀.|「认识」: to know. Here we need an adjective before 文化 after 优秀.|“认识”指知道、了解；这里需要“优秀”与“文化”之间的词。
+#Z-2603-44 B
+A 「注重」: يهتم بـ. المطلوب هنا فعل مفعوله 景观 (المعالم).|「注重」: to pay attention to. Here we need a verb with 景观 (scenery) as its object.|“注重”指重视；这里需要能带宾语“景观”的动词。
+C 「鼓励」: يشجّع. المطلوب هنا فعل مفعوله 景观 (المعالم).|「鼓励」: to encourage. Here we need a verb with 景观 (scenery) as its object.|“鼓励”指激励；这里需要能带宾语“景观”的动词。
+D 「游览」: يتجوّل سائحًا. المطلوب هنا فعل مفعوله 景观 (المعالم).|「游览」: to tour. Here we need a verb with 景观 (scenery) as its object.|“游览”指参观景点；这里需要能带宾语“景观”的动词。
+E 「分享」: يشارك غيره. المطلوب هنا فعل مفعوله 景观 (المعالم).|「分享」: to share. Here we need a verb with 景观 (scenery) as its object.|“分享”指与别人共同享有；这里需要能带宾语“景观”的动词。
+#Z-2603-45 A
+Z “注重营造氛围”表示重视这方面。
+B 「构建」: يبني. المطلوب هنا فعل قبل 营造氛围.|「构建」: to build. Here we need a verb before 营造氛围.|“构建”指建立；这里需要“营造氛围”前的动词。
+C 「鼓励」: يشجّع. المطلوب هنا فعل قبل 营造氛围.|「鼓励」: to encourage. Here we need a verb before 营造氛围.|“鼓励”指激励；这里需要“营造氛围”前的动词。
+D 「游览」: يتجوّل سائحًا. المطلوب هنا فعل قبل 营造氛围.|「游览」: to tour. Here we need a verb before 营造氛围.|“游览”指参观景点；这里需要“营造氛围”前的动词。
+E 「分享」: يشارك غيره. المطلوب هنا فعل قبل 营造氛围.|「分享」: to share. Here we need a verb before 营造氛围.|“分享”指与别人共同享有；这里需要“营造氛围”前的动词。
+#Z-2603-46 C
+Z “鼓励大家……”表示激励大家去做。
+A 「注重」: يهتم بـ. المطلوب هنا فعل قبل 大家 يدعوهم إلى فعل.|「注重」: to pay attention to. Here we need a verb before 大家 that urges them to act.|“注重”指重视；这里需要让“大家”去做某事的动词。
+B 「构建」: يبني. المطلوب هنا فعل قبل 大家 يدعوهم إلى فعل.|「构建」: to build. Here we need a verb before 大家 that urges them to act.|“构建”指建立；这里需要让“大家”去做某事的动词。
+D 「游览」: يتجوّل سائحًا. المطلوب هنا فعل قبل 大家 يدعوهم إلى فعل.|「游览」: to tour. Here we need a verb before 大家 that urges them to act.|“游览”指参观景点；这里需要让“大家”去做某事的动词。
+E 「分享」: يشارك غيره. المطلوب هنا فعل قبل 大家 يدعوهم إلى فعل.|「分享」: to share. Here we need a verb before 大家 that urges them to act.|“分享”指与别人共同享有；这里需要让“大家”去做某事的动词。
+#Z-2603-47 E
+Z “分享着快乐”，与后面的“听到别人的故事”相呼应。
+A 「注重」: يهتم بـ. المطلوب هنا فعل مفعوله 快乐 مع الآخرين.|「注重」: to pay attention to. Here we need a verb with 快乐, done with others.|“注重”指重视；这里需要与别人一起、能带“快乐”的动词。
+B 「构建」: يبني. المطلوب هنا فعل مفعوله 快乐 مع الآخرين.|「构建」: to build. Here we need a verb with 快乐, done with others.|“构建”指建立；这里需要与别人一起、能带“快乐”的动词。
+C 「鼓励」: يشجّع. المطلوب هنا فعل مفعوله 快乐 مع الآخرين.|「鼓励」: to encourage. Here we need a verb with 快乐, done with others.|“鼓励”指激励；这里需要与别人一起、能带“快乐”的动词。
+D 「游览」: يتجوّل سائحًا. المطلوب هنا فعل مفعوله 快乐 مع الآخرين.|「游览」: to tour. Here we need a verb with 快乐, done with others.|“游览”指参观景点；这里需要与别人一起、能带“快乐”的动词。
+#Z-2603-48 D
+Z 游客来景点是为了“游览”。
+A 「注重」: يهتم بـ. المطلوب هنا ما يفعله السياح 游客 عند المجيء.|「注重」: to pay attention to. Here we need what 游客 (tourists) come to do.|“注重”指重视；这里需要游客“前来”做的事。
+B 「构建」: يبني. المطلوب هنا ما يفعله السياح 游客 عند المجيء.|「构建」: to build. Here we need what 游客 (tourists) come to do.|“构建”指建立；这里需要游客“前来”做的事。
+C 「鼓励」: يشجّع. المطلوب هنا ما يفعله السياح 游客 عند المجيء.|「鼓励」: to encourage. Here we need what 游客 (tourists) come to do.|“鼓励”指激励；这里需要游客“前来”做的事。
+E 「分享」: يشارك غيره. المطلوب هنا ما يفعله السياح 游客 عند المجيء.|「分享」: to share. Here we need what 游客 (tourists) come to do.|“分享”指与别人共同享有；这里需要游客“前来”做的事。
+#Z-2603-01 A
+B هذه قراءة 长 بمعنى «طويل»؛ وهنا المعنى «يبدو».|That is 长 meaning "long"; here it means "to look".|cháng表示长度大；这里是“长相”的意思。
+C ليست قراءة لهذا الحرف: النهاية ng لا n.|Not a reading of this character: it ends in ng, not n.|不是“长”的读音，韵尾应为ng。
+D ليست قراءة لهذا الحرف: النهاية ng لا n.|Not a reading of this character: it ends in ng, not n.|不是“长”的读音，韵尾应为ng。
+#Z-2603-02 B
+A هذه قراءة 好 بمعنى «جيد»؛ وهنا المعنى «هواية».|That is 好 meaning "good"; here it means "to like".|hǎo表示优点多；这里是“喜爱”的意思。
+C لا يُقرأ 好 بالنغمة الأولى.|好 is never read in the first tone.|“好”没有第一声的读音。
+D لا يُقرأ 好 بالنغمة الثانية.|好 is never read in the second tone.|“好”没有第二声的读音。
+#Z-2603-03 D
+A هنا hái (ما زال) مثل الأغلبية.|Here it is hái (still), like the majority.|这里读hái，与多数相同。
+B هنا hái (أيضًا) مثل الأغلبية.|Here it is hái (also), like the majority.|这里读hái，与多数相同。
+C هنا hái مثل الأغلبية.|Here it is hái, like the majority.|这里读hái，与多数相同。
+#Z-2603-04 A
+B هنا yào مثل الأغلبية.|Here it is yào, like the majority.|这里读yào，与多数相同。
+C هنا yào مثل الأغلبية.|Here it is yào, like the majority.|这里读yào，与多数相同。
+D هنا yào مثل الأغلبية.|Here it is yào, like the majority.|这里读yào，与多数相同。
+#Z-2603-05 B
+A يُقرأ wèn: يسأل.|It is read wèn: to ask.|读wèn，意思是提问。
+C يُقرأ jiān: بين.|It is read jiān: between.|读jiān，意思是中间。
+D يُقرأ huí: يعود.|It is read huí: to return.|读huí，意思是返回。
+#Z-2603-06 C
+A يُقرأ zì: الذات.|It is read zì: self.|读zì，意思是自己。
+B يُقرأ bǎi: مئة.|It is read bǎi: hundred.|读bǎi，意思是一百。
+D يُقرأ mù: عين.|It is read mù: eye.|读mù，意思是眼睛。
+#Z-2603-07 C
+A يُقرأ shéi: مَن.|It is read shéi: who.|读shéi，表示疑问。
+B يُقرأ tuī: يدفع.|It is read tuī: to push.|读tuī，意思是用力使移动。
+D يُقرأ nán: صعب.|It is read nán: difficult.|读nán，意思是不容易。
+#Z-2603-08 A
+Z “学习”的“学”读xué。
+B يُقرأ zì: حرف.|It is read zì: character.|读zì，意思是文字。
+C يُقرأ wán: ينتهي.|It is read wán: to finish.|读wán，意思是结束。
+D يُقرأ jué أو jiào: يشعر، نوم.|It is read jué or jiào: to feel, sleep.|读jué或jiào，如“觉得”“睡觉”。
+#Z-2603-09 B
+A معناه «قانون»، ولا صلة لمعناه بالماء اليوم.|It means "law"; its meaning today is not about water.|意思是法律、方法，与水无关。
+C جذره 冫، ومعناه «حال».|Its radical is 冫 and it means "situation".|部首是“冫”，意思是情形。
+D جذره 冫 (الجليد)، ومعناه «بارد».|Its radical is 冫 (ice) and it means "cold".|部首是“冫”，意思是温度低。
+#Z-2603-10 B
+A هنا 发 = يرسل، مثل الأغلبية.|Here 发 = to send, like the majority.|这里是“发送”的意思，与多数相同。
+C هنا 发 = يرسل، مثل الأغلبية.|Here 发 = to send, like the majority.|这里是“发送”的意思，与多数相同。
+D هنا 发 = يرسل، مثل الأغلبية.|Here 发 = to send, like the majority.|这里是“发送”的意思，与多数相同。
+#Z-2603-26 B
+A معناها «سعيد».|It means "happy".|意思是高兴。
+C معناها «فضولي».|It means "curious".|意思是想知道。
+D معناها «حزين».|It means "sad".|意思是伤心。
+#Z-2603-27 C
+A معناها «يحسّن».|It means "to improve".|意思是改得更好。
+B معناها «علني، يعلن».|It means "public, to make public".|意思是让大家知道。
+D معناها «يقوّي».|It means "to strengthen".|意思是使更强。
+#Z-2603-28 D
+A معناها «يضمن».|It means "to guarantee".|意思是担保做到。
+B تُستعمل للحالات: 保持安静.|It is used for states: 保持安静.|用于状态，如“保持安静”。
+C معناها «يحمي».|It means "to protect".|意思是使不受伤害。
+#Z-2603-29 B
+Z “重做”就是“重新做一遍”。
+A معناها «كل».|It means "all".|意思是所有的。
+C معناها «مرارًا»، وهنا مرة واحدة 一遍.|It means "again and again"; here it is once (一遍).|意思是多次；这里只做“一遍”。
+D معناها «ابتكار».|It means "innovation".|意思是创造新的。
+#Z-2603-30 C
+A معناها «لا حاجة»: عكس المطلوب.|It means "no need": the opposite.|意思是不需要，正好相反。
+B معناها «لا تفعل».|It means "do not".|意思是禁止。
+D صفة «ضروري» ولا تأتي قبل الفعل.|An adjective, "necessary"; it does not stand before a verb.|是形容词，不能直接放在动词前。
+#Z-2603-31 D
+A معناها «إنجاز»: قريبة من 成果.|It means "achievement": close to 成果.|与“成果”意思相近。
+B معناها «أثر»، محايدة.|It means "effect", a neutral word.|是中性词，不是反义词。
+C معناها «نتيجة، درجة»: قريبة من 成果.|It means "result, mark": close to 成果.|与“成果”意思相近。
+#Z-2603-32 B
+A معناها «صاخب، مزدحم» وتصف مكانًا.|It means "lively", said of a place.|形容场面，不形容人的情绪控制。
+C معناها «متحمس، ودود»؛ وضدها 冷淡.|It means "warm"; its opposite is 冷淡.|反义词是“冷淡”。
+D معناها «متفاجئ».|It means "surprised".|意思是感到意外。
+#Z-2603-33 A
+B معناها «يسترخي».|It means "to relax".|意思是不紧张。
+C معناها «يهرب».|It means "to run away".|意思是逃走。
+D معناها «يتخلى»: مرادف لا ضد.|It means "to abandon": a synonym, not the opposite.|与“放弃”意思相近，不是反义词。
+#Z-2603-58 B
+Z 朋友获奖时，应“向他表示祝贺”。
+A لا يُقال 向他赢得支持.|向他赢得支持 is not said.|不能说“向他赢得支持”。
+C الشكر للمحسن، لا للفائز بجائزة.|Thanks go to someone who helped, not to a winner.|感谢用于别人帮助了自己，不合句意。
+D لا يُقال 向他付出关心، والمقام مقام تهنئة.|This does not fit: the friends congratulate a winner.|搭配不当，这里是庆祝获奖。
+#Z-2603-59 C
+A معناها «ينشر الثقافة» ولا تأخذ 快乐.|"Spread culture" does not go with 快乐.|“宣传文化”不能与“快乐”搭配。
+B معناها «رائع جدًا»: وصف لا فعل.|"Quite wonderful" describes; a verb is needed.|是描述性短语，这里需要动词。
+D معناها «جوانب كثيرة»: اسم لا فعل.|"Many aspects" is a noun; a verb is needed.|是名词短语，这里需要动词。
+#Z-2603-60 A
+Z 前面说“真的很有趣”“让我明白”，是积极的意思，所以选“非常重要”。
+B معناها «عادية جدًا»: تناقض السياق الإيجابي.|"Very ordinary" contradicts the positive context.|与积极的语境矛盾。
+C معناها «إلى حد ما» ولا تصلح خبرًا هنا.|"More or less" cannot be the predicate here.|不能在这里作谓语。
+D معناها «غير مهمة»: عكس المعنى.|"Not very important" is the opposite.|意思正好相反。
+#Z-2603-62 A
+B الذكريات لا «تُستعمل» لاحقًا.|Memories are not something we use later.|回忆不是“会用上的”。
+C المشاركة والانتظار ليستا موارد.|Sharing and waiting are not resources.|分享与等待不是资源。
+D المشاركة والانتظار ليستا ألعابًا.|Sharing and waiting are not toys.|分享与等待不是玩具。
+#Z-2603-67 B
+Z 乒乓球是一种体育运动。
+A المضرب والكرة لرياضة لا لرقص.|A bat and a ball mean a sport, not a dance.|用拍子打球是运动，不是舞蹈。
+C المضرب والكرة لرياضة لا لأغنية.|A bat and a ball mean a sport, not a song.|用拍子打球是运动，不是歌曲。
+D كلمة 事业 تعني «مسيرة مهنية».|事业 means "a career".|“事业”指长期从事的工作。
+#Z-2603-49 D
+Z “做完”是结果补语，表示全部做好了；题目太多，所以“没有做完”。
+A معناها «أتقن»؛ وكثرة الأسئلة تتعلق بالوقت.|It means "to master"; too many questions is about time.|“做会”指学会，与题目太多无关。
+B لا يُقال 没有做多 بهذا المعنى.|没有做多 is not said in this sense.|“没有做多”不合句意。
+C تعني «لم أخطئ»، ولا صلة لها بكثرة الأسئلة.|It means "made no mistake", not linked to too many questions.|“没有做错”与题目太多没有因果关系。
+#Z-2603-50 A
+Z “是……的”结构强调过去动作发生的时间：他是昨天去的北京。
+B تعني «متأخرًا» وتحتاج إلى 才去 دون 的 هنا.|It means "only then" and would be 才去北京, without 的.|“才”表示晚，后面不用“去的”结构。
+C تعني «للتو» ولا تجتمع مع 昨天去的.|It means "just now" and does not go with 昨天去的.|“刚”表示不久前，与“昨天去的”不搭配。
+D تعني «كلهم»، والفاعل مفرد.|It means "all", but the subject is one person.|“都”要求主语是多数。
+#Z-2603-51 A
+Z “才”放在较长的时间后面，表示用的时间长、完成得晚。
+B تعني «مرة أخرى».|It means "again".|“又”表示重复。
+C تعني السرعة: عكس المعنى بعد مدة طويلة.|It means quickly: the opposite after a long time.|“就”表示快，与“两个月”的意思相反。
+D تعني «كل» ولا تعبّر عن التأخر.|It means "all" and does not show lateness.|“都”表示全部，不表示晚。
+#Z-2603-52 C
+Z “对……的要求”是固定结构，引出对象。
+A تعني «مع».|It means "with".|“跟”表示一起。
+B للمقارنة، ولا مقارنة هنا.|For comparing; nothing is compared here.|“比”用于比较，这里没有比较。
+D تعني «و/مع».|It means "and / with".|“和”表示并列。
+#Z-2603-53 C
+A الترتيب خطأ: 方便一点儿.|Wrong order: 方便一点儿.|语序不对，应为“方便一点儿”。
+B لا تأتي 很 في جملة 比.|很 is not used in a 比 sentence.|“比”字句中不能用“很”。
+D التكرار لا يأتي في جملة 比.|A reduplicated adjective is not used with 比.|“比”字句中不用形容词重叠。
+#Z-2603-54 C
+A الفاعلان مختلفان، فتأتي 不但 قبل الأول.|The subjects differ, so 不但 stands before the first.|两个主语不同，“不但”应放在第一个主语前。
+B الفاعلان مختلفان، فتأتي 不但 قبل الأول.|The subjects differ, so 不但 stands before the first.|两个主语不同，“不但”应放在第一个主语前。
+D الفاعلان مختلفان، فتأتي 不但 قبل الأول.|The subjects differ, so 不但 stands before the first.|两个主语不同，“不但”应放在第一个主语前。
+#Z-2603-55 D
+A 跑步 فعل منفصل: 跑 ثم 个 ثم 步.|跑步 splits: 跑, then 个, then 步.|“跑步”是离合词，“个”放在中间。
+B لا يأتي 个 بعد 步.|个 does not come after 步.|“个”不能放在“步”后。
+C الترتيب مقلوب.|The order is reversed.|语序颠倒。
+#Z-2603-56 A
+B تنقص 的 بعد الجملة الفعلية.|的 is missing after the verb phrase.|动词短语后缺少“的”。
+C 白衣 يجب أن تكون بجانب الاسم.|白衣 must stand next to the noun.|“白衣”应紧靠名词“姑娘”。
+D بعد 那个 يجب أن تنتهي العبارة باسم.|After 那个 the phrase must end in a noun.|“那个”后应是以名词结尾的短语。
+#Z-2603-57 B
+A لا يُفصل 保持下去 بالمفعول؛ يُقدَّم بـ把.|保持下去 cannot be split by the object; move it forward with 把.|宾语不能插在“保持”与“下去”之间，应用“把”提前。
+C المفعول لا يأتي بعد 下去.|The object cannot come after 下去.|宾语不能放在“下去”后。
+D الظرف 一直 يأتي قبل الفعل.|The adverb 一直 stands before the verb.|“一直”应放在动词前。
+#Z-2603-63 D
+A فعل مكرر لا يأتي قبل 地، ومعناه «يستريح».|A repeated verb is not used before 地; it means "to rest".|动词重叠不能放在“地”前，且意思不合。
+B فعل مكرر لا يأتي قبل 地.|A repeated verb is not used before 地.|动词重叠不能放在“地”前。
+C معناها «مرتب»، ولا تصف 忙着.|It means "tidy" and does not describe 忙着.|形容整齐，不能修饰“忙着”。
+#Z-2603-65 B
+A ليست من التركيب 有的…有的…还有的….|Not part of the pattern 有的…有的…还有的….|不符合“有的……有的……还有的……”结构。
+C تعني «البقية كلها» وتكسر التعداد.|It means "all the rest" and breaks the list.|“其他的”指其余全部，不能接着列举。
+D عبارة غير صحيحة.|Not a correct expression.|没有这种说法。
+#Z-2603-69 B
+Z 小蝌蚪生活在水里，所以用“游来游去”。
+A 爬 يزحف على الأرض.|爬 is to crawl on the ground.|“爬”是在地面上移动。
+C 跑 يركض على الأرض.|跑 is to run on the ground.|“跑”是在地面上移动。
+D 飞 يطير في الهواء.|飞 is to fly in the air.|“飞”是在空中移动。
+#Z-2603-71 C
+A النص عن مقابلة العمل لا عن التكيّف.|The text is about an interview, not adapting.|短文没有谈适应变化。
+B لم يُذكر المزاج.|Mood is not mentioned.|文中没有提到心情。
+D الملابس نقطة واحدة من عدة نقاط.|Clothes are only one of several points.|穿衣只是其中一点，不是主要内容。
+#Z-2603-72 D
+A لم يُذكر الاختصار.|Being brief is not mentioned.|文中没有要求简单。
+B النص يقول العكس: 声音也不要太小.|The text says the opposite: 声音也不要太小.|文中说“声音也不要太小”，正好相反。
+C النص يطلب ألا تسرع في الكلام.|The text says not to speak too fast.|文中说“速度不要太快”。
+#Z-2603-73 D
+A 尽管 تحتاج إلى 但 بعدها، ولا توجد هنا.|尽管 needs a following 但, which is not here.|“尽管”要与“但”搭配，此处后面没有“但”。
+B 尽管 تحتاج إلى 但 بعدها، ولا توجد هنا.|尽管 needs a following 但, which is not here.|“尽管”要与“但”搭配，此处后面没有“但”。
+C 尽管 تحتاج إلى 但 بعدها، ولا توجد هنا.|尽管 needs a following 但, which is not here.|“尽管”要与“但”搭配，此处后面没有“但”。
+#Z-2603-74 A
+B تعني «في الحقيقة» وتأتي في السؤال.|It means "after all" and is used in questions.|“究竟”多用于疑问句。
+C تعني «بالعكس»، ولا يوجد تعارض.|It means "on the contrary"; nothing is contrary here.|“反而”表示相反，这里没有转折。
+D تعني «حتى» وتدل على درجة أقصى؛ والمطلوب تخصيص مثال.|It means "even" (an extreme); here one case is singled out.|“甚至”表示更进一步，这里是特别指出一项。
+#Z-2603-75 B
+A الغبار يزيله أي ماء؛ والسبب المذكور هو الزجاج.|Any water removes dust; the reason given is the glass.|文中给出的原因是玻璃，不是灰尘。
+C لم يُذكر هذا سببًا للماء الميسّر.|This is not given as the reason for softened water.|文中没有把它作为用软化水的原因。
+D هذا يخص زجاج غرفة القيادة والتنظيف اليدوي.|That is about the cab glass, cleaned by hand.|这是说驾驶室玻璃的人工清洗。
+#Z-2603-76 A
+B لم يذكر النص رموزًا خاصة.|The text mentions no special symbols.|文中没有提到特殊符号。
+C لم يذكر النص اسم السائق.|The text does not mention the driver's name.|文中没有提到司机姓名。
+D لم يذكر النص اللون.|The text does not mention colour.|文中没有提到颜色。
+#Z-2603-77 B
+A اللوحة لا تدل على عمر السيارة.|The plate does not show the age of the car.|车牌不表示车的使用年数。
+C اللوحة لا تدل على خبرة السائق.|The plate says nothing about the driver.|车牌不表示司机的情况。
+D الحرف الأول يدل على مكان التسجيل لا الرحلات.|The first character shows where it is from, not its trips.|第一个字表示来自哪里，不表示去过哪里。
+#Z-2603-78 A
+B النص يقول إنها مجانية.|The text says they are free.|文中说是免费的。
+C ليست خدمة تجارية بل ثقافية.|They serve culture, not business.|是文化场所，不是商业服务。
+D الأنشطة المذكورة قراءة ومحاضرات ومعارض، وهي ثانوية.|Reading clubs, talks and exhibitions are mentioned, and they are secondary.|文中的活动是读书会、讲座、展览，且不是主要功能。
+#Z-2603-79 D
+A لم يذكر النص السياحة.|The text does not mention tourism.|文中没有提到旅游。
+B لم يذكر النص دخلًا؛ فهي مجانية.|No income is mentioned; they are free.|文中没有提到收入，而且是免费的。
+C لم يذكر النص بيع منتجات.|No selling of products is mentioned.|文中没有提到买卖特产。
+#Z-2603-80 C
+A لم تُذكر الرياضة.|Sport is not mentioned.|文中没有提到体育。
+B لم يُذكر بيع أجهزة.|No selling of devices is mentioned.|文中没有提到销售产品。
+D لم يُذكر السفر.|Travel is not mentioned.|文中没有提到旅行。
+#Z-2603-61 A
+Z 李白是浪漫主义诗人，诗中充满夸张和想象，因此是“浪漫的情感”。
+B كلمة 古怪 سلبية ولا تناسب المدح.|古怪 (odd) is negative and does not fit the praise.|“古怪”是贬义，不合赞美的语气。
+C الشعر هنا خيال لا رياضة.|The poems are about imagination, not sport.|诗歌与运动无关。
+D الشعر ليس بيانات.|Poetry is not data.|诗歌不是数据分析。
+#Z-2603-64 D
+A السبب المذكور انطباع عميق لا فرح.|What is described is a deep impression, not joy.|“印在心里”说的是印象深，不是高兴。
+B لا صلة له بالمعنى.|It has nothing to do with the meaning.|与句意无关。
+C لا صلة له بالانطباع في القلب.|It has nothing to do with being imprinted in the heart.|与“印在心里”无关。
+#Z-2603-66 B
+A تناقض تركيب 不只是…还….|It contradicts 不只是…还….|与“不只是……还……”矛盾。
+C لا يُقال 跟心能分开، والمعنى معاكس.|The meaning would be the opposite.|意思相反，不合句意。
+D تعني «متناقض»: عكس المعنى.|It means "contradict": the opposite.|意思相反，不合句意。
+#Z-2603-68 B
+Z 汉字是记录语言的文字，所以是“文字系统”。
+A مادة الكتابة ورق وحبر، لا الحروف.|Writing materials are paper and ink, not characters.|书写材料指纸和墨等。
+C نوع الخط شكل من أشكال كتابة الحروف.|A script style is one way to write the characters.|字体只是汉字的书写形式。
+D لا صلة له بالألوان.|It has nothing to do with colour.|与颜色无关。
+#Z-2603-70 A
+B لا تختلف اللغة من عيد إلى آخر.|The language does not change from festival to festival.|各节日的语言文字没有区别。
+C كلمة 相同 تناقض 自己特别的.|相同 (same) contradicts 自己特别的.|“相同”与“自己特别的”矛盾。
+D 唱歌跳舞 فعلان، والمطلوب اسم شامل.|唱歌跳舞 are actions; a general noun is needed.|是具体动作，这里需要概括性的名词。

@@ -1,0 +1,526 @@
+#C-2611-47 C
+Z $\ce{Na2CO3}$的溶解度随温度升高明显增大，冬天降温结晶析出；硝酸铵溶解吸热，试管内会有晶体析出，剩余溶液仍是饱和溶液。
+A ذوبان نترات الأمونيوم يبرّد الماء، فتظهر بلورات.|Dissolving ammonium nitrate cools the water, so crystals do appear.|硝酸铵溶解吸热降温，会有晶体析出。
+B السائل الباقي بعد التبلور مشبع.|The liquid left after crystals form is saturated.|析出晶体后的溶液是饱和溶液。
+D الذوبانية تزداد مع الحرارة حسب المنحنى.|The curve shows that the solubility rises with temperature.|由曲线可知溶解度随温度升高而增大。
+#C-2612-23 A
+B %dbl
+C %comb
+D %dec
+#C-2612-24 B
+A %three \ce{KMnO4}
+C %three \ce{H2SO4}
+D %three \ce{NaOH}
+#C-2612-27 D
+A النظر من أعلى يعطي قراءة أكبر من الحقيقية.|Looking from above gives a reading that is too high.|俯视读数偏大。
+B النظر من أسفل يعطي قراءة أصغر من الحقيقية.|Looking from below gives a reading that is too low.|仰视读数偏小。
+C يُقرأ أدنى التقعر لا حافته.|Read the lowest point of the meniscus, not its edge.|应读凹液面最低处，不是边缘。
+#C-2612-35 D
+A h2
+B bc 1\times 32=32
+C bc \frac{1}{2}\times\frac{4}{2}=1\u{mol\ O2}
+#C-2612-41 C
+A نُسي أن كل وحدة تعطي أيوني $\ce{Na+}$.|It was forgotten that each unit gives 2 $\ce{Na+}$.|忘记了每个单元含2个$\ce{Na+}$。
+B p1
+D p1
+#C-2612-42 C
+A bc \frac{0.10+0.06}{0.5}=0.32
+B bc \frac{0.10+0.06}{0.5}=0.32
+D bc \frac{0.10+0.06}{0.5}=0.32
+#C-2612-43 C
+A الذوبانية لكل 100 g ماء، لا لكل 100 g محلول.|The solubility is per 100 g of water, not of solution.|溶解度以100 g水计，不是100 g溶液。
+B قُسمت 30 على كتلة الماء 60.|30 was divided by the 60 g of water.|把30除以水的质量60了。
+D حُسب كأن 30 g ذابت كلها، ولا يذوب إلا 21.6 g.|This assumes all 30 g dissolves; only 21.6 g does.|误以为30 g全部溶解，实际只溶21.6 g。
+#C-2512-20 C
+A 4 إلكترونات خارجية، وللكبريت 6.|That needs 4 outer electrons; S has 6.|那是最外层4个电子，硫有6个。
+B للكبريت ثلاث طبقات و6 إلكترونات خارجية.|S has three shells and 6 outer electrons.|硫有3个电子层，最外层6个电子。
+D للكبريت ثلاث طبقات و6 إلكترونات خارجية.|S has three shells and 6 outer electrons.|硫有3个电子层，最外层6个电子。
+#C-2512-27 A
+Z $\ce{O2}$和$\ce{H2}$都只含非极性共价键。
+B KCl أيوني فقط، وNaOH فيه O–H تساهمية أيضًا.|KCl is only ionic; NaOH also has a covalent O–H bond.|KCl只含离子键，NaOH还含O–H共价键。
+C NaCl أيوني وHCl تساهمي.|NaCl is ionic and HCl is covalent.|NaCl是离子键，HCl是共价键。
+D $\ce{HNO3}$ تساهمي، و$\ce{NH4NO3}$ فيه رابطة أيونية أيضًا.|$\ce{HNO3}$ is covalent; $\ce{NH4NO3}$ also has an ionic bond.|$\ce{HNO3}$只含共价键，$\ce{NH4NO3}$还含离子键。
+#C-2512-31 A
+B الكربون من المجموعة IVA، والأكسجين والكبريت من VIA.|C is in IVA; O and S are in VIA.|碳在IVA族，氧和硫在VIA族。
+C هذه عناصر دورة واحدة (الثالثة).|These are in one period (the third).|它们在同一周期（第三周期）。
+D المجموعات مختلفة: IA وIVA وVIA.|The groups differ: IA, IVA, VIA.|分属IA、IVA、VIA族。
+#C-2512-32 C
+A البورون أصغرها، والصوديوم أكبرها.|B is the smallest and Na the largest.|B最小，Na最大。
+B البورون أصغر من الألومنيوم (طبقتان فقط).|B is smaller than Al (only two shells).|B只有两层，比Al小。
+D في الدورة نفسها ينقص نصف القطر نحو اليمين: Na > Mg.|In a period the radius falls to the right: Na > Mg.|同周期从左到右半径减小：Na > Mg。
+#C-2601-05 C
+Z 中子数分别为7和6，不相等。
+A في كليهما 6 إلكترونات، فالعبارة صحيحة.|Both have 6 electrons, so this is true.|都有6个电子，说法正确。
+B في كليهما 6 بروتونات، فالعبارة صحيحة.|Both have 6 protons, so this is true.|都有6个质子，说法正确。
+D العنصر واحد والنيوترونات مختلفة، فهي نظائر فعلًا.|Same element, different neutrons: they are isotopes.|质子数相同中子数不同，确实是同位素。
+#C-2601-15 A
+Z Na的金属性最强，最易失去电子。
+B شحنة نواته أكبر من الصوديوم، فيمسك إلكتروناته أكثر.|Its nuclear charge is larger than that of Na, so it holds them tighter.|核电荷比Na大，吸引电子更强。
+C لافلز يكسب إلكترونًا.|A non‑metal that gains an electron.|非金属，易得电子。
+D لافلز يكسب إلكترونًا.|A non‑metal that gains an electron.|非金属，易得电子。
+#C-2601-23 D
+Z F在第二周期最靠右，核电荷最大，半径最小。
+A على يسار الفلور في الدورة نفسها، فهو أكبر.|Left of F in the same period, so larger.|在F的左边，半径更大。
+B على يسار الفلور في الدورة نفسها، فهو أكبر.|Left of F in the same period, so larger.|在F的左边，半径更大。
+C له ثلاث طبقات، وهو أكبرها.|It has three shells and is the largest.|有三个电子层，半径最大。
+#C-2601-29 A
+B %cov \ce{CO2}
+C %cov \ce{H2O}
+D %ion \ce{KCl}
+#C-2601-33 C
+Z F有2个电子层，最外层7个电子：第二周期第VIIA族。
+X F has 2 shells and 7 outer electrons: period 2, group VIIA.
+R الفلور: طبقتان و7 إلكترونات خارجية، أي الدورة 2 والمجموعة VIIA.
+A له 6 إلكترونات خارجية: VIA.|It has 6 outer electrons: VIA.|最外层6个电子：VIA族。
+B له 5 إلكترونات خارجية: VA.|It has 5 outer electrons: VA.|最外层5个电子：VA族。
+D له ثلاث طبقات: الدورة 3.|It has three shells: period 3.|有三个电子层：第三周期。
+#C-2601-45 B
+Z K有19个电子：$1s^2 2s^2 2p^6 3s^2 3p^6 4s^1$，先填4s再填3d。
+X K has 19 electrons: $1s^2 2s^2 2p^6 3s^2 3p^6 4s^1$; 4s fills before 3d.
+R للبوتاسيوم 19 إلكترونًا: $1s^2 2s^2 2p^6 3s^2 3p^6 4s^1$، ويمتلئ 4s قبل 3d.
+A لا يتسع 2p لأكثر من 6 إلكترونات.|2p holds at most 6 electrons.|2p最多容纳6个电子。
+C كُتب 3s مرتين.|3s is written twice.|3s写了两次。
+D 2s و2p غير ممتلئين، والمجموع ليس 19.|2s and 2p are not full, and the total is not 19.|2s、2p未填满，总数也不是19。
+#C-2601-47 D
+A $\ce{CCl4}$ لا يذوب في الماء، فالعبارة صحيحة.|$\ce{CCl4}$ does not dissolve in water, so this is true.|$\ce{CCl4}$不溶于水，说法正确。
+B C وSi وCl لافلزات، فالعبارة صحيحة.|C, Si and Cl are non‑metals, so this is true.|C、Si、Cl都是非金属，说法正确。
+C C وSi كلاهما في IVA، فالعبارة صحيحة.|C and Si are both in IVA, so this is true.|C和Si都在IVA族，说法正确。
+#C-2603-06 C
+A bc 14-6=8
+B هذا العدد الكتلي.|That is the mass number.|这是质量数。
+D هذا عدد البروتونات.|That is the number of protons.|这是质子数。
+#C-2603-10 B
+A على يسار P في الدورة نفسها، فهو أكبر.|Left of P in the same period, so larger.|在P的左边，半径更大。
+C أول الدورة، فهو الأكبر.|First in the period, so the largest.|周期最左，半径最大。
+D على يسار P في الدورة نفسها، فهو أكبر.|Left of P in the same period, so larger.|在P的左边，半径更大。
+#C-2603-12 B
+Z 化学性质主要由最外层电子数决定，两者最外层都是1个电子。
+A هذه نتيجة للتشابه وليست سببه.|This is a result of the similarity, not its cause.|这是性质相似的表现，不是原因。
+C هذه نتيجة للتشابه وليست سببه.|This is a result of the similarity, not its cause.|这是性质相似的表现，不是原因。
+D فلزات كثيرة خواصها مختلفة.|Many metals behave quite differently.|许多金属的性质并不相似。
+#C-2603-14 C
+A أُهملت الإلكترونات.|The electrons are left out.|漏了电子。
+B أُهملت النيوترونات.|The neutrons are left out.|漏了中子。
+D أُهملت البروتونات.|The protons are left out.|漏了质子。
+#C-2603-45 D
+A هذا للكبريت: 6 إلكترونات خارجية.|That is sulfur, with 6 outer electrons.|这是硫，最外层6个电子。
+B هذا للسيليكون: 4 إلكترونات خارجية.|That is silicon, with 4 outer electrons.|这是硅，最外层4个电子。
+C هذا للنيتروجين في الدورة 2.|That is nitrogen, in period 2.|这是第二周期的氮。
+#C-2603-46 D
+A نصف قطر S أكبر من Cl.|The radius of S is larger than that of Cl.|S的半径大于Cl。
+B الترتيب معكوس: $\ce{H2O}<\ce{H2S}<\ce{HCl}$.|The order is reversed: $\ce{H2O}<\ce{H2S}<\ce{HCl}$.|顺序反了：$\ce{H2O}<\ce{H2S}<\ce{HCl}$。
+C $\ce{KCl}$ أيوني.|$\ce{KCl}$ is ionic.|$\ce{KCl}$是离子化合物。
+#C-2606-04 A
+Z 水是$\ce{H2O}$，铁离子是$\ce{Fe^3+}$，三个氧分子是$\ce{3O2}$。
+B هذا بيروكسيد الهيدروجين؛ والماء $\ce{H2O}$.|That is hydrogen peroxide; water is $\ce{H2O}$.|这是过氧化氢，水是$\ce{H2O}$。
+C هذا حديد(II)؛ والصحيح $\ce{2Fe^3+}$.|That is iron(II); it should be $\ce{2Fe^3+}$.|这是亚铁离子，应为$\ce{2Fe^3+}$。
+D هذه ثلاث ذرات؛ والجزيئات $\ce{3O2}$.|That is three atoms; three molecules are $\ce{3O2}$.|这是三个氧原子，三个分子是$\ce{3O2}$。
+#C-2606-20 A
+Z 质量数=质子数+中子数：$A=Z+N$。
+B العدد الكتلي مجموع لا حاصل ضرب.|The mass number is a sum, not a product.|质量数是和，不是积。
+C bc Z=A-N
+D bc N=A-Z
+#C-2611-07 A
+Z 同素异形体是同种元素的不同单质：金刚石和石墨。
+B %iso
+C الهواء مزيج من غازات.|Air is a mixture of gases.|空气是混合气体。
+D %cmpd
+#C-2611-20 C
+Z $\ce{X-}$得到1个电子，质子数$36-1=35$（溴）。
+A هذا عدد الإلكترونات في الأيون، وفيه إلكترون زائد.|That is the number of electrons in the ion, one too many.|这是离子的电子数，多了1个。
+B bc 35+45=80=A
+D هذا عدد النيوترونات.|That is the number of neutrons.|这是中子数。
+#C-2611-28 D
+Z HCl只含共价键；NaOH既有离子键又有共价键；$\ce{CaCl2}$、KBr只含离子键。
+A %bothb \ce{NaOH}
+B %ion \ce{CaCl2}
+C %ion \ce{KBr}
+#C-2611-31 B
+Z P的电子层结构为2、8、5：3个电子层，最外层5个电子。
+A له 3 إلكترونات خارجية: IIIA.|It has 3 outer electrons: IIIA.|最外层3个电子：IIIA族。
+C له 4 إلكترونات خارجية: IVA.|It has 4 outer electrons: IVA.|最外层4个电子：IVA族。
+D له إلكترون خارجي واحد: IA.|It has 1 outer electron: IA.|最外层1个电子：IA族。
+#C-2611-32 D
+Z $\ce{Cl-}$有三个电子层，其余都只有两层。
+A له طبقتان فقط.|It has only two shells.|只有两个电子层。
+B له طبقتان فقط.|It has only two shells.|只有两个电子层。
+C له طبقتان فقط بعد فقد إلكترون.|It has only two shells after losing one electron.|失去电子后只剩两层。
+#C-2611-33 B
+Z S的核电荷数为16，$\ce{S^2-}$得到2个电子：2、8、8。
+A هذه ذرة الكلور.|That is a chlorine atom.|这是氯原子。
+C هذه ذرة الكبريت لا أيونها.|That is the sulfur atom, not its ion.|这是硫原子，不是离子。
+D هذه ذرة الفوسفور.|That is a phosphorus atom.|这是磷原子。
+#C-2611-45 D
+Z Ca有20个电子，$\ce{Ca^2+}$失去两个4s电子，剩18个。
+A 2s غائب والترتيب غير صحيح.|2s is missing and the order is wrong.|缺少2s，排布错误。
+B هذه ذرة Ca قبل فقد الإلكترونين.|That is the Ca atom, before losing two electrons.|这是失电子前的Ca原子。
+C 2p غائب والعدد ليس 18.|2p is missing and the total is not 18.|缺少2p，总数不是18。
+#C-2611-48 B
+Z 黄绿色气体$\ce{Z2}$是$\ce{Cl2}$，UZ为HCl（U是H）；$\ce{VW2}$是$\ce{CO2}$（V是C，W是O）；$\ce{VU4}$是$\ce{CH4}$。
+A يجب أن يكون Z هو Cl وV هو C.|Z must be Cl and V must be C.|Z应为Cl，V应为C。
+C يجب أن يكون U هو H وZ هو Cl.|U must be H and Z must be Cl.|U应为H，Z应为Cl。
+D أبسط مركب عضوي هو $\ce{CH4}$، فالعنصر V كربون لا كبريت.|The simplest organic compound is $\ce{CH4}$, so V is C, not S.|最简单的有机物是$\ce{CH4}$，V是C不是S。
+#C-2612-19 D
+A bc 79-35=44
+B استُعمل 36 عددًا للبروتونات؛ والأيون فيه إلكترون زائد.|36 was used as the number of protons; the ion has one extra electron.|误把36当质子数，离子多了1个电子。
+C bc 79-35=44
+#C-2612-26 A
+B %ion \ce{NaCl}
+C %cov \ce{H2O}
+D %cov \ce{CO2}
+#C-2612-31 D
+A الأكسجين أكثر لافلزية (إلى يمين النيتروجين).|O is more non‑metallic (right of N).|O在N右边，非金属性更强。
+B للبوتاسيوم طبقات أكثر، فهو أكبر.|K has more shells, so it is larger.|K的电子层更多，半径更大。
+C الفلور أقوى المؤكسدات.|Fluorine is the strongest oxidant.|氟的氧化性最强。
+#C-2612-48 D
+A $\ce{Na2O}$ أيوني.|$\ce{Na2O}$ is ionic.|$\ce{Na2O}$含离子键。
+B المغنيسيوم يتفاعل مع HCl ويعطي $\ce{H2}$.|Mg reacts with HCl and gives $\ce{H2}$.|Mg与盐酸发生置换反应放出$\ce{H2}$。
+C bc \ce{Na}>\ce{Mg}>\ce{Al}
+#C-2512-07 B
+A bc \ce{NH4+}:\ x+4=1\Rightarrow x=-3
+C bc \ce{NO3-}:\ x-6=-1\Rightarrow x=+5
+D bc \ce{NO3-}:\ x-6=-1\Rightarrow x=+5
+#C-2512-10 C
+Z 蔗糖在水中和熔融时都不电离，是非电解质。
+A %el \ce{Na2CO3}
+B %el \ce{H2SO4}
+D %el \ce{NaOH}
+#C-2512-11 B
+Z NaCl溶于水或熔融时电离出离子，是电解质。
+X NaCl forms ions in water or when molten: an electrolyte.
+R يتأين NaCl في الماء أو عند الصهر، فهو إلكتروليت.
+A %nei
+C %nel
+D %nel
+#C-2512-12 C
+A %nored
+B %nored
+D %nored
+#C-2512-13 A
+B %redu \ce{Na}
+C %redu \ce{CO}
+D %redu \ce{H2}
+#C-2512-15 D
+A ملح حمض قوي وقاعدة قوية: متعادل.|A salt of a strong acid and a strong base: neutral.|强酸强碱盐，中性。
+B قاعدة قوية.|A strong base.|强碱。
+C أيون $\ce{CO3^2-}$ يتميأ فيعطي $\ce{OH-}$: قاعدي.|$\ce{CO3^2-}$ hydrolyses to give $\ce{OH-}$: basic.|$\ce{CO3^2-}$水解产生$\ce{OH-}$，显碱性。
+#C-2512-16 C
+Z 酚酞在碱性溶液中变红。
+X Phenolphthalein is red (pink) only in basic solution.
+R الفينولفثالين يصبح أحمر (ورديًا) في المحلول القاعدي فقط.
+A يبقى عديم اللون.|It stays colourless.|酚酞保持无色。
+B يبقى عديم اللون.|It stays colourless.|酚酞保持无色。
+D الكاشف يحددها.|The indicator settles it.|由指示剂可以确定。
+#C-2512-24 A
+Z 平衡的本质是正反应速率等于逆反应速率。
+X Equilibrium means that the forward and reverse rates are equal.
+R الاتزان يعني تساوي سرعتي التفاعل الأمامي والعكسي.
+B الكتل ثابتة لكنها ليست متساوية بالضرورة.|The masses stay constant but need not be equal.|质量保持不变，但不一定相等。
+C التراكيز ثابتة لكنها ليست متساوية بالضرورة.|The concentrations stay constant but need not be equal.|浓度保持不变，但不一定相等。
+D ليس شرطًا للاتزان.|This is not a condition of equilibrium.|这不是平衡的条件。
+#C-2512-26 B
+Z 催化剂在反应前后质量和化学性质不变。
+A صحيحة: هذا دور العامل المساعد.|True: that is what a catalyst does.|说法正确，这正是催化剂的作用。
+C صحيحة: العامل المساعد انتقائي.|True: catalysts are selective.|说法正确，催化剂有选择性。
+D صحيحة: لا يُستهلك.|True: it is not used up.|说法正确，催化剂不被消耗。
+#C-2512-29 C
+A قد يكون الراسب $\ce{BaSO4}$ أيضًا.|The solid could also be $\ce{BaSO4}$.|沉淀也可能是$\ce{BaSO4}$。
+B $\ce{BaCO3}$ يذوب في $\ce{HNO3}$.|$\ce{BaCO3}$ dissolves in $\ce{HNO3}$.|$\ce{BaCO3}$溶于硝酸。
+D قد يكون الراسب $\ce{AgCl}$ أيضًا.|The solid could also be $\ce{AgCl}$.|沉淀也可能是$\ce{AgCl}$。
+#C-2512-30 A
+Z 酸与碱生成盐和水，是中和反应。
+X Acid + base → salt + water: neutralisation.
+R حمض + قاعدة ← ملح + ماء: تعادل.
+B ينتج مادتان لا واحدة.|Two products form, not one.|生成两种物质，不是一种。
+C المتفاعلات مادتان لا واحدة.|There are two reactants, not one.|反应物有两种，不是一种。
+D لا يوجد عنصر بسيط بين المتفاعلات.|There is no element among the reactants.|反应物中没有单质。
+#C-2512-34 D
+A هذا لمحلول قاعدي قوي.|That is a strong base.|那是强碱溶液。
+B هنا أُخذ $[\ce{H+}]=0.01$؛ والتبخير يزيد التركيز.|This takes $[\ce{H+}]=0.01$; evaporation raises the concentration.|这是$[\ce{H+}]=0.01$的情况，蒸发使浓度增大。
+C هذا قبل التبخير: $[\ce{H+}]=0.1$.|That is before evaporation: $[\ce{H+}]=0.1$.|这是蒸发前的：$[\ce{H+}]=0.1$。
+#C-2512-35 D
+A bc \frac{1}{2}\times 0.02=0.01
+B هذا معدل $\ce{SO2}$ لا $\ce{O2}$.|That is the rate of $\ce{SO2}$, not $\ce{O2}$.|这是$\ce{SO2}$的速率，不是$\ce{O2}$。
+C لم يُقسم على الزمن 10 s.|It was not divided by the time 10 s.|没有除以时间10 s。
+#C-2512-36 A
+Z $\ce{Ag+ + Cl- -> AgCl}$，白色沉淀不溶于稀硝酸。
+X $\ce{Ag+ + Cl- -> AgCl}$, a white solid insoluble in dilute $\ce{HNO3}$.
+R $\ce{Ag+ + Cl- -> AgCl}$، راسب أبيض لا يذوب في $\ce{HNO3}$ المخفف.
+B يكشف $\ce{SO4^2-}$، وHCl يضيف $\ce{Cl-}$.|This tests for $\ce{SO4^2-}$, and HCl adds $\ce{Cl-}$.|这是检验$\ce{SO4^2-}$的，且HCl引入$\ce{Cl-}$。
+C $\ce{Ag2SO4}$ قليل الذوبان فيشوّش الاختبار.|$\ce{Ag2SO4}$ is slightly soluble and confuses the test.|$\ce{Ag2SO4}$微溶，干扰检验。
+D لا يترسب $\ce{Cl-}$ مع $\ce{Ba^2+}$.|$\ce{Cl-}$ gives no solid with $\ce{Ba^2+}$.|$\ce{Cl-}$与$\ce{Ba^2+}$不产生沉淀。
+#C-2512-37 A
+B خفض الضغط ورفع الحرارة يدفعانه إلى اليسار.|Lower pressure and heating both push it to the left.|减压和升温都使其向左移动。
+C خفض الضغط ورفع الحرارة يدفعانه إلى اليسار.|Lower pressure and heating both push it to the left.|减压和升温都使其向左移动。
+D خفض الضغط يدفعه إلى اليسار (3 مولات).|Lower pressure pushes it to the left (3 mol).|减压使其向左（3 mol）移动。
+#C-2512-42 C
+Z 正反应吸热且气体物质的量增大：降温、加压都使平衡向左移动。
+X The forward reaction absorbs heat and makes more gas, so cooling and higher pressure both shift it left.
+R التفاعل الأمامي ماص للحرارة ويزيد الغاز، فالتبريد وزيادة الضغط يدفعانه إلى اليسار.
+A كلاهما يدفعه إلى اليمين.|Both shift it to the right.|两者都使其向右移动。
+B %opp
+D %opp
+#C-2512-44 A
+B %ppt \ce{AgCl}
+C $\ce{Al^3+}$ و$\ce{HCO3-}$ يتفاعلان مع $\ce{OH-}$.|$\ce{Al^3+}$ and $\ce{HCO3-}$ react with $\ce{OH-}$.|$\ce{Al^3+}$、$\ce{HCO3-}$与$\ce{OH-}$反应。
+D %ppt \ce{BaCO3}
+#C-2601-06 A
+B حمض ثنائي: $[\ce{H+}]=0.2$، فالرقم أقل من 1.|A diprotic acid: $[\ce{H+}]=0.2$, so the pH is below 1.|二元酸，$[\ce{H+}]=0.2$，pH小于1。
+C قاعدة: $pH=13$.|A base: $pH=13$.|碱：$pH=13$。
+D حمض ضعيف يتأين جزئيًا، فالرقم أكبر من 1.|A weak acid, only partly ionised, so the pH is above 1.|弱酸部分电离，pH大于1。
+#C-2601-11 C
+A %nored
+B %nored
+D %nored
+#C-2601-12 D
+Z NaCl溶于水或熔融时电离出离子，是电解质。
+X NaCl forms ions in water or when molten: an electrolyte.
+R يتأين NaCl في الماء أو عند الصهر، فهو إلكتروليت.
+A %nel
+B %nel
+C %nei
+#C-2601-14 B
+Z 氯化钠溶于水或熔融时电离出离子，是电解质。
+X Sodium chloride forms ions in water or when molten.
+R يتأين كلوريد الصوديوم في الماء أو عند الصهر.
+A %nei
+C %nel
+D %nei
+#C-2601-17 A
+R $+1+x+3(-2)=0$، إذن $x=+5$.
+B bc 1+x-8=0\Rightarrow x=+7
+C bc 2+2x=0\Rightarrow x=-1
+D bc 1+x-2=0\Rightarrow x=+1
+#C-2601-21 A
+Z $\ce{2Fe^2+ + Cl2 -> 2Fe^3+ + 2Cl-}$，氯气是强氧化剂。
+X $\ce{2Fe^2+ + Cl2 -> 2Fe^3+ + 2Cl-}$; chlorine is a strong oxidant.
+R $\ce{2Fe^2+ + Cl2 -> 2Fe^3+ + 2Cl-}$؛ والكلور مؤكسد قوي.
+B %redu \ce{Fe}
+C %redu \ce{Zn}
+D يرسّب $\ce{Fe(OH)2}$ ولا يؤكسده بنفسه.|It precipitates $\ce{Fe(OH)2}$ but does not oxidise it itself.|只生成$\ce{Fe(OH)2}$沉淀，本身不是氧化剂。
+#C-2601-24 A
+Z 平衡的本质是正反应速率等于逆反应速率。
+X Equilibrium means that the forward and reverse rates are equal.
+R الاتزان يعني تساوي سرعتي التفاعل الأمامي والعكسي.
+=C-2512-24
+#C-2601-27 D
+Z 氨水显碱性，pH最大。
+A متعادل: $pH=7$.|Neutral: $pH=7$.|中性：$pH=7$。
+B حمض قوي: أقل رقم.|A strong acid: the lowest pH.|强酸，pH最小。
+C حمض ضعيف: $pH<7$.|A weak acid: $pH<7$.|弱酸：$pH<7$。
+#C-2601-28 D
+Z 酸与碱生成盐和水，是中和反应。
+X Acid + base → salt + water: neutralisation.
+R حمض + قاعدة ← ملح + ماء: تعادل.
+=C-2512-30
+#C-2601-31 A
+Z $\ce{2H2O2 -> 2H2O + O2}$，$\ce{MnO2}$作催化剂。
+X $\ce{2H2O2 -> 2H2O + O2}$ with $\ce{MnO2}$ as catalyst.
+R $\ce{2H2O2 -> 2H2O + O2}$ والعامل المساعد $\ce{MnO2}$.
+B ملح لا يحفّز هذا التفكك في المختبر.|A salt that is not used to catalyse it.|盐，不用作该反应的催化剂。
+C قاعدة وليست العامل المساعد المعتاد.|A base, not the usual catalyst.|碱，不是常用的催化剂。
+D مصدر آخر للأكسجين وليس عاملًا مساعدًا.|Another source of oxygen, not a catalyst.|是另一种制氧原料，不是催化剂。
+#C-2601-34 A
+R $\ce{Mg^2+}$ و$\ce{Cl-}$ و$\ce{NH4+}$ و$\ce{SO4^2-}$ لا يتكوّن بينها راسب ولا غاز ولا ماء.
+B %ppt \ce{CaCO3}
+C %gas \ce{CO2}
+D %ppt \ce{Mg(OH)2}
+#C-2601-36 D
+Z $\ce{Ag+ + Cl- -> AgCl}$，白色沉淀不溶于稀硝酸。
+X $\ce{Ag+ + Cl- -> AgCl}$, a white solid insoluble in dilute $\ce{HNO3}$.
+R $\ce{Ag+ + Cl- -> AgCl}$، راسب أبيض لا يذوب في $\ce{HNO3}$ المخفف.
+=C-2512-36
+#C-2601-38 C
+Z 正反应吸热且气体物质的量增大：降温、加压都使平衡向左移动。
+X The forward reaction absorbs heat and makes more gas, so cooling and higher pressure both shift it left.
+R التفاعل الأمامي ماص للحرارة ويزيد الغاز، فالتبريد وزيادة الضغط يدفعانه إلى اليسار.
+A %opp
+B %opp
+D كلاهما يدفعه إلى اليمين.|Both shift it to the right.|两者都使其向右移动。
+#C-2601-42 D
+A التفاعل طارد للحرارة، فالتسخين يدفعه إلى اليسار.|It gives off heat, so heating shifts it left.|正反应放热，升温向左移动。
+B العامل المساعد لا يزيح الاتزان.|A catalyst does not shift the equilibrium.|催化剂不使平衡移动。
+C عدد مولات الغاز متساوٍ (2 و2)، فلا أثر للضغط.|The gas moles are equal (2 and 2), so pressure has no effect.|两边气体物质的量相等，压强无影响。
+#C-2603-01 D
+A قاعدة قوية تتأين كليًا.|A strong base, fully ionised.|强碱，完全电离。
+B حمض قوي يتأين كليًا.|A strong acid, fully ionised.|强酸，完全电离。
+C حمض قوي يتأين كليًا.|A strong acid, fully ionised.|强酸，完全电离。
+#C-2603-07 D
+A يتميأ $\ce{S^2-}$ فيعطي محلولًا قاعديًا.|$\ce{S^2-}$ hydrolyses and makes it basic.|$\ce{S^2-}$水解，显碱性。
+B يتميأ $\ce{HCO3-}$ فيعطي محلولًا قاعديًا.|$\ce{HCO3-}$ hydrolyses and makes it basic.|$\ce{HCO3-}$水解，显碱性。
+C يتميأ $\ce{CO3^2-}$ فيعطي محلولًا قاعديًا.|$\ce{CO3^2-}$ hydrolyses and makes it basic.|$\ce{CO3^2-}$水解，显碱性。
+#C-2603-09 B
+Z 石蕊遇酸变红，遇碱变蓝。
+A في الحمض يصبح أحمر.|In acid it turns red.|遇酸变红。
+C لون الكاشف يحددها.|The colour of the indicator settles it.|由指示剂颜色可以确定。
+D في المتعادل يبقى بنفسجيًا.|In a neutral solution it stays purple.|中性溶液中仍为紫色。
+#C-2603-13 D
+=C-2601-12
+#C-2603-18 A
+Z $2(+1)+x+3(-2)=0$，$x=+4$。
+B هذا عدد أكسدة الأكسجين.|That is the oxidation number of O.|这是氧的化合价。
+C هذا عدد أكسدة البوتاسيوم.|That is the oxidation number of K.|这是钾的化合价。
+D bc 2+x-6=0\Rightarrow x=+4
+#C-2603-24 B
+A التراكيز ثابتة لكنها ليست متساوية بالضرورة.|The concentrations stay constant but need not be equal.|浓度保持不变，但不一定相等。
+C الكتل ثابتة لكنها ليست متساوية بالضرورة.|The masses stay constant but need not be equal.|质量保持不变，但不一定相等。
+D تساوي السرعتين شرط لازم.|Equal rates are required.|正逆反应速率必须相等。
+#C-2603-25 B
+A العامل المعتاد هو $\ce{MnO2}$ وليس هذا الملح.|The usual one is $\ce{MnO2}$, not this salt.|常用的是$\ce{MnO2}$，不是这种盐。
+C العامل المعتاد هو $\ce{MnO2}$ وليس هذا الملح.|The usual one is $\ce{MnO2}$, not this salt.|常用的是$\ce{MnO2}$，不是这种盐。
+D هنا Mn بعدد أكسدة +2؛ والمطلوب $\ce{MnO2}$ (+4).|Here Mn is +2; the catalyst is $\ce{MnO2}$ (+4).|其中Mn为+2价，催化剂是$\ce{MnO2}$（+4价）。
+#C-2603-26 C
+A زيادة متفاعل تدفعه إلى اليمين.|More reactant shifts it right.|增加反应物，向右移动。
+B زيادة متفاعل تدفعه إلى اليمين.|More reactant shifts it right.|增加反应物，向右移动。
+D زيادة ناتج تدفعه إلى اليسار.|More product shifts it left.|增加生成物，向左移动。
+#C-2603-27 B
+Z 酸与碱生成盐和水，是中和反应。
+=C-2512-30
+#C-2603-29 C
+A هذه قيمة لمحلول قاعدي.|That is the pH of a base.|这是碱性溶液的pH。
+B bc 0.001=10^{-3}
+D هذه قيمة pOH: $14-3$.|That is the pOH: $14-3$.|这是pOH：$14-3$。
+#C-2603-35 C
+Z 平衡时各物质浓度保持不变，不要求相等或成特定比例。
+A التفاعل عكوس، فلا تنفد المواد.|The reaction is reversible, so nothing runs out.|可逆反应，反应物不会耗尽。
+B ثبات التراكيز لا يعني تساويها.|Constant does not mean equal.|不变不等于相等。
+D هذه النسبة قد تظهر قبل الاتزان أيضًا.|This ratio can also appear before equilibrium.|该比例在未平衡时也可能出现。
+#C-2603-36 D
+=C-2512-36
+#C-2603-38 D
+Z pH=10说明$\ce{OH-}$较多，会与$\ce{Mg^2+}$、$\ce{Cu^2+}$、$\ce{NH4+}$、$\ce{HCO3-}$反应。
+A %ppt \ce{Mg(OH)2}
+B %ppt \ce{Cu(OH)2}
+C $\ce{NH4+}$ و$\ce{HCO3-}$ يتفاعلان مع $\ce{OH-}$.|$\ce{NH4+}$ and $\ce{HCO3-}$ react with $\ce{OH-}$.|$\ce{NH4+}$、$\ce{HCO3-}$与$\ce{OH-}$反应。
+#C-2603-41 C
+Z $\ce{2Fe^2+ + Cl2 -> 2Fe^3+ + 2Cl-}$，氯气是强氧化剂。
+A حمض غير مؤكسد.|A non‑oxidising acid.|非氧化性酸。
+B قاعدة ترسّب $\ce{Fe(OH)2}$ ولا تؤكسد بنفسها.|A base that precipitates $\ce{Fe(OH)2}$; not an oxidant itself.|碱，只生成$\ce{Fe(OH)2}$沉淀，本身不是氧化剂。
+D قاعدة ترسّب $\ce{Fe(OH)2}$ ولا تؤكسد بنفسها.|A base that precipitates $\ce{Fe(OH)2}$; not an oxidant itself.|碱，只生成$\ce{Fe(OH)2}$沉淀，本身不是氧化剂。
+#C-2603-42 C
+A يُكتب $\ce{CuO}$ بصيغته لأنه لا يذوب.|$\ce{CuO}$ is insoluble and must be written as a formula.|$\ce{CuO}$难溶，应写化学式。
+B النحاس لا يتفاعل مع الأحماض غير المؤكسدة.|Copper does not react with non‑oxidising acids.|铜不与非氧化性酸反应。
+D يُكتب $\ce{CaCO3}$ بصيغته لأنه لا يذوب.|$\ce{CaCO3}$ is insoluble and must be written as a formula.|$\ce{CaCO3}$难溶，应写化学式。
+#C-2603-43 C
+A %opp
+B كلاهما يدفعه إلى الأمام.|Both shift it forward.|两者都使其正向移动。
+D %opp
+#C-2603-48 A
+B صحيحة: كل إلكترون يأتي من ذرة Na واحدة ($M=23$).|True: each electron comes from one Na atom ($M=23$).|说法正确：每个电子来自一个Na原子（$M=23$）。
+C صحيحة: الصوديوم يفقد إلكترونات فهو السالب.|True: sodium loses electrons, so it is the negative pole.|说法正确：钠失电子，是负极。
+D صحيحة: التفاعل عكوس والغشاء ينقل $\ce{Na+}$.|True: the reaction is reversible and the diaphragm carries $\ce{Na+}$.|说法正确：反应可逆，隔膜传导$\ce{Na+}$。
+#C-2606-21 C
+Z 某些盐溶液也显酸性，如$\ce{NH4Cl}$，所以酸性溶液不一定是酸溶液。
+A صحيحة: يذيب $\ce{CaCO3}$.|True: it dissolves $\ce{CaCO3}$.|说法正确：能溶解$\ce{CaCO3}$。
+B صحيحة: تظهر أبخرة بيضاء.|True: it gives white fumes.|说法正确：会产生白雾。
+D صحيحة: يذيب $\ce{Fe2O3}$.|True: it dissolves $\ce{Fe2O3}$.|说法正确：能溶解$\ce{Fe2O3}$。
+#C-2606-34 A
+Z $pOH=14-9=5$，$[\ce{OH-}]=10^{-5}\u{mol/L}$。
+B هذا تركيز $\ce{H+}$.|That is the concentration of $\ce{H+}$.|这是$\ce{H+}$的浓度。
+C bc 14-9=5
+D هذا الثابت $K_w$.|That is the constant $K_w$.|这是$K_w$。
+#C-2606-37 C
+Z 加同浓度的酸不改变浓度；增大浓度、增大接触面积、升温都能加快反应。
+A الإضافة ① لا تغير التركيز.|① does not change the concentration.|①不改变浓度。
+B الإضافة ① لا تغير التركيز، والمسحوق ③ يسرّع.|① does not change the concentration, and ③ does help.|①不改变浓度，③能加快。
+D الإضافة ① لا تغير التركيز، والتركيز الأعلى ② يسرّع.|① does not change the concentration, and ② does help.|①不改变浓度，②能加快。
+#C-2606-44 D
+Z A中$\ce{H+}$与$\ce{CO3^2-}$反应；B中$\ce{MnO4-}$为紫色；C中生成$\ce{BaCO3}$沉淀。
+A %gas \ce{CO2}
+B $\ce{MnO4-}$ بنفسجي، والمحلول عديم اللون.|$\ce{MnO4-}$ is purple, but the solution is colourless.|$\ce{MnO4-}$为紫色，不符合无色。
+C %ppt \ce{BaCO3}
+#C-2606-45 B
+Z 变化量：$A_2$ 0.84，$B_2$ 0.42，C 0.84，比为2:1:2，由原子守恒得C为$\ce{A2B}$。
+A bc 0.84:0.42:0.84=2:1:2
+C bc 0.84:0.42:0.84=2:1:2
+D bc 0.84:0.42:0.84=2:1:2
+#C-2606-47 B
+Z 化学反应前后原子的种类和数目不变。
+A tr x+2(-2)=0\Rightarrow x=+4
+C صحيحة: هو عامل مساعد.|True: it is a catalyst.|说法正确：它是催化剂。
+D صحيحة: تتكوّن مواد جديدة.|True: new substances form.|说法正确：能生成新物质。
+#C-2611-09 A
+Z $\ce{NaClO3}$：$+1+x-6=0$，$x=+5$；HClO、NaClO中为+1，$\ce{HClO4}$中为+7。
+B bc 1+x-2=0\Rightarrow x=+1
+C bc 1+x-8=0\Rightarrow x=+7
+D bc 1+x-2=0\Rightarrow x=+1
+#C-2611-12 C
+Z 先加稀盐酸酸化排除碳酸根等，再加$\ce{BaCl2}$，生成白色$\ce{BaSO4}$沉淀。
+A لا يتكوّن راسب مع $\ce{SO4^2-}$.|No solid forms with $\ce{SO4^2-}$.|与$\ce{SO4^2-}$不产生沉淀。
+B يكشف $\ce{Cl-}$ لا $\ce{SO4^2-}$.|This tests for $\ce{Cl-}$, not $\ce{SO4^2-}$.|这是检验$\ce{Cl-}$的。
+D الحمض نفسه يضيف $\ce{SO4^2-}$.|The acid itself adds $\ce{SO4^2-}$.|所加的酸本身引入$\ce{SO4^2-}$。
+#C-2611-13 C
+Z 盐是电解质；$\ce{CO2}$、蔗糖是非电解质；铜是单质。
+A %nel
+B %nel
+D %nei
+#C-2611-14 B
+Z B中水里的H由+1降为0，O不变，水只作氧化剂。
+A %nored
+C الماء هنا مؤكسِد ومختزِل معًا.|Here water is both oxidant and reductant.|水既是氧化剂又是还原剂。
+D الماء لا يتأكسد ولا يُختزل؛ الذي يتغير هو N.|Water is neither oxidised nor reduced; it is N that changes.|水既不被氧化也不被还原，变价的是N。
+#C-2611-16 B
+Z $\ce{HCO3-}$的水解程度大于电离程度，溶液显碱性；$\ce{FeSO4}$、$\ce{NH4Cl}$显酸性，$\ce{NaNO3}$中性。
+A يتميأ $\ce{Fe^2+}$: حمضي.|$\ce{Fe^2+}$ hydrolyses: acidic.|$\ce{Fe^2+}$水解，显酸性。
+C ملح حمض قوي وقاعدة قوية: متعادل.|A salt of a strong acid and a strong base: neutral.|强酸强碱盐，中性。
+D يتميأ $\ce{NH4+}$: حمضي.|$\ce{NH4+}$ hydrolyses: acidic.|$\ce{NH4+}$水解，显酸性。
+#C-2611-17 B
+Z 酚酞只在碱性溶液中变红；$\ce{NH4NO3}$溶液显弱酸性，不变色。
+A قاعدة: يصبح ورديًا.|A base: it turns pink.|碱性，变红。
+C قاعدة: يصبح ورديًا.|A base: it turns pink.|碱性，变红。
+D قاعدة ضعيفة: يصبح ورديًا.|A weak base: it turns pink.|弱碱性，变红。
+#C-2611-21 C
+Z Na由0价升为+1价，失去电子，是还原剂。
+A هذا ناتج.|This is a product.|这是生成物。
+B الماء هو العامل المؤكسد.|Water is the oxidising agent.|水是氧化剂。
+D لا يدخل في هذا التفاعل.|It takes no part in this reaction.|它不参与该反应。
+#C-2611-27 B
+Z $\ce{2KClO3 ->[MnO2] 2KCl + 3O2}$，$\ce{MnO2}$作催化剂。
+A هذا ناتج.|This is a product.|这是生成物。
+C هذا ناتج.|This is a product.|这是生成物。
+D مصدر آخر للأكسجين.|Another source of oxygen.|是另一种制氧原料。
+#C-2611-34 D
+Z $[\ce{OH-}]=10^{-2}$，$pOH=2$，$pH=14-2=12$。
+A هذه قيمة pOH.|That is the pOH.|这是pOH。
+B bc 0.01=10^{-2}\Rightarrow pOH=2
+C المحلول قاعدي، فالقيمة أكبر من 7.|The solution is basic, so the pH is above 7.|碱性溶液的pH大于7。
+#C-2611-37 C
+Z 增大反应物浓度、升温、加催化剂都能加快反应；减小生成物浓度和降温不能。
+A 3 و5 لا يسرّعان التفاعل.|3 and 5 do not speed it up.|3和5不能加快反应。
+B 5 يبطئ التفاعل، و2 يسرّعه.|5 slows it down, while 2 speeds it up.|5使反应变慢，2能加快。
+D 3 لا يسرّع التفاعل، و1 يسرّعه.|3 does not speed it up, while 1 does.|3不能加快反应，1能加快。
+#C-2611-42 A
+Z A中没有沉淀、气体或水生成；$\ce{H+}$与$\ce{OH-}$生成水；$\ce{CO3^2-}$与$\ce{Ca^2+}$、$\ce{Mg^2+}$生成沉淀。
+B %wat \ce{H+ + OH- -> H2O}
+C %ppt \ce{CaCO3}
+D %ppt \ce{MgCO3}
+#C-2612-14 C
+A الكلور مؤكسد، والحديد مختزل.|Chlorine is an oxidant; iron is a reductant.|氯气是氧化剂，铁是还原剂。
+B أيون $\ce{Cl-}$ في NaCl لا يكسب إلكترونات، فهو أضعف من $\ce{Cl2}$.|$\ce{Cl-}$ in NaCl cannot gain electrons, so it is weaker than $\ce{Cl2}$.|NaCl中的$\ce{Cl-}$不能再得电子，氧化性弱于$\ce{Cl2}$。
+D الأكسجين أقوى أكسدة من النيتروجين الخامل.|Oxygen oxidises more strongly than unreactive nitrogen.|氧气的氧化性强于不活泼的氮气。
+#C-2612-25 B
+A هنا يسرّع التفكك ولا يُستهلك: عامل مساعد.|Here it only speeds up the reaction: a catalyst.|只加快分解而不被消耗，是催化剂。
+C هنا يسرّع التفكك ولا يُستهلك: عامل مساعد.|Here it only speeds up the reaction: a catalyst.|只加快分解而不被消耗，是催化剂。
+D هنا يسرّع التفكك ولا يُستهلك: عامل مساعد.|Here it only speeds up the reaction: a catalyst.|只加快分解而不被消耗，是催化剂。
+#C-2612-29 B
+=C-2611-21
+#C-2612-33 C
+A أكسيد فلز مع حمض، لا قاعدة مع حمض.|A metal oxide with an acid, not a base with an acid.|是金属氧化物与酸反应，不是碱与酸。
+B أكسيد لافلز مع قاعدة، لا حمض مع قاعدة.|A non‑metal oxide with a base, not an acid with a base.|是非金属氧化物与碱反应，不是酸与碱。
+D ملح مع حمض.|A salt with an acid.|是盐与酸反应。
+#C-2612-36 C
+A العامل المساعد يسرّع الاتجاهين بالتساوي.|A catalyst speeds up both directions equally.|催化剂同等程度加快正逆反应。
+B لا يتغير تركيز المواد عند ثبات الحجم.|No concentration changes at constant volume.|恒容时各物质浓度不变。
+D زيادة الناتج تدفعه إلى الخلف.|More product shifts it back.|增加生成物，逆向移动。
+#C-2612-44 C
+A هذا قبل التفاعل وقبل التخفيف جزئيًا.|This ignores the reaction and the doubling of the volume.|没有考虑反应和体积加倍。
+B هذا تركيز $\ce{Cl-}$ بعد التخفيف فقط، دون طرح ما ترسّب.|This $\ce{Cl-}$ is diluted only; what precipitated was not taken away.|这里$\ce{Cl-}$只考虑了稀释，没有减去沉淀的量。
+D أُهمل تضاعف الحجم في $\ce{NO3-}$.|The doubling of the volume was left out for $\ce{NO3-}$.|$\ce{NO3-}$没有考虑体积加倍。
+#C-2612-45 C
+A لم يُقسم على حجم الوعاء 2 L.|It was not divided by the 2 L volume.|没有除以容器体积2 L。
+B هذا معدل B.|That is the rate of B.|这是B的速率。
+D هذا معدل A.|That is the rate of A.|这是A的速率。
+#C-2612-46 D
+A يبقى فائض $\ce{Na2CO3}$ شائبة جديدة.|The excess $\ce{Na2CO3}$ stays as a new impurity.|过量的$\ce{Na2CO3}$成为新杂质。
+B لم يُرشَّح $\ce{BaCO3}$ قبل الحمض، فيذوب من جديد.|$\ce{BaCO3}$ was not filtered off before the acid, so it dissolves again.|加酸前没有滤去$\ce{BaCO3}$，又会溶解。
+C يبقى فائض $\ce{Na2CO3}$، والتبخير يعطي مادة صلبة.|The excess $\ce{Na2CO3}$ stays, and evaporation gives a solid.|过量的$\ce{Na2CO3}$仍在，且蒸发得到固体。

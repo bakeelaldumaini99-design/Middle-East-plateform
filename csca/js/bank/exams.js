@@ -12,7 +12,7 @@ window.EXAMS = {
   '2026-03': { kind: 'recalled', date: '2026-03-15', name: { ar: 'اختبار CSCA — مارس ٢٠٢٦', en: 'CSCA exam — March 2026', zh: 'CSCA 考试 — 2026年3月' },
     note: { ar: 'أسئلة مسترجعة من دورة ١٥ مارس ٢٠٢٦، أعيدت صياغتها وحُلّت وتُرجمت على المنصة', en: 'Recalled from the 15 March 2026 session; re‑typeset, solved and translated by the platform', zh: '2026年3月15日考试回忆题，由平台重新排版、解答并翻译' } },
   '2026-03-zh-h': { kind: 'official', date: '2026-03-15', name: { ar: 'ورقة رسمية — صيني إنساني ١٥/٠٣/٢٠٢٦', en: 'Official paper — Humanities Chinese 2026‑03‑15', zh: '官方试卷 — 文科中文 2026-03-15' },
-    note: { ar: 'الأسئلة الثمانون كاملة من ورقة الاختبار الرسمية، مع شرح عربي وإنجليزي وصيني', en: 'All 80 questions of the official paper, with Arabic, English and Chinese explanations', zh: '官方试卷全部 80 题，附阿、英、中三语解析' } },
+    note: { ar: '٧٩ سؤالًا من ٨٠ في ورقة الاختبار (السؤال ٣٨ غير مقروء في الملف المنشور)، مع شرح عربي وإنجليزي وصيني', en: '79 of the 80 questions of the paper (question 38 cannot be read in the published file), with Arabic, English and Chinese explanations', zh: '试卷 80 题中的 79 题（第 38 题在公布文件中无法辨认），附阿、英、中三语解析' } },
   '2026-03-math-mock': { kind: 'mock', date: '2026-03-15', name: { ar: 'نموذج رسمي تجريبي — رياضيات ١٥/٠٣/٢٠٢٦', en: 'Official mock — Mathematics 2026‑03‑15', zh: '官方模拟卷 — 数学 2026-03-15' },
     note: { ar: 'من نموذج CSCA الرسمي للرياضيات (صيني/إنجليزي) مع الإجابات', en: 'From the official CSCA mathematics mock test (Chinese/English) with answers', zh: '选自 CSCA 官方数学模拟卷（中英双语）及答案' } },
   '2026-04-phys': { kind: 'official', date: '2026-04-25', name: { ar: 'ورقة رسمية — فيزياء ٢٥/٠٤/٢٠٢٦', en: 'Official paper — Physics 2026‑04‑25', zh: '官方试卷 — 物理 2026-04-25' },

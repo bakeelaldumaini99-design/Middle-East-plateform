@@ -11,6 +11,7 @@ exclude:
   - academy/content/src
   - search/build_index.py
   - PROJECT_STATE.md
+  - CSCA_DEVELOPMENT_PROGRESS.md
   - GITHUB_DEPLOY_AR.md
   - README_AR.md
   - PRIVACY_AR.md

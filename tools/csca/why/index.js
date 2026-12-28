@@ -50,6 +50,7 @@ function templates(list, meta, extra) {
    #<question id> <letter found when the question was solved again>
    <letter> <reason>        a reason is "ar|en|zh", or a short code and a formula (the same in the three languages)
    Z|X|R <text>             a full Chinese | English | Arabic explanation, when the old one was only the letter of the answer
+   %name ar|en|zh           a code used further down in the files; {} stands for a formula
    =<other id>              the same reasons as that question (same idea and same traps, other numbers)                      */
 const CODES = {
   sg: 'الإشارة معكوسة.|The sign is reversed.|符号反了。', rc: 'النسبة مقلوبة.|The ratio is upside down.|比值颠倒了。', x2: 'ضعف الناتج: عامل 2 زائد.|Twice the result: there is an extra factor of 2.|是正确结果的2倍，多乘了2。', h2: 'نصف الناتج: عامل 2 ناقص.|Half the result: a factor of 2 is missing.|是正确结果的一半，少了系数2。',
@@ -59,11 +60,11 @@ const CODES = {
   rg: 'الصحيح {}.|The correct value is {}.|应为{}。', as: 'خطأ حسابي: {}.|A slip in the calculation: {}.|计算错误：{}。', ad: 'جُمعت القيم بدل ضربها.|The values were added instead of multiplied.|把应相乘的量相加了。', ml: 'ضُربت القيم بدل جمعها.|The values were multiplied instead of added.|把应相加的量相乘了。', sb: 'طُرحت القيم بدل جمعها.|The values were subtracted instead of added.|把应相加的量相减了。', dv: 'قُسمت القيم بدل ضربها.|The values were divided instead of multiplied.|把应相乘的量相除了。', md: 'ضُربت القيم بدل قسمتها.|The values were multiplied instead of divided.|把应相除的量相乘了。',
   of: 'خطأ بمقدار 1 في العد: {}.|The count is off by one: {}.|计数差1：{}。', sw: 'بُدّل موضع القيمتين.|The two values were swapped.|两个量的位置写反了。', un: 'لم تُحوَّل الوحدة: {}.|The unit was not converted: {}.|没有换算单位：{}。', p1: 'الفرق قوة للعدد 10: راجع تحويل الوحدات.|Off by a power of 10: check the units.|相差10的幂，检查单位换算。', tn: 'هذا يخص وضعًا آخر: {}.|That belongs to another case: {}.|那是另一种情况：{}。', nt: 'لا ينتج عن القانون: {}.|It does not follow from the law: {}.|由公式得不到该结果：{}。', cm: 'هذه المتممة: {}.|That is the complement: {}.|这是补（对立）的情况：{}。'
 };
-const code = s => { const m = /^([a-z][a-z0-9])(?: (.*))?$/.exec(s); if (!m || !CODES[m[1]]) return null; let p = m[2] || ''; if (/\{\}/.test(CODES[m[1]]) !== !!p) throw new Error('note code ' + s); if (p && !/\$/.test(p)) p = '$' + p + '$'; return S(CODES[m[1]].replace(/\{\}/g, () => p.replace(/\|/g, '¦'))); };
+const code = s => { const m = /^%?([a-z][a-z0-9]*)(?: (.*))?$/.exec(s); if (!m || !CODES[m[1]]) return null; let p = m[2] || ''; if (/\{\}/.test(CODES[m[1]]) !== !!p) throw new Error('note code ' + s); if (p && !/\$/.test(p)) p = '$' + p + '$'; return S(CODES[m[1]].replace(/\{\}/g, () => p.replace(/\|/g, '¦'))); };
 function notes(list) {
   const dir = path.join(__dirname, 'notes'), by = {}, N = {}, why = {}, st = { done: 0, exp: 0, part: [] }; list.forEach(q => { by[q.id] = q; });
   fs.readdirSync(dir).filter(f => f.endsWith('.txt')).sort().forEach(f => { let c = null; fs.readFileSync(path.join(dir, f), 'utf8').split('\n').forEach((l, i) => {
-    const at = f + ':' + (i + 1); if (!l.trim() || l.startsWith('//')) return; let m = /^#(\S+) ([A-H])$/.exec(l); if (m) { if (N[m[1]]) throw new Error(at + ' twice: ' + m[1]); if (!by[m[1]]) throw new Error(at + ' unknown question ' + m[1]); c = N[m[1]] = { a: 'ABCDEFGH'.indexOf(m[2]), w: {}, e: {}, at }; return; }
+    const at = f + ':' + (i + 1); if (!l.trim() || l.startsWith('//')) return; const mac = /^%([a-z][a-z0-9]*) (.+\|.+\|.+)$/.exec(l); if (mac) { if (CODES[mac[1]] && CODES[mac[1]] !== mac[2]) throw new Error(at + ' code twice: ' + mac[1]); CODES[mac[1]] = mac[2]; return; } let m = /^#(\S+) ([A-H])$/.exec(l); if (m) { if (N[m[1]]) throw new Error(at + ' twice: ' + m[1]); if (!by[m[1]]) throw new Error(at + ' unknown question ' + m[1]); c = N[m[1]] = { a: 'ABCDEFGH'.indexOf(m[2]), w: {}, e: {}, at }; return; }
     if (l[0] === '=') { c.same = l.slice(1).trim(); return; } m = /^([A-H]|Z|R) (.+)$/.exec(l); const e = /^X (.+)$/.exec(l); if (e) { c.e.en = e[1]; return; } if (!m) throw new Error(at + ' cannot read: ' + l);
     if (m[1] === 'Z') c.e.zh = m[2]; else if (m[1] === 'R') c.e.ar = m[2]; else try { c.w['ABCDEFGH'.indexOf(m[1])] = code(m[2]) || S(m[2].replace(/\$[^$]*\$/g, z => z.replace(/\|/g, '¦'))); } catch (x) { throw new Error(at + ' ' + x.message); }
   }); });
@@ -72,7 +73,8 @@ function notes(list) {
     const e = {}; if ((q.e.zh || '').replace(/选\s*[A-H]/, '').trim().length < 8) e.zh = f; if ((q.e.ar || '').replace(/الإجابة\s*[A-H]\.?/, '').trim().length < 8) e.ar = f; if (Object.keys(e).length) { q.e = Object.assign({}, q.e, e); st.auto = (st.auto || 0) + 1; } });
   Object.keys(N).forEach(id => {
     const q = by[id], c = N[id]; if (c.a !== q.a) throw new Error(c.at + ' ' + id + ': solved again as ' + 'ABCDEFGH'[c.a] + ' but the bank says ' + 'ABCDEFGH'[q.a]); if (c.w[q.a]) throw new Error(c.at + ' ' + id + ': reason given for the right option');
-    const w = c.same ? N[c.same].w : c.w; const L = q.o.map((_, i) => w[i] || null); if (L.some((x, i) => !x && i !== q.a)) { st.part.push(id); } else st.done++; why[id] = L; if (Object.keys(c.e).length) { q.e = Object.assign({}, q.e, c.e); st.exp++; }
+    let w = c.same ? N[c.same].w : c.w;
+    if (c.same) { const o = by[c.same].o, j = q.o.map(x => o.findIndex(y => bare(en(y)) === bare(en(x)))); if (q.o.every((_, i) => i === q.a || j[i] >= 0)) w = j.map(k => w[k]); } /* the same options in another order */ const L = q.o.map((_, i) => w[i] || null); if (L.some((x, i) => !x && i !== q.a)) { st.part.push(id); } else st.done++; why[id] = L; if (Object.keys(c.e).length) { q.e = Object.assign({}, q.e, c.e); st.exp++; }
   });
   return { why, st, ids: Object.keys(N) };
 }
