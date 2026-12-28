@@ -75,3 +75,19 @@ html.focus-on .toc { display: none; } html.focus-on .lesson { display: block; }
 /* phones: the menu button and the tools share one row */
 @media (max-width: 480px) { .top { gap: 8px; padding-inline: 12px; } .top-right { gap: 4px; min-width: 0; } .top-right .lang-pills { padding: 3px; } .top-right .lang-pills button { min-width: 0; padding-inline: 8px; } .top-right .btn.sm { padding: 7px; } .top-right #accChip { padding-inline: 4px; } }
 .pf input:not([type="checkbox"]):not([type="file"]) { font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px; min-height: 44px; }
+
+/* equations: left to right in every language, wide ones scroll inside their line */
+.kx { direction: ltr; unicode-bidi: isolate; display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 2px 1px; scrollbar-width: none; } .kx::-webkit-scrollbar { display: none; }
+.kx .katex { font-size: 1.1em; line-height: 1.35; } .opt .kx .katex, .formula .kx .katex { white-space: nowrap; }
+/* graph of a question, hints */
+.qg { margin: 12px 0; } .qgraph { display: block; width: 100%; max-width: 380px; height: auto; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; }
+.qgraph .gl path { stroke: var(--line); stroke-width: 1; fill: none; } .qgraph .ga { stroke: var(--ink-2); stroke-width: 1.4; fill: none; } .qgraph .gd { stroke: var(--gold-a); stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; } .qgraph .gc { stroke: var(--blue, #2A5CAA); stroke-width: 2.6; fill: none; stroke-linecap: round; } .qgraph circle { fill: var(--gold-a); stroke: var(--card); stroke-width: 2; }
+.qgraph text { fill: var(--ink); font: 13px var(--font-en, sans-serif); } .qgraph .gn { font-weight: 600; font-size: 14px; }
+.hints { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .hint-b { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1px dashed var(--gold-a); border-radius: 999px; background: transparent; color: var(--gold-ink); font: 600 14px var(--font); cursor: pointer; } .hint-b:hover { background: var(--gold-soft); } .hint-b .i { width: 16px; height: 16px; }
+.hint-o { flex-basis: 100%; display: grid; gap: 8px; } .hint { padding: 10px 14px; border-radius: 12px; background: var(--gold-soft); } .hint p { margin: 4px 0 0; } .hint .formula { margin: 6px 0 0; }
+.sr-b { display: flex; align-items: center; gap: 14px; margin-top: 16px; text-decoration: none; color: var(--ink); border: 1px solid var(--gold-a); } .sr-b .sym { background: var(--navy); color: var(--gold-l); flex: none; } .sr-b b { display: block; } .sr-b small { color: var(--muted); display: block; line-height: 1.7; } .sr-b .go { margin-inline-start: auto; font-size: 20px; color: var(--gold-ink); }
+.sol { padding: 14px 18px 16px; border-top-style: solid; }
+/* Chinese keeps its own direction inside the Arabic interface */
+.qtext .zh, .lang-orig .zh, .hint .zh, .formula .zh { direction: ltr; text-align: left; } .opt .zh, bdi.zh { direction: ltr; unicode-bidi: isolate; }
+@media (max-width: 560px) { .sol { padding: 12px 13px 14px; } }
+.formula { min-width: 0; } .formula .f { max-width: 100%; min-width: 0; overflow-x: auto; }

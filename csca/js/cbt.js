@@ -39,11 +39,11 @@
     let pool = M().BANK.filter(q => q.s === s && (!opt.units || opt.units.includes((M().CUR.lessonById[q.l] || {}).u)) && (!opt.d || opt.d.includes(q.d || 2)) && (!opt.examOnly || (q.src && q.src.k !== 'trial')));
     const D = M().data(); if (opt.fresh) { const un = pool.filter(q => !D.ans[q.id]); if (un.length >= n) pool = un; }
     if (!pool.length) return [];
-    const want = { 1: Math.round(n * 0.3), 2: Math.round(n * 0.5) }; want[3] = n - want[1] - want[2];
+    const want = { 1: Math.round(n * 0.3), 2: Math.round(n * 0.4), 4: Math.round(n * 0.05) }; want[3] = n - want[1] - want[2] - want[4];
     const byL = {}; pool.forEach(q => (byL[q.l] = byL[q.l] || []).push(q));
     Object.values(byL).forEach(a => { sh(a); a.sort((x, y) => ((y.src && y.src.k !== 'trial') ? 1 : 0) - ((x.src && x.src.k !== 'trial') ? 1 : 0)); });
     const ls = Object.keys(byL), w = l => 1 + Math.sqrt(((M().DATA.n.lesson || {})[l] || {}).e || 0);
-    const out = [], used = new Set(), cnt = { 1: 0, 2: 0, 3: 0 };
+    const out = [], used = new Set(), cnt = { 1: 0, 2: 0, 3: 0, 4: 0 };
     let guard = 0;
     while (out.length < n && guard++ < n * 40) {
       // weighted pick of a lesson
@@ -75,6 +75,7 @@
       '<p class="muted" style="font-size:13px">' + ic('info') + ' ' + T('عدد الأسئلة والوقت مأخوذان من أدلة الاختبار المنشورة (٤٨ سؤالًا في ٦٠ دقيقة للرياضيات والفيزياء والكيمياء، و٨٠ سؤالًا في ٩٠ دقيقة للصينية، والدرجة من ١٠٠). هذه محاكاة للتدريب وليست اختبارًا رسميًا.', 'Question count and time follow the published exam guides (48 questions in 60 minutes for mathematics, physics and chemistry; 80 in 90 minutes for Chinese; scored out of 100). This is a practice simulation, not an official exam.', '题量与时长参照公开的考试指南（数理化48题60分钟，中文80题90分钟，满分100）。本模拟仅供练习，非官方考试。') + '</p>' + resume +
       '<div class="grid g4">' + SUBS.map(s => { const S = M().SUBJ[s], f = FMT()[s]; return '<div class="card subj-card"><span class="sym" style="background:' + S.color + '">' + ic(S.ico) + '</span><h3>' + esc(subjName(s)) + '</h3><div class="muted num">' + N(f.n) + T(' سؤالًا · ', ' questions · ', ' 题 · ') + N(f.min) + T(' دقيقة', ' min', ' 分钟') + '</div>' +
         '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px"><a class="btn sm" href="#/mock/' + s + '?mode=full&new=1">' + T('اختبار كامل', 'Full exam', '完整模考') + '</a><a class="btn ghost sm" href="#/mock/' + s + '?mode=short&new=1">' + T('قصير', 'Short', '短卷') + ' (' + N(Math.round(f.n / 3)) + ')</a><a class="btn ghost sm" href="#/mock/' + s + '?mode=custom">' + T('مخصّص', 'Custom', '自定义') + '</a></div></div>'; }).join('') + '</div>' +
+      '<a class="card sr-b" href="#/series"><span class="sym">' + ic('layers') + '</span><span><b>' + T(N(M().DATA.n.mocks) + ' نموذجًا كاملًا بالشكل المنشور للاختبار', M().DATA.n.mocks + ' full practice papers in the published format', M().DATA.n.mocks + ' 套完整模拟卷（按公布的考试形式）') + '</b><small>' + T('نماذج ثابتة من إعداد المنصة، بأقل تكرار ممكن بينها. ليست اختبارات رسمية ولا سابقة.', 'Fixed papers made by the platform with as little overlap as possible. Not official or past papers.', '平台自编固定试卷，重复率尽可能低。非官方试题，非历年真题。') + '</small></span><span class="go">' + (lg() === 'ar' ? '←' : '→') + '</span></a>' +
       '<div class="sec-h"><h2>' + ic('target') + ' ' + T('اختبارات موجّهة', 'Focused exams', '专项模考') + '</h2></div><div class="grid g4">' + [['exam-mode?m=mistakes', 'notebook', T('من أخطائي', 'From my mistakes', '错题模考'), T('دفتر أخطائك بصيغة اختبار مؤقت', 'Your notebook as a timed exam', '限时重做错题')], ['exam-mode?m=freq', 'flameq', T('الأفكار المتكررة', 'High-frequency', '高频考点'), T('الأكثر ظهورًا في النماذج الموثقة', 'Most seen in documented papers', '试卷中出现最多')], ['exam-mode?m=speed', 'bolt', T('اختبار السرعة', 'Speed test', '限时速练'), T('١٥ سؤالًا بزمن أضيق', '15 questions, less time', '15题，用时更紧')], ['placement', 'target', T('تحديد المستوى', 'Placement', '水平测试'), T('١٠ أسئلة لكل مادة', '10 questions per subject', '每科10题')]].map(x => '<a class="card md-c" href="#/' + x[0] + '">' + ic(x[1]) + '<b>' + x[2] + '</b><small class="muted">' + x[3] + '</small></a>').join('') + '</div>' +
       '<div id="axList"></div>' +
       '<div class="sec-h"><h2>' + ic('star') + ' ' + T('أعد اختبارات حقيقية سابقة', 'Replay real past papers', '历年真题') + '</h2></div>' +
@@ -101,7 +102,7 @@
       '<div class="card"><div class="grid g3"><label>' + T('عدد الأسئلة', 'Questions', '题数') + '<input type="number" id="cN" min="5" max="' + f.n + '" value="20"></label><label>' + T('الوقت (دقيقة)', 'Time (min)', '时间（分钟）') + '<input type="number" id="cT" min="5" max="180" value="' + Math.round(20 * pace) + '"></label>' +
       '<label>' + T('المصدر', 'Source', '来源') + '<select id="cS"><option value="all">' + T('كل الأسئلة', 'All questions', '全部') + '</option><option value="exam">' + T('من الاختبارات والكتب فقط', 'Past exams and books only', '仅真题与教材') + '</option></select></label></div>' +
       '<h3>' + T('الفصول', 'Chapters', '章节') + '</h3><div class="chips">' + S.units.map(u => '<label class="chip on"><input type="checkbox" value="' + u.id + '" checked hidden> ' + esc(M().L(u.title)) + '</label>').join('') + '</div>' +
-      '<h3>' + T('الصعوبة', 'Difficulty', '难度') + '</h3><div class="chips">' + [1, 2, 3].map(d => '<label class="chip on"><input type="checkbox" name="cd" value="' + d + '" checked hidden> ' + [, T('سهل', 'Easy', '简单'), T('متوسط', 'Medium', '中等'), T('صعب', 'Hard', '较难')][d] + '</label>').join('') + '</div>' +
+      '<h3>' + T('الصعوبة', 'Difficulty', '难度') + '</h3><div class="chips">' + [1, 2, 3, 4].map(d => '<label class="chip on"><input type="checkbox" name="cd" value="' + d + '" checked hidden> ' + [, T('سهل', 'Easy', '简单'), T('متوسط', 'Medium', '中等'), T('صعب', 'Hard', '较难'), T('تحدٍّ', 'Challenge', '挑战')][d] + '</label>').join('') + '</div>' +
       '<label class="ob-check"><input type="checkbox" id="cF" checked> ' + T('فضّل الأسئلة التي لم أحلها', 'Prefer questions I have not answered', '优先未做过的题') + '</label>' +
       '<div class="row" style="margin-top:16px;gap:8px"><button class="btn gold" id="cGo">' + ic('play') + ' ' + T('ابدأ الاختبار', 'Start the exam', '开始') + '</button><span class="muted" id="cInfo"></span></div></div>';
     v.insertAdjacentHTML('beforeend', '<p class="sec-credit">' + MEEP_FOUNDER.svg(22) + esc(MEEP_FOUNDER.say('initiative', lg())) + '</p>');
@@ -116,6 +117,7 @@
   }
 
   /* ---------------------------------------------------------------- the simulation */
+  const seriesName = p => { const S = M().SUBJ[p.s].name, k = p.tk === 's' ? ['العلمية', 'STEM ', '理科'] : p.tk === 'h' ? ['الأدبية', 'Humanities ', '文科'] : ['', '', '']; return { ar: 'نموذج تدريبي ' + p.n + ' — ' + S.ar + (k[0] ? ' ' + k[0] : ''), en: 'Practice paper ' + p.n + ' — ' + k[1] + S.en, zh: k[2] + S.zh + ' 模拟卷 ' + p.n }; };
   function vMock(v, params) {
     const s = (location.hash.split('?')[0].split('/')[2] || '');
     if (!M().SUBJ[s]) return vMocks(v);
@@ -138,6 +140,16 @@
       if (!qs.length) { v.innerHTML = '<p class="muted">' + M().t('noData') + '</p>'; return; }
       return run(v, s, { mode: 'academy', title: x.title, ids: qs.map(q => q.id), min: x.minutes });
     }
+    /* one of the 200 full exams made by the platform: the list of questions is fixed, so a paper is the same for everyone */
+    if (mode === 'series') {
+      const x = params.get('x'); v.innerHTML = '<div class="ld" role="status"><span class="ld-ring" aria-hidden="true"></span></div>'; const h = location.hash;
+      fetch(CSCA.M.mocks).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+        if (location.hash !== h || !v.isConnected) return; const p = d.papers.find(z => z.id === x && z.s === s); if (!p) return vMocks(v);
+        const by = {}; M().BANK.forEach(q => { by[q._i] = q; }); const ids = p.q.map(i => by[i] && by[i].id).filter(Boolean); if (ids.length !== p.q.length) throw new Error('paper ' + x);
+        run(v, s, { mode: 'series', tag: x, title: seriesName(p), ids, min: p.min });
+      }).catch(e => { console.error(e); v.innerHTML = '<div class="card empty">' + ic('timer') + '<p>' + T('تعذّر فتح النموذج. تحقّق من الاتصال ثم أعد المحاولة.', 'Could not open this paper. Check your connection and try again.', '无法打开试卷，请检查网络后重试。') + '</p><a class="btn" href="#/series?s=' + s + '">' + T('النماذج', 'Papers', '试卷') + '</a></div>'; });
+      return;
+    }
     if (exam) { qs = M().BANK.filter(q => q.s === s && q.src && q.src.exam === exam).sort((a, b) => (a.src.n || 0) - (b.src.n || 0)); min = Math.max(5, Math.round(f.min * qs.length / f.n)); }
     else if (mode === 'short') { const n = Math.round(f.n / 3); qs = buildPaper(s, n, { fresh: true }); min = Math.round(f.min / 3); }
     else { qs = buildPaper(s, f.n, { fresh: true }); min = f.min; }
@@ -147,7 +159,7 @@
 
   function run(v, s, cfg) {
     let st = saved();
-    if (cfg) st = { cbt: 1, h: location.hash, sig: s + '|' + (cfg.exam || ''), s, mode: cfg.mode, title: cfg.title || null, exam: cfg.exam || null, ids: cfg.ids, min: cfg.min, instant: !!cfg.instant, sel: cfg.ids.map(() => null), flags: cfg.ids.map(() => 0), qt: cfg.ids.map(() => 0), visits: cfg.ids.map(() => 0), cur: 0, left: cfg.min * 60000, started: Date.now() };
+    if (cfg) st = { cbt: 1, h: location.hash, sig: s + '|' + (cfg.exam || ''), s, mode: cfg.mode, title: cfg.title || null, tag: cfg.tag || null, exam: cfg.exam || null, ids: cfg.ids, min: cfg.min, instant: !!cfg.instant, sel: cfg.ids.map(() => null), flags: cfg.ids.map(() => 0), qt: cfg.ids.map(() => 0), visits: cfg.ids.map(() => 0), cur: 0, left: cfg.min * 60000, started: Date.now() };
     else if (st.fresh) delete st.fresh;
     else setTimeout(() => M().toast(T('أكملت اختبارك من حيث توقفت', 'Continuing your unfinished exam', '继续上次的模考')), 300);
     if (cfg && cfg.mode === 'custom') { st.h = '#/mock/' + s + '?mode=custom&go=1'; try { history.replaceState(null, '', location.pathname + location.search + st.h); } catch (e) { } }
@@ -328,7 +340,7 @@
   }
 
   /* a timed exam from a given list of questions (concept test, mistakes, speed test…) */
-  window.MEEP_CBT = { buildPaper, list(s, ids, min, title, mode, tag) {
+  window.MEEP_CBT = { buildPaper, seriesName, list(s, ids, min, title, mode, tag) {
     const h = '#/mock/' + s + '?mode=list&k=' + Date.now().toString(36);
     M().rsSet('mock', { cbt: 1, h, sig: s + '|', s, mode: mode || 'list', tag: tag || null, title: title || null, exam: null, ids, min, instant: false, sel: ids.map(() => null), flags: ids.map(() => 0), qt: ids.map(() => 0), visits: ids.map(() => 0), cur: 0, left: min * 60000, started: Date.now(), fresh: 1 });
     location.hash = h;

@@ -189,6 +189,12 @@ do $$ declare t text; begin
   create trigger csca_audit after update of revoked on public.csca_certs for each row when (old.revoked is distinct from new.revoked) execute function private.csca_audit_row();
 end $$;
 
+-- difficulty levels corrected from real answers: {"question id": 1…4}
+alter table public.csca_settings drop constraint if exists csca_settings_key_check;
+alter table public.csca_settings add constraint csca_settings_key_check check (key in ('founder_page', 'founder_message', 'founder_photo', 'founder_signature', 'picks', 'studio', 'levels'));
+drop policy if exists p_cs_levels on public.csca_settings;
+create policy p_cs_levels on public.csca_settings for all to authenticated using (key = 'levels' and (select private.csca_can('questions'))) with check (key = 'levels' and (select private.csca_can('questions')));
+
 -- ---------- functions of the control center ----------
 create or replace function public.csca_me() returns jsonb
 language sql stable security definer set search_path = '' as $$
@@ -251,11 +257,11 @@ declare a int; b int; c int; d int;
 begin
   if not private.csca_founder() then raise exception 'forbidden' using errcode = '42501'; end if;
   if p->>'format' is distinct from 'csca-backup-1' then raise exception 'not a backup file'; end if;
-  insert into public.csca_questions (id, s, l, d, q, o, a, e, source, past_paper, year, status, img, rights, created_by, created_at)
-    select x.id, x.s, x.l, x.d, x.q, x.o, x.a, x.e, x.source, x.past_paper, x.year, x.status, x.img, coalesce(x.rights, 'own'), x.created_by, coalesce(x.created_at, now())
+  insert into public.csca_questions (id, s, l, d, q, o, a, e, source, past_paper, year, status, img, rights, c, chk, created_by, created_at)
+    select x.id, x.s, x.l, x.d, x.q, x.o, x.a, x.e, x.source, x.past_paper, x.year, x.status, x.img, coalesce(x.rights, 'own'), x.c, x.chk, x.created_by, coalesce(x.created_at, now())
     from jsonb_populate_recordset(null::public.csca_questions, coalesce(p->'questions', '[]'::jsonb)) x
     on conflict (id) do update set s = excluded.s, l = excluded.l, d = excluded.d, q = excluded.q, o = excluded.o, a = excluded.a, e = excluded.e, source = excluded.source,
-      past_paper = excluded.past_paper, year = excluded.year, status = excluded.status, img = excluded.img, rights = excluded.rights;
+      past_paper = excluded.past_paper, year = excluded.year, status = excluded.status, img = excluded.img, rights = excluded.rights, c = excluded.c, chk = excluded.chk;
   get diagnostics a = row_count;
   insert into public.csca_exams (id, s, title, note, minutes, qids, published, created_by, created_at)
     select x.id, x.s, x.title, x.note, x.minutes, x.qids, x.published, x.created_by, coalesce(x.created_at, now()) from jsonb_populate_recordset(null::public.csca_exams, coalesce(p->'exams', '[]'::jsonb)) x
@@ -273,6 +279,26 @@ begin
   perform setval(pg_get_serial_sequence('public.csca_announcements', 'id'), greatest((select coalesce(max(id), 1) from public.csca_announcements), 1));
   return jsonb_build_object('questions', a, 'exams', b, 'announcements', c, 'settings', d);
 end $$;
+
+-- earlier versions of one question, for the people who may edit questions (the whole log stays with the founder)
+create or replace function public.csca_versions(p_id text) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.csca_can('questions') then raise exception 'forbidden' using errcode = '42501'; end if;
+  return (select coalesce(jsonb_agg(jsonb_build_object('id', x.id, 'at', x.at, 'op', x.op, 'who', x.who, 'row', x.old) order by x.at desc, x.id desc), '[]'::jsonb) from (
+    select a.id, a.at, a.op, a.old, coalesce(p.full_name, p.email) as who from public.csca_audit a left join public.profiles p on p.id = a.actor
+    where a.tbl = 'csca_questions' and a.row_key = p_id and a.op in ('update', 'delete') order by a.at desc, a.id desc limit 50) x);
+end $$;
+-- how often each question was answered and missed, once enough students answered it
+create or replace function public.csca_levels(p_min int default 30) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not private.csca_can('questions') then raise exception 'forbidden' using errcode = '42501'; end if;
+  return (select coalesce(jsonb_agg(jsonb_build_array(x.qid, x.n, x.w)), '[]'::jsonb) from (
+    select t.qid, sum(t.n) n, sum(t.wrong) w from public.csca_tally t group by t.qid having sum(t.n) >= greatest(coalesce(p_min, 30), 20) order by sum(t.n) desc limit 2000) x);
+end $$;
+revoke all on function public.csca_versions(text), public.csca_levels(int) from public, anon, authenticated;
+grant execute on function public.csca_versions(text), public.csca_levels(int) to authenticated;
 
 revoke all on function public.csca_me(), public.csca_team_list(), public.csca_team_set(text, text[], boolean), public.csca_founder_stats(), public.csca_backup(), public.csca_restore(jsonb) from public, anon, authenticated;
 grant execute on function public.csca_me(), public.csca_team_list(), public.csca_team_set(text, text[], boolean), public.csca_founder_stats(), public.csca_backup(), public.csca_restore(jsonb) to authenticated;

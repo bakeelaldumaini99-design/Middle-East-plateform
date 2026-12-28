@@ -28,9 +28,19 @@
     if (!pend[key]) pend[key] = fn().then(() => { done[key] = 1; delete pend[key]; }, e => { delete pend[key]; throw e; });
     return pend[key];
   }
+  /* a chapter file holds the questions in columns (tools/csca/pack.js), which compresses to half the size */
+  const LG = ['ar', 'en', 'zh'];
+  const unpack = f => Array.isArray(f) ? f : f.m.map((r, i) => {
+    const q = {}, e = {}, T = f.t.map(c => c[i]); LG.forEach((l, j) => { if (T[j][0] != null) q[l] = T[j][0]; if (T[j][2] != null) e[l] = T[j][2]; });
+    r.q = q; r.o = T[1][1].map((en, k) => T[0][1][k] === 0 ? en : { ar: T[0][1][k], en, zh: T[2][1][k] }); r.e = e; return r;
+  });
+  /* reading passages of the new Chinese questions; solution details (why each option is wrong, short way, givens) */
+  const passages = () => M.pass ? once('pass', () => json(M.pass).then(p => { Object.assign(window.PASSAGES, p); })) : Promise.resolve();
+  const X = {};
+  const details = u => { const x = M.units[u]; return x && x.x ? once('x:' + u, () => json(x.x).then(d => { Object.keys(d.q).forEach(id => { const r = d.q[id], t = i => i == null || i < 0 ? null : d.t[i]; X[id] = { why: r.w.map(t), quick: t(r.k), name: t(r.n), given: (r.g || []).map(g => ({ n: t(g[0]), sym: g[1], t: g[2] })), ask: t(r.a), law: r.l || [] }; }); })) : Promise.resolve(); };
   function unit(u) {
     const x = M.units[u]; if (!x) return Promise.resolve();
-    return once('u:' + u, () => json(x.f).then(arr => { questions += arr.length; addHooks.forEach(f => f(arr)); }));
+    return once('u:' + u, () => Promise.all([json(x.f), x.s === 'chinese' ? passages() : 0]).then(r => { const arr = unpack(r[0]); questions += arr.length; addHooks.forEach(f => f(arr)); }));
   }
   function chunk(name) {
     const f = M.chunks[name]; if (!f) return Promise.resolve();
@@ -65,13 +75,14 @@
   }
   /* every chapter file of a subject, for "download for offline" */
   function files(s) {
-    const out = unitsOf(s).map(u => M.units[u].f);
-    const names = ['les-' + s, 'sims'].concat(s === 'chinese' ? ['zh', 'words'] : []);
+    const out = [].concat(...unitsOf(s).map(u => [M.units[u].f, M.units[u].x])); if (s === 'chinese') out.push(M.pass);
+    const names = ['les-' + s, 'sims', 'concepts', 'idea', 'series', 'studio'].concat(s === 'chinese' ? ['zh', 'words'] : []);
     const all = new Set(); const add = n => { if (all.has(n)) return; all.add(n); (M.deps[n] || []).forEach(add); };
     names.forEach(add);
     all.forEach(n => out.push(M.chunks[n]));
-    out.push(M.idx);
+    out.push(M.idx, M.concepts, M.mocks, M.quality, 'vendor/katex/katex.css', 'vendor/katex/katex.js');
+    ['AMS-Regular', 'Main-Regular', 'Main-Bold', 'Main-Italic', 'Math-Italic', 'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular'].forEach(f => out.push('vendor/katex/fonts/KaTeX_' + f + '.woff2'));
     return out.filter(Boolean);
   }
-  window.CSCA = { M, need, ready, unit, chunk, index, files, unitsOf, onAdd: f => addHooks.push(f), loadedQuestions: () => questions, SUBJ };
+  window.CSCA = { M, X, details, need, ready, unit, chunk, index, files, unitsOf, onAdd: f => addHooks.push(f), loadedQuestions: () => questions, SUBJ };
 })();

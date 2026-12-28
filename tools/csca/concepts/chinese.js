@@ -17,6 +17,18 @@ module.exports = C => {
     ['سؤال عن معنى جزء من الرمز.', 'A question on what part of a character means.', '问部首表示的意义。'],
     ['الخلط بين 冫 (ثلج) و氵 (ماء).', 'Confusing 冫 (ice) with 氵 (water).', '混淆两点水与三点水。'],
     ['احفظ عشرين جذرًا شائعًا تكفي لأغلب الأسئلة.', 'Twenty common radicals cover most questions.', '掌握二十个常见部首即可应付多数题。'], { last: 1 });
+  C('z-hum', 'terms', ['مصطلحات التخصصات الإنسانية', 'Terms of the humanities', '文科专业词汇'], '宪法、货币、旋律', /(?!)/,
+    ['كلمة من مجال القانون أو الأدب أو الاقتصاد أو الفنون.', 'A word from law, literature, economics or the arts.', '法律、文学、经济、艺术等领域的词语。'],
+    ['ترجمة كل رمز وحده بدل ربط المصطلح بمجاله.', 'Translating each character instead of linking the term to its field.', '逐字翻译，没有联系所属领域。'],
+    ['حدد المجال أولًا، ثم احذف كلمات المجالات الأخرى.', 'Fix the field first, then drop words from other fields.', '先确定领域，再排除其他领域的词。']);
+  C('z-sci', 'academic', ['لغة البحث والحاسوب والهندسة', 'Language of research, computing and engineering', '科研、计算机与工程词汇'], '假设、数据、算法', /(?!)/,
+    ['وصف تجربة أو بحث أو برنامج.', 'A description of an experiment, a paper or a program.', '描述实验、论文或程序。'],
+    ['الخلط بين 假设 (فرضية) و结论 (استنتاج).', 'Confusing 假设 (hypothesis) with 结论 (conclusion).', '混淆“假设”与“结论”。'],
+    ['اسأل: هل الكلمة عن بداية البحث أم عن نتيجته؟', 'Ask whether the word is about the start or the result of the work.', '想一想该词属于研究的开始还是结果。']);
+  C('z-order', 'link', ['أدوات الربط بين الجمل', 'Connectives between clauses', '关联词语'], '虽然…但是…，只要…就…', /(?!)/,
+    ['فراغ عند بداية جملة من جملتين متصلتين.', 'A blank at the start of one of two linked clauses.', '两个分句中的一个开头有空格。'],
+    ['الخلط بين 只要 (يكفي) و只有 (لا بد).', 'Mixing 只要 (is enough) with 只有 (is the only way).', '混淆“只要”和“只有”。'],
+    ['انظر إلى الأداة الموجودة في الجملة الأخرى؛ فهي تحدد زوجها.', 'Look at the connective in the other clause; it fixes its partner.', '看另一分句的关联词，它决定搭配。']);
   C('z-vocab', 'pair', ['اقتران الكلمات', 'Word collocations', '词语搭配'], '缓解—压力，提高—能力', /to ____|____ (?:the|their|him|every|one|joy|space|pressure|activity)|搭配|缓解|提高|避免/i,
     ['فعل أو صفة يناسب اسمًا بعينه.', 'A verb or adjective that goes with a particular noun.', '动词或形容词与特定名词搭配。'],
     ['ترجمة الخيارات حرفيًا؛ كلها تبدو مناسبة بالعربية.', 'Translating word for word; all options then look fine.', '逐字翻译，觉得每个都对。'],

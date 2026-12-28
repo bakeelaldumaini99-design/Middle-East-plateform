@@ -1,0 +1,11 @@
+{
+ "checked": 10201,
+ "levels": {
+  "logic": 2977,
+  "solved": 2884,
+  "general": 4340
+ },
+ "equalities": 2062,
+ "tableFacts": 132,
+ "failed": 0
+}

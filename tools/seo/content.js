@@ -59,7 +59,7 @@ const UI = {
   subject: T('المادة', 'Subject', '科目'),
   count: T('العدد', 'Count', '数量'),
   difficulty: T('الصعوبة', 'Difficulty', '难度'),
-  diff: [T('سهل', 'Easy', '易'), T('متوسط', 'Medium', '中'), T('صعب', 'Hard', '难')],
+  diff: [T('سهل', 'Easy', '易'), T('متوسط', 'Medium', '中'), T('صعب', 'Hard', '难'), T('تحدٍّ', 'Challenge', '挑战')],
   term: T('المصطلح', 'Term', '术语'),
   pinyin: T('النطق (Pinyin)', 'Pinyin', '拼音'),
   kind: { recalled: T('أسئلة مسترجعة من الدورة', 'Recalled session paper', '考试回忆卷'),

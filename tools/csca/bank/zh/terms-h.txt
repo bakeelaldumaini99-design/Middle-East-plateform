@@ -1,0 +1,153 @@
+#文学|الأدب|literature
+诗歌|شعر|poetry|语言凝练、有节奏和韵律的文学体裁|جنس أدبي مكثف اللغة وله إيقاع وقافية|a literary form with condensed language, rhythm and rhyme|唐代是中国____的黄金时代，李白和杜甫都生活在那时。
+小说|رواية|novel|通过人物、情节和环境描写来反映生活的文学体裁|جنس يصور الحياة بالشخصيات والأحداث والبيئة|a form that shows life through characters, plot and setting|《红楼梦》是一部长篇____，书中写了几百个人物。
+散文|نثر أدبي|prose essay|形式自由、不讲究押韵、多抒发感受的短文|نص قصير حر الشكل بلا قافية يعبر عن المشاعر|a short free piece without rhyme that expresses feelings|朱自清的《背影》是一篇感人的____，用朴实的语言写父亲的爱。
+比喻|تشبيه|figurative comparison|用相似的事物来说明另一事物的修辞手法|أسلوب يشرح شيئًا بشيء يشبهه|a device that explains one thing by another like it|“弯弯的月亮像小船”这句话用了____的手法。
+拟人|تشخيص|personification|把事物当作人来写的修辞手法|إعطاء الأشياء صفات البشر|writing of things as if they were people|“春风轻轻地抚摸着我的脸”把风写得像人，这是____。
+情节|حبكة|plot|作品中事件发展变化的过程|تسلسل الأحداث وتطورها في العمل|how events develop in a work|这部侦探故事的____很紧张，一环扣着一环。
+主题|الموضوع الرئيسي|theme|作品所表达的中心思想|الفكرة المركزية التي يعبر عنها العمل|the central idea a work expresses|这首诗的____是思念家乡。
+作者|مؤلف|author|写作文章或书的人|من كتب المقال أو الكتاب|the person who wrote the text or book|鲁迅是《狂人日记》的____。
+#哲学|الفلسفة|philosophy
+辩证法|الجدل (الديالكتيك)|dialectics|用联系、发展和矛盾的观点看问题的方法|طريقة ترى الأشياء في ترابطها وتطورها وتناقضها|the method of seeing things in connection, development and contradiction|用联系的、发展的观点看问题，符合____的要求。
+唯物主义|المادية|materialism|认为物质是第一性、意识是第二性的观点|رأي يرى أن المادة أولًا والوعي ثانيًا|the view that matter comes first and mind second|____认为，世界的本原是物质，意识由物质决定。
+唯心主义|المثالية|idealism|认为意识是第一性、物质是第二性的观点|رأي يرى أن الوعي أولًا والمادة ثانيًا|the view that mind comes first and matter second|“存在就是被感知”是一种____的观点，它把意识放在首位。
+矛盾|تناقض|contradiction|事物内部对立双方既统一又斗争的关系|علاقة بين طرفين متضادين داخل الشيء|the relation of opposite sides within a thing|他一边说要节约，一边大手大脚，言行自相____。
+实践|ممارسة|practice|人们改造世界的有目的的活动|نشاط هادف يغير به الناس العالم|purposeful activity by which people change the world|理论是否正确，要通过____来检验。
+逻辑|منطق|logic|研究思维形式和推理规律的学问|علم يدرس صور التفكير وقواعد الاستدلال|the study of the forms and rules of reasoning|这篇文章前后不一致，推理混乱，缺乏____。
+伦理|أخلاقيات|ethics|处理人与人之间关系应当遵守的道德准则|قواعد أخلاقية تنظم العلاقات بين الناس|moral principles for relations between people|克隆人的研究引起了很大的道德和____争议。
+真理|الحقيقة|truth|对客观事物及其规律的正确认识|معرفة صحيحة للأشياء وقوانينها|correct knowledge of things and their laws|“吾爱吾师，吾更爱____”，意思是求真比感情更重要。
+#法律|القانون|law
+宪法|الدستور|constitution|规定国家根本制度、具有最高法律效力的法律|قانون يحدد نظام الدولة الأساسي وله أعلى سلطة|the highest law, which sets the basic system of a state|____是国家的根本大法，其他法律都不能与它相抵触。
+合同|عقد|contract|双方或多方订立的有约束力的协议|اتفاق ملزم بين طرفين أو أكثر|a binding agreement between two or more parties|公司与员工签订劳动____，写明工资和工作时间。
+权利|حق|right|法律允许公民做某事或享受某种利益的资格|ما يسمح القانون للمواطن بفعله أو التمتع به|what the law allows a citizen to do or enjoy|每个孩子都有受教育的____。
+义务|واجب|obligation|法律或道德要求必须做的事|ما يلزم القانون أو الأخلاق بفعله|what law or morality requires one to do|依法纳税是每个公民应尽的____。
+证据|دليل إثبات|evidence|能够证明事实真相的材料|مواد تثبت حقيقة الواقعة|material that proves the facts|由于缺乏____，法院不能认定他有罪。
+原告|المدعي|plaintiff|向法院提起诉讼的一方|الطرف الذي يرفع الدعوى|the party that brings a case to court|他把邻居告上法庭，在这个案件中他是____。
+被告|المدعى عليه|defendant|在诉讼中被起诉的一方|الطرف الذي رُفعت الدعوى ضده|the party against whom a case is brought|法官问被起诉的____：“你承认欠钱吗？”
+判决|حكم قضائي|judgement|法院对案件作出的正式决定|قرار رسمي من المحكمة في القضية|the formal decision of a court|对一审____不服，可以向上级法院上诉。
+#政治与行政|السياسة والإدارة|politics and administration
+政府|الحكومة|government|管理国家行政事务的机关|الجهة التي تدير شؤون الدولة|the body that runs the affairs of a state|市____决定投资建设三条地铁线路。
+选举|انتخاب|election|用投票等方式选出代表或负责人|اختيار ممثل أو مسؤول بالتصويت|choosing a representative or leader by voting|班长是通过全班投票____产生的。
+外交|الدبلوماسية|diplomacy|国家之间处理相互关系的活动|نشاط الدول في إدارة علاقاتها|the way states manage relations with each other|两国于 1956 年建立____关系，并互派大使。
+主权|سيادة|sovereignty|国家独立自主处理对内对外事务的最高权力|سلطة الدولة العليا في إدارة شؤونها بنفسها|a state’s highest power to run its own affairs|各国应互相尊重____和领土完整。
+政策|سياسة (إجراء)|policy|国家或政党为实现目标而制定的行动准则|قواعد عمل تضعها الدولة لتحقيق هدف|rules of action set to reach a goal|为了鼓励留学，学校实行了新的奖学金____。
+公民|مواطن|citizen|具有某个国家国籍的人|من يحمل جنسية دولة ما|a person who has the nationality of a country|凡具有该国国籍的人都是该国____。
+民主|ديمقراطية|democracy|人民有权参与国家事务、少数服从多数的制度|نظام يشارك فيه الشعب ويؤخذ برأي الأغلبية|a system in which people take part and the majority decides|大家充分讨论后投票，少数服从多数，这体现了____原则。
+改革|إصلاح|reform|改掉旧的不合理部分，使之适应新情况|تغيير ما لم يعد مناسبًا ليلائم الأوضاع الجديدة|changing what no longer works to suit new conditions|1978 年以后，中国实行____开放，经济迅速发展。
+#教育|التربية|education
+课程|منهج / مقرر|course|学校教学的科目及其安排|المواد الدراسية وترتيبها|subjects taught in a school and their arrangement|本学期我选了四门____，其中一门是中国文化。
+学历|مؤهل دراسي|academic record|曾在哪些学校毕业或学习的经历|سجل الدراسة والتخرج|one’s record of study and graduation|这个职位要求硕士以上____。
+启发|تحفيز التفكير|inspire to think|引导学生自己思考而领会|توجيه الطالب ليفكر ويفهم بنفسه|leading students to think and understand for themselves|好老师不直接给答案，而是____学生自己思考。
+义务教育|التعليم الإلزامي|compulsory education|国家规定适龄儿童必须接受的教育|تعليم تفرضه الدولة على الأطفال|schooling the state requires children to have|中国实行九年____，小学和初中不收学费。
+奖学金|منحة دراسية|scholarship|发给学习优秀学生的钱|مال يعطى للطلاب المتفوقين|money given to excellent students|她成绩第一，获得了学校的一等____。
+评估|تقييم|assessment|按一定标准对水平或效果作出评价|الحكم على المستوى أو الأثر وفق معايير|judging a level or effect by set standards|学期末，学校会对教师的教学质量进行____。
+自学|تعلم ذاتي|self-study|没有老师指导、靠自己学习|التعلم دون معلم|learning on one’s own without a teacher|他没有上过大学，靠____掌握了三门外语。
+素质|كفاءات الشخصية|personal qualities|人在品德、知识、能力等方面的综合水平|مستوى الإنسان العام في الخلق والمعرفة والقدرة|a person’s overall level in character, knowledge and ability|教育不能只看分数，还要提高学生的综合____。
+#社会学|علم الاجتماع|sociology
+人口|سكان|population|居住在一定地区的人的总数|عدد الناس في منطقة|the number of people living in a place|这个国家____增长很快，已经超过一亿。
+城市化|تحضّر|urbanisation|农村人口向城市集中、城市不断扩大的过程|انتقال سكان الريف إلى المدن واتساعها|people moving from the country to growing cities|越来越多的农民进城工作，____的速度加快了。
+老龄化|شيخوخة السكان|population ageing|老年人在总人口中的比例不断上升|ارتفاع نسبة كبار السن|a rising share of old people in the population|日本六十五岁以上的人越来越多，____问题严重。
+阶层|طبقة اجتماعية|social stratum|因收入、职业等不同而形成的社会群体|فئة تختلف عن غيرها في الدخل أو المهنة|a social group marked by income, work and so on|随着经济发展，中等收入____不断扩大。
+调查问卷|استبانة|questionnaire|为收集意见而设计的一系列问题的表格|نموذج أسئلة لجمع الآراء|a form with questions for collecting opinions|研究者发放了五百份____，了解大学生的消费习惯。
+失业|بطالة|unemployment|有劳动能力的人找不到工作|عدم عثور القادر على العمل على وظيفة|being able to work but having no job|工厂倒闭后，许多工人____了，正在找新工作。
+习俗|عادات|customs|一个地方的人长期形成的习惯和风俗|عادات أهل المكان المتوارثة|habits a people have formed over a long time|春节贴春联是中国的传统____。
+贫富差距|الفجوة بين الأغنياء والفقراء|wealth gap|富人和穷人之间收入与财产的差别|الفرق في الدخل والملكية بين الغني والفقير|the difference in income and property between rich and poor|政府提高低收入者的工资，目的是缩小____。
+#民族与民俗|الأعراق والفلكلور|ethnology
+民族|قومية|ethnic group|有共同语言、历史和文化的人群|جماعة لها لغة وتاريخ وثقافة مشتركة|people sharing a language, history and culture|中国有五十六个____，汉族人口最多。
+少数民族|أقلية قومية|ethnic minority|人口较少、区别于主体的群体|جماعة قليلة العدد مقارنة بالأكثرية|a group with fewer people than the majority|除汉族以外，中国有五十五个____，如藏族、回族。
+节日|عيد|festival|庆祝或纪念的特殊日子|يوم خاص للاحتفال أو الذكرى|a special day for celebration or memory|端午节是中国的传统____，人们吃粽子、赛龙舟。
+服饰|أزياء|costume|衣着和装饰|الملابس والزينة|clothes and ornaments|苗族姑娘的____上有许多银饰，非常漂亮。
+图腾|طوطم|totem|原始人群当作祖先或保护神来崇拜的动物、植物标志|رمز حيواني أو نباتي قدسته الجماعات القديمة|an animal or plant sign worshipped by early peoples|龙是古代中国人崇拜的____，象征力量和吉祥。
+传说|أسطورة شعبية|legend|长期在民间口头流传下来的故事|حكاية شعبية تنتقل شفهيًا|a story passed on by word of mouth among the people|关于西湖的白蛇____，在民间流传了几百年。
+祭祀|طقوس تقديم القرابين|sacrificial rite|向神或祖先供奉物品表示敬意的仪式|طقس لتقديم أشياء للآلهة أو الأسلاف احترامًا|a ceremony of offering things to gods or ancestors|清明节人们到墓地____祖先。
+田野调查|بحث ميداني|fieldwork|研究者到当地居住、观察和访问来收集资料的方法|جمع المعلومات بالإقامة والملاحظة في المكان|gathering information by living and observing on the spot|人类学家在山村住了一年进行____，记录村民的生活。
+#历史|التاريخ|history
+朝代|سلالة حاكمة|dynasty|由同一家族的君主统治的时期|فترة تحكمها أسرة واحدة|a period ruled by one family|唐、宋、元、明、清都是中国历史上的____。
+皇帝|إمبراطور|emperor|封建时代国家的最高统治者|أعلى حاكم في العصر الإقطاعي|the highest ruler in the feudal age|秦始皇是中国历史上第一个____。
+丝绸之路|طريق الحرير|the Silk Road|古代连接中国与中亚、西亚和欧洲的贸易路线|طريق تجاري قديم من الصين إلى آسيا الوسطى والغربية وأوروبا|the old trade route from China to Central and West Asia and Europe|古代商人沿着____，把中国的丝绸运到阿拉伯和欧洲。
+文物|آثار|cultural relics|历史上留下来的有价值的物品|أشياء قيمة بقيت من التاريخ|valuable objects left from the past|博物馆里展出了三千年前的青铜器等珍贵____。
+考古|تنقيب أثري|archaeology|通过发掘和研究古代遗物来了解历史|معرفة التاريخ بالتنقيب عن البقايا القديمة|learning about the past by digging up and studying remains|____队员在地下发现了一座汉代古墓。
+革命|ثورة|revolution|推翻旧制度、建立新制度的重大变革|تغيير كبير يسقط نظامًا قديمًا ويقيم جديدًا|a great change that overthrows an old system for a new one|1911 年的辛亥____结束了中国两千多年的帝制。
+战争|حرب|war|国家或集团之间的武装斗争|صراع مسلح بين دول أو جماعات|armed fighting between states or groups|第二次世界____于 1945 年结束，人民迎来了和平。
+史料|مصادر تاريخية|historical sources|研究和编写历史所依据的资料|مواد يعتمد عليها في كتابة التاريخ|the material on which the writing of history is based|研究古代历史要依靠可靠的____，不能只凭想象。
+#新闻传播|الإعلام|journalism
+记者|صحفي|reporter|为报纸、电视台等采访和写新闻的人|من يجمع الأخبار ويكتبها|a person who gathers and writes news|____在现场采访了三位目击者。
+采访|إجراء مقابلة صحفية|to interview|为得到新闻材料而访问、调查|زيارة الناس وسؤالهم لجمع مادة إخبارية|visiting and asking people for news material|为了写这篇报道，她____了十位医生。
+标题|عنوان|headline|写在文章前面、概括内容的简短语句|عبارة قصيرة في أول النص تلخصه|the short line at the head of a text|新闻的____要简短、准确，能吸引读者。
+媒体|وسائل الإعلام|the media|报纸、电视、网络等传播信息的工具和机构|الصحف والتلفاز والإنترنت وغيرها من وسائل نشر المعلومات|newspapers, television, the internet and other channels of information|各大____都报道了这次地震的消息。
+舆论|الرأي العام|public opinion|公众的意见和言论|آراء الجمهور وأقواله|the views expressed by the public|事件在网上引起热烈讨论，形成了强大的____压力。
+广告|إعلان|advertisement|向公众介绍商品或服务的宣传|دعاية تعرف الجمهور بسلعة أو خدمة|publicity that tells people about goods or services|电视剧中间常常插播____，推销各种商品。
+编辑|محرر|editor|对稿件进行修改、整理的工作人员|من ينقح النصوص ويرتبها|a person who corrects and arranges texts|稿件写完后，要交给____修改，然后才能发表。
+谣言|شائعة|rumour|没有事实根据的消息|خبر لا أساس له|news with no basis in fact|请不要相信和转发没有根据的____。
+#体育|الرياضة|sport
+比赛|مباراة|competition|互相较量技术、体力高低的活动|نشاط يتنافس فيه الناس بالمهارة والقوة|an activity in which skill and strength are compared|昨晚的足球____踢成了一比一。
+裁判|حكم|referee|在赛场上执行规则、评定胜负的人|من يطبق القواعد ويحدد الفائز|the person who applies the rules and decides the result|运动员犯规了，____吹响哨子，出示了黄牌。
+教练|مدرب|coach|训练运动员的人|من يدرب الرياضيين|a person who trains athletes|球队的____每天带领队员训练六个小时。
+冠军|بطل (المركز الأول)|champion|在竞赛中获得第一名的人或队|صاحب المركز الأول|the person or team in first place|她跑得最快，获得了百米赛跑的____。
+奥运会|الألعاب الأولمبية|the Olympic Games|每四年举办一次的世界性综合体育盛会|حدث رياضي عالمي كل أربع سنوات|the world sports event held every four years|2008 年北京成功举办了夏季____。
+热身|إحماء|warm-up|正式运动前使身体进入状态的准备活动|تمرين تحضيري قبل الرياضة|preparing the body before exercise|跑步之前应该先____十分钟，避免受伤。
+团队合作|عمل جماعي|teamwork|队员之间互相配合、共同完成任务|تعاون أفراد الفريق لإنجاز المهمة|members working together to complete a task|篮球不是一个人的运动，要赢球必须依靠____。
+耐力|قدرة التحمل|endurance|长时间坚持运动的能力|القدرة على الاستمرار مدة طويلة|the ability to go on for a long time|马拉松全程四十二公里多，对选手的____要求很高。
+#语言学与外语|اللغويات واللغات|linguistics
+词汇|مفردات|vocabulary|一种语言中所有词的总和|مجموع كلمات اللغة|all the words of a language|多读书可以扩大____量，认识更多的词。
+语法|قواعد اللغة|grammar|组织词和句子的规则|قواعد تركيب الكلمات والجمل|the rules for putting words and sentences together|“我昨天去了学校”符合____，“我去昨天学校了”则不符合。
+发音|نطق|pronunciation|读出字词的声音的方法|طريقة لفظ الكلمات|the way words are spoken aloud|“四”和“十”的____很接近，外国学生容易读错。
+翻译|ترجمة|translation|把一种语言的意思用另一种语言表达出来|التعبير عن المعنى بلغة أخرى|putting the meaning of one language into another|他把这本阿拉伯语小说____成了中文。
+方言|لهجة|dialect|只在某个地区使用的语言变体|شكل من اللغة يستعمل في منطقة معينة|a form of a language used in one region|广东话是一种____，北方人往往听不懂。
+母语|اللغة الأم|mother tongue|一个人从小最先学会的语言|أول لغة يتعلمها الإنسان في طفولته|the language a person learns first|她出生在也门，____是阿拉伯语。
+同义词|مرادف|synonym|意思相同或相近的词|كلمة لها المعنى نفسه أو قريب منه|a word with the same or nearly the same meaning|“美丽”和“漂亮”是一对____。
+口语|لغة محكية|spoken language|人们日常交谈时使用的语言|لغة الحديث اليومي|the language of daily talk|他会写很好的中文文章，但____不流利，不敢和人交谈。
+#音乐|الموسيقى|music
+旋律|لحن|melody|高低长短不同的音按一定关系组成的曲调|نغمات متتابعة مختلفة الارتفاع والطول|notes of different height and length forming a tune|这首歌的____优美动听，听一遍就能哼出来。
+节奏|إيقاع|rhythm|音乐中强弱、长短有规律地交替的现象|تعاقب منتظم للقوة والمدة في الموسيقى|the regular pattern of strong and weak, long and short|大家跟着鼓点的____拍手。
+乐器|آلة موسيقية|musical instrument|能发出乐音、用来演奏的器具|أداة تعزف بها الموسيقى|a tool that makes musical sounds|钢琴、小提琴和二胡都是____。
+合唱|غناء جماعي|choir singing|许多人分成几个声部共同演唱的形式|غناء مجموعة موزعة على أصوات|many people singing together in parts|五十名学生站成三排，____了一首民歌。
+作曲家|مؤلف موسيقي|composer|创作乐曲的人|من يؤلف الموسيقى|a person who writes music|贝多芬是德国著名的____，写过九部交响曲。
+民歌|أغنية شعبية|folk song|在民间口头流传、反映人民生活的歌曲|أغنية يتناقلها الشعب شفهيًا|a song passed on among the people|《茉莉花》是流传很广的中国____，作者已经无法确定。
+指挥|قائد الأوركسترا|conductor|站在乐队前用手势引导演奏的人|من يقود العازفين بحركات يديه|the person who leads the players with gestures|乐队的____举起手中的小棒，演奏开始了。
+歌词|كلمات الأغنية|lyrics|歌曲中唱出来的文字|الكلمات التي تغنى|the words that are sung|我喜欢这首歌的曲子，但听不懂它的____写了什么。
+#戏剧舞蹈影视|المسرح والرقص والسينما|drama, dance and film
+京剧|أوبرا بكين|Peking opera|形成于北京、用脸谱和唱念做打表演的中国传统戏曲|مسرح غنائي صيني تقليدي نشأ في بكين|traditional Chinese opera that took shape in Beijing|演员脸上画着红色的脸谱，表演的是中国的国粹____。
+导演|مخرج|director|组织并指导影片或戏剧拍摄、排练的人|من يوجه تصوير الفيلم أو المسرحية|the person who directs a film or play|这位____拍过二十部电影，善于指导演员表演。
+剧本|نص مسرحي / سيناريو|script|包含台词和动作说明、供演出使用的文字|نص فيه الحوار وإرشادات التمثيل|the text with lines and actions for a performance|开拍之前，演员要认真阅读____，背熟台词。
+舞台|خشبة المسرح|stage|供演员表演的台子|منصة يؤدي عليها الممثلون|the platform on which actors perform|灯光亮起，演员走上____，观众热烈鼓掌。
+芭蕾舞|باليه|ballet|起源于欧洲、用脚尖站立跳的舞蹈|رقص أوروبي الأصل على أطراف القدمين|a dance from Europe performed on the toes|《天鹅湖》是世界著名的____，演员用脚尖旋转。
+纪录片|فيلم وثائقي|documentary|拍摄真实人物和事件的影片|فيلم عن أشخاص وأحداث حقيقية|a film of real people and events|这部____真实记录了长江沿岸普通人的生活，没有演员。
+动画|رسوم متحركة|animation|连续播放图画使人物活动起来的影片|فيلم من صور متتابعة تبدو متحركة|a film made of drawings that seem to move|孩子们喜欢看由图画制成的____《大闹天宫》。
+观众|جمهور|audience|看表演或比赛的人|من يشاهدون العرض أو المباراة|the people who watch a show or match|演出结束后，台下的____起立鼓掌。
+#美术与设计|الفنون والتصميم|fine arts and design
+书法|فن الخط|calligraphy|用毛笔书写汉字的艺术|فن كتابة الرموز الصينية بالفرشاة|the art of writing characters with a brush|王羲之的____被认为是中国写字艺术的最高水平。
+国画|رسم صيني تقليدي|traditional Chinese painting|用毛笔、墨和宣纸创作的中国传统绘画|رسم صيني بالفرشاة والحبر على ورق خاص|painting with brush and ink on special paper|这幅____用水墨画山水，画面留有大片空白。
+雕塑|نحت|sculpture|用石头、木头等塑造立体形象的艺术|فن تشكيل مجسمات من الحجر أو الخشب|the art of making solid figures from stone or wood|公园中央有一座石头____，是一匹奔跑的马。
+色彩|ألوان|colour|画面或物体的各种颜色|الألوان في الصورة أو الشيء|the colours of a picture or object|梵高喜欢用鲜艳的____，如明亮的黄色和蓝色。
+构图|تكوين الصورة|composition|安排画面中各部分位置关系的方法|ترتيب أجزاء الصورة ومواقعها|arranging the parts of a picture|这张照片的____很好，人物在左边，右边是大海，画面平衡。
+包装|تغليف|packaging|商品外面用来保护和美化的盒子、袋子等|علب وأكياس تحمي السلعة وتجملها|boxes and bags that protect and dress goods|月饼的____盒太豪华，造成了浪费。
+建筑|عمارة|architecture|房屋、桥梁等的设计和建造艺术|فن تصميم المباني والجسور وبنائها|the art of designing and putting up buildings|故宫是中国古代宫殿____的代表。
+展览|معرض|exhibition|把物品陈列出来供人参观的活动|عرض أشياء ليشاهدها الناس|showing objects for people to see|美术馆正在举办毕加索作品____，每天有上千人参观。
+#政治经济学基础|أسس الاقتصاد السياسي|political economy
+商品|سلعة|commodity|用来交换的劳动产品|ناتج عمل يُصنع للتبادل|a product of labour made for exchange|用来出售的面包是____，自己做给自己吃的则不是。
+价值|قيمة|value|凝结在商品中的一般人类劳动|العمل الإنساني المتجسد في السلعة|the human labour contained in a commodity|按照马克思的观点，商品的____由社会必要劳动时间决定。
+货币|نقود|money|固定地充当一般等价物的特殊商品|سلعة خاصة تستعمل وسيلة عامة للتبادل|a special commodity that serves as the general means of exchange|人们用____购买商品，它是交换的媒介。
+生产力|قوى الإنتاج|productive forces|人们利用和改造自然的能力|قدرة الناس على استخدام الطبيعة وتغييرها|people’s ability to use and change nature|科学技术是第一____，新技术大大提高了产量。
+市场|سوق|market|商品买卖和交换的场所或关系|مكان تبادل السلع أو علاقاته|the place or relations of buying and selling|____上苹果供大于求，价格就会下降。
+资本|رأس المال|capital|能够带来利润的钱或生产资料|مال أو وسائل إنتاج تدر ربحًا|money or means of production that bring profit|他把积蓄作为____投入工厂，希望获得利润。
+消费|استهلاك|consumption|为满足生活需要而使用商品和服务|استعمال السلع والخدمات لتلبية الحاجات|using goods and services to meet needs|假期里人们旅游、购物，____大幅增加。
+剥削|استغلال|exploitation|无偿占有别人的劳动成果|أخذ ثمرة عمل الغير دون مقابل|taking the fruits of others’ labour without paying|资本家无偿占有工人创造的剩余价值，马克思把这叫做____。
+#公共安全|الأمن العام|public security
+警察|شرطة|police|维护社会治安、处理违法行为的人员|من يحفظ الأمن ويتعامل مع المخالفات|people who keep public order and deal with offences|发现小偷以后，她马上打 110 通知了____。
+犯罪|جريمة|crime|触犯刑法、应受处罚的行为|فعل يخالف القانون الجنائي ويعاقب عليه|an act that breaks criminal law and is punished|贩卖毒品是严重的____行为，会受到法律制裁。
+嫌疑人|مشتبه به|suspect|被怀疑做了违法事情但还没有定罪的人|شخص يشتبه في ارتكابه مخالفة ولم يُدَن بعد|a person thought to have broken the law but not yet convicted|警方抓获了一名盗窃案的____，正在调查他是否真的偷了东西。
+现场|مسرح الحادث|scene|事件发生的地方|مكان وقوع الحادث|the place where something happened|事故发生后，警方立即封锁____，不让人进入。
+指纹|بصمة|fingerprint|手指皮肤上的纹路留下的印记|أثر خطوط جلد الإصبع|the mark left by the lines of the finger|警察在门把手上提取到了小偷的____。
+报警|إبلاغ الشرطة|to call the police|遇到危险时向有关部门报告情况、请求帮助|إبلاغ الجهات المختصة وطلب المساعدة عند الخطر|reporting danger and asking for help|钱包被偷了，他立刻打电话____。
+诈骗|احتيال|fraud|用虚假的话或手段骗取别人财物|أخذ أموال الناس بالكذب|getting people’s money by lies|有人冒充银行职员要密码，这是电话____，千万别上当。
+消防|إطفاء الحريق|fire service|预防火灾和灭火的工作|الوقاية من الحرائق وإخمادها|preventing and putting out fires|楼里着火了，____队员五分钟就赶到，把火扑灭了。
+#心理与人际|علم النفس والعلاقات|psychology
+情绪|انفعال|emotion|喜、怒、哀、乐等心理状态|حالات نفسية كالفرح والغضب والحزن|states of mind such as joy, anger and sorrow|考试失败后，他____低落，整天不说话。
+记忆|ذاكرة|memory|把经历过的事保存在头脑中的能力|القدرة على حفظ ما مر في الذهن|the ability to keep past things in the mind|根据遗忘规律，及时复习能加强____。
+性格|شخصية (طباع)|character|一个人在态度和行为上比较稳定的特点|سمات ثابتة في سلوك الإنسان ومواقفه|a person’s lasting traits of attitude and behaviour|她的____开朗，喜欢和人交朋友。
+动机|دافع|motivation|推动人去做某事的内在原因|سبب داخلي يدفع إلى الفعل|the inner reason that moves one to act|学习____越强，学习就越主动。
+压力|ضغط نفسي|stress|因要求过高而感到的精神负担|عبء نفسي من كثرة المطالب|the mental load felt when too much is asked|高考之前，很多学生感到____很大，睡不好觉。
+沟通|تواصل|communication|人与人之间交换想法、使彼此了解|تبادل الأفكار ليفهم الناس بعضهم|exchanging ideas so that people understand each other|父母应多和孩子____，了解他们的想法。
+自信|ثقة بالنفس|self-confidence|相信自己有能力做好|الإيمان بالقدرة على النجاح|believing in one’s own ability|多次成功使他越来越____，敢在众人面前演讲。
+偏见|تحيز|prejudice|不公正、不全面的看法|رأي غير منصف ولا كامل|an unfair and incomplete view|认为女生学不好数学，是一种没有根据的____。

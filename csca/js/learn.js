@@ -215,18 +215,19 @@
     if (lv === 'int' && x.raw != null && x.raw > 0.75) td = 3;
     const pool = BANK.filter(q => q.l === l.id && !session.seen[q.id]);
     const unseen = pool.filter(q => !d.ans[q.id]);
+    if (lv === 'ready' && Math.random() < 0.3) td = 4; // a challenge now and then for students who are ready
     const byD = dd => (unseen.length ? unseen : pool).filter(q => (q.d || 2) === dd);
-    let cand = byD(td); if (!cand.length) cand = byD(td === 3 ? 2 : td + 1); if (!cand.length) cand = byD(td === 1 ? 2 : td - 1); if (!cand.length) cand = unseen.length ? unseen : pool;
+    let cand = byD(td); if (!cand.length) cand = byD(td >= 3 ? td - 1 : td + 1); if (!cand.length) cand = byD(td === 1 ? 2 : td - 1); if (!cand.length) cand = unseen.length ? unseen : pool;
     if (!cand.length) return null;
     // prefer real exam questions at the top levels
     if (td >= 2) { const ex = cand.filter(q => q.src && q.src.k !== 'trial'); if (ex.length) cand = ex; }
     const q = cand[Math.floor(Math.random() * cand.length)];
     session.per[l.id] = (session.per[l.id] || 0) + 1;
-    const pct = Math.round(x.m * 100), title = M().L(l.title), dn = [, T('سهل', 'easy', '简单'), T('متوسط', 'medium', '中等'), T('صعب', 'hard', '较难')][q.d || 2];
+    const pct = Math.round(x.m * 100), title = M().L(l.title), dn = [, T('سهل', 'easy', '简单'), T('متوسط', 'medium', '中等'), T('صعب', 'hard', '较难'), T('من مستوى التحدي', 'challenge', '挑战')][q.d || 2];
     let reason, kind;
     if (x.n === 0) { kind = 'new'; reason = T('موضوع لم تتدرّب عليه بعد: «' + title + '». نبدأ بسؤال ' + dn + ' لقياس مستواك فيه.', 'A topic you have not practised yet: “' + title + '”. Starting with an ' + dn + ' question to measure your level.', '你还没练过的主题：「' + title + '」。先用一道' + dn + '题测一测。'); }
     else if (levelIndex(lv) <= 1) { kind = 'weak'; reason = T('إتقانك في «' + title + '» حوالي ' + pct + '% (' + levelName(lv) + '). سؤال ' + dn + ' لتثبيت الأساس قبل رفع الصعوبة.', 'Your mastery of “' + title + '” is about ' + pct + '% (' + levelName(lv) + '). An ' + dn + ' question to build the base before raising difficulty.', '你在「' + title + '」的掌握度约 ' + pct + '%（' + levelName(lv) + '）。先做一道' + dn + '题打好基础。'); }
-    else if (td === 3) { kind = 'stretch'; reason = T('أداؤك جيد في «' + title + '» (' + pct + '%). سؤال صعب من مستوى الاختبار لترفع مستواك.', 'You are doing well in “' + title + '” (' + pct + '%). A hard, exam-level question to push further.', '你在「' + title + '」表现不错（' + pct + '%）。来一道考试难度的题。'); }
+    else if (td >= 3) { kind = 'stretch'; reason = T('أداؤك جيد في «' + title + '» (' + pct + '%). سؤال صعب من مستوى الاختبار لترفع مستواك.', 'You are doing well in “' + title + '” (' + pct + '%). A hard, exam-level question to push further.', '你在「' + title + '」表现不错（' + pct + '%）。来一道考试难度的题。'); }
     else { kind = 'weak'; reason = T('«' + title + '» من أكثر المواضيع التي تحتاج تدريبًا الآن (إتقان ' + pct + '%، مستوى ' + levelName(lv) + ').', '“' + title + '” is one of the topics that needs practice most right now (' + pct + '% mastery, ' + levelName(lv) + ').', '「' + title + '」是你现在最需要练习的主题之一（掌握度 ' + pct + '%，' + levelName(lv) + '）。'); }
     return { q, kind, reason, lesson: l, level: lv };
   }
@@ -300,5 +301,5 @@
     return o;
   }
 
-  window.MEEP_ENGINE = { SRS, LEVELS, LV_NAME, EXPECT_MS, ensure, mastery, readiness, subjectLevel, levelName, levelIndex, weightOf, lessonsOf, lessonItems, lessonOfId, diffOf, CAUSES, cause, causeOf, onSkip, retention, onAnswer, carryOver, nbList, dueCount, nbSet, nbRemove, isSaved, toggleSave, savedIds, isLessonSaved, toggleLesson, note, setNote, next, recommendations, today, goal, setGoal, weekKey, weeklySet, weekStats, BADGES, checkBadges, merge, dayKey, hash };
+  window.MEEP_ENGINE = { SRS, LEVELS, LV_NAME, EXPECT_MS, ensure, mastery, readiness, subjectLevel, levelName, levelIndex, weightOf, lessonsOf, lessonItems, lessonOfId, diffOf, CAUSES, cause, numOf, causeOf, onSkip, retention, onAnswer, carryOver, nbList, dueCount, nbSet, nbRemove, isSaved, toggleSave, savedIds, isLessonSaved, toggleLesson, note, setNote, next, recommendations, today, goal, setGoal, weekKey, weeklySet, weekStats, BADGES, checkBadges, merge, dayKey, hash };
 })();

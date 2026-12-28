@@ -12,7 +12,7 @@
   const reg = q => { M().QBY[q.id] = q; return q; }, sh = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const go = (ids, back) => { M().setSession(ids); location.hash = '#/practice?ids=1&n=' + ids.length + '&t=' + Date.now().toString(36) + (back ? '&back=' + encodeURIComponent(back) : ''); };
   const tabs = (route, s) => '<div class="chips cx-sub">' + SUBS.map(x => '<a class="chip' + (x === s ? ' on' : '') + '" href="#/' + route + (route.includes('?') ? '&' : '?') + 's=' + x + '" style="text-decoration:none">' + esc(name(x)) + '</a>').join('') + '</div>';
-  const subj = p => SUBS.includes(p.get('s')) ? p.get('s') : U().mySubjects()[0], secs = qs => qs.reduce((a, q) => a + (q.gen ? q.gen.secs : (E().EXPECT_MS[q.s] || 75000) / 1000), 0);
+  const subj = p => SUBS.includes(p.get('s')) ? p.get('s') : U().mySubjects()[0], secs = qs => qs.reduce((a, q) => a + ((q.gen && q.gen.secs) || q.sc || (E().EXPECT_MS[q.s] || 75000) / 1000), 0);
   const tex = f => /\$/.test(f) ? f : '$' + f + '$';
 
   /* ================================================================ causes of mistakes */

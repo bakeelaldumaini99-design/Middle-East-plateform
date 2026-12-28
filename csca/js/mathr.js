@@ -65,6 +65,12 @@
   const RAW_CMDS = ['text', 'mathrm', 'u', 'unit', 'ce', 'chem', 'mathbb'];
   const TEXT_AR = { 'or': 'أو', 'and': 'و', 'if': 'إذا', 'for': 'لكل', 'where': 'حيث', 'otherwise': 'غير ذلك' };
   const TEXT_ZH = { 'or': '或', 'and': '且', 'if': '若', 'for': '对', 'where': '其中', 'otherwise': '否则' };
+  /* words that stand inside a law */
+  const PHR = {}; ('sufficient for|كافٍ لـ|是…的充分条件;(proper)|(الفعلية)|（真子集）;increasing|متزايدة|单调递增;decreasing|متناقصة|单调递减;purely imaginary|تخيلي صرف|纯虚数;two points|نقطتان|两个交点;tangent|تماس|相切;const|ثابت|常数;(same axis)|(المحور نفسه)|（同轴）;(same belt)|(السير نفسه)|（同一皮带）;' +
+    'dense|كثيفة|密;sparse|متباعدة|疏;opposes|يعاكس|反向;new substance|مادة جديدة|新物质;chemical|تغير كيميائي|化学变化;one formula|صيغة واحدة|一种化学式;pure|مادة نقية|纯净物;oxidation numbers|أعداد الأكسدة|化合价;oxidation number|عدد الأكسدة|化合价;oxidised|تأكسد|被氧化;loses|يفقد|失去;' +
+    'uniform and stable|متجانس وثابت|均一稳定;solution|محلول|溶液;yellow|أصفر|黄色;violet|بنفسجي|紫色;green|أخضر|绿色;phenolphthalein: red when|الفينولفثالين يحمرّ عند|酚酞变红：;upward displacement of air|الجمع بإزاحة الهواء إلى أعلى|向上排空气法;outer electrons|إلكترونات المدار الخارجي|最外层电子数;outer|الخارجية|最外层;group|المجموعة|族;period|الدورة|周期;shells|عدد المدارات|电子层数;larger|أكبر|增大;' +
+    'system opposes the change|النظام يقاوم التغيير|体系减弱改变;ionic + covalent|أيونية وتساهمية|离子键＋共价键;negative pole: oxidation|القطب السالب: أكسدة|负极：氧化;broken|المكسورة|断键;formed|المتكونة|成键;acid|الحمض|酸;water|الماء|水;difference in property|اختلاف الخاصية|性质差异;method|طريقة الفصل|分离方法').split(';').forEach(x => { const a = x.split('|'); PHR[a[0]] = { ar: a[1], zh: a[2] }; });
+  const phrase = (s, l) => { const p = PHR[s.trim()]; return p && p[l] || null; };
   /* ---------- tokenizer ---------- */
   function tokenize(src) {
     src = src.replace(/\\not\s*\\(subseteq|subset|in|equiv)(?![a-zA-Z])/g, (m, x) => ({ subseteq: '\\nsubseteq', subset: '\\nsubset', 'in': '\\notin', equiv: '\\ne' })[x]);
@@ -249,7 +255,7 @@
         case 'paren': return '<span class="m-p">' + esc(n.v) + '</span>';
         case 'txt': return n.v ? '<span class="m-t">' + esc(n.v) + '</span>' : '';
         case 'text': {
-          let s = n.v;
+          let s = phrase(n.v, o.lang) || n.v;
           const dict = o.lang === 'ar' ? TEXT_AR : o.lang === 'zh' ? TEXT_ZH : null;
           if (dict) s = s.replace(/[A-Za-z]+/g, w => dict[w] || w);
           return '<span class="m-t' + (o.lang === 'ar' ? ' ar' : '') + '"> ' + esc(s.trim()) + ' </span>';
@@ -282,10 +288,51 @@
     return r(tree);
   }
 
+  /* ---------- KaTeX ----------
+     Equations are typeset by KaTeX, left to right in every language, the way they appear in the test. The library is
+     fetched once, when the first equation is shown; until then (or offline without it) the renderer above draws the same
+     equation left to right. o.sym === 'ar' keeps the Arabic school notation (right to left) for students who choose it. */
+  const FNX = { cot: 1, sec: 1, csc: 1, sin: 1, cos: 1, tan: 1, log: 1, lg: 1, ln: 1, lim: 1, max: 1, min: 1, arcsin: 1, arccos: 1, arctan: 1, exp: 1, det: 1 };
+  const unitTex = u => '\\,\\mathrm{' + u.replace(/°\s?C/g, '^{\\circ}C').replace(/°/g, '^{\\circ}').replace(/Ω|\\Omega/g, '\\Omega{}').replace(/μ|µ|\\mu(?![a-z])/g, '\\mu{}').replace(/\*|·/g, '{\\cdot}').replace(/²/g, '^{2}').replace(/³/g, '^{3}').replace(/⁻¹/g, '^{-1}').replace(/\^(-?\d+)/g, '^{$1}').replace(/%/g, '\\%').replace(/ /g, '\\ ') + '}';
+  function braces(s, i) { let d = 1, k = i + 1; while (k < s.length && d) { if (s[k] === '{') d++; else if (s[k] === '}') d--; k++; } return k; }
+  function toTex(src, o) {
+    const dict = o.lang === 'ar' ? TEXT_AR : o.lang === 'zh' ? TEXT_ZH : null; let s = String(src), out = '', i = 0;
+    while (i < s.length) {
+      if (s[i] === '\\') {
+        const m = /^\\([a-zA-Z]+|[^a-zA-Z])/.exec(s.slice(i)); if (!m) { i++; continue; } const n = m[1], j = i + m[0].length;
+        if ((n === 'u' || n === 'unit' || n === 'chem' || n === 'text' || n === 'abs') && s[j] === '{') {
+          const k = braces(s, j), x = s.slice(j + 1, k - 1); i = k;
+          out += n === 'chem' ? '\\ce{' + x + '}' : n === 'abs' ? '\\left|' + toTex(x, o) + '\\right|' : n === 'text' ? '\\text{ ' + (phrase(x, o.lang) || (dict ? x.replace(/[A-Za-z]+/g, w => dict[w] || w) : x)).trim().replace(/([_%#&])/g, '\\$1') + ' }' : unitTex(x); continue;
+        }
+        if (n === 'ce' && s[j] === '{') { const k = braces(s, j); out += '\\ce' + s.slice(j, k); i = k; continue; }
+        out += n === 'deg' || n === 'degree' ? '^{\\circ}' : n === 'cases' ? '' : m[0]; i = j; continue;
+      }
+      if (/[a-zA-Z]/.test(s[i])) { let j = i; while (j < s.length && /[a-zA-Z]/.test(s[j])) j++; const w = s.slice(i, j), f = Object.keys(FNX).sort((a, b) => b.length - a.length).find(x => w === x); out += f ? '\\' + f + ' ' : w.length > 3 ? '\\text{' + w + '}' : w; i = j; continue; }
+      const c = s[i], two = s.substr(i, 2); if (s.substr(i, 3) === '<=>') { out += '\\Leftrightarrow '; i += 3; continue; }
+      if (two === '<=') { out += '\\le '; i += 2; continue; } if (two === '>=') { out += '\\ge '; i += 2; continue; } if (two === '!=') { out += '\\ne '; i += 2; continue; } if (two === '->') { out += '\\to '; i += 2; continue; }
+      if (/[\u4e00-\u9fff\u0600-\u06ff]/.test(c)) { let j = i; while (j < s.length && /[\u4e00-\u9fff\u0600-\u06ff\u3000-\u303f\uff00-\uffef ]/.test(s[j])) j++; out += '\\text{' + s.slice(i, j) + '}'; i = j; continue; }
+      out += c === '*' ? '\\times ' : c === '%' ? '\\%' : c === '#' ? '\\#' : c === '&' ? '\\&' : c === '°' ? '^{\\circ}' : c; i++;
+    }
+    return out;
+  }
+  let kState = 0; const cache = new Map();
+  function kLoad() {
+    if (kState || typeof document === 'undefined' || !document.head || !document.head.appendChild) return; kState = 1;
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'vendor/katex/katex.css'; document.head.appendChild(css);
+    const js = document.createElement('script'); js.src = 'vendor/katex/katex.js'; js.async = true; js.onload = () => { kState = 2; upgrade(document); }; js.onerror = () => { js.remove(); kState = 0; }; document.head.appendChild(js);
+  }
+  const attr = s => esc(s).replace(/"/g, '&quot;');
+  function kHTML(tex) {
+    if (cache.has(tex)) return cache.get(tex); let h = null;
+    try { h = global.katex.renderToString(tex, { throwOnError: true, strict: false, output: 'htmlAndMathml', trust: false }); } catch (e) { h = null; }
+    if (cache.size > 4000) cache.clear(); cache.set(tex, h); return h;
+  }
+  function upgrade(root) { root.querySelectorAll('.kx[data-t]').forEach(el => { const h = kHTML(el.getAttribute('data-t')); if (h) { el.innerHTML = h; el.removeAttribute('data-t'); } }); }
   function renderMath(src, o) {
-    o = o || {};
-    const html = render(parse(tokenize(src)), o);
-    return '<span class="m" dir="' + (o.lang === 'ar' ? 'rtl' : 'ltr') + '">' + html + '</span>';
+    o = Object.assign({ sym: API.sym }, o || {}); const plain = (l, d) => '<span class="m" dir="' + d + '">' + render(parse(tokenize(src)), Object.assign({}, o, { lang: l })) + '</span>';
+    if (o.lang === 'ar' && o.sym === 'ar') return plain('ar', 'rtl');
+    const tex = toTex(src, o); if (global.katex) { const h = kHTML(tex); return h ? '<span class="kx" dir="ltr">' + h + '</span>' : plain('en', 'ltr'); }
+    kLoad(); return '<span class="kx" dir="ltr" data-t="' + attr(tex) + '">' + plain('en', 'ltr') + '</span>';
   }
 
   /* Renders a string containing $math$ segments and **bold** */
@@ -296,10 +343,13 @@
     return parts.map(seg => {
       if (seg.length > 1 && seg[0] === '$' && seg[seg.length - 1] === '$') return renderMath(seg.slice(1, -1), o);
       let s = esc(seg).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
-      if (o.lang === 'ar' && o.digits === 'ea') s = s.replace(/(^|[^A-Za-z#&])([0-9]+(?:\.[0-9]+)?)/g, (m, a, d) => a + toEA(d));
+      if (o.lang === 'ar' && o.digits === 'ea' && (o.sym || API.sym) === 'ar') s = s.replace(/(^|[^A-Za-z#&])([0-9]+(?:\.[0-9]+)?)/g, (m, a, d) => a + toEA(d));
+      // Chinese words inside an Arabic sentence keep their own direction and order
+      if (o.lang === 'ar' && /[\u4e00-\u9fff]/.test(s)) s = s.replace(/[“《（①-⑳]?[\u4e00-\u9fff](?:[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef①-⑳0-9“”…—_ ]*[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef①-⑳”_])?/g, '<bdi class="zh" lang="zh" dir="ltr">$&</bdi>');
       return s;
     }).join('');
   }
 
-  global.MathR = { renderMath, renderText, toEA, MAPS, UNITS_AR };
+  const API = { renderMath, renderText, toEA, toTex, MAPS, UNITS_AR, sym: 'intl' };
+  global.MathR = API;
 })(window);

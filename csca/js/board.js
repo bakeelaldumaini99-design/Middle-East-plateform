@@ -28,7 +28,10 @@
     if (q.s === 'math') { try { const e = V.findEq(t).find(z => z.vars.length === 1 && z.n.k === 'rel'), r = e && /solve|root|inequalit|solution/i.test(q.q.en || '') ? V.solveEq(e) : null; if (r && op.some((o, i) => i === q.a && same(o, r.tex))) return { eq: r }; } catch (e) { } } return null;
   }
   const same = (a, b) => { const f = s => String(s).replace(/\$|\\ |\s|\\left|\\right|\\,|x_\d=|x=|x\\in/g, ''); return f(a) === f(b); };
+  /* a bank question keeps only the name of its pattern: its law, givens and steps are rebuilt from the id */
+  const full = q => { if (!q.gen || q.gen.o) return q; if (q._f === undefined) { let z = null; try { z = /^F-/.test(q.id) ? window.MEEP_FORMS.byId(q.id) : /^S-/.test(q.id) ? S.byId(q.id) : null; } catch (e) { } q._f = z ? Object.assign({}, q, { gen: z.gen }) : null; } return q._f || q; };
   function lines(q, l) {
+    q = full(q);
     const c = C().of(q), out = [], add = (r, t, x) => { t = String(t || '').trim(); if (t) out.push(Object.assign({ r, t }, x)); }, w = q._w === undefined ? (q._w = worked(q, c)) : q._w, g = q.gen && q.gen.given ? q.gen : null;
     const law = w && w.b ? w.b.t.R : null, stem = q.q[l] || q.q.en || q.q.ar || '', U = S.U;
     if (g && g.given.length) g.given.forEach(x => add('given', x.n[l] + ': $' + x.sym + '=' + x.t + '$', { x: x.x })); else if (law) law.keys.filter(k => k !== w.b.ask).forEach(k => { const v = law.v[k], z = w.b.vals[k]; add('given', (v.const ? '' : v.n[l] + ': ') + '$' + v.sym + '=' + (z ? (S.dec(z.x, 6) || z.x) + U(z.u) : S.show(law.consts[k], v.mode) + U(v.u)) + '$', { x: z ? z.x : law.consts[k] }); });
@@ -80,6 +83,7 @@
   /* ---------- the board */
   window.MEEP_QXP = Object.assign(window.MEEP_QXP || {}, {
     board(box, q) {
+      q = full(q);
       let l = q._zh ? 'zh' : ui(), D = lines(q, l), i = 0, play = null, fill = false, pen = null, hist = []; const o0 = cfg(); let set = SETS[o0.set] ? o0.set : 'std';
       const Rm = s => M().R(s, q.s === 'chinese' ? 'none' : M().ctxOf(q)), rich = s => { const p = M().prefs(), was = p.lang; if (l === was) return Rm(s); return MathR.renderText(s, { lang: l, digits: l === 'ar' ? p.digits : 'la', ctx: l === 'ar' ? M().ctxOf(q) : 'none' }); };
       box._off = () => { stop(); };

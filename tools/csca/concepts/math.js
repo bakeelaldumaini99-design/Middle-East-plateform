@@ -237,6 +237,10 @@ module.exports = C => {
     ['اعتبار a² المقام تحت x دائمًا؛ وهو المقام الأكبر.', 'Taking a² as the number under x; it is the larger denominator.', '以为 a² 总在 x 下面，其实是较大的分母。'],
     ['المقام الأكبر يحدد المحور الذي عليه البؤرتان.', 'The larger denominator tells you which axis holds the foci.', '较大的分母决定焦点在哪条轴上。'], { k: ['s-ell'], last: 1 });
   /* solid geometry, probability */
+  C('m-solid', 'space', ['الإحداثيات والمتجهات في الفضاء', 'Coordinates and vectors in space', '空间直角坐标与向量'], ['|AB|=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}', '\\cos\\theta=\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|}'], /空间直角坐标|xOy|yOz|xOz/,
+    ['نقاط أو متجهات بثلاثة إحداثيات.', 'Points or vectors with three coordinates.', '出现三个坐标的点或向量。'],
+    ['نسيان الإحداثي الثالث.', 'Forgetting the third coordinate.', '漏掉竖坐标。'],
+    ['ضع أحد رؤوس الشكل عند نقطة الأصل وخذ الحرف وحدة.', 'Put one vertex at the origin and take the edge as 1.', '以一个顶点为原点，棱长取1。'], { k: ['space'], pre: ['m-vec.coord'] });
   C('m-solid', 'sphere', ['الكرة: الحجم والمساحة', 'Spheres', '球的体积与表面积'], ['V=\\frac{4}{3}\\pi R^3', 'S=4\\pi R^2'], /sphere|ball|球/i,
     ['كرة نصف قطرها معلوم، أو كرة تحيط بمكعب.', 'A sphere of known radius, or a sphere around a cube.', '已知半径的球，或正方体的外接球。'],
     ['الخلط بين قانون الحجم وقانون المساحة.', 'Mixing up the volume and surface-area formulas.', '混淆体积公式与表面积公式。'],
@@ -253,6 +257,31 @@ module.exports = C => {
     ['مجسم له قاعدتان متطابقتان.', 'A solid with two identical bases.', '有两个全等底面的几何体。'],
     ['حساب المساحة الجانبية وحدها عند طلب الكلية.', 'Giving the lateral area when the total is asked.', '求全面积时只算了侧面积。'],
     ['الحجم = مساحة القاعدة × الارتفاع مهما كان شكل القاعدة.', 'Volume is base area times height whatever the base shape.', '体积等于底面积乘高，与底面形状无关。'], { last: 1 });
+  /* derivatives (official syllabus: functions module) */
+  C('m-deriv', 'def', ['تعريف المشتقة ومعدل التغير', 'Definition of the derivative, rate of change', '导数的定义与变化率'], "f'(a)=\\lim_{h\\to 0}\\frac{f(a+h)-f(a)}{h}", /rate of change|\\lim|instantaneous|变化率|瞬时/i,
+    ['نهاية فيها فرق قيمتين للدالة مقسوم على زيادة، أو سؤال عن متوسط التغير أو السرعة اللحظية.', 'A limit with a difference of two values over a change, or an average rate or instantaneous velocity.', '出现函数值之差与增量之比的极限，或求平均变化率、瞬时速度。'],
+    ['إهمال معامل الزيادة داخل الدالة.', 'Ignoring the coefficient of the change inside the function.', '忽略函数内增量的系数。'],
+    ['اضرب المشتقة في معامل h.', 'Multiply the derivative by the coefficient of h.', '导数乘以h的系数。'], { k: ['d-def'], pre: ['m-func.eval'] });
+  C('m-deriv', 'tangent', ['المماس والمعنى الهندسي', 'Tangent and geometric meaning', '切线与几何意义'], ["k=f'(x_0)", "y-y_0=f'(x_0)(x-x_0)"], /tangent|切线/i,
+    ['كلمة مماس أو ميل منحنى عند نقطة.', 'The word tangent, or the slope of a curve at a point.', '出现“切线”或曲线在某点的斜率。'],
+    ['استعمال قيمة الدالة بدل المشتقة ميلًا للمماس.', 'Using the value of the function as the slope.', '把函数值当成斜率。'],
+    ['عوّض النقطة في الخيارات ثم قارن الميل.', 'Put the point into the options, then compare slopes.', '先代点再比较斜率。'], { k: ['d-tan'], pre: ['m-deriv.rules', 'm-line.forms'] });
+  C('m-deriv', 'opt', ['أكبر قيمة وأصغر قيمة وتطبيقات', 'Greatest and least values', '最值及应用'], "f'(x)=0", /greatest|least value|volume greatest|最大值|最小值|最大面积|容积/i,
+    ['فترة مغلقة مع كلمة أكبر أو أصغر، أو مسألة تصميم بأكبر مساحة أو حجم.', 'A closed interval with greatest or least, or a design problem.', '闭区间求最值，或面积、体积最大问题。'],
+    ['نسيان قيم الدالة عند طرفي الفترة.', 'Forgetting the ends of the interval.', '忘记端点的函数值。'],
+    ['احسب عند جذور المشتقة والطرفين فقط وقارن.', 'Work out the values at the critical points and the ends only.', '只算驻点和端点再比较。'], { k: ['d-opt'], pre: ['m-deriv.mono'] });
+  C('m-deriv', 'mono', ['التزايد والتناقص والقيم المحلية', 'Monotonicity and local extremes', '单调性与极值'], ["f'(x)>0\\Rightarrow\\text{increasing}", "f'(x)<0\\Rightarrow\\text{decreasing}"], /increases|decreases|local|extreme|递增|递减|极值|极大/i,
+    ['سؤال عن فترات التزايد أو التناقص أو عن قيمة عظمى محلية.', 'Asked for intervals of increase or decrease, or a local maximum.', '求单调区间或极值。'],
+    ['الخلط بين موضع القيمة القصوى وقيمتها.', 'Mixing up where the extreme is and its value.', '混淆极值点与极值。'],
+    ['إشارة أكبر حد تحدد سلوك الطرفين.', 'The sign of the leading term decides the ends.', '首项符号决定两端走势。'], { k: ['d-mono'], pre: ['m-deriv.rules', 'm-func.mono'] });
+  C('m-deriv', 'rules', ['قواعد الاشتقاق', 'Rules of differentiation', '求导法则'], ["(x^n)'=nx^{n-1}", "(uv)'=u'v+uv'", "(\\sin x)'=\\cos x", "(\\ln x)'=\\frac{1}{x}"], null,
+    ["يُطلب $f'(x)$ أو قيمتها عند عدد.", "You are asked for $f'(x)$ or its value.", "求 $f'(x)$ 或其值。"],
+    ['نسيان إنقاص الأس أو إبقاء الثابت.', 'Forgetting to lower the power, or keeping the constant.', '忘记指数减1或保留常数项。'],
+    ['قارن الحد الأول والأخير فقط مع الخيارات.', 'Compare only the first and last terms with the options.', '只比较首末两项。'], { k: ['d-rules'], pre: ['m-deriv.def'], last: 1 });
+  C('m-prob', 'normal', ['التوزيع الطبيعي', 'Normal distribution', '正态分布'], ['X\\sim N(\\mu,\\sigma^2)', 'P(X>\\mu+a)=P(X<\\mu-a)'], /normal distribution|\\sim N\(|正态/i,
+    ['رمز $N(\\mu,\\sigma^2)$ أو كلمة التوزيع الطبيعي.', 'The symbol $N(\\mu,\\sigma^2)$ or the words normal distribution.', '出现 $N(\\mu,\\sigma^2)$ 或“正态分布”。'],
+    ['اعتبار العدد الثاني انحرافًا معياريًا وهو التباين.', 'Taking the second number as the standard deviation; it is the variance.', '把第二个参数当作标准差，它是方差。'],
+    ['ارسم الجرس وضع المتوسط في الوسط ثم استعمل التماثل.', 'Sketch the bell, put the mean in the middle and use symmetry.', '画钟形曲线，利用对称性。'], { k: ['normal'], pre: ['m-prob.stat'] });
   C('m-prob', 'stat', ['المتوسط والتباين والوسيط', 'Mean, variance and median', '平均数、方差与中位数'], ['\\bar x=\\frac{1}{n}\\sum x_i', 's^2=\\frac{1}{n}\\sum(x_i-\\bar x)^2'], /mean|average|variance|median|standard deviation|平均|方差|中位数|标准差/i,
     ['قائمة بيانات ويُطلب متوسط أو تباين أو وسيط.', 'A list of data, asked for its mean, variance or median.', '给出一组数据，求平均数、方差或中位数。'],
     ['نسيان ترتيب البيانات قبل أخذ الوسيط.', 'Forgetting to sort the data before taking the median.', '求中位数前没有先排序。'],

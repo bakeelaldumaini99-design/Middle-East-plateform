@@ -1,31 +1,32 @@
 {
-  "source": "csca/js/bank + QGEN.build() — the same questions the CSCA Academy loads",
-  "total": 4340,
-  "curated": 2541,
-  "generated": 1799,
-  "explained": 4340,
+  "source": "csca/data — unique approved questions of the CSCA Academy bank, without repeated copies",
+  "total": 10033,
+  "curated": 2496,
+  "generated": 7537,
+  "explained": 10033,
   "bySubject": {
-    "chinese": 560,
-    "math": 2200,
-    "physics": 900,
-    "chemistry": 680
+    "chinese": 2033,
+    "math": 3500,
+    "physics": 2500,
+    "chemistry": 2000
   },
   "byKind": {
     "official": 127,
-    "recalled": 795,
+    "recalled": 787,
     "mock": 48,
-    "book": 860,
-    "trial": 2510
+    "book": 849,
+    "trial": 8222
   },
   "byDifficulty": {
-    "1": 2775,
-    "2": 1424,
-    "3": 141
+    "1": 2978,
+    "2": 4015,
+    "3": 2530,
+    "4": 510
   },
   "papers": 21,
-  "paperQuestions": 970,
-  "units": 22,
-  "lessons": 57,
+  "paperQuestions": 962,
+  "units": 23,
+  "lessons": 59,
   "simulations": 75,
   "glossaryTerms": 200,
   "languages": [
@@ -37,26 +38,26 @@
   "subjects": {
     "math": {
       "units": 6,
-      "lessons": 14,
-      "questions": 2200,
-      "simulations": 13
+      "lessons": 15,
+      "questions": 3500,
+      "simulations": 14
     },
     "physics": {
       "units": 5,
       "lessons": 18,
-      "questions": 900,
+      "questions": 2500,
       "simulations": 18
     },
     "chemistry": {
-      "units": 5,
-      "lessons": 16,
-      "questions": 680,
+      "units": 6,
+      "lessons": 17,
+      "questions": 2000,
       "simulations": 16
     },
     "chinese": {
       "units": 6,
       "lessons": 9,
-      "questions": 560,
+      "questions": 2033,
       "simulations": 9
     }
   }

@@ -185,6 +185,10 @@ module.exports = C => {
     ['يُسأل عن نوع الروابط في مادة.', 'You are asked which bonds a substance contains.', '问物质中含有哪种化学键。'],
     ['نسيان الروابط التساهمية داخل الأيون مثل OH⁻ وNH₄⁺.', 'Forgetting the covalent bonds inside ions such as OH⁻ and NH₄⁺.', '忘记 OH⁻、NH₄⁺ 内部有共价键。'],
     ['فلز + لافلز ← أيونية؛ أيون مكوّن من عدة ذرات ← النوعان معًا.', 'Metal plus non-metal is ionic; a polyatomic ion means both.', '金属加非金属为离子键，含原子团则两种都有。'], { last: 1 });
+  C('c-mole', 'gas', ['معادلة الغاز المثالي', 'The ideal gas equation', '理想气体状态方程'], 'pV=nRT', /pV ?= ?nRT|理想气体状态方程/i,
+    ['ضغط وحجم ودرجة حرارة لغاز ليس في الظروف القياسية.', 'Pressure, volume and temperature of a gas not at STP.', '非标准状况下给出压强、体积和温度。'],
+    ['استعمال درجة الحرارة المئوية بدل المطلقة.', 'Using Celsius instead of kelvin.', '用摄氏温度代替热力学温度。'],
+    ['حوّل إلى كلفن أولًا ثم اختصر المقادير الثابتة.', 'Convert to kelvin first, then cancel what is constant.', '先化为开尔文，再约去不变量。'], { k: ['gas'], pre: ['c-mole.avogadro'] });
   C('c-mole', 'mixture', ['حسابات المخاليط وفرق الكتلة', 'Mixtures and mass difference', '混合物与差量法'], '\\ce{CuO + CO -> Cu + CO2}', /mixture|remaining|mass fraction|excess|混合物|剩余|差量/i,
     ['كتلة قبل التفاعل وبعده، أو مادة زائدة.', 'A mass before and after, or a reagent in excess.', '反应前后质量不同，或某反应物过量。'],
     ['استخدام كتلة المخلوط كأنها كتلة مادة واحدة.', 'Using the mixture’s mass as if it were one substance.', '把混合物质量当成一种物质的质量。'],
@@ -213,4 +217,21 @@ module.exports = C => {
     ['تفاعل ماص أو طارد، أو قيمة ‎ΔH.', 'An endothermic or exothermic reaction, or a ΔH value.', '吸热、放热反应或 ΔH 的计算。'],
     ['إشارة ‎ΔH: السالبة تعني طاردًا.', 'The sign of ΔH: negative means exothermic.', 'ΔH 的符号：负为放热。'],
     ['كسر الروابط يمتص، وتكوينها يعطي.', 'Breaking bonds absorbs, forming bonds releases.', '断键吸热，成键放热。'], { last: 1 });
+  /* experiments and applications (official syllabus module 4) */
+  C('c-lab', 'safety', ['الأمان في المختبر', 'Laboratory safety', '实验安全'], '\\text{acid}\\to\\text{water}', /safety|dilute concentrated|安全|稀释/i,
+    ['عبارات عن سلوك صحيح أو خاطئ في المختبر.', 'Statements about right or wrong behaviour in the laboratory.', '判断实验操作是否正确安全。'],
+    ['صب الماء في الحمض المركز.', 'Pouring water into concentrated acid.', '把水倒入浓酸。'],
+    ['ابحث عن الخيار الذي يعرّض شخصًا للخطر.', 'Look for the option that puts someone in danger.', '找出会造成危险的选项。'], { k: ['l-safe'] });
+  C('c-lab', 'gas', ['تحضير الغازات والتعرف عليها', 'Preparing and identifying gases', '气体的制备与检验'], ['\\ce{2H2O2 -> 2H2O + O2}', '\\ce{CaCO3 + 2HCl -> CaCl2 + H2O + CO2}'], /identified|usually made|检验|制取/i,
+    ['اسم غاز مع مواد أو مع اختبار.', 'The name of a gas with reagents or a test.', '给出气体与药品或检验方法。'],
+    ['الخلط بين اختبار الأكسجين واختبار الهيدروجين.', 'Mixing up the tests for oxygen and hydrogen.', '混淆氧气与氢气的检验。'],
+    ['اربط كل غاز بتغير واحد مميز.', 'Link each gas to one clear change.', '每种气体记住一个特征现象。'], { k: ['l-gas'], pre: ['c-nonmetal.collect'] });
+  C('c-lab', 'industry', ['عمليات صناعية', 'Industrial processes', '化工生产'], '\\ce{N2 + 3H2 <=> 2NH3}', /industr|工业|合成氨/i,
+    ['سؤال عن تصنيع مادة أو شروط الضغط والحرارة.', 'A question about manufacturing or its pressure and temperature.', '询问工业生产原理或条件。'],
+    ['الظن أن العامل الحفاز يزيد كمية الناتج عند الاتزان.', 'Thinking a catalyst gives more product at equilibrium.', '以为催化剂能提高平衡产量。'],
+    ['قارن عدد مولات الغاز في الطرفين لمعرفة أثر الضغط.', 'Compare moles of gas on the two sides to see the effect of pressure.', '比较两边气体分子数判断压强影响。'], { k: ['l-ind'], pre: ['c-rate.shift'] });
+  C('c-lab', 'separate', ['الفصل والتنقية', 'Separation and purification', '分离与提纯'], '\\text{difference in property}\\to\\text{method}', null,
+    ['خليط ومطلوب طريقة فصله.', 'A mixture and the method to separate it.', '给出混合物，选择分离方法。'],
+    ['استعمال الترشيح لمادة مذابة.', 'Filtering a dissolved substance.', '用过滤分离已溶解的物质。'],
+    ['حدّد الفرق بين المادتين أولًا.', 'Find the difference between the two first.', '先找两者性质差异。'], { k: ['l-sep'], pre: ['c-matter.pure'], last: 1 });
 };

@@ -15,7 +15,8 @@
     const C = CSCA.M, out = new Set();
     Object.values(C.units || {}).forEach(u => out.add(abs(u.f)));
     Object.values(C.chunks || {}).forEach(f => out.add(abs(f)));
-    [C.idx, C.concepts, C.match].forEach(f => f && out.add(abs(f)));
+    Object.values(C.units || {}).forEach(u => u.x && out.add(abs(u.x)));
+    [C.idx, C.concepts, C.match, C.mocks, C.quality, C.pass].forEach(f => f && out.add(abs(f)));
     document.querySelectorAll('script[src*="dist/"], link[href*="dist/"], script[src*="vendor/"]').forEach(x => out.add(x.src || x.href));
     return out;
   }

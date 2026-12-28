@@ -11,8 +11,25 @@
     ['zh', 'hanzi', () => T('اقرأه بالصينية', 'Read it in Chinese', '中文阅读'), ['zhread'], q => q.q && q.q.zh]
   ];
   window.MEEP_QXP = window.MEEP_QXP || {}; // panels register here: name → fn(box, q, card)
+  /* two hints before the answer: how to recognise the idea, then the law. They load with the first tap. */
+  window.MEEP_HINTS = function (card, q, foot) {
+    if (!window.CSCA || !CSCA.M.chunks.idea) return; const w = document.createElement('div'); w.className = 'hints no-print';
+    w.innerHTML = '<button type="button" class="hint-b" data-h="1">' + ic('bulb') + T('تلميح ١', 'Hint 1', '提示 1') + '</button><button type="button" class="hint-b" data-h="2">' + ic('sigma') + T('تلميح ٢', 'Hint 2', '提示 2') + '</button><div class="hint-o" aria-live="polite"></div>';
+    foot.appendChild(w); const out = w.querySelector('.hint-o');
+    w.querySelectorAll('.hint-b').forEach(b => b.onclick = () => { const k = b.dataset.h; card._hint = Math.max(card._hint || 0, +k); if (out.querySelector('[data-k="' + k + '"]')) { out.querySelector('[data-k="' + k + '"]').remove(); return; }
+      b.disabled = true; idea().then(I => I.load(q).then(() => { b.disabled = false; if (!w.isConnected || out.querySelector('[data-k="' + k + '"]')) return; const c = I.conceptOf(q), d = document.createElement('div'); d.dataset.k = k; d.className = 'hint'; const R = s => M().R(s, q.s === 'chinese' ? 'none' : M().ctxOf(q));
+        d.innerHTML = '<b>' + (k === '1' ? T('كيف تتعرّف على الفكرة', 'How to recognise the idea', '如何识别考点') : q.s === 'chinese' ? T('القاعدة', 'The rule', '规则') : T('القانون الذي تحتاجه', 'The law you need', '所需公式')) + '</b>' + (k === '1' ? '<p>' + (c && I.fits(I.info(q), c) ? R(M().L(c.r)) : T('اقرأ المطلوب أولًا، ثم اكتب المعطيات بوحداتها.', 'Read what is asked first, then list the givens with their units.', '先看所求，再列出已知量和单位。')) + '</p>' : I.lawHTML(q, I.info(q), c) + '<p>' + R(I.reason(q, I.info(q), c).slice(-1)[0] || '') + '</p>');
+        if (k === '1') out.prepend(d); else out.appendChild(d); })).catch(() => { b.disabled = false; M().toast(T('تعذّر التحميل. تحقّق من الاتصال.', 'Could not load. Check your connection.', '加载失败，请检查网络。')); }); });
+  };
+  const idea = () => CSCA.need({ ch: ['idea'] }).then(() => MEEP_IDEA);
+  /* the full solution replaces the short one as soon as its file arrives; a review list opens it on request */
+  function deep(card, q, foot, o) {
+    if (!CSCA.M.chunks.idea) return; const sol = foot.querySelector('.sol'); if (!sol) return;
+    const run = () => idea().then(I => I.load(q).then(() => { if (!sol.isConnected) return; const link = sol.querySelector('.idea-link'), w = document.createElement('div'); w.innerHTML = I.solution(q); const n = w.firstChild; if (link) n.appendChild(link); sol.replaceWith(n); if (o.bare) return; const d = document.createElement('div'); d.className = 'dna-w'; n.after(d); if (o.wrong) I.repair(q, d); I.dna(q, d, { used: o.chain }); })).catch(e => { console.error(e); });
+    if (!o.review) return run(); const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost sm no-print'; b.innerHTML = ic('steps') + ' ' + T('الشرح المفصّل وتدريب الفكرة', 'Full explanation and idea practice', '详细解析与考点练习'); b.onclick = () => { b.remove(); run(); }; sol.appendChild(b);
+  }
   window.MEEP_QX = function (card, q, foot, o) {
-    if (!foot || !window.CSCA) return;
+    if (!foot || !window.CSCA) return; o = o || {}; deep(card, q, foot, o); if (o.bare) return;
     const list = PANELS.filter(p => p[3].every(c => CSCA.M.chunks[c]) && (!p[4] || p[4](q))); if (!list.length) return;
     const w = document.createElement('div'); w.className = 'qx';
     w.innerHTML = '<div class="qx-bar" role="group" aria-label="' + T('أدوات الفكرة', 'Concept tools', '考点工具') + '">' + list.map(p => '<button type="button" class="qx-b" data-p="' + p[0] + '" aria-expanded="false">' + ic(p[1]) + '<span>' + p[2]() + '</span></button>').join('') + '</div><div class="qx-box" hidden></div>';

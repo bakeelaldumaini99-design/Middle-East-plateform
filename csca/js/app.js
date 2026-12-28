@@ -11,7 +11,8 @@
 
   /* ------------------------------------------------------------------ prefs */
   const PREF_KEY = 'meep:prefs';
-  const prefs = Object.assign({ lang: 'ar', digits: 'ea', theme: 'auto' }, safeGet(PREF_KEY) || {});
+  const prefs = Object.assign({ lang: 'ar', digits: 'ea', theme: 'auto', eq: 'intl' }, safeGet(PREF_KEY) || {});
+  if (window.MathR) MathR.sym = prefs.eq === 'ar' ? 'ar' : 'intl'; // equations left to right with international symbols, or the Arabic school notation
   /* ?lang=ar|en|zh (from the /en/ and /zh/ home pages): open in that language, remember it, then drop it from the address */
   (function () { try { const u = new URL(location.href), q = u.searchParams.get('lang'); if (q === 'ar' || q === 'en' || q === 'zh') { prefs.lang = q; safeSet(PREF_KEY, prefs); u.searchParams.delete('lang'); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) { } })();
   function safeGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -61,15 +62,7 @@
   const QBY = {};
   const DATA = (window.CSCA && CSCA.M) || { n: { subj: {}, lesson: {}, byExam: {}, paper: {} } };
   function addQuestions(arr) {
-    // some short Chinese stems omit the givens: append the formulas that appear in the English stem
-    arr.forEach(q => {
-      QBY[q.id] = q;
-      if (q.s === 'chinese' || !q.q || !q.q.zh || !q.q.en) return;
-      const miss = (q.q.en.match(/\$[^$]+\$/g) || []).filter(x => !q.q.zh.includes(x));
-      if (!miss.length) return;
-      const zh = q.q.zh.trim(), end = /[？?]$/.test(zh) ? '？' : '。';
-      q.q.zh = zh.replace(/[。？?.]$/, '') + '：' + miss.join('，') + end;
-    });
+    arr.forEach(q => { QBY[q.id] = q; });
     BANK.push(...arr); BANK.sort((a, b) => a._i - b._i);
   }
   if (window.CSCA) CSCA.onAdd(addQuestions);
@@ -78,8 +71,12 @@
     if (QBY[id]) return QBY[id].s;
     const m = /^T-(.+)-\d+$/.exec(id); if (m) { const l = CUR.lessonById[m[1]]; return l ? l.s : null; }
     const p = String(id).split('-')[0];
+    if ((p === 'S' || p === 'F') && /^[SF]-[mpcz]-/.test(id)) return { m: 'math', p: 'physics', c: 'chemistry', z: 'chinese' }[id[2]];
+    if (p === 'ZA') return 'chinese';
     return { M: 'math', MM: 'math', MB: 'math', P: 'physics', PO: 'physics', PB: 'physics', C: 'chemistry', Z: 'chinese' }[p] || null;
   }
+  /* questions built on the device have the same form of id as the studio questions of the bank */
+  function inBank(id) { return !!(QBY[id] || (window.MEEP_ENGINE && IDX && MEEP_ENGINE.lessonOfId(id))); }
   const EXAMS = window.EXAMS || {};
 
   /* ------------------------------------------------------------------- user data */
@@ -160,7 +157,7 @@
   function subjectStats(sid) {
     let a = 0, c = 0;
     Object.keys(D.ans).forEach(id => { if (subjOfId(id) === sid) { a++; c += D.ans[id][0]; } });
-    const qs = { length: ((DATA.n.subj || {})[sid] || {}).t || 0 };
+    const qs = { length: ((DATA.n.subj || {})[sid] || {}).u || 0 };
     const les = CUR.subjects.find(s => s.id === sid).units.flatMap(u => u.lessons);
     const ld = les.filter(l => D.les[l.id]).length;
     return { total: qs.length, attempted: a, correct: c, acc: a ? c / a : null, lessons: les.length, lessonsDone: ld };
@@ -358,7 +355,7 @@
     });
   }
 
-  function bankCounts() { const n = DATA.n; return { total: n.total || 0, exam: n.exam || 0, trial: n.trial || 0, sims: n.sims || 0, lessons: n.lessons || 0, words: n.words || 0, papers: n.papers || 0 }; }
+  function bankCounts() { const n = DATA.n; const u = n.uniq || n.total || 0, e = n.uexam || n.exam || 0; return { total: u, exam: e, trial: u - e, sims: n.sims || 0, lessons: n.lessons || 0, words: n.words || 0, papers: n.papers || 0 }; }
 
   /* ----------------------------------------------------------------- app shell */
   function renderShell() {
@@ -367,7 +364,7 @@
       ['subject/math', 'sigma', t('math'), 'math'], ['subject/physics', 'atom', t('physics'), 'physics'], ['subject/chemistry', 'flask', t('chemistry'), 'chemistry'], ['subject/chinese', 'hanzi', t('chinese'), 'chinese'],
       ['bank', 'layers', t('bank')], ['mocks', 'timer', t('mocks')], ['plan', 'calendar', t('plan')], ['progress', 'chart', t('progress')], ['settings', 'gear', t('settings')], ['about', 'info', t('about')]
     ];
-    const cnt = s => N(((DATA.n.subj || {})[s] || {}).t || 0);
+    const cnt = s => N((x => x.u || x.t || 0)((DATA.n.subj || {})[s] || {}));
     $('#root').innerHTML = `
     <div class="shell">
       <aside class="side" id="side">
@@ -473,7 +470,7 @@
   let cleanup = null, routeSeq = 0;
   /* what each page needs from js/data.js before it can render */
   function needsFor(p0, parts, params) {
-    const s = params.get('s'), one = s && SUBJ[s] ? [s] : 'all', gen = a => (a || []).some(x => /^S-/.test(x)) ? ['studio'] : [], rs = k => { const x = safeGet(rk(k)); return gen(x && x.ids); };
+    const s = params.get('s'), one = s && SUBJ[s] ? [s] : 'all', gen = a => (a || []).some(x => /^[SF]-/.test(x) && !inBank(x)) ? ['studio'] : [], rs = k => { const x = safeGet(rk(k)); return gen(x && x.ids); };
     switch (p0) {
       case 'home': case 'mocks': case 'plan': case 'settings': case 'about': case 'courses': case 'course': case 'watch': case 'start': case 'learn': case 'week': return null;
       case 'admin': return { admin: true };
@@ -495,6 +492,7 @@
       case 'report': return { subj: s && SUBJ[s] ? [s] : 'all', ch: gen([].concat(...(D.mocks || []).map(m => m.ids || []))) };
       case 'studio': return { les: ['math'] };
       case 'freq': case 'concepts': return { ch: ['concepts'] };
+      case 'syllabus': case 'series': return { ch: ['series'] };
       case 'concept': { const l = CUR.lessonById[(parts[1] || '').split('.')[0]]; return l ? { units: [l.u], ch: ['concepts'], words: true } : { ch: ['concepts'] }; }
       case 'subject': return SUBJ[parts[1]] ? { subj: [parts[1]], les: [parts[1]] } : null;
       case 'lesson': { const l = CUR.lessonById[parts[1]]; return l ? { units: [l.u], les: [l.s], sims: true } : null; }
@@ -506,7 +504,7 @@
         return { subj: one, ch: rs('prac') };
       }
       case 'mock': return SUBJ[parts[1]] ? { subj: [parts[1]], ch: rs('mock') } : null;
-      case 'q': { if (/^S-/.test(parts[1] || '')) return { ch: ['concepts', 'studio'] }; const sj = subjOfId(parts[1]); return { subj: sj ? [sj] : 'all' }; }
+      case 'q': { if (/^[SF]-/.test(parts[1] || '') && !inBank(parts[1])) return { subj: [subjOfId(parts[1])], ch: ['concepts', 'studio'] }; const sj = subjOfId(parts[1]); return { subj: sj ? [sj] : 'all' }; }
       case 'progress': return { subj: 'all' };
       case 'words': return { words: true };
       case 'review': case 'tri': return { subj: one, les: one };
@@ -569,7 +567,7 @@
     const cls = ex.kind === 'official' || ex.kind === 'mock' ? 'off' : 'exam';
     return '<span class="pill ' + cls + '" title="' + esc(L(ex.note) || '') + '">★ ' + esc(label) + (s.n ? ' · ' + t('qNo') + ' ' + N(s.n) : '') + '</span>';
   }
-  function diffPill(q) { const d = q.d || 2; return '<span class="pill">' + ['', '●○○ ' + t('easy'), '●●○ ' + t('medium'), '●●● ' + t('hard')][d] + '</span>'; }
+  function diffPill(q) { const d = q.d || 2; return '<span class="pill" title="' + esc(T3('تقدير داخلي للصعوبة من المنصة، وليس تصنيفًا رسميًا', 'Our own estimate of difficulty, not an official rating', '平台内部难度评估，非官方')) + '">' + ['', '●○○ ' + t('easy'), '●●○ ' + t('medium'), '●●● ' + t('hard'), '◆ ' + T3('تحدٍّ', 'Challenge', '挑战')][d] + '</span>'; }
   function topicPill(q) { const l = CUR.lessonById[q.l]; return l ? '<a class="pill" href="#/lesson/' + l.id + '" style="text-decoration:none">' + esc(L(l.title)) + '</a>' : ''; }
 
   function optText(o, q) { return R(L(o), ctxOf(q)); }
@@ -583,6 +581,7 @@
     }
     let h = R(L(q.q), ctx);
     if (q.img) { const u = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(q.img) ? q.img : ''; h += '<img class="q-img" alt="' + (prefs.lang === 'ar' ? 'شكل السؤال' : prefs.lang === 'zh' ? '题目配图' : 'Figure for the question') + '"' + (u ? ' src="' + u + '"' : ' data-qimg="' + esc(q.id) + '" hidden') + '>'; if (!u) setTimeout(qImgs, 0); }
+    if (q.g && window.MEEP_GRAPH) h += '<div class="qg" dir="ltr">' + MEEP_GRAPH(q.g, prefs.lang) + '</div>';
     if (q.fig) h += '<div style="margin:12px 0;max-width:420px">' + (window.FIGS && FIGS[q.fig] ? FIGS[q.fig](prefs.lang) : '') + '</div>';
     if (prefs.lang !== 'en' && q.q.en && q.src && q.src.k !== 'trial') h += '<details class="lang-orig"><summary>' + (prefs.lang === 'ar' ? 'النص الأصلي (English)' : 'Original (English)') + '</summary><div dir="ltr">' + MathR.renderText(q.q.en, { lang: 'en', ctx }) + '</div></details>';
     return h;
@@ -637,14 +636,15 @@
       foot.innerHTML = solHTML(q); after(q, foot);
       return el;
     }
-    function after(q, foot) { if (q.gen && window.MEEP_STUDIO_EXTRA) { const s = $('.sol', foot); s && s.insertAdjacentHTML('beforeend', MEEP_STUDIO_EXTRA(q)); } if (window.MEEP_QX && !o.bare) MEEP_QX(el, q, foot, o); }
+    function after(q, foot) { if (window.MEEP_QX) MEEP_QX(el, q, foot, o); }
+    if (window.MEEP_HINTS) MEEP_HINTS(el, q, foot);
     let done = false;
     opts.forEach(b => b.onclick = () => {
       if (done) return; done = true;
       const i = +b.dataset.i, ok = i === q.a; el._sel = i;
       opts.forEach(x => x.disabled = true);
       b.classList.add(ok ? 'ok' : 'no', 'pick'); opts[q.a].classList.add('ok');
-      recordAnswer(q, ok, { sel: i, ms: Date.now() - t0, review: !!o.srs });
+      recordAnswer(q, ok, { sel: i, ms: Date.now() - t0, review: !!o.srs }); o.wrong = !ok;
       foot.innerHTML = '<div style="margin-top:14px"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? ICO('check') + ' ' + t('correct') : ICO('x') + ' ' + t('wrong')) + '</span></div>' + solHTML(q); after(q, foot);
       if (o.onAnswer) o.onAnswer(ok);
     });
@@ -950,7 +950,7 @@
           <select id="fy" aria-label="${T3b('السنة', 'Year', '年份')}"><option value="all">${T3b('كل السنوات', 'All years', '全部年份')}</option>${years.map(y => '<option value="' + y + '"' + (st.y === y ? ' selected' : '') + '>' + N(y) + '</option>').join('')}</select>
           <select id="fexam"><option value="all">${t('session')}: ${t('filterAll')}</option>${examKeys.map(k => '<option value="' + k + '" ' + (st.exam === k ? 'selected' : '') + '>' + esc(L(EXAMS[k].name)) + '</option>').join('')}</select>
           ${lessons.length ? '<select id="fl"><option value="all">' + t('topic') + ': ' + t('filterAll') + '</option>' + lessons.map(l => '<option value="' + l.id + '" ' + (st.l === l.id ? 'selected' : '') + '>' + esc(L(l.title)) + '</option>').join('') + '</select>' : ''}
-          <select id="fd"><option value="all">${t('difficulty')}: ${t('filterAll')}</option><option value="1" ${st.d === '1' ? 'selected' : ''}>${t('easy')}</option><option value="2" ${st.d === '2' ? 'selected' : ''}>${t('medium')}</option><option value="3" ${st.d === '3' ? 'selected' : ''}>${t('hard')}</option></select>
+          <select id="fd"><option value="all">${t('difficulty')}: ${t('filterAll')}</option><option value="1" ${st.d === '1' ? 'selected' : ''}>${t('easy')}</option><option value="2" ${st.d === '2' ? 'selected' : ''}>${t('medium')}</option><option value="3" ${st.d === '3' ? 'selected' : ''}>${t('hard')}</option><option value="4" ${st.d === '4' ? 'selected' : ''}>${T3('تحدٍّ', 'Challenge', '挑战')}</option></select>
           <span class="muted" style="margin-inline-start:auto">${N(list.length)} ${t('results')}</span>
           <a class="btn sm" id="pr" href="#">${t('practiceThese')}</a>
         </div>
@@ -1222,6 +1222,7 @@
       <div class="card" style="max-width:640px;display:grid;gap:18px">
         <div class="row" style="justify-content:space-between"><b>${t('language')}</b>${langPills()}</div>
         <div class="row" style="justify-content:space-between"><b>${t('digits')}</b><div class="seg" id="dg"><button data-v="ea" class="${prefs.digits === 'ea' ? 'on' : ''}">${t('digitsEA')}</button><button data-v="w" class="${prefs.digits === 'w' ? 'on' : ''}">${t('digitsW')}</button></div></div>
+        ${prefs.lang === 'ar' ? '<div class="row" style="justify-content:space-between"><b>كتابة المعادلات</b><div class="seg" id="eqd"><button data-v="intl" class="' + (prefs.eq !== 'ar' ? 'on' : '') + '">كما في الاختبار (x = 2)</button><button data-v="ar" class="' + (prefs.eq === 'ar' ? 'on' : '') + '">بالرموز العربية (س = ٢)</button></div></div>' : ''}
         <div class="row" style="justify-content:space-between"><b>${T3('حجم الخط', 'Text size', '字号')}</b><div class="seg" id="fsz">${SIZES.map(k => '<button data-v="' + k + '" class="' + ((prefs.fs || 1) === k ? 'on' : '') + '">' + N(Math.round(k * 100)) + '%</button>').join('')}</div></div>
         <div class="row" style="justify-content:space-between"><b>${t('theme')}</b><div class="seg" id="th">${['auto', 'light', 'dark'].map(k => '<button data-v="' + k + '" class="' + (prefs.theme === k ? 'on' : '') + '">' + t(k) + '</button>').join('')}</div></div>
         <div class="card" style="background:var(--card-2);box-shadow:none">${MathR.renderMath('f(x)=\\frac{2x^2-3}{\\sqrt{x+1}}, \\ \\sin^2 \\theta+\\cos^2 \\theta=1', { lang: prefs.lang, digits: prefs.digits, ctx: 'math' })}<br>${MathR.renderMath('v=v_0+at, \\ F=ma=60\\u{N}', { lang: prefs.lang, digits: prefs.digits, ctx: 'phys' })}</div>
@@ -1232,6 +1233,7 @@
       </div>`;
     if (window.MEEP_OFFLINE) MEEP_OFFLINE.card($('#offCard', v));
     bindLang(v);
+    $$('#eqd button', v).forEach(b => b.onclick = () => { prefs.eq = b.dataset.v; MathR.sym = prefs.eq; savePrefs(); vSettings(v); });
     $$('#dg button', v).forEach(b => b.onclick = () => { prefs.digits = b.dataset.v; savePrefs(); vSettings(v); });
     $$('#th button', v).forEach(b => b.onclick = () => { prefs.theme = b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
     $$('#fsz button', v).forEach(b => b.onclick = () => { prefs.fs = +b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });

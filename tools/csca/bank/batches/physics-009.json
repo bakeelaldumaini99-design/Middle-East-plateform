@@ -1,0 +1,12 @@
+{"batch":"physics-9","n":10,"q":[
+["F-p-force.spring-0-need1-1","2eea3d056f2f"],
+["F-p-force.balance-0-err0-1k","4b28aee5256c"],
+["F-p-newton.second-1-err1-1","83f420977ace"],
+["F-p-energy.theorem-1-rearr1-1","3db1bb2b9988"],
+["F-p-estat.work-0-false1-1","976fd1514401"],
+["F-p-force.friction-0-ratio1-1","d5b17cf718fe"],
+["S-p-newton.incline-0-1ll-012000","96c3fc4f7587"],
+["S-p-newton.units-1-no-012000","de1be3c9a5a1"],
+["S-p-force.resultant-0-nn-002000","9f6338b5671b"],
+["F-p-geo.reflect-0-case2-c","353749bb8d0a"]
+]}

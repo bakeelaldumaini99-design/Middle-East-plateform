@@ -16,7 +16,8 @@
           ] },
           { id: 'mu2', title: T('الدوال', 'Functions', '函数'), lessons: [
             { id: 'm-func', title: T('مفهوم الدالة وخواصها', 'Functions: concept & properties', '函数的概念与性质'), sim: 'grapher', kw: 'domain range even odd monotonic مجال مدى زوجية 定义域' },
-            { id: 'm-explog', title: T('الدوال الأسية واللوغاريتمية والقوى', 'Exponential, logarithmic & power functions', '指数函数、对数函数与幂函数'), sim: 'explog', kw: 'log exponential أسية لوغاريتم 指数 对数' }
+            { id: 'm-explog', title: T('الدوال الأسية واللوغاريتمية والقوى', 'Exponential, logarithmic & power functions', '指数函数、对数函数与幂函数'), sim: 'explog', kw: 'log exponential أسية لوغاريتم 指数 对数' },
+            { id: 'm-deriv', title: T('المشتقات وتطبيقاتها', 'Derivatives & applications', '导数及其应用'), sim: 'grapher', kw: 'derivative tangent slope maximum minimum rate مشتقة تفاضل مماس ميل قيمة عظمى 导数 切线 极值 最值' }
           ] },
           { id: 'mu3', title: T('حساب المثلثات', 'Trigonometry', '三角函数'), lessons: [
             { id: 'm-trig', title: T('الدوال المثلثية ورسومها', 'Trigonometric functions & graphs', '三角函数及其图像'), sim: 'unitcircle', kw: 'sin cos tan period جا جتا دورة 周期' },
@@ -105,6 +106,9 @@
           { id: 'cu5', title: T('الكيمياء العضوية', 'Organic chemistry', '有机化学'), lessons: [
             { id: 'c-org', title: T('الهيدروكربونات', 'Hydrocarbons', '烃'), sim: 'molecule', ctx: 'chem', kw: 'alkane alkene alkyne benzene ألكان ألكين بنزين 烷烃 苯' },
             { id: 'c-func', title: T('المركبات ذات المجموعات الوظيفية', 'Compounds with functional groups', '烃的衍生物'), sim: 'molecule', ctx: 'chem', kw: 'alcohol acid ester كحول حمض كربوكسيلي إستر 乙醇 乙酸 酯' }
+          ] },
+          { id: 'cu6', title: T('التجارب والتطبيقات', 'Experiments & applications', '化学实验与应用'), lessons: [
+            { id: 'c-lab', title: T('المختبر: الأمان والتحضير والفصل والصناعة', 'Laboratory: safety, preparation, separation, industry', '化学实验：安全、制备、分离与工业'), ctx: 'chem', kw: 'laboratory safety separation distillation filtration ammonia Haber مختبر أمان فصل تقطير ترشيح أمونيا 实验 安全 分离 蒸馏 合成氨' }
           ] }
         ]
       },

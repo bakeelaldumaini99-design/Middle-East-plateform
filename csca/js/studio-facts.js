@@ -12,7 +12,7 @@
   const LAB = [['[[يعمل|تعمل]] {who} في {lab}، [[وأمامه|وأمامها]] هذا السؤال:', '{who} is working in {lab} and has this question:', '{who}在{lab}做实验时遇到这个问题：']].concat(SC);
   const Q1 = [T3('أي مما يأتي من {c}؟|Which of these is {c}?|下列属于{c}的是'), T3('اختر من القائمة ما ينتمي إلى {c}.|From the list, choose {c}.|从下列选项中选出{c}。')], Q2 = [T3('أي مما يأتي ليس من {c}؟|Which of these is NOT {c}?|下列不属于{c}的是'), T3('ثلاثة خيارات من {c}. ما الخيار المختلف؟|Three options are {c}. Which one is different?|三项属于{c}，哪一项不同？')], Q3 = [T3('إلى أي صنف ينتمي {i}؟|What kind is {i}?|{i}属于哪一类？'), T3('{i} من:|{i} is|{i}属于')];
   const lead = (o, h, sc) => o.story ? h.tell(sc[o.seed % sc.length], h.who()) : null, jo = (a, b) => S.map(l => a ? a[l] + (l === 'zh' ? '' : ' ') + b[l] : b[l]);
-  const dot = t => S.map(l => t[l] + (/[.。؟?!]$/.test(t[l]) ? '' : l === 'zh' ? '。' : '.'));
+  const dot = t => S.map(l => t[l].trimEnd() + (/[.。؟?!]$/.test(t[l].trimEnd()) ? '' : l === 'zh' ? '。' : '.'));
 
   function F(cid, o) {
     const cats = {}, all = []; Object.keys(o.cats).forEach(k => { cats[k] = T3(o.cats[k]); (o.items[k] || []).forEach(s => all.push(Object.assign(sp(s), { k }))); });
@@ -22,7 +22,7 @@
     if (new Set(all.map(x => key(x.t))).size !== all.length) throw new Error(cid + ' repeated item');
     const reason = x => o.sent ? (x.w || T3(x.k === 'T' ? 'هذه العبارة صحيحة.|This statement is correct.|该说法正确。' : 'هذه العبارة خاطئة.|This statement is wrong.|该说法错误。')) : jo(put(T3('{i}: {c}.|{i}: {c}.|{i}：{c}。'), { i: x.t, c: cats[x.k] }), x.w || { ar: '', en: '', zh: '' });
     const look = t => all.find(x => key(opt(x)) === key(t));
-    S.tpl(cid, { name: o.name && T3(o.name), ctx: o.ctx, asks: asks.length, words: Math.max(1, Math.min(q1.length, 2)), story: 1, rev: asks.length > 1 ? a => (a + 1) % asks.length : null, make(r, op, h) {
+    S.tpl(cid, { F: { cats, all, rule: dot(rule), sent: o.sent, law: o.law }, name: o.name && T3(o.name), ctx: o.ctx, asks: asks.length, words: Math.max(1, Math.min(q1.length, 2)), story: 1, rev: asks.length > 1 ? a => (a + 1) % asks.length : null, make(r, op, h) {
       const a = asks[(op.ask || 0) % asks.length], w = op.word || 0; let right, wrong, stem, k, it;
       if (a === 'is') { const cand = ks.filter(z => of(z).length && all.length - of(z).length >= 3 && !(o.only && !o.only.includes(z))); k = o.sent ? 'T' : r.pick(cand); it = r.pick(of(k)); right = it; wrong = r.shuf(all.filter(x => x.k !== k)).slice(0, 3); stem = put(q1[w % q1.length], { c: cats[k] || {} }); }
       else if (a === 'not') { const cand = ks.filter(z => of(z).length >= 3 && all.length > of(z).length && !(o.only && !o.only.includes(z))); k = o.sent ? 'T' : r.pick(cand); if (of(k).length < 3) return null; right = r.pick(all.filter(x => x.k !== k)); wrong = r.shuf(of(k)).slice(0, 3); stem = put(q2[w % q2.length], { c: cats[k] || {} }); }
@@ -36,7 +36,7 @@
   function P(cid, o) {
     const rows = o.rows.map(([a, b, w]) => ({ a: sp(a), b: sp(b), w: w ? T3(w) : null })), key = x => JSON.stringify(opt(x)), va = [...new Set(rows.map(x => key(x.b)))], ia = [...new Set(rows.map(x => key(x.a)))], asks = []; if (o.qa && va.length >= 4) asks.push('b'); if (o.qb && ia.length >= 4) asks.push('a'); if (!asks.length) throw new Error(cid);
     const rule = T3(o.rule), qa = o.qa && [].concat(o.qa).map(T3), qb = o.qb && [].concat(o.qb).map(T3), why = x => x.w || put(T3('{i} ← {c}.|{i} → {c}.|{i} → {c}。'), { i: x.a.t, c: x.b.t });
-    S.tpl(cid, { name: o.name && T3(o.name), ctx: o.ctx, asks: asks.length, words: Math.max((qa || []).length, (qb || []).length, 1), story: 1, rev: asks.length > 1 ? a => 1 - a : null, make(r, op, h) {
+    S.tpl(cid, { P: { rows, rule: dot(rule), why: x => dot(why(x)) }, name: o.name && T3(o.name), ctx: o.ctx, asks: asks.length, words: Math.max((qa || []).length, (qb || []).length, 1), story: 1, rev: asks.length > 1 ? a => 1 - a : null, make(r, op, h) {
       const a = asks[(op.ask || 0) % asks.length], z = r.pick(rows), q = a === 'b' ? qa : qb, f = a === 'b' ? 'b' : 'a', gk = a === 'b' ? 'a' : 'b', bad = r.shuf(rows.filter(x => key(x[gk]) !== key(z[gk]) && !rows.some(y => key(y[f]) === key(x[f]) && key(y[gk]) === key(z[gk])))), W = []; bad.forEach(x => { if (W.length < 3 && !W.some(y => key(y[f]) === key(x[f])) && key(x[f]) !== key(z[f])) W.push(x); }); if (W.length < 3) return null;
       return { stem: jo(lead(op, h, o.sc || SC), put(q[(op.word || 0) % q.length], { i: z.a.t, c: z.b.t })), right: opt(z[f]), wrong: W.map(x => [opt(x[f]), why(x)]), law: o.law || [], steps: [dot(rule), dot(why(z))], quick: rule, d: o.d || 1, secs: o.secs || 30, story: true, check: () => { const fit = x => rows.some(y => key(y[f]) === key(x[f]) && key(y[gk]) === key(z[gk])); return fit(z) && !W.some(fit); } };
     } });

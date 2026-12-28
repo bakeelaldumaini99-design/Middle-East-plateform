@@ -16,14 +16,16 @@
     "math": [
       "js/lessons_math.js",
       "js/lessons_triglaws.js",
-      "js/lessons_math_book.js"
+      "js/lessons_math_book.js",
+      "js/lessons_syllabus_math.js"
     ],
     "physics": [
       "js/lessons_physics.js",
       "js/lessons_physics_book.js"
     ],
     "chemistry": [
-      "js/lessons_chemistry.js"
+      "js/lessons_chemistry.js",
+      "js/lessons_syllabus_chem.js"
     ],
     "chinese": [
       "js/lessons_chinese.js"
@@ -75,6 +77,7 @@
     "js/study.js",
     "js/vocab.js",
     "js/cbt.js",
+    "js/graph.js",
     "js/qx.js",
     "js/assistant.js",
     "js/features.js",
@@ -92,7 +95,8 @@
   ],
   "admin": [
     "js/admin.js",
-    "js/center.js"
+    "js/center.js",
+    "js/quality.js"
   ],
   "features": {
     "concepts": [
@@ -108,6 +112,9 @@
       "js/studio-facts.js",
       "js/studio-math.js",
       "js/studio-zh.js",
+      "js/studio-more.js",
+      "js/studio-facts2.js",
+      "js/forms.js",
       "js/studio-ui.js",
       "css/studio.css"
     ],
@@ -149,6 +156,14 @@
     "unis": [
       "js/unis.js",
       "css/unis.css"
+    ],
+    "idea": [
+      "js/idea.js",
+      "css/idea.css"
+    ],
+    "series": [
+      "js/series.js",
+      "css/series.css"
     ]
   },
   "featureDeps": {
@@ -180,6 +195,12 @@
     ],
     "zhread": [
       "words"
+    ],
+    "idea": [
+      "concepts"
+    ],
+    "series": [
+      "concepts"
     ]
   }
 }

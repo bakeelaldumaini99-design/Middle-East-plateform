@@ -1,0 +1,171 @@
+#数与代数|الأعداد والجبر|numbers and algebra
+整数|عدد صحيح|integer|像 -2、0、5 这样没有小数部分的数|عدد بلا جزء عشري مثل ‎-2 و0 و5|a number with no fractional part, such as -2, 0, 5|人数只能用____表示，不可能有半个人。
+分数|كسر|fraction|把一个整体平均分成若干份，表示其中一份或几份的数|عدد يمثل جزءًا أو أجزاء من كل مقسم بالتساوي|a number for one or more equal parts of a whole|把蛋糕平均切成八块，每块可以用____八分之一来表示。
+方程|معادلة|equation|含有未知数的等式|مساواة تحوي مجهولًا|an equality that contains an unknown|解____就是求出使等式成立的未知数的值。
+不等式|متباينة|inequality|用“大于”或“小于”等符号连接的式子|علاقة تربط طرفين بأكبر من أو أصغر من|a statement joined by a greater-than or less-than sign|x > 3 是一个____，它有无数个解。
+集合|مجموعة|set|由一些确定的、不同的对象组成的整体|كل يتكون من أشياء محددة ومختلفة|a whole made of definite, distinct objects|所有偶数组成一个____，每个偶数都是它的元素。
+绝对值|القيمة المطلقة|absolute value|数轴上一个数所对应的点到原点的距离|بعد العدد عن الصفر على خط الأعداد|the distance of a number from zero on the number line|-7 和 7 的____相等，都是 7。
+数列|متتالية|sequence|按一定顺序排列的一列数|أعداد مرتبة بترتيب معين|numbers listed in a certain order|2、4、6、8……是一个____，相邻两项的差都是 2。
+因式分解|تحليل إلى عوامل|factorisation|把一个多项式化成几个整式的乘积|كتابة كثيرة حدود على صورة حاصل ضرب|writing a polynomial as a product|把 x²-1 写成 (x+1)(x-1)，这个过程叫做____。
+#函数与微积分|الدوال والتفاضل والتكامل|functions and calculus
+定义域|المجال|domain|函数中自变量可以取的所有值的集合|مجموعة كل القيم التي يمكن أن يأخذها المتغير المستقل|all the values the independent variable may take|因为分母不能为零，所以 y=1/x 的____不包括 0。
+值域|المدى|range|函数所有可能的输出值组成的集合|مجموعة كل قيم الناتج الممكنة|the set of all possible outputs of a function|y=x² 的函数值不小于零，因此它的____是 [0,+∞)。
+自变量|المتغير المستقل|independent variable|函数中可以自由取值、引起另一个量变化的量|كمية نختار قيمتها فتتغير بها كمية أخرى|the quantity chosen freely, which makes another change|在 y=3x+1 中，x 是____，y 随着它变化。
+单调性|الاطراد|monotonicity|函数在某个区间上一直增大或一直减小的性质|خاصية التزايد المستمر أو التناقص المستمر على فترة|the property of only rising or only falling on an interval|判断函数在区间上是递增还是递减，就是研究函数的____。
+极限|نهاية|limit|自变量无限接近某个值时，函数值无限接近的那个数|العدد الذي تقترب منه قيم الدالة عندما يقترب المتغير من قيمة ما|the number a function gets close to as the variable approaches a value|当 n 越来越大时，1/n 越来越接近 0，所以它的____是 0。
+导数|مشتقة|derivative|表示函数在某一点变化快慢的量|كمية تبين سرعة تغير الدالة عند نقطة|the quantity that tells how fast a function changes at a point|位移对时间的____就是瞬时速度。
+积分|تكامل|integral|可以用来求曲线下方图形面积的一种运算|عملية تستعمل لإيجاد المساحة تحت منحنى|an operation used to find the area under a curve|要计算曲线与 x 轴围成的面积，可以使用____。
+图象|الرسم البياني|graph|把函数的自变量和函数值作为坐标画出的图形|شكل نرسمه بجعل المتغير وقيمة الدالة إحداثيين|the figure drawn with the variable and the value as coordinates|一次函数的____是一条直线。
+#几何|الهندسة|geometry
+直径|القطر|diameter|通过圆心并且两端都在圆上的线段|قطعة تمر بالمركز وطرفاها على الدائرة|a segment through the centre with both ends on the circle|圆的____是半径的两倍。
+半径|نصف القطر|radius|从圆心到圆上任意一点的线段|قطعة من مركز الدائرة إلى أي نقطة عليها|a segment from the centre to a point on the circle|用圆规画圆时，两脚之间的距离就是圆的____。
+周长|المحيط|perimeter|围成一个平面图形的所有边的长度之和|مجموع أطوال الأضلاع التي تحيط بالشكل|the total length of the sides around a figure|正方形的边长是 5 厘米，它的____是 20 厘米。
+面积|المساحة|area|平面图形所占的大小|مقدار السطح الذي يشغله الشكل|the size of the surface a figure covers|长 4 米、宽 3 米的房间，____是 12 平方米。
+体积|الحجم|volume|物体所占空间的大小|مقدار الحيز الذي يشغله الجسم|the amount of space a body takes up|棱长为 2 厘米的正方体，____是 8 立方厘米。
+垂直|عمودي|perpendicular|两条直线相交成直角时的位置关系|علاقة خطين يتقاطعان بزاوية قائمة|the relation of two lines that meet at a right angle|墙面与地面互相____，夹角是 90 度。
+平行|متوازٍ|parallel|同一平面内两条直线永远不相交的位置关系|علاقة خطين في مستوى واحد لا يلتقيان أبدًا|the relation of two lines in a plane that never meet|铁路的两条铁轨互相____，永远不会相交。
+对称|تماثل|symmetry|图形沿一条线对折后两部分完全重合的性质|خاصية انطباق نصفي الشكل عند طيه على خط|the property that two halves match when a figure is folded along a line|蝴蝶的两只翅膀沿中线对折后完全重合，这是一种____。
+#统计与概率|الإحصاء والاحتمال|statistics and probability
+平均数|المتوسط|mean|一组数据的总和除以数据的个数所得的数|مجموع القيم مقسومًا على عددها|the total of the data divided by how many there are|把五次考试的成绩加起来再除以五，就得到成绩的____。
+中位数|الوسيط|median|把数据按大小排列后处于正中间的数|القيمة الواقعة في الوسط بعد الترتيب|the middle value after the data are put in order|把七个数从小到大排列，第四个数就是____。
+众数|المنوال|mode|一组数据中出现次数最多的数|القيمة الأكثر تكرارًا|the value that appears most often|调查发现穿 40 号鞋的人最多，所以 40 是这组数据的____。
+方差|التباين|variance|反映一组数据离散程度、不会为负的量|كمية غير سالبة تقيس تشتت البيانات|a non-negative quantity showing how spread out the data are|两名选手平均成绩相同，但甲的____更小，说明甲的成绩更稳定。
+概率|احتمال|probability|表示某件事发生可能性大小的数|عدد يعبر عن إمكانية وقوع حدث|a number for how likely an event is|抛一枚硬币，正面朝上的____是二分之一。
+样本|عينة|sample|从总体中抽取出来进行研究的一部分个体|جزء يؤخذ من المجتمع لدراسته|the part taken from a population for study|全校有三千名学生，我们随机抽取一百人作为____进行调查。
+随机|عشوائي|random|事先不能确定结果、不受人为安排的|لا يمكن معرفة نتيجته مسبقًا ولا يرتبه أحد|with a result that cannot be known in advance or arranged|为了保证公平，抽签时应当____抽取，不能提前安排。
+误差|خطأ القياس|error|测量值与真实值之间的差别|الفرق بين القيمة المقيسة والقيمة الحقيقية|the difference between a measured and a true value|多次测量取平均值可以减小____。
+#运动与力|الحركة والقوة|motion and force
+位移|إزاحة|displacement|从起点指向终点的有方向的线段所表示的量|كمية لها اتجاه من نقطة البداية إلى النهاية|a quantity with direction from the start to the end point|运动员沿跑道跑了一圈回到起点，路程是 400 米，____却是零。
+加速度|تسارع|acceleration|描述速度变化快慢的物理量|كمية تصف سرعة تغير السرعة|the quantity that tells how fast velocity changes|汽车刹车时速度减小得很快，说明它的____很大。
+惯性|قصور ذاتي|inertia|物体保持原来运动状态的性质|ميل الجسم إلى الاحتفاظ بحالته الحركية|the tendency of a body to keep its state of motion|公共汽车突然刹车，乘客由于____会向前倾。
+摩擦力|قوة الاحتكاك|friction|两个接触的物体相对滑动时产生的阻碍运动的力|قوة تعيق انزلاق جسمين متلامسين|the force that opposes sliding between touching bodies|鞋底有花纹是为了增大鞋与地面之间的____。
+重力|الجاذبية (الوزن)|gravity|地球对物体的吸引而使物体受到的力|القوة الناتجة عن جذب الأرض للجسم|the force on a body due to the Earth’s attraction|苹果从树上落下来，是因为受到____的作用。
+合力|محصلة القوى|resultant force|与几个力共同作用效果相同的一个力|قوة واحدة لها أثر عدة قوى معًا|a single force with the same effect as several forces|两个方向相反、大小相等的力作用在同一物体上，____为零。
+自由落体|السقوط الحر|free fall|物体只在重力作用下从静止开始下落的运动|سقوط من السكون بتأثير الجاذبية وحدها|falling from rest under gravity alone|在没有空气的管子里，羽毛和铁球同时落地，它们做的都是____运动。
+匀速|بسرعة ثابتة|at constant speed|速度大小保持不变的|مقدار سرعته لا يتغير|with a speed that does not change|火车一小时内每分钟都行驶两千米，可以认为它做____运动。
+#能量与动量|الطاقة وكمية الحركة|energy and momentum
+功|شغل|work|力与物体在力的方向上移动的距离的乘积|حاصل ضرب القوة في المسافة في اتجاهها|force times the distance moved along it|用力推墙，墙没有移动，所以推力没有做____。
+功率|القدرة|power|单位时间内所做的功|الشغل المبذول في وحدة الزمن|the work done per unit time|两台机器做同样多的功，用时少的那台____更大。
+动能|طاقة حركية|kinetic energy|物体由于运动而具有的能|طاقة الجسم بسبب حركته|energy a body has because it moves|子弹质量很小，但速度极快，所以具有很大的____。
+势能|طاقة الوضع|potential energy|由物体的位置或形变决定的能|طاقة يحددها موضع الجسم أو تغير شكله|energy set by position or deformation|水库里的水位很高，具有很大的重力____，可以用来发电。
+守恒|حفظ|conservation|总量在变化过程中保持不变|بقاء المجموع ثابتًا أثناء التغير|the total staying the same during a change|能量可以从一种形式转化为另一种形式，但总量不变，这叫能量____。
+动量|كمية الحركة|momentum|物体的质量与速度的乘积|حاصل ضرب الكتلة في السرعة|mass times velocity|一辆卡车和一辆自行车速度相同，卡车质量大，所以____也大。
+碰撞|تصادم|collision|两个物体在很短时间内互相撞击的过程|اصطدام جسمين خلال زمن قصير جدًا|two bodies striking each other in a very short time|两个台球发生____后，运动方向都改变了。
+效率|الكفاءة|efficiency|有用功占总功的百分比|نسبة الشغل المفيد إلى الشغل الكلي|useful work as a percentage of the total|这台机器总功 100 焦，有用功 80 焦，它的____是 80%。
+#电与磁|الكهرباء والمغناطيسية|electricity and magnetism
+电流|تيار كهربائي|electric current|电荷的定向移动形成的|ينشأ من حركة الشحنات في اتجاه محدد|formed by charges moving in one direction|闭合开关后，电路中有____通过，灯泡亮了。
+电压|جهد كهربائي|voltage|使电路中形成电流的原因，单位是伏特|سبب مرور التيار، ووحدته الفولت|what drives a current, measured in volts|一节普通干电池的____是 1.5 伏。
+电阻|مقاومة|resistance|导体对电流的阻碍作用|إعاقة الموصل لمرور التيار|how much a conductor opposes the current|导线越长、越细，它的____就越大。
+导体|موصل|conductor|容易导电的物体|جسم يسهل مرور الكهرباء فيه|a body that conducts electricity easily|铜和铝都是良好的____，常用来制造电线。
+绝缘体|عازل|insulator|不容易导电的物体|جسم لا يسهل مرور الكهرباء فيه|a body that hardly conducts electricity|电线外面包一层塑料，因为塑料是____。
+磁场|مجال مغناطيسي|magnetic field|磁体周围能对小磁针产生力的作用的空间|حيز حول المغناطيس يؤثر بقوة في إبرة مغناطيسية|the space round a magnet that acts on a compass needle|指南针能指示方向，是因为地球周围存在____。
+串联|توصيل على التوالي|connection in series|把电器一个接一个连成一条电路的连接方式|ربط الأجهزة واحدًا بعد آخر في مسار واحد|joining devices one after another in one path|节日彩灯中一个灯泡坏了，其他灯泡都不亮，说明它们是____的。
+并联|توصيل على التوازي|connection in parallel|把电器的两端分别连在一起、各自成为一条支路的连接方式|ربط أطراف الأجهزة معًا فيصبح لكل منها فرع|joining the ends together so each device has its own branch|家里关掉电灯，冰箱仍然工作，说明它们是____的。
+#波与光|الموجات والضوء|waves and light
+频率|تردد|frequency|物体每秒振动的次数|عدد الاهتزازات في الثانية|the number of vibrations per second|声音的高低由____决定，每秒振动次数越多，声音越高。
+波长|طول موجي|wavelength|相邻两个波峰之间的距离|المسافة بين قمتين متجاورتين|the distance between neighbouring crests|红光的____比紫光长，约为 700 纳米。
+振幅|سعة|amplitude|振动物体离开平衡位置的最大距离|أكبر بعد عن موضع الاتزان|the greatest distance from the rest position|用力敲鼓时鼓面的____变大，声音也就更响。
+反射|انعكاس|reflection|光遇到物体表面后返回原来介质的现象|رجوع الضوء إلى وسطه بعد اصطدامه بسطح|light going back into its medium after meeting a surface|我们能在镜子里看见自己，是因为光的____。
+折射|انكسار|refraction|光从一种介质斜射入另一种介质时方向改变的现象|تغير اتجاه الضوء عند انتقاله مائلًا بين وسطين|light changing direction as it enters another medium at a slant|筷子插进水里看起来像断了，这是光的____现象。
+干涉|تداخل|interference|两列频率相同的波叠加后，有的地方加强、有的地方减弱的现象|تراكب موجتين لهما التردد نفسه فتقوى في مواضع وتضعف في أخرى|two waves of equal frequency adding so that some places are stronger and others weaker|肥皂泡上的彩色条纹是光的____造成的。
+衍射|حيود|diffraction|波绕过障碍物继续传播的现象|التفاف الموجة حول الحاجز واستمرار انتشارها|a wave bending round an obstacle and going on|人在墙的后面也能听到前面的说话声，因为声波发生了____。
+透镜|عدسة|lens|用玻璃等透明材料制成、能使光线会聚或发散的光学元件|قطعة شفافة تجمع الضوء أو تفرقه|a transparent piece that gathers or spreads light|近视眼镜的镜片是一种中间薄、边缘厚的____。
+#热学|الحرارة|heat
+温度|درجة الحرارة|temperature|表示物体冷热程度的物理量|كمية تعبر عن سخونة الجسم أو برودته|the quantity for how hot or cold a body is|用体温计可以测量人体的____。
+热量|كمية الحرارة|heat|由于温差而从高温物体传到低温物体的能量|طاقة تنتقل من جسم ساخن إلى بارد|energy passed from a hot body to a cold one|把热水倒进冷杯子，水会向杯子放出____。
+内能|طاقة داخلية|internal energy|物体内所有分子动能和分子势能的总和|مجموع طاقات جزيئات الجسم الحركية والوضعية|the total kinetic and potential energy of the molecules|冬天反复搓手，手会变热，这是通过做功增加了____。
+压强|ضغط|pressure|单位面积上受到的压力|القوة العمودية على وحدة المساحة|the force on each unit of area|图钉的尖很细，受力面积小，所以产生的____很大。
+蒸发|تبخر|evaporation|液体表面在任何温度下变成气体的现象|تحول سطح السائل إلى غاز عند أي درجة حرارة|a liquid surface turning into gas at any temperature|洒在地上的水过一会儿就不见了，因为水____了。
+沸腾|غليان|boiling|液体内部和表面同时剧烈变成气体的现象|تحول السائل إلى غاز بشدة في داخله وسطحه|a liquid turning into gas violently inside and at the surface|在标准大气压下，水加热到 100℃ 就会____，产生大量气泡。
+凝固|تجمد|solidification|物质从液态变成固态的过程|تحول المادة من سائل إلى صلب|a substance changing from liquid to solid|熔化的铁水倒进模具，冷却后____成铁件。
+扩散|انتشار|diffusion|不同物质互相接触时彼此进入对方的现象|دخول مادتين متلامستين إحداهما في الأخرى|touching substances spreading into each other|打开香水瓶，整个房间很快都能闻到香味，这是分子____的结果。
+#原子与量子|الذرة|atoms
+原子核|نواة الذرة|nucleus|位于原子中心、带正电的部分|جزء موجب الشحنة في مركز الذرة|the positively charged part at the centre of an atom|____很小，却集中了原子几乎全部的质量。
+电子|إلكترون|electron|带负电、围绕原子核运动的粒子|جسيم سالب الشحنة يدور حول النواة|a negatively charged particle around the nucleus|原子失去____后，会变成带正电的离子。
+质子|بروتون|proton|原子核中带正电的粒子|جسيم موجب الشحنة في النواة|a positively charged particle in the nucleus|氢原子的原子核中只有一个____，带一个单位正电荷。
+中子|نيوترون|neutron|原子核中不带电的粒子|جسيم متعادل في النواة|a particle with no charge in the nucleus|同位素之间，质子数相同而____数不同。
+光子|فوتون|photon|光的能量的最小单位|أصغر وحدة من طاقة الضوء|the smallest packet of light energy|爱因斯坦认为，光是由一个个____组成的。
+衰变|تحلل إشعاعي|decay|不稳定的原子核自发放出射线而变成另一种核的过程|تحول نواة غير مستقرة إلى أخرى بإصدار أشعة|an unstable nucleus giving off rays and turning into another|铀核会自发地放出射线，这个过程叫做____。
+半衰期|عمر النصف|half-life|放射性原子核有一半发生变化所需要的时间|الزمن اللازم لتحول نصف النوى المشعة|the time for half of the radioactive nuclei to change|碳-14 的____约为 5730 年，可以用来测定文物的年代。
+聚变|اندماج نووي|fusion|较轻的原子核结合成较重的核并放出能量的反应|اتحاد نوى خفيفة لتكوين نواة أثقل مع إطلاق طاقة|light nuclei joining into a heavier one and releasing energy|太阳的能量来自氢原子核的____反应。
+#物质与结构|المادة والبنية|matter and structure
+元素|عنصر|element|具有相同核电荷数的同一类原子的总称|نوع من الذرات لها عدد البروتونات نفسه|all atoms with the same number of protons|地壳中含量最多的____是氧，其次是硅。
+化合物|مركب|compound|由不同种元素组成的纯净物|مادة نقية تتكون من عناصر مختلفة|a pure substance made of different elements|水由氢和氧两种元素组成，是一种____。
+混合物|مخلوط|mixture|由两种或两种以上物质混合而成的物质|مادة من مادتين أو أكثر دون اتحاد|two or more substances mixed together|空气里有氮气、氧气等多种气体，所以空气是____。
+分子|جزيء|molecule|保持物质化学性质的最小粒子|أصغر جسيم يحتفظ بخواص المادة الكيميائية|the smallest particle that keeps the chemical properties of a substance|一个水____由两个氢原子和一个氧原子构成。
+离子|أيون|ion|带电的原子或原子团|ذرة أو مجموعة ذرات مشحونة|a charged atom or group of atoms|食盐溶于水后，产生可以自由移动的钠____和氯____。
+化学键|رابطة كيميائية|chemical bond|使原子或离子结合在一起的强烈相互作用|تجاذب قوي يربط الذرات أو الأيونات|the strong attraction that holds atoms or ions together|化学反应的本质是旧____断裂和新____形成。
+晶体|بلورة|crystal|内部粒子按规律排列、有固定熔点的固体|مادة صلبة جسيماتها مرتبة ولها درجة انصهار ثابتة|a solid with ordered particles and a fixed melting point|食盐颗粒有规则的外形和固定的熔点，属于____。
+同位素|نظائر|isotopes|质子数相同而中子数不同的同一元素的原子|ذرات عنصر واحد تختلف في عدد النيوترونات|atoms of one element with different numbers of neutrons|碳-12 和碳-14 互为____。
+#化学反应|التفاعل الكيميائي|chemical reactions
+氧化|أكسدة|oxidation|物质失去电子、化合价升高的变化|فقد إلكترونات وارتفاع عدد التأكسد|loss of electrons, a rise in oxidation number|铁在潮湿的空气中慢慢生锈，是铁被____的过程。
+还原|اختزال|reduction|物质得到电子、化合价降低的变化|اكتساب إلكترونات وانخفاض عدد التأكسد|gain of electrons, a fall in oxidation number|用一氧化碳可以把氧化铁____成铁。
+催化剂|عامل حفاز|catalyst|能改变反应速率而自身质量和化学性质不变的物质|مادة تغير سرعة التفاعل ولا تتغير كتلتها|a substance that changes the rate but is itself unchanged|加入二氧化锰后反应明显加快，而它自己并没有减少，所以它是____。
+燃烧|احتراق|combustion|可燃物与氧气发生的发光放热的剧烈反应|تفاعل شديد مع الأكسجين يعطي ضوءًا وحرارة|a violent reaction with oxygen that gives light and heat|天然气____时发出蓝色火焰，并放出大量的热。
+沉淀|راسب|precipitate|从溶液中析出的难溶固体|مادة صلبة قليلة الذوبان تنفصل من المحلول|a barely soluble solid that comes out of a solution|向硝酸银溶液中加入盐酸，会出现白色____。
+中和|تعادل|neutralisation|酸和碱作用生成盐和水的反应|تفاعل حمض مع قاعدة لتكوين ملح وماء|an acid and a base giving a salt and water|胃酸过多时可以吃含氢氧化铝的药来____胃酸。
+化学平衡|اتزان كيميائي|chemical equilibrium|可逆反应中正反应与逆反应速率相等的状态|حالة تتساوى فيها سرعتا الاتجاهين|the state in which forward and reverse rates are equal|正反应和逆反应的速率相等时，反应达到____。
+电解|تحليل كهربائي|electrolysis|使电流通过溶液或熔融物而引起化学变化的过程|إحداث تغير كيميائي بتمرير تيار في محلول أو مصهور|a chemical change caused by passing a current through a liquid|____水可以得到氢气和氧气。
+#溶液|المحاليل|solutions
+溶质|مذاب|solute|被溶解的物质|المادة التي تذوب|the substance that is dissolved|把糖放进水里，糖是____，水是溶剂。
+溶剂|مذيب|solvent|能溶解其他物质的物质|المادة التي تذيب غيرها|the substance that dissolves others|水能溶解很多物质，是最常用的____。
+浓度|تركيز|concentration|一定量溶液中所含溶质的多少|مقدار المذاب في كمية معينة من المحلول|how much solute there is in an amount of solution|往盐水里继续加盐，盐水的____会增大。
+稀释|تخفيف|dilution|向溶液中加入溶剂使其变淡的操作|إضافة مذيب لجعل المحلول أخف|adding solvent to make a solution weaker|把浓硫酸____时，必须把酸慢慢倒入水中。
+饱和|مشبع|saturated|在一定温度下溶液不能再溶解这种溶质的状态|حالة لا يذيب فيها المحلول مزيدًا من المذاب|unable to dissolve any more of the solute at that temperature|杯底有糖怎么搅拌都不溶解，说明糖水已经____了。
+溶解度|ذوبانية|solubility|一定温度下 100 克溶剂最多能溶解的溶质质量|أكبر كتلة مذاب تذوب في 100 غرام مذيب عند درجة معينة|the most solute that 100 g of solvent dissolves at a given temperature|大多数固体的____随温度升高而增大。
+酸性|حمضي|acidic|能使紫色石蕊溶液变红的性质|خاصية تحويل عباد الشمس البنفسجي إلى أحمر|the property of turning purple litmus red|柠檬汁的 pH 约为 2，显____。
+碱性|قاعدي|basic|能使酚酞溶液变红的性质|خاصية تحويل الفينولفثالين إلى أحمر|the property of turning phenolphthalein red|肥皂水的 pH 大于 7，显____。
+#实验仪器与操作|أدوات المختبر وعملياته|laboratory work
+烧杯|كأس زجاجية|beaker|用来盛放或加热较多液体的敞口玻璃容器|وعاء زجاجي مفتوح لحمل السوائل أو تسخينها|an open glass vessel for holding or heating liquids|把 200 毫升水倒进____里，再放在石棉网上加热。
+试管|أنبوبة اختبار|test tube|用来进行少量试剂反应的细长玻璃管|أنبوب زجاجي ضيق لتفاعل كميات قليلة|a narrow glass tube for reactions with small amounts|加热____里的液体时，管口不能对着人。
+天平|ميزان|balance|用来称量物体质量的仪器|جهاز لقياس الكتلة|an instrument for measuring mass|用____称出 5 克食盐。
+过滤|ترشيح|filtration|用滤纸把不溶的固体从液体中分离出来的操作|فصل صلب غير ذائب عن سائل بورق الترشيح|separating an insoluble solid from a liquid with filter paper|把泥水倒进铺有滤纸的漏斗，这个操作叫____。
+蒸馏|تقطير|distillation|利用沸点不同把液体混合物分开的方法|فصل السوائل حسب اختلاف درجات الغليان|separating liquids by their different boiling points|酒精和水的沸点不同，可以用____的方法分离。
+萃取|استخلاص|extraction|利用物质在两种溶剂中溶解度不同来分离的方法|الفصل باختلاف الذوبانية في مذيبين|separating by different solubility in two solvents|用四氯化碳把碘从碘水中分离出来，这种方法叫____。
+滴定|معايرة|titration|用已知浓度的溶液测定未知溶液浓度的方法|تعيين تركيز محلول بمحلول معلوم التركيز|finding an unknown concentration with a solution of known concentration|用已知浓度的盐酸____氢氧化钠溶液，可以求出它的浓度。
+搅拌|تحريك|stirring|用玻璃棒等使液体转动、混合均匀的动作|تدوير السائل بساق زجاجية ليمتزج|turning a liquid with a rod so that it mixes|用玻璃棒不断____，可以加快食盐溶解。
+#有机与材料|المركبات العضوية والمواد|organic chemistry and materials
+有机物|مركب عضوي|organic compound|通常指含碳元素的化合物，如甲烷、乙醇|مركبات تحوي الكربون عادة مثل الميثان والإيثانول|compounds that usually contain carbon, such as methane and ethanol|蛋白质、糖和油脂都含有碳元素，属于____。
+聚合物|بوليمر|polymer|由许多小分子连接而成的大分子物质|مادة جزيئاتها كبيرة من وحدات صغيرة مترابطة|a substance of large molecules built from many small ones|塑料袋的主要成分聚乙烯是一种____。
+合金|سبيكة|alloy|由一种金属与其他金属或非金属熔合成的具有金属特性的物质|مادة فلزية من صهر فلز مع عناصر أخرى|a metallic material made by melting a metal with other elements|不锈钢是铁与铬、镍等形成的____。
+半导体|شبه موصل|semiconductor|导电能力介于导体与绝缘体之间的材料|مادة موصليتها بين الموصل والعازل|a material that conducts better than an insulator but less than a conductor|硅是制造电脑芯片的重要____材料。
+橡胶|مطاط|rubber|有很好弹性、可用来制造轮胎的材料|مادة مرنة تصنع منها الإطارات|an elastic material used for tyres|汽车轮胎主要是用____制成的。
+陶瓷|خزف|ceramic|用黏土等经高温烧制而成的材料|مادة تصنع من الطين بالحرق في حرارة عالية|a material made by firing clay at high temperature|古代中国的____远销海外，碗和花瓶都用它制成。
+纤维|ألياف|fibre|细长如丝、可以用来纺织的材料|مادة رفيعة كالخيط تصلح للنسيج|a thin thread-like material used for cloth|棉花是天然____，可以织成布。
+塑料|بلاستيك|plastic|由石油产品制成、容易加工成各种形状的合成材料|مادة صناعية من مشتقات النفط سهلة التشكيل|a synthetic material made from oil and easily shaped|矿泉水瓶大多是用____做的，回收后可以再利用。
+#计算机与编程|الحاسوب والبرمجة|computing
+程序|برنامج|program|计算机可以执行的一组指令|مجموعة أوامر ينفذها الحاسوب|a set of instructions a computer can carry out|他写了一个____，让电脑自动计算平均分。
+算法|خوارزمية|algorithm|解决问题的一系列明确步骤|خطوات واضحة لحل مسألة|a clear series of steps for solving a problem|对同一个问题，好的____能用更少的步骤得到结果。
+变量|متغير|variable|程序中用来保存数据、值可以改变的名称|اسم في البرنامج يحفظ قيمة قابلة للتغيير|a name in a program that stores a value which can change|在这段代码里，我们用____ x 保存用户输入的年龄。
+循环|حلقة تكرار|loop|让一段代码重复执行的结构|بنية تكرر تنفيذ جزء من الشيفرة|a structure that repeats a piece of code|要把同一句话打印一百次，可以使用____语句。
+数据库|قاعدة بيانات|database|按一定结构存储大量数据、便于查询的系统|نظام يخزن بيانات كثيرة بصورة منظمة للبحث|a system that stores much data in order so it can be searched|学校把所有学生的信息存入____，方便随时查询。
+调试|تصحيح الأخطاء|debugging|查找并改正程序错误的过程|البحث عن أخطاء البرنامج وإصلاحها|finding and fixing mistakes in a program|程序运行出错了，他花了两个小时进行____，终于找到了问题。
+网络|شبكة|network|把许多计算机连接起来、互相传递信息的系统|نظام يربط الحواسيب لتبادل المعلومات|a system joining computers so that they exchange information|停电后____断了，我们无法上网发送邮件。
+人工智能|ذكاء اصطناعي|artificial intelligence|让机器模拟人的学习、判断等能力的技术|تقنية تجعل الآلة تحاكي التعلم والحكم|technology that lets machines imitate human learning and judgement|能下围棋、能识别图片的机器使用了____技术。
+#科研与论文|البحث والأوراق العلمية|research and papers
+假设|فرضية|hypothesis|在验证之前对问题提出的可能的解释|تفسير محتمل يُطرح قبل التحقق|a possible explanation proposed before testing|研究者先提出一个____，再设计实验来检验它是否正确。
+实验|تجربة|experiment|在控制条件下为检验某种想法而进行的操作|عمل بشروط مضبوطة لاختبار فكرة|work under controlled conditions to test an idea|为了比较两种肥料的效果，他们做了一个对比____。
+数据|بيانات|data|通过测量或调查得到的数字和事实|أرقام وحقائق من القياس أو الاستطلاع|numbers and facts from measuring or surveying|请把每次测得的____记录在表格里。
+结论|استنتاج|conclusion|根据事实和分析最后得出的判断|حكم نهائي مبني على الحقائق والتحليل|the final judgement drawn from facts and analysis|分析所有结果之后，我们得出____：温度越高，溶解越快。
+摘要|ملخص|abstract|论文开头概括全文主要内容的短文|نص قصير في أول البحث يلخصه|a short text at the start of a paper that sums it up|读论文时先看开头的____，就能很快了解全文的主要内容。
+参考文献|المراجع|references|论文末尾列出的所引用的书和文章|قائمة الكتب والمقالات المقتبس منها في آخر البحث|the list of works cited at the end of a paper|论文最后要列出____，说明引用了哪些书和文章。
+变量控制|ضبط المتغيرات|control of variables|实验中只改变一个因素而使其他因素保持不变的方法|تغيير عامل واحد وتثبيت البقية|changing one factor while keeping the others the same|研究光照对植物的影响时，水和温度都要相同，这种方法叫____。
+图表|رسوم وجداول|charts|用图形和表格直观显示数据的形式|عرض البيانات بالرسوم والجداول|figures and tables that show data clearly|论文用三张____直观地显示了十年来气温的变化。
+#工程与技术|الهندسة والتقنية|engineering
+结构|بنية|structure|各组成部分的搭配和安排方式|طريقة ترتيب الأجزاء وربطها|the way parts are arranged and joined|三角形的____最稳定，所以桥梁上常常见到它。
+材料|مواد|materials|可以用来制造东西的物质|ما تُصنع منه الأشياء|the substances things are made from|建房子需要水泥、钢筋、木头等建筑____。
+精度|دقة|precision|测量或加工准确的程度|درجة دقة القياس أو التصنيع|how exact a measurement or piece of work is|这台机床的加工____很高，误差不到千分之一毫米。
+传感器|حساس|sensor|能感受温度、光等并转换成电信号的装置|جهاز يحس الحرارة أو الضوء ويحوله إلى إشارة كهربائية|a device that senses heat, light and so on and turns it into a signal|天黑时路灯自动亮起，是因为装有感光的____。
+能源|مصدر طاقة|energy source|能提供电、热等能量的资源，如煤和太阳能|موارد تعطي طاقة مثل الفحم والشمس|resources such as coal and sunlight that supply energy|风能和太阳能是清洁的____。
+污染|تلوث|pollution|有害物质进入环境并造成破坏|دخول مواد ضارة إلى البيئة|harmful substances entering and damaging the environment|工厂把废水直接排进河里，造成了严重的____。
+设计图|مخطط التصميم|design drawing|按比例画出、供施工或制造使用的图样|رسم بمقياس يستعمل في البناء أو التصنيع|a drawing to scale used for building or making|工人按照____上的尺寸加工零件。
+自动化|أتمتة|automation|让机器代替人自己完成工作的方式|جعل الآلات تنجز العمل بدل الإنسان|having machines do work without people|这家工厂实现了____，机器人代替了大部分工人。
+#生活中的科学|علوم الحياة والأرض|life and earth science
+细胞|خلية|cell|构成生物体的基本单位|الوحدة الأساسية في بناء الكائن الحي|the basic unit of living things|人体由大量____构成，用显微镜可以看到它们。
+光合作用|بناء ضوئي|photosynthesis|绿色植物利用光把二氧化碳和水变成养分并放出氧气的过程|صنع النبات الأخضر غذاءه بالضوء مع إطلاق الأكسجين|green plants using light to make food and release oxygen|植物的叶子在阳光下进行____，放出氧气。
+基因|جين|gene|决定生物遗传特征的单位|وحدة تحدد الصفات الوراثية|the unit that decides inherited features|孩子的眼睛像父亲，是因为得到了父亲的____。
+病毒|فيروس|virus|比细菌更小、必须在活细胞内繁殖的微生物|كائن أصغر من البكتيريا يتكاثر داخل الخلايا الحية|a tiny agent, smaller than bacteria, that multiplies only inside living cells|流感是由____引起的，戴口罩可以减少传播。
+地震|زلزال|earthquake|地壳突然释放能量引起的地面震动|اهتزاز الأرض بسبب تحرر طاقة فجائي في القشرة|shaking of the ground when the crust suddenly releases energy|发生____时，房屋摇晃，人们应躲到坚固的桌子下面。
+气候|مناخ|climate|一个地区多年的天气平均状况|متوسط حالة الطقس في منطقة عبر سنوات|the average weather of a region over many years|昆明一年四季都很温暖，____宜人。
+轨道|مدار|orbit|天体或卫星运行的路线|المسار الذي يسير فيه جرم أو قمر صناعي|the path along which a body or satellite moves|人造卫星沿着固定的____绕地球运行。
+生态系统|نظام بيئي|ecosystem|一定区域内生物与环境相互影响形成的整体|كل يتكون من الكائنات وبيئتها المتفاعلة|living things and their surroundings acting together as a whole|森林里的动物、植物、阳光和水共同组成一个____。

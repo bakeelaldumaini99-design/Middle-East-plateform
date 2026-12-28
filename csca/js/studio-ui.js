@@ -7,7 +7,7 @@
   const N = x => M().N(x), L = o => M().L(o), esc = s => M().esc(s), R = (s, q) => M().R(s, M().ctxOf(q));
   const reg = q => { if (q) M().QBY[q.id] = q; return q; };
   /* questions of the student's notebook, saved list and exams are built again from their ids */
-  function adopt(ids) { (ids || []).forEach(id => { if (/^S-/.test(id) && !M().QBY[id]) reg(S.byId(id)); }); }
+  function adopt(ids) { (ids || []).forEach(id => { if (M().QBY[id]) return; if (/^S-/.test(id)) reg(S.byId(id)); else if (/^F-/.test(id) && window.MEEP_FORMS) reg(MEEP_FORMS.byId(id)); }); }
   function adoptAll() { const d = M().data(); if (!d) return; adopt(Object.keys(d.nb || {})); adopt(Object.keys(d.sv || {})); (d.mocks || []).forEach(m => adopt(m.ids)); const mk = M().safeGet(M().rk('mock')); if (mk) adopt(mk.ids); const p = M().safeGet(M().rk('prac')); if (p) adopt(p.ids); }
   S.adopt = adopt; S.adoptAll = adoptAll; if (window.MEEP_CLOUD && MEEP_CLOUD.setting) S.configure(MEEP_CLOUD.setting('studio')); adoptAll();
 
@@ -18,7 +18,8 @@
     ts.forEach((t, i) => { let s = 0; if (t.R) { if (txt.includes(norm(t.R.tex))) s += 6; const rhs = norm(t.R.tex.split('=').slice(-1)[0]); if (rhs.length > 2 && txt.includes(rhs)) s += 3; } if (t.name && t.name.en) t.name.en.toLowerCase().split(/\W+/).forEach(w => { if (w.length > 4 && txt.includes(w)) s++; }); if (s > bs) { bs = s; best = i; } });
     return best;
   }
-  function baseOf(q) { if (q.gen) return q; const c = C().of(q); if (!c || !S.has(c.id)) return null; const t = nearest(q, c.id); for (let i = 0; i < 40; i++) { const x = S.build(c.id, t, { seed: S.hash(q.id) + i * 7919, ask: 0, word: 0, unit: 0, story: 0, merge: 0, lv: 0 }); if (x) return x; } return S.make(c.id); }
+  /* a form (graph, comparison, ratio…) starts the studio from the plain question of the same law */
+  function baseOf(q) { const F = window.MEEP_FORMS; let g = q.gen && q.gen.o ? q : /^S-/.test(q.id) ? S.byId(q.id) : /^F-/.test(q.id) && F ? F.byId(q.id) : null; if (g && g.gen.f) g = S.build(g.gen.c, g.gen.t, { seed: S.hash(q.id), ask: 0, word: 0, unit: 0, story: 0, merge: 0, lv: 0 }) || S.make(g.gen.c); if (g) return g; const c = C().of(q); if (!c || !S.has(c.id)) return null; const t = nearest(q, c.id); for (let i = 0; i < 40; i++) { const x = S.build(c.id, t, { seed: S.hash(q.id) + i * 7919, ask: 0, word: 0, unit: 0, story: 0, merge: 0, lv: 0 }); if (x) return x; } return S.make(c.id); }
 
   const OPS = [
     ['sim', 'cards', () => T('سؤال مشابه', 'Similar question', '相似题')], ['num', 'refresh', () => T('غيّر الأرقام', 'Change the numbers', '换数字')], ['ask', 'target', () => T('غيّر المطلوب', 'Change what is asked', '换所求')], ['rev', 'replay', () => T('اعكس المعطيات', 'Reverse the givens', '逆向提问')], ['word', 'pencil', () => T('غيّر الصياغة', 'Change the wording', '换说法')], ['unit', 'convert', () => T('غيّر الوحدات', 'Change the units', '换单位')],
@@ -28,16 +29,6 @@
   const NOTE = { ask: ['هذا السؤال لا يقبل مطلوبًا آخر.', 'This question has no other quantity to ask for.', '本题没有其他可问的量。'], rev: ['لا يمكن عكس هذا السؤال.', 'This question cannot be reversed.', '本题无法逆向。'], word: ['لهذا السؤال صياغة واحدة.', 'This question has one wording.', '本题只有一种说法。'], unit: ['لا وحدات أخرى لهذا السؤال.', 'No other units fit this question.', '本题没有可换的单位。'], merge2: ['لا توجد فكرة أخرى متوافقة للدمج.', 'No matching idea to merge with.', '没有可融合的考点。'], merge3: ['لا توجد ثلاث أفكار متوافقة للدمج.', 'No three matching ideas.', '没有三个可融合的考点。'], story: ['لا قصة مناسبة لهذا السؤال.', 'No fitting story for this question.', '没有合适的情境。'] };
   const opsHTML = can => '<div class="st-ops">' + OPS.filter(o => o[0] !== 'zh' || lg() !== 'zh').map(o => { const off = can && can[o[0]] === false || (o[0] === 'zh' && can && !can.zh); return '<button type="button" class="st-op" data-op="' + o[0] + '"' + (off ? ' disabled title="' + esc(T.apply(null, NOTE[o[0]] || ['', '', ''])) + '"' : '') + '>' + ic(o[1]) + '<span>' + o[2]() + '</span></button>'; }).join('') + '</div>';
   const label = q => '<p class="st-lab"><span class="pill trial">' + ic('spark') + ' ' + T('سؤال مولّد وليس من اختبار رسمي', 'Generated, not from an official exam', '生成题，非官方试题') + '</span><span class="pill ok">' + ic('check') + ' ' + T('تحقّق النظام من إجابته', 'Answer checked by the system', '答案已由系统验证') + '</span><span class="pill">' + ic('timer') + ' ' + N(q.gen.secs) + T(' ثانية', ' s', ' 秒') + '</span>' + (q.gen.story ? '<span class="pill">' + T(FD.storyNote.ar, FD.storyNote.en, FD.storyNote.zh) + '</span>' : '') + '</p>';
-
-  /* after answering a generated question: law, quick way, why each other option is wrong, concept */
-  function extra(q) {
-    const g = q.gen, L8 = 'ABCDEFGH', cs = (g.cs || [g.c]).map(id => C() && C().byId(id)).filter(Boolean);
-    return '<div class="st-x">' + (g.law && g.law.length ? '<div class="formula">' + g.law.map(f => '<div class="f">' + R('$' + f + '$', q) + '</div>').join('') + '</div>' : '') +
-      '<p><b>' + ic('bolt') + ' ' + T('الحل السريع: ', 'Quick way: ', '速解：') + '</b>' + R(L(g.quick), q) + '</p>' +
-      '<details class="st-why"><summary>' + T('لماذا الخيارات الأخرى خاطئة؟', 'Why are the other options wrong?', '其他选项错在哪里？') + '</summary><ul>' + q.o.map((o, i) => i === q.a ? '' : '<li><b>' + L8[i] + '</b> ' + M().optText(o, q) + ' — ' + R(L(g.why[i]), q) + '</li>').join('') + '</ul></details>' +
-      (cs.length ? '<p class="st-c">' + ic('network') + ' ' + T('الفكرة: ', 'Concept: ', '考点：') + cs.map(c => '<a href="#/concept/' + c.id + '">' + esc(L(c.n)) + '</a>').join(' + ') + '</p>' : '') + '</div>';
-  }
-  window.MEEP_STUDIO_EXTRA = extra;
 
   /* buttons + the question they produce; q may be a bank question or a generated one */
   function panel(box, q, o) {

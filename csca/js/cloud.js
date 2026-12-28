@@ -51,8 +51,10 @@
   }
 
   /* ---------- question reports ---------- */
+  /* the server's counts accept letters, digits and hyphens; ids of built questions also hold one dot */
+  const qid = { enc: s => String(s).replace(/\./g, '--'), dec: s => String(s).replace(/--/g, '.') };
   const REASONS = { answer: 'answer', text: 'text', solution: 'solution', other: 'other' };
-  const report = rec => rest('rpc/csca_report', { method: 'POST', body: { p_qid: rec.id, p_reason: REASONS[rec.kind] || 'other', p_note: rec.text || null, p_lang: rec.lang || null } });
+  const report = rec => rest('rpc/csca_report', { method: 'POST', body: { p_qid: qid.enc(rec.id), p_reason: REASONS[rec.kind] || 'other', p_note: rec.text || null, p_lang: rec.lang || null } });
   function flushReports() {
     const pend = get('meep:reports') || []; if (!pend.length || !on) return;
     const rec = pend[0];
@@ -81,7 +83,7 @@
       const now = queue(); now.q = now.q.slice(q.length); now.l = now.l.slice(l.length); put(TK, now);
     }, () => { }).then(() => { busy = false; });
   }
-  const answer = (q, ok, info) => { if (q && q.id && !(info && info.review)) add('q', [q.id, ok ? 1 : 0, Math.round(Math.min(1800000, (info && info.ms) || 0) / 1000)]); };
+  const answer = (q, ok, info) => { if (q && q.id && !(info && info.review)) add('q', [qid.enc(q.id), ok ? 1 : 0, Math.round(Math.min(1800000, (info && info.ms) || 0) / 1000)]); };
   const lesson = lid => { if (lid) add('l', lid); };
   addEventListener('pagehide', () => flush(true));
   addEventListener('online', () => { flush(); flushReports(); });
@@ -92,7 +94,7 @@
     if (!on || !known || paused() || navigator.onLine || !('SyncManager' in window) || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;
     const t = queue(), rep = get('meep:reports') || [], out = [];
     if (sharing() && (t.q.length || t.l.length)) out.push(['rpc/csca_tally_add', { p: { q: t.q.slice(0, 100), l: t.l.slice(0, 40) } }]);
-    rep.forEach(r => out.push(['rpc/csca_report', { p_qid: r.id, p_reason: REASONS[r.kind] || 'other', p_note: r.text || null, p_lang: r.lang || null }]));
+    rep.forEach(r => out.push(['rpc/csca_report', { p_qid: qid.enc(r.id), p_reason: REASONS[r.kind] || 'other', p_note: r.text || null, p_lang: r.lang || null }]));
     if (!out.length) return;
     const db = await new Promise((ok, no) => { const r = indexedDB.open('meep-out', 1); r.onupgradeneeded = () => r.result.createObjectStore('q', { autoIncrement: true }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
     const reg = await navigator.serviceWorker.ready; await reg.sync.register('meep-out');
@@ -158,10 +160,12 @@
   }
 
   /* what the founder approved in the control center. Pictures are asked for only where they are printed. */
-  const settings = () => cached('meep:fs', 'csca_settings?select=key,value&published=is.true&key=in.(founder_message,picks,studio)', 6 * 3600000, true);
+  const settings = () => cached('meep:fs', 'csca_settings?select=key,value&published=is.true&key=in.(founder_message,picks,studio,levels)', 6 * 3600000, true);
   const setting = k => ((get('meep:fs') || { v: [] }).v.find(x => x.key === k) || {}).value || null;
   const signature = () => cached('meep:fsig', 'csca_settings?select=value&published=is.true&key=eq.founder_signature', 86400000, true).later.then(v => (v && v[0] && v[0].value.img) || null).catch(() => null);
-  function startSettings() { settings().later.then(() => { const s = setting('studio'); if (s && window.MEEP_STUDIO) MEEP_STUDIO.configure(s); }); }
+  function startSettings() { settings().later.then(() => { const s = setting('studio'); if (s && window.MEEP_STUDIO) MEEP_STUDIO.configure(s); levels(M().BANK); }); if (window.CSCA) CSCA.onAdd(a => levels(a)); }
+  /* levels an admin corrected from real answers replace the first estimate */
+  function levels(qs) { const s = setting('levels'), d = s && s.d; if (d && qs) qs.forEach(q => { const x = d[q.id]; if (x >= 1 && x <= 4) q.d = x; }); }
   /* calls that need the student's own account (certificates) */
   async function own(path, opt) {
     let tk = null;
@@ -171,6 +175,6 @@
     return rest(path, Object.assign({ soft: true }, opt, { headers: { Authorization: 'Bearer ' + tk } }));
   }
   function start() { startQuestions(); startSettings(); setTimeout(() => { flush(); flushReports(); }, 4000); }
-  window.MEEP_CLOUD = { on, rest, own, settings, setting, signature, img, report, answer, lesson, flush, exams, announcements, start, extraCount: () => extra.length };
+  window.MEEP_CLOUD = { qid, on, rest, own, settings, setting, signature, img, report, answer, lesson, flush, exams, announcements, start, extraCount: () => extra.length };
   window.MEEP_ADMIN_API = Object.assign(window.MEEP_ADMIN_API || {}, { report });
 })();

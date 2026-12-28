@@ -42,7 +42,16 @@ function loadData() {
 const W = loadData();
 const B = W.BANK, CUR = W.CURRICULUM, EX = W.EXAMS, LES = W.LESSONS;
 /* The app adds QGEN.build() (deterministic, template-built questions with explanations) to the bank at start-up (csca/js/app.js). */
-const G = W.QGEN ? W.QGEN.build() : [], ALL = B.concat(G);
+const G = W.QGEN ? W.QGEN.build() : [], ALL = bankOf();
+/* The counts are those of the published bank (csca/data, written by tools/csca/build.js): unique approved questions only,
+   without repeated copies and without questions outside the published syllabus. */
+function bankOf() {
+  const C = path.join(ROOT, 'csca'), M = JSON.parse(fs.readFileSync(path.join(C, 'data/manifest.json'), 'utf8')), { unpack } = require('../csca/pack.js');
+  const not = new Set(JSON.parse(fs.readFileSync(path.join(C, M.quality), 'utf8')).not), pos = new Map(B.concat(G).map((q, i) => [q.id, i]));
+  const all = Object.values(M.units).flatMap(u => unpack(JSON.parse(fs.readFileSync(path.join(C, u.f), 'utf8')))).filter(q => !not.has(q.id));
+  if (all.length !== M.n.uniq) throw new Error('bank count differs: ' + all.length + ' / ' + M.n.uniq);
+  return all.sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e6 + a._i) - (pos.has(b.id) ? pos.get(b.id) : 1e6 + b._i));
+}
 const PAPER_KINDS = { recalled: 1, official: 1, mock: 1 };
 const kindOf = q => q.src && q.src.k === 'exam' ? (EX[q.src.exam] || {}).kind || 'book' : 'trial';
 
@@ -52,8 +61,9 @@ function gitDate(p) {
 const DATA_DATE = gitDate('csca/js');
 const MODIFIED = DATA_DATE > REVIEWED ? DATA_DATE : REVIEWED;
 
+const IDS = new Set(B.map(q => q.id));
 function computeStats() {
-  const s = { total: ALL.length, curated: B.length, generated: G.length, explained: ALL.filter(q => q.e && (q.e.en || q.e.ar)).length, bySubject: {}, byKind: {}, byDifficulty: {},
+  const s = { total: ALL.length, curated: ALL.filter(q => IDS.has(q.id)).length, generated: ALL.filter(q => !IDS.has(q.id)).length, explained: ALL.filter(q => q.e && (q.e.en || q.e.ar)).length, bySubject: {}, byKind: {}, byDifficulty: {},
     papers: 0, paperQuestions: 0, units: 0, lessons: 0, simulations: Object.keys(W.SIMS || {}).length,
     glossaryTerms: 0, languages: ['ar', 'en', 'zh'], dataUpdated: DATA_DATE };
   for (const q of ALL) {
@@ -204,7 +214,7 @@ BODY['question-bank'] = lg => {
   const rows = SUBJECTS.map(s => {
     const qs = ALL.filter(q => q.s === s);
     return [`<a href="${urlOf(SLUG[s], lg)}">${esc(L(SUBJ[s], lg))}</a>`, fmt(qs.length, lg)].concat(kinds.map(k => fmt(qs.filter(q => kindOf(q) === k).length, lg)))
-      .concat([1, 2, 3].map(d => fmt(qs.filter(q => q.d === d).length, lg))).concat([`<a href="${app('#/practice?s=' + s + '&n=20')}">${esc(L(T('تدرّب', 'Practise', '练习'), lg))}</a>`]);
+      .concat([1, 2, 3, 4].map(d => fmt(qs.filter(q => q.d === d).length, lg))).concat([`<a href="${app('#/practice?s=' + s + '&n=20')}">${esc(L(T('تدرّب', 'Practise', '练习'), lg))}</a>`]);
   });
   const topics = SUBJECTS.map(s => {
     const sub = subjOf(s), per = {}; for (const q of ALL) if (q.s === s) per[q.l] = (per[q.l] || 0) + 1;
@@ -521,7 +531,7 @@ function write(p, s) {
   changed.push(path.relative(ROOT, p));
   if (!CHECK) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); }
 }
-const statsOut = JSON.stringify(Object.assign({ source: 'csca/js/bank + QGEN.build() — the same questions the CSCA Academy loads' }, S), null, 2) + '\n';
+const statsOut = JSON.stringify(Object.assign({ source: 'csca/data — unique approved questions of the CSCA Academy bank, without repeated copies' }, S), null, 2) + '\n';
 if (CHECK) {
   const p = path.join(ROOT, 'csca/guide/stats.json');
   const old = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : {};

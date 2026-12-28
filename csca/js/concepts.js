@@ -37,7 +37,7 @@
     return out;
   }
   let SA = null, SAn = -1; // answers to generated questions, by concept; kept until the record grows
-  function genAns(id, ans) { const ks = Object.keys(ans); if (ks.length !== SAn) { SA = {}; SAn = ks.length; ks.forEach(k => { const m = /^S-([a-z]-[a-z]+\.[a-z0-9-]+?)-([0-9a-z]+)-[0-9a-z]+-([0-9a-z]{6})$/.exec(k); if (m) (SA[m[1]] = SA[m[1]] || []).push([k, 'g' + m[2] + m[3].slice(1, 3)]); }); } return SA[id] || []; }
+  function genAns(id, ans) { const ks = Object.keys(ans); if (ks.length !== SAn) { SA = {}; SAn = ks.length; ks.forEach(k => { if (QC && QC[k]) return; const f = /^F-([a-z]-[a-z]+\.[a-z0-9-]+?)-([0-9a-z])-([a-z]+\d+)-[0-9a-z]+$/.exec(k); if (f) { (SA[f[1]] = SA[f[1]] || []).push([k, 'g' + f[2] + f[3]]); return; } const m = /^S-([a-z]-[a-z]+\.[a-z0-9-]+?)-([0-9a-z]+)-[0-9a-z]+-([0-9a-z]{6})$/.exec(k); if (m) (SA[m[1]] = SA[m[1]] || []).push([k, 'g' + m[2] + m[3].slice(1, 3)]); }); } return SA[id] || []; }
   function mastery(c) {
     const ans = M().data().ans || {}; let n = 0, ok = 0, last = 0; const words = {}, days = {};
     genAns(c.id, ans).forEach(([k, w]) => { const r = ans[k]; n++; if (r[0]) { ok++; words[w] = 1; if (r[1]) { days[Math.floor(r[1] / DAY)] = 1; last = Math.max(last, r[1]); } } });
@@ -176,7 +176,7 @@
   }
 
   const wrap = fn => (v, params) => { if (C) return fn(v, params); const h = location.hash; if (window.MEEP_UI) MEEP_UI.loading(v); load().then(() => { if (location.hash === h) fn(v, params); }, () => { v.innerHTML = '<div class="card ld-err"><p>' + T('تعذّر تحميل بيانات الأفكار. تحقّق من الاتصال ثم أعد المحاولة.', 'Could not load the concepts. Check your connection and try again.', '考点数据加载失败，请检查网络。') + '</p><button class="btn">' + T('أعد المحاولة', 'Try again', '重试') + '</button></div>'; v.querySelector('.btn').onclick = () => M().route(); }); };
-  window.MEEP_CONCEPTS = { load, of, similar, pick, mastery, practice, stChip, clsChip, byId: id => BY && BY[id], all: () => C ? C.c : [], ofLesson: l => (NUM && NUM[l]) || [], data: () => C, famOf: id => FAM && FAM[id], laws, chart };
+  window.MEEP_CONCEPTS = { load, of, similar, pick, mastery, practice, stChip, clsChip, byId: id => BY && BY[id], all: () => C ? C.c : [], ofLesson: l => (NUM && NUM[l]) || [], data: () => C, sameText: (a, b) => !!(DUP && DUP[a] && DUP[a] === DUP[b]), famOf: id => FAM && FAM[id], laws, chart };
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { freq: wrap(vFreq), concepts: wrap(vMap), concept: wrap(vConcept) });
 })();
 /* concept card of one question: the full classification */

@@ -53,24 +53,54 @@ Object.keys(win.FIGS || {}).filter(k => !figsBefore.has(k)).forEach(k => {
 [SRC.generator].concat(SRC.words).forEach(run);
 const CUR = win.CURRICULUM, EXAMS = win.EXAMS || {};
 const curated = win.BANK.slice(), generated = win.QGEN.build();
-const ALL = curated.concat(generated);
+/* completed translations and option formulas that were wrapped twice ($\\ce{$...$}$) */
+const FIX = require('./bank/fixes-lang.js'); let fixN = 0;
+curated.forEach(q => {
+  const f = FIX[q.id]; const un = s => typeof s === 'string' ? s.replace(/^\$\\ce\{\$(.*)\$\}\$$/, '$$$1$$') : s;
+  q.o = q.o.map(x => typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, un(v)])) : un(x));
+  if (!f) return; fixN++;
+  if (f.q) q.q = Object.assign({}, q.q, f.q); if (f.e) q.e = Object.assign({}, q.e, f.e);
+  if (f.o) { let n = 0; q.o = q.o.map(x => { const en = typeof x === 'object' ? x.en : x, z = f.o[en]; if (!z) return x; n++; const w = typeof z === 'object' ? z : { zh: z }; return Object.assign(typeof x === 'object' ? Object.assign({}, x) : { en, ar: en }, w); }); if (n !== Object.keys(f.o).length) throw new Error('fixes-lang: option not found in ' + q.id); }
+});
+if (fixN !== Object.keys(FIX).length) throw new Error('fixes-lang: unknown question');
+/* --base: the bank without the batches of tools/csca/bank, for the tool that makes new batches */
+if (process.argv.includes('--base')) {
+  const E = require('./bank/engine.js'), idx0 = {}; curated.concat(generated).forEach(q => { (idx0[q.l] = idx0[q.l] || []).push([q.id]); });
+  const K = require('./concepts')(curated.concat(generated), EXAMS, idx0); // which concept each existing question tests
+  fs.writeFileSync(path.join(__dirname, 'bank/base.json'), JSON.stringify(curated.concat(generated).map(q => ({ id: q.id, s: q.s, l: q.l, c: K.cid[q.id], key: E.key(q) }))));
+  if (process.env.CSCA_OLD) fs.writeFileSync(process.env.CSCA_OLD, JSON.stringify(curated.concat(generated))); // the older questions in full, for tools/csca/verify
+  console.log('base written: ' + (curated.length + generated.length)); process.exit(0);
+}
+/* the questions of tools/csca/bank/batches: rebuilt from their ids. A question whose content no longer matches the
+   stored fingerprint, or that failed the independent check, goes to the review list and is not published. */
+const BANK = require('./bank/engine.js'), BD = path.join(__dirname, 'bank/batches'), fresh = [], review = [];
+const jsonOf = (f, d) => { const p = path.join(__dirname, 'bank', f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : d; };
+const failed = jsonOf('failed.json', []), failedIds = new Set(failed.map(x => x.id)), solvedIds = new Set(jsonOf('solved.json', []));
+fs.readdirSync(BD).filter(f => f.endsWith('.json')).sort().forEach(f => JSON.parse(fs.readFileSync(path.join(BD, f), 'utf8')).q.forEach(([id, h]) => {
+  const q = BANK.byId(id); if (!q || BANK.hash(q) !== h || failedIds.has(id)) { review.push(id); return; }
+  fresh.push(q);
+}));
+const ALL = curated.concat(generated, fresh);
+const LEVELS = require('./level.js')(ALL); // difficulty 1–4, one internal rule for old and new questions
+const PASS = Object.assign({}, require('./bank/zh.js').passages);
 ALL.forEach((q, i) => { q._i = i; });
 
 /* ---------- 2. questions per chapter ---------- */
 const unitOf = {}, subjOf = {};
 CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { unitOf[l.id] = u.id; subjOf[l.id] = s.id; })));
+/* the solution details of the new questions (why each option is wrong, short way, givens) travel in a second file per
+   chapter, read when a solution is opened. Texts that repeat are stored once. */
+const slim = q => { if (!q.gen) return q; const o = Object.assign({}, q); o.gen = { c: q.gen.c }; if (q.gen.f) o.gen.f = q.gen.f; if (q.gen.fam) o.gen.fam = q.gen.fam; o.sc = q.gen.secs; if (solvedIds.has(q.id)) o.v = 1; return o; };
+const extra = qs => {
+  const T = [], at = {}, put1 = x => { if (!x) return -1; const k = JSON.stringify(x); if (!(k in at)) { at[k] = T.length; T.push(x.ar === x.en && x.en === x.zh ? x.en : x); } return at[k]; }, out = {};
+  qs.forEach(q => { const g = q.gen; if (!g) return; const r = { w: g.why.map(put1), k: put1(g.quick) }; if (g.name && g.name.en) r.n = put1(g.name); if (g.given) r.g = g.given.map(x => [put1(x.n), x.sym, x.t]); if (g.ask) r.a = put1(g.ask); if (g.law && g.law.length) r.l = g.law; out[q.id] = r; });
+  return { t: T, q: out };
+};
 const byUnit = {}; const orphan = [];
 ALL.forEach(q => { const u = unitOf[q.l]; if (!u) orphan.push(q.id); else (byUnit[u] = byUnit[u] || []).push(q); });
 if (orphan.length) throw new Error('questions without a curriculum lesson: ' + orphan.slice(0, 5).join(', '));
 const ids = new Set(); ALL.forEach(q => { if (ids.has(q.id)) throw new Error('duplicate id ' + q.id); ids.add(q.id); });
-const keep = new Set(), units = {};
-for (const s of CUR.subjects) for (const u of s.units) {
-  const qs = byUnit[u.id] || []; if (!qs.length) continue;
-  const body = JSON.stringify(qs);
-  const rel = 'data/q/' + u.id + '.' + hash(body) + '.json';
-  put(rel, body); keep.add(rel); units[u.id] = { s: s.id, f: rel, n: qs.length };
-}
-prune('data/q', keep);
+const passBody = JSON.stringify(PASS), passRel = 'data/passages.' + hash(passBody) + '.json'; put(passRel, passBody);
 
 /* id index: lesson → [[id, difficulty, 1 if from an exam/book source]] */
 const idx = {};
@@ -79,6 +109,29 @@ const idxBody = JSON.stringify(idx), idxRel = 'data/idx.' + hash(idxBody) + '.js
 put(idxRel, idxBody);
 /* concepts: which idea each question tests, repeated questions, frequency in the documented papers */
 const IQ = require('./concepts')(ALL, EXAMS, idx);
+/* which Chinese test a question belongs to: new ones say it, exam papers by their name, science terms and humanities by
+   lesson; the general questions are shared out so that both tests have the same number */
+{
+  const z = ALL.filter(q => q.s === 'chinese'), n = { s: 0, h: 0 }, free = [];
+  z.forEach(q => { const ex = String((q.src && q.src.exam) || ''); if (!q.tk) q.tk = /zh-h$/.test(ex) || q.l === 'z-hum' ? 'h' : /zh-s$/.test(ex) || q.l === 'z-sci' ? 's' : undefined; if (q.tk) n[q.tk]++; else free.push(q); });
+  const pt = {}; free.forEach(q => { const k = q.passage || q.id; if (!pt[k]) { pt[k] = n.s <= n.h ? 's' : 'h'; } q.tk = pt[k]; n[q.tk]++; });
+}
+const PACK = require('./pack.js'), keep = new Set(), keepX = new Set(), units = {};
+for (const s of CUR.subjects) for (const u of s.units) {
+  const qs = byUnit[u.id] || []; if (!qs.length) continue;
+  const body = JSON.stringify(PACK.pack(qs.map(slim))), ex = JSON.stringify(extra(qs)), xrel = 'data/x/' + u.id + '.' + hash(ex) + '.json';
+  const rel = 'data/q/' + u.id + '.' + hash(body) + '.json';
+  put(rel, body); keep.add(rel); units[u.id] = { s: s.id, f: rel, n: qs.length };
+  if (qs.some(q => q.gen)) { put(xrel, ex); keepX.add(xrel); units[u.id].x = xrel; }
+}
+prune('data/q', keep); prune('data/x', keepX);
+const Y = require('./syllabus.js'), QKEY = {}; ALL.forEach(q => { QKEY[q.id] = BANK.key(q); });
+const typeOf = q => { const c = IQ.cid[q.id]; const r = (Y.at[c] || '').split(' ')[1]; if (r && r[0] === '1') return r; const k = q.id.startsWith('ZA-') ? q.id.split('-')[1] : ''; return { pin: '1.1', fill: '1.2', def: '1.3', mean: '1.3', odd: '1.3', cloze: '1.4', read: '1.6' }[k] || (q.passage ? '1.6' : '1.3'); };
+const DATED = new Set([].concat(...Object.values(IQ.papers)));
+const MK = require('./mocks.js')(ALL, q => ({ ref: (q.s === 'chinese' ? typeOf(q) + '|' : '') + ((Y.at[IQ.cid[q.id]] || '').split(' ')[1] || ''), type: q.s === 'chinese' ? typeOf(q) : '', key: QKEY[q.id], fam: IQ.root[q.id], dated: !!(q.src && DATED.has(q.src.exam)), ok: Y.inside(IQ.cid[q.id]) }));
+const mockBody = JSON.stringify({ v: 1, papers: MK.papers, stat: MK.stat }), mockRel = 'data/mocks.' + hash(mockBody) + '.json'; put(mockRel, mockBody);
+const QUAL = require('./quality.js')({ ALL, IQ, Y, QKEY, MK, CUR, LESSONS: win.LESSONS || {}, solvedIds, review, failed, curated, generated, fresh, topics: require('./bank/zh.js').topics, LEVELS, dir: path.join(__dirname, 'bank') });
+const qualBody = JSON.stringify(QUAL), qualRel = 'data/quality.' + hash(qualBody) + '.json'; put(qualRel, qualBody);
 const conBody = JSON.stringify(IQ.data), conRel = 'data/concepts.' + hash(conBody) + '.json';
 put(conRel, conBody);
 
@@ -86,7 +139,7 @@ put(conRel, conBody);
 const MT = require(path.join(ROOT, 'js/match.js')), IDXC = {}; IQ.data.c.forEach((c, i) => { IDXC[c.id] = i; });
 const mdocs = []; ALL.forEach(q => { const c = IQ.cid[q.id]; if (c == null) return; ['ar', 'en', 'zh'].forEach(l => { if (q.q[l]) mdocs.push({ c: IDXC[c], t: q.q[l] + ' ' + q.o.map(o => typeof o === 'object' ? o[l] || '' : o).join(' ; ') }); }); });
 IQ.data.c.forEach((c, i) => ['ar', 'en', 'zh'].forEach(l => mdocs.push({ c: i, t: [c.n[l], c.r[l], c.f.join(' ')].join(' '), w: 2 })));
-const matchStr = JSON.stringify(MT.train(mdocs, IQ.data.c.length, 200)), matchRel = 'data/match.' + hash(matchStr) + '.json'; put(matchRel, matchStr); prune('data', new Set([idxRel, conRel, matchRel]));
+const matchStr = JSON.stringify(MT.train(mdocs, IQ.data.c.length, 200)), matchRel = 'data/match.' + hash(matchStr) + '.json'; put(matchRel, matchStr); prune('data', new Set([idxRel, conRel, matchRel, passRel, mockRel, qualRel]));
 
 /* ---------- 3. lazy script chunks ---------- */
 const chunks = {}, distKeep = new Set();
@@ -132,13 +185,14 @@ ALL.forEach(q => {
 const W = win.WORDBANK || {}, zhWords = ((win.ZH && win.ZH.words) || []).length;
 /* distinct Chinese terms: a word in both the subject lists and the general list counts once */
 const wordCount = new Set([].concat(...Object.keys(W).map(k => Array.isArray(W[k]) ? W[k].map(w => w[2]) : []), ((win.ZH && win.ZH.words) || []).map(w => w[0]))).size;
+Object.keys(sub).forEach(s => { sub[s].u = QUAL.subj[s].unique; });
 const N = {
   total: ALL.length, curated: curated.length, generated: generated.length,
   exam: ALL.filter(q => q.src && q.src.k !== 'trial').length, trial: ALL.filter(q => !q.src || q.src.k === 'trial').length,
   subj: sub, lesson, byExam, paper,
   lessons: Object.keys(unitOf).length, lessonContent: Object.keys(win.LESSONS || {}).length,
   sims: Object.keys(win.SIMS || {}).length, words: wordCount, papers: Object.keys(EXAMS).filter(k => byExam[k]).length,
-  concepts: IQ.stats.used, families: IQ.stats.families, dups: IQ.stats.dupExtra,
+  uniq: QUAL.sum.unique, uexam: QUAL.sum.exam, ideas: QUAL.sum.ideas, mocks: MK.papers.length, concepts: IQ.stats.used, families: IQ.stats.families, dups: IQ.stats.dupExtra,
   docs: new Set([].concat(...Object.values(IQ.data.papers))).size // dated past papers (recalled or official)
 };
 const simLesson = {}; CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { if (l.sim) (simLesson[l.sim] = simLesson[l.sim] || []).push(l.id); })));
@@ -148,7 +202,7 @@ const simTitle = k => { const m = String(win.SIMS[k].mount || '').match(/title:\
 const simMeta = {}; Object.keys(win.SIMS || {}).forEach(k => { const s = win.SIMS[k]; simMeta[k] = { t: s.title || simTitle(k), l: simLesson[k] || [] }; });
 
 /* ---------- 5. core bundle ---------- */
-const DATA = { units, idx: idxRel, concepts: conRel, match: matchRel, chunks, deps: Object.assign({}, SRC.featureDeps, { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }), n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
+const DATA = { units, idx: idxRel, concepts: conRel, match: matchRel, pass: passRel, mocks: mockRel, quality: qualRel, chunks, deps: Object.assign({}, SRC.featureDeps, { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }), n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
 const manifest = 'window.CSCA_DATA=' + JSON.stringify(DATA) + ';';
 put('data/manifest.json', JSON.stringify(DATA, null, 1) + '\n'); // for tools and the service worker; the app reads the copy inside core
 const coreFiles = SRC.core.concat(SRC.app);
@@ -180,7 +234,7 @@ repl('csca-js', '\n  <script>(function(){var d=document,done=0;function go(){if(
 {
   const lw = {}; vm.runInNewContext(read('js/landing.js'), { window: Object.assign(lw, { MEEP_FOUNDER: win.MEEP_FOUNDER }), Number, String });
   const lessonsBy = {}; CUR.subjects.forEach(s => { lessonsBy[s.id] = s.units.reduce((a, u) => a + u.lessons.length, 0); });
-  const page = lw.MEEP_LANDING.html('ar', N, { lessonsBy, official: (win.MEEP_CONFIG || {}).officialSite });
+  const page = lw.MEEP_LANDING.html('ar', Object.assign({}, N, { total: N.uniq, exam: N.uexam }), { lessonsBy, official: (win.MEEP_CONFIG || {}).officialSite });
   const used = [...new Set((page.match(/#i-[a-z0-9]+/g) || []).map(x => x.slice(3)))];
   const icoSrc = read('js/icons.js'), sym = [];
   used.forEach(k => { const m = icoSrc.match(new RegExp('\\n\\s+' + k + ": '([^']*)'")); if (!m) throw new Error('icon ' + k + ' missing in js/icons.js'); sym.push('<symbol id="i-' + k + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + m[1] + '</symbol>'); });

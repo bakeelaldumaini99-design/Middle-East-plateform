@@ -41,9 +41,9 @@
     : /forbidden|permission|row-level|42501|401|403/i.test(String(e && (e.message || e.status))) ? T('هذا الحساب ليس حساب مشرف.', 'This account is not an admin account.', '该账号不是管理员。') : /content policy/i.test(e && e.message) ? T('رُفض المحتوى لأنه يخالف سياسة المحتوى في المنصة.', 'Rejected by the platform\'s content policy.', '内容违反平台政策，已拒绝。') : (e && e.message) || String(e);
 
   /* ---------------------------------------------------------------- page */
-  const NEED = { reports: 'reports', questions: 'questions', 'import': 'questions', exams: 'exams', ann: 'announcements' };
+  const NEED = { reports: 'reports', bank: 'questions', questions: 'questions', 'import': 'questions', exams: 'exams', ann: 'announcements' };
   let ME = null; // what the server says about this account; null until it answers, or when only the older tables exist
-  const TABS = () => (ME ? window.MEEP_CENTER.tabs(ME) : []).concat([['overview', 'chart', T('نظرة عامة', 'Overview', '概览')], ['reports', 'flag', T('بلاغات الأسئلة', 'Question reports', '题目报告')], ['questions', 'layers', T('أسئلة الأكاديمية', 'Academy questions', '学院题目')], ['import', 'upload', T('استيراد الأسئلة', 'Import centre', '批量导入')], ['exams', 'timer', T('الاختبارات', 'Exams', '考试')], ['ann', 'megaphone', T('الإعلانات', 'Announcements', '公告')], ['content', 'book', T('المحتوى', 'Content', '内容')]].filter(t => !ME || ME.founder || !NEED[t[0]] || ME.perms.includes(NEED[t[0]])));
+  const TABS = () => (ME ? window.MEEP_CENTER.tabs(ME) : []).concat([['overview', 'chart', T('نظرة عامة', 'Overview', '概览')], ['reports', 'flag', T('بلاغات الأسئلة', 'Question reports', '题目报告')], ['bank', 'shield', T('جودة البنك', 'Bank quality', '题库质量')], ['questions', 'layers', T('أسئلة الأكاديمية', 'Academy questions', '学院题目')], ['import', 'upload', T('استيراد الأسئلة', 'Import centre', '批量导入')], ['exams', 'timer', T('الاختبارات', 'Exams', '考试')], ['ann', 'megaphone', T('الإعلانات', 'Announcements', '公告')], ['content', 'book', T('المحتوى', 'Content', '内容')]].filter(t => !ME || ME.founder || !NEED[t[0]] || ME.perms.includes(NEED[t[0]])));
   async function vAdmin(v, params) {
     if (!ME && CFG.supabaseUrl) { v.innerHTML = '<div class="ld"><span class="ld-ring"></span></div>'; try { if (await token()) { const m = await window.MEEP_CENTER.me(); if (m && m.admin) ME = m; else if (m) { v.innerHTML = '<div class="card ad-err">' + ic('shield') + ' ' + T('هذا الحساب ليس حساب مشرف.', 'This account is not an admin account.', '该账号不是管理员。') + '</div><p><a class="btn" href="#/home">' + T('لوحتي', 'Dashboard', '主页') + '</a></p>'; return; } } } catch (e) { } }
     const tab = params.get('t') || (ME && ME.founder ? 'founder' : 'overview'), CT = window.MEEP_CENTER;
@@ -54,7 +54,7 @@
     try {
       const tk = await token();
       if (!tk) return signin(out, v, params);
-      await ({ overview, reports, questions, 'import': bulk, exams, ann, content, founder: CT.founder, picks: CT.picks, gen: CT.gen, certs: CT.certs, team: CT.team, log: CT.log, backup: CT.backup }[tab] || overview)(out, params, ME || { admin: false, founder: false, perms: [] });
+      await ({ overview, reports, bank: (o, p) => window.MEEP_QUALITY.page(o, p), questions, 'import': bulk, exams, ann, content, founder: CT.founder, picks: CT.picks, gen: CT.gen, certs: CT.certs, team: CT.team, log: CT.log, backup: CT.backup }[tab] || overview)(out, params, ME || { admin: false, founder: false, perms: [] });
     } catch (e) {
       if (e && e.code === 'signin') return signin(out, v, params);
       out.innerHTML = '<div class="card ad-err">' + ic('alert') + ' ' + esc(errText(e)) + '</div>';
@@ -74,6 +74,7 @@
     const acc = st.answers ? 1 - st.wrong / st.answers : null;
     const k = (i, l, val, sub) => '<div class="kpi2 card"><span class="k-i">' + ic(i) + '</span><span class="k-l">' + l + '</span><b class="k-v num">' + val + '</b>' + (sub ? '<small class="muted">' + sub + '</small>' : '') + '</div>';
     // question texts for the tables: load only the chapters that hold them
+    const dq = window.MEEP_CLOUD.qid.dec; ['missed', 'top'].forEach(k => (st[k] || []).forEach(x => { x[0] = dq(x[0]); }));
     const ids = [].concat(st.missed || [], st.top || []).map(x => x[0]);
     const units = [...new Set(ids.map(id => { const q = M().QBY[id]; if (q) return null; const sj = M().subjOfId(id); return sj; }).filter(Boolean))];
     if (units.length) await CSCA.need({ subj: units }).catch(() => { });
@@ -98,7 +99,7 @@
   const REASON = () => ({ answer: T('الإجابة الصحيحة خاطئة', 'Marked answer is wrong', '答案有误'), text: T('خطأ في النص أو الترجمة', 'Text or translation error', '题干或翻译有误'), solution: T('الشرح غير واضح أو خاطئ', 'Explanation unclear or wrong', '解析有误'), other: T('أخرى', 'Other', '其他') });
   async function reports(out, params) {
     const st = params.get('s') || 'open';
-    const list = await api('csca_reports?select=*&status=eq.' + st + '&order=n.desc,last_at.desc&limit=200');
+    const list = await api('csca_reports?select=*&status=eq.' + st + '&order=n.desc,last_at.desc&limit=200'); list.forEach(r => { r.qid = window.MEEP_CLOUD.qid.dec(r.qid); });
     const ids = [...new Set(list.map(r => r.qid))];
     const subs = [...new Set(ids.map(id => M().subjOfId(id)).filter(Boolean))];
     if (subs.length) await CSCA.need({ subj: subs }).catch(() => { });
@@ -111,7 +112,7 @@
         : '<div class="card empty">' + ic('check') + '<p>' + T('لا توجد بلاغات هنا.', 'No reports here.', '暂无报告。') + '</p></div>');
     out.querySelectorAll('.ad-rep [data-a]').forEach(b => b.onclick = async () => {
       const a = b.closest('.ad-rep'); b.disabled = true;
-      try { await api('csca_reports?qid=eq.' + encodeURIComponent(a.dataset.q) + '&reason=eq.' + a.dataset.r, { method: 'PATCH', body: { status: b.dataset.a, resolved_at: b.dataset.a === 'open' ? null : new Date().toISOString() } }); a.remove(); M().toast('✓'); }
+      try { await api('csca_reports?qid=eq.' + encodeURIComponent(window.MEEP_CLOUD.qid.enc(a.dataset.q)) + '&reason=eq.' + a.dataset.r, { method: 'PATCH', body: { status: b.dataset.a, resolved_at: b.dataset.a === 'open' ? null : new Date().toISOString() } }); a.remove(); M().toast('✓'); }
       catch (e) { b.disabled = false; M().toast(errText(e)); }
     });
   }
@@ -125,7 +126,7 @@
     const lessonT = lid => { const l = M().CUR.lessonById[lid]; return l ? esc(M().L(l.title)) : esc(lid); };
     out.innerHTML = '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px"><a class="btn" href="#/admin?t=questions&e=new">' + ic('plus') + ' ' + T('سؤال جديد', 'New question', '新题') + '</a><button type="button" class="btn ghost" id="adImp">' + ic('upload') + ' ' + T('استيراد من Excel أو CSV', 'Import from Excel or CSV', '从 Excel/CSV 导入') + '</button><button type="button" class="btn ghost" id="adTpl">' + ic('download') + ' ' + T('نموذج الاستيراد', 'Import template', '导入模板') + '</button><input type="search" id="adQs" placeholder="' + esc(T('ابحث…', 'Search…', '搜索…')) + '" style="flex:1;min-width:160px"></div>' +
       '<div id="adImpBox"></div><p class="muted" style="font-size:13px">' + T('السؤال الذي تضيفه يظهر للطلاب في درسه بعد نشره، بعلامة «من فريق الأكاديمية». لا تعلّمه «اختبار سابق» إلا إذا كان من اختبار حقيقي.', 'A question you add appears to students in its lesson once published, labelled “By the academy team”. Mark it as a past-exam question only if it comes from a real exam.', '发布后题目会出现在对应课程中，标注“学院团队”。仅当来自真实考试时才标记为真题。') + '</p>' +
-      '<div id="adQL">' + (list.length ? table([T('الرقم', 'Id', '编号'), T('السؤال', 'Question', '题目'), T('الدرس', 'Lesson', '课程'), T('الحالة', 'Status', '状态'), ''], list.map(q => ['<code>' + esc(q.id) + '</code>', esc(String(L(q.q)).slice(0, 90)), lessonT(q.l), q.status === 'published' ? '<span class="pill ok">' + T('منشور', 'Published', '已发布') + '</span>' : '<span class="pill">' + T('مسودة', 'Draft', '草稿') + '</span>', '<a href="#/admin?t=questions&e=' + encodeURIComponent(q.id) + '">' + T('تعديل', 'Edit', '编辑') + '</a>'])) : '<div class="card empty">' + ic('layers') + '<p>' + T('لم تُضف أسئلة بعد.', 'No questions added yet.', '暂无题目。') + '</p></div>') + '</div>';
+      '<div id="adQL">' + (list.length ? table([T('الرقم', 'Id', '编号'), T('السؤال', 'Question', '题目'), T('الدرس', 'Lesson', '课程'), T('الحالة', 'Status', '状态'), ''], list.map(q => ['<code>' + esc(q.id) + '</code>', esc(String(L(q.q)).slice(0, 90)), lessonT(q.l), window.MEEP_QUALITY.stage(q.status), '<a href="#/admin?t=questions&e=' + encodeURIComponent(q.id) + '">' + T('تعديل', 'Edit', '编辑') + '</a>'])) : '<div class="card empty">' + ic('layers') + '<p>' + T('لم تُضف أسئلة بعد.', 'No questions added yet.', '暂无题目。') + '</p></div>') + '</div>';
     const qs = out.querySelector('#adQs'); qs.oninput = () => { const k = qs.value.trim().toLowerCase(); out.querySelectorAll('#adQL tbody tr').forEach(tr => { tr.hidden = k && !tr.textContent.toLowerCase().includes(k); }); };
     out.querySelector('#adTpl').onclick = template;
     out.querySelector('#adImp').onclick = () => importer(out.querySelector('#adImpBox'), list);
@@ -136,12 +137,12 @@
     const nO = Math.max(2, (q.o || []).length);
     const oT = (i, l) => { const o = (q.o || [])[i]; return o == null ? '' : typeof o === 'string' ? o : o[l] || ''; };
     out.innerHTML = '<form class="card ad-form" id="adF" novalidate><h2 class="h3">' + (isNew ? T('سؤال جديد', 'New question', '新题') : T('تعديل ', 'Edit ', '编辑 ') + '<code>' + esc(q.id) + '</code>') + '</h2>' +
-      '<div class="grid g3"><label>' + T('المادة', 'Subject', '科目') + '<select name="s">' + SUBS.map(s => '<option value="' + s + '"' + (s === q.s ? ' selected' : '') + '>' + esc(subjName(s)) + '</option>').join('') + '</select></label><label>' + T('الدرس', 'Lesson', '课程') + '<select name="l">' + lessonOptions(q.s, q.l) + '</select></label><label>' + T('الصعوبة', 'Difficulty', '难度') + '<select name="d">' + [1, 2, 3].map(d => '<option value="' + d + '"' + (d === q.d ? ' selected' : '') + '>' + [, T('سهل', 'Easy', '简单'), T('متوسط', 'Medium', '中等'), T('صعب', 'Hard', '较难')][d] + '</option>').join('') + '</select></label></div>' +
+      '<div class="grid g3"><label>' + T('المادة', 'Subject', '科目') + '<select name="s">' + SUBS.map(s => '<option value="' + s + '"' + (s === q.s ? ' selected' : '') + '>' + esc(subjName(s)) + '</option>').join('') + '</select></label><label>' + T('الدرس', 'Lesson', '课程') + '<select name="l">' + lessonOptions(q.s, q.l) + '</select></label><label>' + T('الصعوبة', 'Difficulty', '难度') + '<select name="d">' + [1, 2, 3, 4].map(d => '<option value="' + d + '"' + (d === q.d ? ' selected' : '') + '>' + [, T('سهل', 'Easy', '简单'), T('متوسط', 'Medium', '中等'), T('صعب', 'Hard', '较难'), T('تحدٍّ', 'Challenge', '挑战')][d] + '</option>').join('') + '</select></label></div>' +
       '<fieldset><legend>' + T('نص السؤال (لغة واحدة على الأقل)', 'Question text (at least one language)', '题干（至少一种语言）') + '</legend>' + LANGS.map(l => '<label>' + LN[l] + '<textarea name="q_' + l + '" rows="2" dir="' + (l === 'ar' ? 'rtl' : 'ltr') + '" lang="' + l + '">' + esc((q.q || {})[l] || '') + '</textarea></label>').join('') + '<small class="muted">' + T('الرياضيات بين علامتي $…$، مثل $x^2+1$', 'Write mathematics between $…$, e.g. $x^2+1$', '数学公式写在 $…$ 之间') + '</small></fieldset>' +
       '<fieldset><legend>' + T('الخيارات والإجابة الصحيحة', 'Options and the correct answer', '选项与正确答案') + '</legend><div id="adOpts">' + Array.from({ length: nO }, (_, i) => optRow(i, q.a === i, oT)).join('') + '</div><div class="row" style="gap:8px"><button type="button" class="btn ghost sm" id="adAddO">' + ic('plus') + ' ' + T('خيار', 'Option', '选项') + '</button><button type="button" class="btn ghost sm" id="adDelO">' + T('احذف آخر خيار', 'Remove last option', '删除最后一个') + '</button></div></fieldset>' +
       '<fieldset><legend>' + T('الشرح', 'Explanation', '解析') + '</legend>' + LANGS.map(l => '<label>' + LN[l] + '<textarea name="e_' + l + '" rows="2" dir="' + (l === 'ar' ? 'rtl' : 'ltr') + '" lang="' + l + '">' + esc((q.e || {})[l] || '') + '</textarea></label>').join('') + '</fieldset>' +
       '<div class="grid g3"><label>' + T('المصدر', 'Source', '来源') + '<input name="source" maxlength="200" value="' + esc(q.source || '') + '" placeholder="' + esc(T('مثال: فريق الأكاديمية', 'e.g. Academy team', '如：学院团队')) + '"></label><label class="ob-check" style="align-self:end"><input type="checkbox" name="past_paper"' + (q.past_paper ? ' checked' : '') + '> ' + T('من اختبار حقيقي سابق', 'From a real past exam', '来自真实考试') + '</label><label>' + T('السنة', 'Year', '年份') + '<input name="year" type="number" min="2000" max="2100" value="' + esc(q.year || '') + '"></label></div>' +
-      '<label class="ob-check"><input type="checkbox" name="pub"' + (q.status === 'published' ? ' checked' : '') + '> ' + T('منشور ويظهر للطلاب', 'Published and visible to students', '发布并对学生可见') + '</label>' +
+      '<fieldset><legend>' + T('المراجعة والنشر', 'Review and publishing', '审核与发布') + '</legend><div id="adQA"><div class="ld"><span class="ld-ring"></span></div></div></fieldset>' +
       '<div id="adFErr" class="ad-err" hidden></div><div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button type="submit" class="btn gold">' + ic('save') + ' ' + T('احفظ', 'Save', '保存') + '</button><a class="btn ghost" href="#/admin?t=questions">' + T('رجوع', 'Back', '返回') + '</a>' + (isNew ? '' : '<button type="button" class="btn ghost" id="adDel" style="color:var(--bad)">' + T('احذف السؤال', 'Delete question', '删除') + '</button>') + '</div></form><div id="adPrev"></div>';
     const f = out.querySelector('#adF');
     f.s.onchange = () => { f.l.innerHTML = lessonOptions(f.s.value); };
@@ -152,16 +153,17 @@
       const opts = [...out.querySelectorAll('.ad-opt')].map(r => { const o = {}; LANGS.forEach(l => { const v = r.querySelector('[name="o_' + l + '"]').value.trim(); if (v) o[l] = v; }); return o; });
       const a = +((f.querySelector('input[name="a"]:checked') || {}).value || 0);
       const qq = {}, ee = {}; LANGS.forEach(l => { const x = f['q_' + l].value.trim(); if (x) qq[l] = x; const y = f['e_' + l].value.trim(); if (y) ee[l] = y; });
-      return { id: isNew ? newId(f.s.value) : q.id, s: f.s.value, l: f.l.value, d: +f.d.value, q: qq, o: opts, a, e: Object.keys(ee).length ? ee : null, source: f.source.value.trim() || null, past_paper: f.past_paper.checked, year: f.year.value ? +f.year.value : null, status: f.pub.checked ? 'published' : 'draft' };
+      return { id: isNew ? newId(f.s.value) : q.id, s: f.s.value, l: f.l.value, d: +f.d.value, q: qq, o: opts, a, e: Object.keys(ee).length ? ee : null, source: f.source.value.trim() || null, past_paper: f.past_paper.checked, year: f.year.value ? +f.year.value : null, status: f.status ? f.status.value : q.status || 'draft', rights: f.rights ? f.rights.value : q.rights || 'own', c: (f.c ? f.c.value : q.c) || null };
     }
     function preview() { const r = read(); const p = out.querySelector('#adPrev'); p.innerHTML = ''; if (!Object.keys(r.q).length) return; const cq = { id: r.id, s: r.s, l: r.l, d: r.d, q: r.q, o: r.o, a: r.a, e: r.e || undefined, src: r.past_paper ? { k: 'past', note: r.source, year: r.year } : { k: 'trial', by: 'academy' } }; try { p.insertAdjacentHTML('beforeend', '<h2 class="h3">' + T('معاينة كما يراها الطالب', 'Preview as students see it', '学生视角预览') + '</h2>'); p.appendChild(M().questionCard(cq, { review: { sel: r.a } })); } catch (e) { } }
-    preview();
+    preview(); window.MEEP_QUALITY.form(f, q, isNew, read, list).catch(e => { const b = out.querySelector('#adQA'); if (b) b.innerHTML = '<p class="ad-err">' + esc(errText(e)) + '</p>'; });
     f.onsubmit = async e => {
-      e.preventDefault(); const r = read(), errs = validate(r), box = out.querySelector('#adFErr');
+      e.preventDefault(); let r = read(); const errs = validate(r), box = out.querySelector('#adFErr');
       if (errs.length) { box.hidden = false; box.innerHTML = errs.map(esc).join('<br>'); return; }
-      box.hidden = true;
-      try { await api('csca_questions' + (isNew ? '' : '?id=eq.' + encodeURIComponent(q.id)), { method: isNew ? 'POST' : 'PATCH', body: isNew ? r : Object.assign({}, r, { id: undefined }) }); M().toast('✓ ' + T('حُفظ', 'Saved', '已保存')); location.hash = '#/admin?t=questions'; }
-      catch (x) { box.hidden = false; box.textContent = errText(x); }
+      box.hidden = true; const sb = f.querySelector('[type=submit]'); if (sb.disabled || !f.status) return; sb.disabled = true;
+      try { const z = await window.MEEP_QUALITY.prepare(r, f, list); if (z.stop) { sb.disabled = false; f.querySelector('#adQA [data-out]').innerHTML = window.MEEP_QUALITY.report(z.c); box.hidden = false; box.textContent = T('لم يُحفظ: السؤال لم يجتز الفحص. أصلحه أو احفظه كمسودة.', 'Not saved: the question failed the check. Fix it or save it as a draft.', '未保存：未通过检查。请修正或存为草稿。'); return; } r = z.r;
+        await api('csca_questions' + (isNew ? '' : '?id=eq.' + encodeURIComponent(q.id)), { method: isNew ? 'POST' : 'PATCH', body: isNew ? r : Object.assign({}, r, { id: undefined }) }); M().toast('✓ ' + T('حُفظ', 'Saved', '已保存')); location.hash = '#/admin?t=questions'; }
+      catch (x) { sb.disabled = false; box.hidden = false; box.textContent = errText(x); }
     };
     const del = out.querySelector('#adDel'); if (del) del.onclick = async () => { if (!confirm(T('حذف هذا السؤال نهائيًا؟', 'Delete this question permanently?', '确定永久删除？'))) return; try { await api('csca_questions?id=eq.' + encodeURIComponent(q.id), { method: 'DELETE' }); location.hash = '#/admin?t=questions'; } catch (x) { M().toast(errText(x)); } };
   }
@@ -172,7 +174,7 @@
     const e = [];
     if (!SUBS.includes(r.s)) e.push(T('المادة غير صحيحة', 'Unknown subject', '科目无效'));
     const l = M().CUR.lessonById[r.l]; if (!l || l.s !== r.s) e.push(T('الدرس لا يتبع هذه المادة', 'The lesson does not belong to this subject', '课程与科目不符'));
-    if (![1, 2, 3].includes(r.d)) e.push(T('الصعوبة من ١ إلى ٣', 'Difficulty must be 1–3', '难度应为1–3'));
+    if (![1, 2, 3, 4].includes(r.d)) e.push(T('الصعوبة من ١ إلى ٤', 'Difficulty must be 1–4', '难度应为1–4'));
     if (!Object.keys(r.q).length) e.push(T('اكتب نص السؤال بلغة واحدة على الأقل', 'Write the question in at least one language', '至少用一种语言写题干'));
     if (r.o.length < 2 || r.o.length > 6) e.push(T('من ٢ إلى ٦ خيارات', 'Two to six options', '2–6个选项'));
     if (r.o.some(o => !Object.keys(o).length)) e.push(T('خيار فارغ', 'An option is empty', '有空选项'));
@@ -347,8 +349,8 @@
   /* ---------------------------------------------------------------- content inventory */
   async function content(out) {
     const n = M().DATA.n, S = M().SUBJ;
-    out.innerHTML = '<div class="dg dg-kpi">' + [['layers', T('أسئلة البنك', 'Bank questions', '题库'), n.total, N(n.exam) + T(' من اختبارات وكتب', ' from exams and books', ' 来自真题与教材')], ['book', T('دروس', 'Lessons', '课程'), n.lessons], ['lab', T('تجارب تفاعلية', 'Simulations', '交互实验'), n.sims], ['hanzi', T('مصطلحات صينية', 'Chinese terms', '中文术语'), n.words], ['file', T('اختبارات سابقة', 'Past papers', '历年试卷'), n.papers]].map(k => '<div class="kpi2 card"><span class="k-i">' + ic(k[0]) + '</span><span class="k-l">' + k[1] + '</span><b class="k-v num">' + N(k[2]) + '</b>' + (k[3] ? '<small class="muted">' + k[3] + '</small>' : '') + '</div>').join('') + '</div>' +
-      '<section class="card">' + table([T('المادة', 'Subject', '科目'), T('الفصول', 'Chapters', '章'), T('الدروس', 'Lessons', '课'), T('الأسئلة', 'Questions', '题')], SUBS.map(s => [esc(subjName(s)), N(S[s].units.length), N(S[s].units.reduce((a, u) => a + u.lessons.length, 0)), N((n.subj || {})[s] || 0)])) + '</section>' +
+    out.innerHTML = '<div class="dg dg-kpi">' + [['layers', T('أسئلة البنك', 'Bank questions', '题库'), n.uniq, N(n.uexam) + T(' من اختبارات وكتب', ' from exams and books', ' 来自真题与教材')], ['book', T('دروس', 'Lessons', '课程'), n.lessons], ['lab', T('تجارب تفاعلية', 'Simulations', '交互实验'), n.sims], ['hanzi', T('مصطلحات صينية', 'Chinese terms', '中文术语'), n.words], ['file', T('اختبارات سابقة', 'Past papers', '历年试卷'), n.papers]].map(k => '<div class="kpi2 card"><span class="k-i">' + ic(k[0]) + '</span><span class="k-l">' + k[1] + '</span><b class="k-v num">' + N(k[2]) + '</b>' + (k[3] ? '<small class="muted">' + k[3] + '</small>' : '') + '</div>').join('') + '</div>' +
+      '<section class="card">' + table([T('المادة', 'Subject', '科目'), T('الفصول', 'Chapters', '章'), T('الدروس', 'Lessons', '课'), T('الأسئلة', 'Questions', '题')], SUBS.map(s => [esc(subjName(s)), N(S[s].units.length), N(S[s].units.reduce((a, u) => a + u.lessons.length, 0)), N(((n.subj || {})[s] || {}).u || 0)])) + '</section>' +
       '<section class="card"><h2 class="h3">' + ic('gear') + ' ' + T('أين يُعدَّل كل محتوى', 'Where each kind of content is edited', '各类内容的编辑位置') + '</h2><ul class="ad-where">' +
       '<li><b>' + T('أسئلة جديدة، اختبارات، إعلانات', 'New questions, exams, announcements', '新题、考试、公告') + '</b> — ' + T('من هذه اللوحة، وتصل للطلاب دون إعادة نشر الموقع.', 'from this panel; they reach students without republishing the site.', '在本面板中编辑，无需重新发布网站。') + '</li>' +
       '<li><b>' + T('الدورات المسجّلة والفيديوهات', 'Video courses', '视频课程') + '</b> — <a href="#/studio">' + T('استوديو الدورات', 'Course studio', '课程工作室') + '</a></li>' +
