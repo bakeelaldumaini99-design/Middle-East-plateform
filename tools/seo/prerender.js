@@ -107,6 +107,7 @@ function targets() {
   return files.filter(f => !/(^|\/)(admin|verify|visibility|account)\.html$|^(404|offline)\.html$|^templates\/|^(en|zh)\/|^csca\/guide\//.test(f)).filter(f => {
     const h = rd(f);
     if (/http-equiv="refresh"/i.test(h)) return false;
+    if (h.includes('<!--pre:start-->')) return true; // keep the numbers of an existing block up to date
     const b = h.slice(h.indexOf('<body')).replace(/<!--pre:start-->[\s\S]*?<!--pre:end-->/, '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/g, '');
     return b.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length < 300;
   });

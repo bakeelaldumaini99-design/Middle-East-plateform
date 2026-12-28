@@ -404,7 +404,7 @@ window.MEP_DATA = {
   stats: {
     students: 0,
     guides: 11,          // عدد الأدلة في مكتبة الأدلة
-    questions: 4340,     // أسئلة بنك أكاديمية CSCA (عدّها من csca/js: MEEP.BANK.length)
+    questions: 10033,    // أسئلة بنك أكاديمية CSCA (الأسئلة الفريدة المعتمدة: total في csca/guide/stats.json)
     exchange: 2318,      // أسئلة امتحان التبادل الثقافي: بنك التدريب (3 مواد) + النماذج السابقة؛ حدّثه عند إضافة أسئلة (exchange-exam/data)
     universities: 3185, countries: 200, courses: 40, scholarships: 17, majors: 78, tests: 85
   },
