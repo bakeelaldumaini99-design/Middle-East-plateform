@@ -2,150 +2,150 @@
  "units": {
   "mu1": {
    "s": "math",
-   "f": "data/q/mu1.85cab452b9.json",
+   "f": "data/q/mu1.6dacfd2511.json",
    "n": 625,
-   "x": "data/x/mu1.e38a020e76.json"
+   "x": "data/x/mu1.40620a6972.json"
   },
   "mu2": {
    "s": "math",
-   "f": "data/q/mu2.43db5f25a5.json",
+   "f": "data/q/mu2.4bf7965889.json",
    "n": 765,
-   "x": "data/x/mu2.58da857361.json"
+   "x": "data/x/mu2.8aaa5ecbbe.json"
   },
   "mu3": {
    "s": "math",
-   "f": "data/q/mu3.d4410d3d31.json",
+   "f": "data/q/mu3.bd7b1fbb06.json",
    "n": 517,
-   "x": "data/x/mu3.17fb4ccfe4.json"
+   "x": "data/x/mu3.3d6cc522f1.json"
   },
   "mu4": {
    "s": "math",
-   "f": "data/q/mu4.7798c4b249.json",
-   "n": 648,
-   "x": "data/x/mu4.a25e6e48ed.json"
+   "f": "data/q/mu4.778d7abc9c.json",
+   "n": 650,
+   "x": "data/x/mu4.5724813f3f.json"
   },
   "mu5": {
    "s": "math",
-   "f": "data/q/mu5.14a5c8f88c.json",
+   "f": "data/q/mu5.198b37e2e8.json",
    "n": 552,
-   "x": "data/x/mu5.d1230fc425.json"
+   "x": "data/x/mu5.9575fa2777.json"
   },
   "mu6": {
    "s": "math",
-   "f": "data/q/mu6.3bcc57c746.json",
+   "f": "data/q/mu6.1dd8df05b3.json",
    "n": 444,
    "x": "data/x/mu6.9ebf317e9c.json"
   },
   "pu1": {
    "s": "physics",
-   "f": "data/q/pu1.f4d0ed5932.json",
-   "n": 1313,
-   "x": "data/x/pu1.af6a419cda.json"
+   "f": "data/q/pu1.f629b2ddef.json",
+   "n": 1367,
+   "x": "data/x/pu1.fc2d450b14.json"
   },
   "pu2": {
    "s": "physics",
-   "f": "data/q/pu2.4562bccf01.json",
-   "n": 695,
-   "x": "data/x/pu2.d1e2e7d35b.json"
+   "f": "data/q/pu2.3d4946e02d.json",
+   "n": 749,
+   "x": "data/x/pu2.9782fb9149.json"
   },
   "pu3": {
    "s": "physics",
-   "f": "data/q/pu3.2990a02e2a.json",
+   "f": "data/q/pu3.b0e2dba2dc.json",
    "n": 220,
    "x": "data/x/pu3.607cfcf7b5.json"
   },
   "pu4": {
    "s": "physics",
-   "f": "data/q/pu4.6a2b3b5980.json",
+   "f": "data/q/pu4.def1856e03.json",
    "n": 180,
    "x": "data/x/pu4.ae08f85b08.json"
   },
   "pu5": {
    "s": "physics",
-   "f": "data/q/pu5.a70a91e1fd.json",
+   "f": "data/q/pu5.2c97076665.json",
    "n": 102,
    "x": "data/x/pu5.c7f0f7b050.json"
   },
   "cu1": {
    "s": "chemistry",
-   "f": "data/q/cu1.4f43c42175.json",
-   "n": 500,
-   "x": "data/x/cu1.017ba57fce.json"
+   "f": "data/q/cu1.a45c8c2273.json",
+   "n": 509,
+   "x": "data/x/cu1.83c579d2b1.json"
   },
   "cu2": {
    "s": "chemistry",
-   "f": "data/q/cu2.88b60efdc0.json",
+   "f": "data/q/cu2.4641593cf5.json",
    "n": 236,
    "x": "data/x/cu2.5222703d69.json"
   },
   "cu3": {
    "s": "chemistry",
-   "f": "data/q/cu3.a723b9249d.json",
+   "f": "data/q/cu3.b73d26d904.json",
    "n": 606,
-   "x": "data/x/cu3.7a99e3356a.json"
+   "x": "data/x/cu3.bb9fd101f2.json"
   },
   "cu4": {
    "s": "chemistry",
-   "f": "data/q/cu4.f4b5848ced.json",
+   "f": "data/q/cu4.57bcc38e69.json",
    "n": 277,
    "x": "data/x/cu4.3059912b1d.json"
   },
   "cu5": {
    "s": "chemistry",
-   "f": "data/q/cu5.9e92c03d19.json",
+   "f": "data/q/cu5.6e0c0b3fb2.json",
    "n": 294,
    "x": "data/x/cu5.120568c6fe.json"
   },
   "cu6": {
    "s": "chemistry",
-   "f": "data/q/cu6.c94b6a08e7.json",
+   "f": "data/q/cu6.36be686bab.json",
    "n": 135,
    "x": "data/x/cu6.73fb5bebcc.json"
   },
   "zu1": {
    "s": "chinese",
-   "f": "data/q/zu1.2d9108c6a1.json",
+   "f": "data/q/zu1.d54c9a4da6.json",
    "n": 369,
    "x": "data/x/zu1.0ea9609a44.json"
   },
   "zu2": {
    "s": "chinese",
-   "f": "data/q/zu2.4a0cb6eb04.json",
+   "f": "data/q/zu2.f57c6160c9.json",
    "n": 248,
    "x": "data/x/zu2.9db285ac29.json"
   },
   "zu3": {
    "s": "chinese",
-   "f": "data/q/zu3.a7c44b06be.json",
+   "f": "data/q/zu3.2beb6f25f6.json",
    "n": 162,
    "x": "data/x/zu3.03d295d970.json"
   },
   "zu4": {
    "s": "chinese",
-   "f": "data/q/zu4.f7449ae1d1.json",
+   "f": "data/q/zu4.a8c9727088.json",
    "n": 352,
    "x": "data/x/zu4.072615f18c.json"
   },
   "zu5": {
    "s": "chinese",
-   "f": "data/q/zu5.8b7374193c.json",
+   "f": "data/q/zu5.0bd6d00137.json",
    "n": 424,
    "x": "data/x/zu5.c7e6584c07.json"
   },
   "zu6": {
    "s": "chinese",
-   "f": "data/q/zu6.c1a60d1e14.json",
+   "f": "data/q/zu6.2ae580a80f.json",
    "n": 537,
    "x": "data/x/zu6.39a645d220.json"
   }
  },
- "idx": "data/idx.b5c5ffa485.json",
- "concepts": "data/concepts.a6a9b43a05.json",
- "match": "data/match.e73296968a.json",
+ "idx": "data/idx.420eef2371.json",
+ "concepts": "data/concepts.f074634624.json",
+ "match": "data/match.e06f3380f5.json",
  "pass": "data/passages.4516f0ffc8.json",
  "deep": "data/deep.011a7594d9.json",
- "mocks": "data/mocks.282ed127c2.json",
- "quality": "data/quality.caaec854f9.json",
+ "mocks": "data/mocks.41f21b164e.json",
+ "quality": "data/quality.44531b1b35.json",
  "chunks": {
   "les-math": "dist/les-math.08ba25d161.js",
   "les-physics": "dist/les-physics.bd4b2df3b7.js",
@@ -153,10 +153,10 @@
   "les-chinese": "dist/les-chinese.9067ed4ed4.js",
   "sims": "dist/sims.74a4cb021d.js",
   "zh": "dist/zh.25253f78da.js",
-  "admin": "dist/admin.cd8a914384.js",
-  "concepts": "dist/concepts.40a18bf378.js",
+  "admin": "dist/admin.1df0c6bfe6.js",
+  "concepts": "dist/concepts.ea2eefc255.js",
   "expr": "dist/expr.4036863372.js",
-  "studio": "dist/studio.16c54a5978.js",
+  "studio": "dist/studio.46eab1cf63.js",
   "scan": "dist/scan.746b327334.js",
   "bulk": "dist/bulk.dcfca7f674.js",
   "solve": "dist/solve.4351be81da.js",
@@ -166,8 +166,8 @@
   "zhread": "dist/zhread.121bebc12c.js",
   "tools": "dist/tools.f0a1c75b03.js",
   "unis": "dist/unis.faf79342fc.js",
-  "idea": "dist/idea.e12dadc859.js",
-  "series": "dist/series.e22b975b3a.js",
+  "idea": "dist/idea.07f9391775.js",
+  "series": "dist/series.acc693f950.js",
   "words": "dist/words.eb709d3b1c.js"
  },
  "deps": {
@@ -217,11 +217,11 @@
   ]
  },
  "n": {
-  "total": 10201,
+  "total": 10320,
   "curated": 2541,
   "generated": 1799,
   "exam": 1830,
-  "trial": 8371,
+  "trial": 8490,
   "subj": {
    "chinese": {
     "t": 2092,
@@ -230,22 +230,22 @@
     "u": 2024
    },
    "math": {
-    "t": 3551,
+    "t": 3553,
     "e": 1046,
-    "tr": 2505,
-    "u": 3498
+    "tr": 2507,
+    "u": 3500
    },
    "physics": {
-    "t": 2510,
+    "t": 2618,
     "e": 460,
-    "tr": 2050,
-    "u": 2500
+    "tr": 2158,
+    "u": 2608
    },
    "chemistry": {
-    "t": 2048,
+    "t": 2057,
     "e": 245,
-    "tr": 1803,
-    "u": 1999
+    "tr": 1812,
+    "u": 2008
    }
   },
   "lesson": {
@@ -294,7 +294,7 @@
     "e": 101
    },
    "m-seq": {
-    "t": 312,
+    "t": 314,
     "e": 119
    },
    "m-line": {
@@ -330,11 +330,11 @@
     "e": 7
    },
    "p-kin": {
-    "t": 245,
+    "t": 281,
     "e": 46
    },
    "p-newton": {
-    "t": 236,
+    "t": 242,
     "e": 31
    },
    "p-force": {
@@ -346,7 +346,7 @@
     "e": 34
    },
    "p-circ": {
-    "t": 158,
+    "t": 162,
     "e": 18
    },
    "p-mom": {
@@ -354,7 +354,7 @@
     "e": 15
    },
    "p-energy": {
-    "t": 222,
+    "t": 228,
     "e": 43
    },
    "p-geo": {
@@ -362,15 +362,15 @@
     "e": 36
    },
    "p-wave": {
-    "t": 132,
+    "t": 134,
     "e": 28
    },
    "p-estat": {
-    "t": 222,
+    "t": 228,
     "e": 72
    },
    "p-circuit": {
-    "t": 195,
+    "t": 243,
     "e": 41
    },
    "p-gas": {
@@ -402,7 +402,7 @@
     "e": 15
    },
    "c-sol": {
-    "t": 149,
+    "t": 151,
     "e": 19
    },
    "c-metal": {
@@ -438,7 +438,7 @@
     "e": 4
    },
    "c-mole": {
-    "t": 153,
+    "t": 160,
     "e": 15
    },
    "c-atom": {
@@ -543,12 +543,13 @@
   "sims": 75,
   "words": 287,
   "papers": 20,
-  "uniq": 10021,
+  "uniq": 10140,
   "uexam": 1811,
-  "ideas": 5381,
+  "ideas": 2461,
+  "fams": 5457,
   "mocks": 200,
   "concepts": 213,
-  "families": 1364,
+  "families": 1407,
   "dups": 54,
   "docs": 8
  },

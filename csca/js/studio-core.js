@@ -162,7 +162,7 @@
       const mid = parts.length > 1 ? parts[parts.length - 2] : null; const w0 = wrongs(R, L.S, ask, sh, r); w0.forEach(x => wr.push(x)); if (wr.length < 3) continue;
       const steps = []; parts.forEach((p, i) => { const Q = p.R, s = stepsOf(Q, p.S, Q.out, (() => { const z = {}; Q.keys.forEach(k => { z[k] = {}; }); return z; })()); steps.push(map(l => (l === 'ar' ? 'الفكرة ' : l === 'zh' ? '考点 ' : 'Idea ') + (i + 1) + (l === 'zh' ? '：' : ': ') + s[0][l].replace(/^[^$]*/, '') + ' ' + '$' + Q.v[Q.out].sym + '=' + subst(Q.re[Q.out], p.S, Q) + '=' + show(p.S[Q.out], Q.v[Q.out].mode) + U(Q.v[Q.out].u) + '$')); });
       return { stem: map(l => join(sc[l], W[l](gv[l], R.v[ask].n[l]), l)), right: '$' + show(L.S[ask], R.v[ask].mode) + u + '$', wrong: wr.slice(0, 3).map(x => ['$' + x.t + u + '$', x.w]), law: parts.map(p => p.R.tex), steps, ask: R.v[ask].n,
-        quick: map(l => parts.map(p => '$' + p.R.tex + '$').join(l === 'ar' ? ' ثم ' : l === 'zh' ? '，再用 ' : ' then ')), d: 3, secs: 60 + 35 * (parts.length - 1), concepts: ch.map(c => c.c), given: givens.map(([Q, k, S]) => ({ n: Q.v[k].n, sym: Q.v[k].sym, t: show(S[k], Q.v[k].mode) + U(Q.v[k].u), x: S[k] })),
+        quick: map(l => parts.map(p => '$' + p.R.tex + '$').join(l === 'ar' ? ' ثم ' : l === 'zh' ? '，再用 ' : ' then ')), d: 3, secs: 60 + 35 * (parts.length - 1), concepts: ch.map(c => c.c), fam: 'merge/' + ch.map(c => c.c + '/' + c.i).join('>'), given: givens.map(([Q, k, S]) => ({ n: Q.v[k].n, sym: Q.v[k].sym, t: show(S[k], Q.v[k].mode) + U(Q.v[k].u), x: S[k] })),
         check: () => parts.every(p => holds(p.R, p.S)) && parts.every((p, i) => !i || near(p.S[p.via], parts[i - 1].S[parts[i - 1].R.out])) && wr.every(x => { const s2 = Object.assign({}, L.S); s2[ask] = x.x; return !holds(R, s2); }) };
     }
     return null;
@@ -183,7 +183,7 @@
     const r = RNG(hash('o' + cid + ti + o.seed + enc(o))), opts = r.shuf([[raw.right, null]].concat(raw.wrong)), a = opts.findIndex(x => !x[1]), l = cid.split('.')[0];
     const e = map(lg => raw.steps.map(s => s[lg]).join('\n'));
     return { id: 'S-' + cid + '-' + ti.toString(36) + '-' + o.seed.toString(36) + '-' + enc(o), s: LES[cid[0]], l, d: raw.d, src: { k: 'trial', by: 'studio' }, q: raw.stem, o: opts.map(x => x[0]), a, e, ctx: t.ctx, v2: raw.o2,
-      gen: { c: cid, cs: raw.concepts || [cid], t: ti, o, law: raw.law, why: opts.map(x => x[1] ? tr(x[1]) : null), quick: raw.quick, secs: raw.secs || 60, given: raw.given || null, ask: raw.ask || null, story: !!raw.story && (!!t.R || named > 0), steps: raw.steps, name: tr(t.name || T('', '', '')) } };
+      gen: Object.assign({ c: cid, cs: raw.concepts || [cid], t: ti, o, law: raw.law, why: opts.map(x => x[1] ? tr(x[1]) : null), quick: raw.quick, secs: raw.secs || 60, given: raw.given || null, ask: raw.ask || null, story: !!raw.story && (!!t.R || named > 0), steps: raw.steps, name: tr(t.name || T('', '', '')) }, raw.fam ? { fam: raw.fam } : {}) };
   }
   /* tries different numbers until a question passes; o.seed fixed → exactly that one */
   function make(cid, o) {

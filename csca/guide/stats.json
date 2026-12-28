@@ -1,27 +1,27 @@
 {
   "source": "csca/data — unique approved questions of the CSCA Academy bank, without repeated copies",
-  "total": 10021,
+  "total": 10140,
   "curated": 2496,
-  "generated": 7525,
-  "explained": 10021,
+  "generated": 7644,
+  "explained": 10140,
   "bySubject": {
     "chinese": 2024,
-    "math": 3498,
-    "physics": 2500,
-    "chemistry": 1999
+    "math": 3500,
+    "physics": 2608,
+    "chemistry": 2008
   },
   "byKind": {
     "official": 127,
     "recalled": 787,
     "mock": 48,
     "book": 849,
-    "trial": 8210
+    "trial": 8329
   },
   "byDifficulty": {
-    "1": 2978,
-    "2": 4012,
-    "3": 2521,
-    "4": 510
+    "1": 3014,
+    "2": 4059,
+    "3": 2551,
+    "4": 516
   },
   "papers": 21,
   "paperQuestions": 962,
@@ -39,19 +39,19 @@
     "math": {
       "units": 6,
       "lessons": 15,
-      "questions": 3498,
+      "questions": 3500,
       "simulations": 14
     },
     "physics": {
       "units": 5,
       "lessons": 18,
-      "questions": 2500,
+      "questions": 2608,
       "simulations": 18
     },
     "chemistry": {
       "units": 6,
       "lessons": 17,
-      "questions": 1999,
+      "questions": 2008,
       "simulations": 16
     },
     "chinese": {

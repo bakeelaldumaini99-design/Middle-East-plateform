@@ -20,7 +20,7 @@ F = [json.loads(x) for x in open(sys.argv[1], encoding='utf8')]
 LAWS = {k: laws.Law(v) for k, v in F[0]['laws'].items()}
 FACTS = F[0]['facts']
 flt = sys.argv[2] if len(sys.argv) > 2 else ''
-LEVEL = {'R': 'solved', 'X': 'solved', 'F': 'logic', 'P': 'logic', 'Z': 'logic', 'O': 'general'}
+LEVEL = {'R': 'solved', 'M': 'solved', 'X': 'solved', 'F': 'logic', 'P': 'logic', 'Z': 'logic', 'O': 'general'}
 
 
 def one(q):
@@ -30,7 +30,7 @@ def one(q):
         return q['id'], k, None, 'the stored question changed', 0
     key = '%s/%s' % (q.get('c'), q.get('t'))
     try:
-        r = laws.check(q, LAWS[key], LAWS) if q['k'] == 'R' else build_cases.check(q) if q['k'] == 'X' else facts.check(q, FACTS[key]) if q['k'] in 'FP' else None
+        r = laws.check(q, LAWS[key], LAWS) if q['k'] == 'R' else laws.chain(q, [LAWS[c] for c in q['chain']]) if q['k'] == 'M' else build_cases.check(q) if q['k'] == 'X' else facts.check(q, FACTS[key]) if q['k'] in 'FP' else None
     except Exception as e:
         r = 'ERR %s %s' % (type(e).__name__, e)
     n, g = general.run(q)

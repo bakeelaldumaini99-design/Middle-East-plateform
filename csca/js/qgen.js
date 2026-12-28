@@ -497,6 +497,7 @@
         T(ch ? 'Higher pressure favours fewer gas moles.' : 'Heating favours the endothermic direction.', ch ? 'رفع الضغط يرجّح الأقل مولات غاز.' : 'التسخين يرجّح الاتجاه الماص.', ch ? '加压向气体分子数减少方向移动。' : '升温向吸热方向移动。'), 2); },
     r => { const L = [[T('Adding a catalyst', 'إضافة حفاز', '加入催化剂'), 0], [T('Raising temperature', 'رفع الحرارة', '升高温度'), 1], [T('Increasing reactant concentration', 'زيادة تركيز المتفاعل', '增大反应物浓度'), 1], [T('Using larger lumps instead of powder', 'استخدام قطع كبيرة بدل المسحوق', '用块状代替粉末'), -1]], [d, k] = r.pick(L);
       const nm = { 1: T('Increases the rate', 'يزيد السرعة', '加快速率'), '-1': T('Decreases the rate', 'يقلل السرعة', '减慢速率'), 0: T('Increases the rate but does not shift equilibrium', 'يزيد السرعة دون إزاحة الاتزان', '加快速率但平衡不移动') };
+      if (k === 0) nm[1] = T('Increases the rate and shifts the equilibrium forward', 'يزيد السرعة ويزيح الاتزان في الاتجاه الأمامي', '加快速率并使平衡正向移动'); // "increases the rate" alone would also be true
       return Q(T(d.en + ':', d.ar + ':', d.zh + '：'), nm[k], Object.keys(nm).filter(x => +x !== k).map(x => nm[x]).concat([T('No effect at all', 'لا تأثير إطلاقًا', '无任何影响')]), T('Temperature, concentration, surface area and catalysts affect rate.', 'الحرارة والتركيز ومساحة السطح والحفاز تؤثر في السرعة.', '影响速率的因素。'), 1); }
   ];
   G['c-thermo'] = [

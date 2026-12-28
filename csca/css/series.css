@@ -7,3 +7,5 @@
 .sy-d { padding: 0 16px 16px; border-top: 1px solid var(--line-2); padding-top: 12px; } .sy-h { margin: 12px 0 4px; } .sy-d .cx-tiles { margin: 10px 0; }
 @media (max-width: 620px) { .sy-p summary { grid-template-columns: auto 1fr auto; } .sy-b { display: none; } }
 .sr-k { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 14px 0; } @media (max-width: 620px) { .sr-k { grid-template-columns: 1fr 1fr; } }
+
+.sy-tb{margin:14px 0}.sy-tb summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.sy-tb .tbl td:last-child{min-width:150px;font-size:13px}.sy-tb .tbl td:first-child{min-width:170px}

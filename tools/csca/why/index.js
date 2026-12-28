@@ -2,6 +2,7 @@
    1) templates-*.js: practice questions of csca/js/qgen.js. The answer is recalculated from the numbers in the stem; if it
       does not match the published answer the build stops. Wrong options are replaced by results of real mistakes.
    2) notes/*.txt: questions of papers and of the topic series, read and solved one by one.
+   3) mb.json: maths book and homework questions, written by why/mb/run.py.
    Everything here was written and checked by program and by AI review, not by a human examiner. */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -78,4 +79,14 @@ function notes(list) {
   });
   return { why, st, ids: Object.keys(N) };
 }
-module.exports = { templates, notes, S };
+/* mb.json: the maths book and homework questions, solved again by why/mb (Python, SymPy) with a reason for every wrong option */
+function solved(list) {
+  const f = path.join(__dirname, 'mb.json'), J = JSON.parse(fs.readFileSync(f, 'utf8')), H = require('crypto'), why = {}, tx = J.t.map(([ar, en, zh]) => ({ ar, en, zh }));
+  list.forEach(q => {
+    const w = J.q[q.id]; if (!w) return;
+    if (H.createHash('md5').update([q.q.en].concat(q.o.map(en)).join('|')).digest('hex').slice(0, 8) !== J.h[q.id] || w.length !== q.o.length || w.some((x, i) => (x < 0) !== (i === q.a))) throw new Error('why/mb.json is older than ' + q.id + ': run tools/csca/why/mb/run.py');
+    why[q.id] = w.map(x => x < 0 ? null : tx[x]);
+  });
+  return { why, st: { done: Object.keys(why).length } };
+}
+module.exports = { templates, notes, solved, S };

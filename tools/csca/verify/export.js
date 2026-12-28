@@ -9,7 +9,7 @@ const facts = {}, en = x => x.t.en; Object.keys(E.S.TPL).forEach(c => E.S.TPL[c]
 fs.writeSync(out, JSON.stringify({ laws, facts }) + '\n');
 fs.readdirSync(D).filter(f => f.endsWith('.json')).sort().forEach(f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8')).q.forEach(([id, h]) => {
   const q = E.byId(id); if (!q) { fs.writeSync(out, JSON.stringify({ id, missing: 1 }) + '\n'); return; }
-  const t = E.S.TPL[q.gen.c] && E.S.TPL[q.gen.c][q.gen.t]; fs.writeSync(out, JSON.stringify({ id, s: q.s, l: q.l, d: q.d, q: q.q, o: q.o, a: q.a, e: q.e, g: q.g, p: q.passage, f: q.gen.f || 'base', k: q.s === 'chinese' ? 'Z' : t.R ? 'R' : t.facts || t.F ? 'F' : t.P ? 'P' : 'X', c: q.gen.c, t: q.gen.t, ask: (q.gen.o || {}).ask || 0, given: q.gen.given || null, same: E.hash(q) === h }) + '\n');
+  const t = E.S.TPL[q.gen.c] && E.S.TPL[q.gen.c][q.gen.t]; fs.writeSync(out, JSON.stringify({ id, s: q.s, l: q.l, d: q.d, q: q.q, o: q.o, a: q.a, e: q.e, g: q.g, p: q.passage, f: q.gen.f || 'base', k: q.s === 'chinese' ? 'Z' : (q.gen.o || {}).merge ? 'M' : t.R ? 'R' : t.facts || t.F ? 'F' : t.P ? 'P' : 'X', c: q.gen.c, t: q.gen.t, ask: (q.gen.o || {}).ask || 0, given: q.gen.given || null, same: E.hash(q) === h, chain: (q.gen.o || {}).merge ? q.gen.fam.slice(6).split('>') : undefined }) + '\n');
 }));
 const base = process.argv[3]; if (base) JSON.parse(fs.readFileSync(base, 'utf8')).forEach(q => fs.writeSync(out, JSON.stringify(Object.assign({}, q, { old: 1, k: 'O', f: '' })) + '\n'));
 fs.closeSync(out);

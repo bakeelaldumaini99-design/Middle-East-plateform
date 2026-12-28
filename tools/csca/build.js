@@ -66,7 +66,7 @@ if (fixN !== Object.keys(FIX).length) throw new Error('fixes-lang: unknown quest
 /* why every other option is wrong, for the questions that were written before the bank stored it. The answers are worked
    out again there from the stem; a difference stops the build. */
 const WHY = {}, WHYST = {};
-{ const Y = require('./why'), a = Y.templates(generated, win.QGEN.meta, win), b = Y.notes(curated); Object.assign(WHY, a.why, b.why); WHYST.templates = a.st.done; WHYST.replaced = a.st.replaced; WHYST.papers = b.st.done; if (b.st.part.length) throw new Error('why/notes: an option has no reason in ' + b.st.part.join(', ')); }
+{ const Y = require('./why'), a = Y.templates(generated, win.QGEN.meta, win), b = Y.notes(curated), c = Y.solved(curated); Object.assign(WHY, a.why, b.why, c.why); WHYST.solved = c.st.done; { const no = curated.concat(generated).filter(q => !WHY[q.id]); if (no.length) throw new Error('no reasons for the wrong options of ' + no.length + ' questions: ' + no.slice(0, 5).map(q => q.id).join(', ')); } WHYST.templates = a.st.done; WHYST.replaced = a.st.replaced; WHYST.papers = b.st.done; if (b.st.part.length) throw new Error('why/notes: an option has no reason in ' + b.st.part.join(', ')); }
 /* --base: the bank without the batches of tools/csca/bank, for the tool that makes new batches */
 if (process.argv.includes('--base')) {
   const E = require('./bank/engine.js'), idx0 = {}; curated.concat(generated).forEach(q => { (idx0[q.l] = idx0[q.l] || []).push([q.id]); });
@@ -80,6 +80,7 @@ if (process.argv.includes('--base')) {
 const BANK = require('./bank/engine.js'), BD = path.join(__dirname, 'bank/batches'), fresh = [], review = [];
 const jsonOf = (f, d) => { const p = path.join(__dirname, 'bank', f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : d; };
 const failed = jsonOf('failed.json', []), failedIds = new Set(failed.map(x => x.id)), solvedIds = new Set(jsonOf('solved.json', []));
+Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, 'why/mb.json'), 'utf8')).q).forEach(id => solvedIds.add(id)); // solved again by why/mb/run.py
 fs.readdirSync(BD).filter(f => f.endsWith('.json')).sort().forEach(f => JSON.parse(fs.readFileSync(path.join(BD, f), 'utf8')).q.forEach(([id, h]) => {
   const q = BANK.byId(id); if (!q || BANK.hash(q) !== h || failedIds.has(id)) { review.push(id); return; }
   fresh.push(q);
@@ -94,7 +95,7 @@ const unitOf = {}, subjOf = {};
 CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { unitOf[l.id] = u.id; subjOf[l.id] = s.id; })));
 /* the solution details of the new questions (why each option is wrong, short way, givens) travel in a second file per
    chapter, read when a solution is opened. Texts that repeat are stored once. */
-const slim = q => { if (!q.gen) return q; const o = Object.assign({}, q); o.gen = { c: q.gen.c }; if (q.gen.f) o.gen.f = q.gen.f; if (q.gen.fam) o.gen.fam = q.gen.fam; o.sc = q.gen.secs; if (solvedIds.has(q.id)) o.v = 1; return o; };
+const slim = q => { if (!q.gen) return solvedIds.has(q.id) ? Object.assign({}, q, { v: 1 }) : q; const o = Object.assign({}, q); o.gen = { c: q.gen.c }; if (q.gen.f) o.gen.f = q.gen.f; if (q.gen.fam) o.gen.fam = q.gen.fam; o.sc = q.gen.secs; if (solvedIds.has(q.id)) o.v = 1; return o; };
 const extra = qs => {
   const T = [], at = {}, put1 = x => { if (!x) return -1; const k = JSON.stringify(x); if (!(k in at)) { at[k] = T.length; T.push(x.ar === x.en && x.en === x.zh ? x.en : x); } return at[k]; }, out = {};
   qs.forEach(q => { const g = q.gen; if (!g) { if (WHY[q.id]) out[q.id] = { w: WHY[q.id].map(put1), k: -1 }; return; } const r = { w: g.why.map(put1), k: put1(g.quick) }; if (g.name && g.name.en) r.n = put1(g.name); if (g.given) r.g = g.given.map(x => [put1(x.n), x.sym, x.t]); if (g.ask) r.a = put1(g.ask); if (g.law && g.law.length) r.l = g.law; out[q.id] = r; });
@@ -133,9 +134,14 @@ const Y = require('./syllabus.js'), QKEY = {}; ALL.forEach(q => { QKEY[q.id] = B
 const typeOf = q => { const c = IQ.cid[q.id]; const r = (Y.at[c] || '').split(' ')[1]; if (r && r[0] === '1') return r; const k = q.id.startsWith('ZA-') ? q.id.split('-')[1] : ''; return { pin: '1.1', fill: '1.2', def: '1.3', mean: '1.3', odd: '1.3', cloze: '1.4', read: '1.6' }[k] || (q.passage ? '1.6' : '1.3'); };
 const DATED = new Set([].concat(...Object.values(IQ.papers)));
 const paperInfo = q => ({ ref: (q.s === 'chinese' ? typeOf(q) + '|' : '') + ((Y.at[IQ.cid[q.id]] || '').split(' ')[1] || ''), type: q.s === 'chinese' ? typeOf(q) : '', key: QKEY[q.id], fam: IQ.root[q.id], dated: !!(q.src && DATED.has(q.src.exam)), ok: Y.inside(IQ.cid[q.id]) });
+/* six classes: copy, numeric variant, conceptual variant, reverse, several ideas, unique */
+const CLS = require('./classes.js')(ALL, IQ, QKEY, win.QGEN.meta, g => { const t = (BANK.S.TPL[g.c] || [])[g.t]; return !!(t && t.R && t.R.asks[g.o.ask] && t.R.asks[g.o.ask] !== t.R.out); });
+if (process.env.CSCA_CLS) fs.writeFileSync(process.env.CSCA_CLS, JSON.stringify(ALL.map(q => [q.id, CLS[q.id], q.q.en, IQ.cid[q.id]])));
 const MK = require('./mocks.js')(ALL, paperInfo), DONE = require('./completed.js')(ALL, paperInfo, win.EXAMS);
 const mockBody = JSON.stringify({ v: 1, papers: MK.papers, stat: MK.stat, done: DONE }), mockRel = 'data/mocks.' + hash(mockBody) + '.json'; put(mockRel, mockBody);
-const QUAL = require('./quality.js')({ ALL, IQ, Y, QKEY, MK, CUR, LESSONS: win.LESSONS || {}, solvedIds, review, failed, curated, generated, fresh, topics: require('./bank/zh.js').topics, LEVELS, dir: path.join(__dirname, 'bank') });
+const simsOf = {}; CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { const a = simsOf[l.id] = new Set(l.sim ? [l.sim] : []); (((win.LESSONS || {})[l.id] || {}).sec || []).forEach(x => { if (x.sim) a.add(x.sim); }); })));
+{ const K = { unique: 'u', multi: 'm', reverse: 'r', concept: 'c', numeric: 'n', exact: 'x' }; IQ.data.cls = {}; Object.keys(idx).forEach(l => { IQ.data.cls[l] = idx[l].map(x => K[CLS[x[0]]]).join(''); }); IQ.data.clsN = require('./classes.js').NAMES; }
+const QUAL = require('./quality.js')({ ALL, IQ, Y, QKEY, MK, CUR, LESSONS: win.LESSONS || {}, solvedIds, review, failed, curated, generated, fresh, CLS, simsOf, topics: require('./bank/zh.js').topics, LEVELS, dir: path.join(__dirname, 'bank') });
 const qualBody = JSON.stringify(QUAL), qualRel = 'data/quality.' + hash(qualBody) + '.json'; put(qualRel, qualBody);
 const conBody = JSON.stringify(IQ.data), conRel = 'data/concepts.' + hash(conBody) + '.json';
 put(conRel, conBody);
@@ -201,7 +207,7 @@ const N = {
   subj: sub, lesson, byExam, paper,
   lessons: Object.keys(unitOf).length, lessonContent: Object.keys(win.LESSONS || {}).length,
   sims: Object.keys(win.SIMS || {}).length, words: wordCount, papers: Object.keys(EXAMS).filter(k => byExam[k]).length,
-  uniq: QUAL.sum.unique, uexam: QUAL.sum.exam, ideas: QUAL.sum.ideas, mocks: MK.papers.length, concepts: IQ.stats.used, families: IQ.stats.families, dups: IQ.stats.dupExtra,
+  uniq: QUAL.sum.unique, uexam: QUAL.sum.exam, ideas: QUAL.sum.ideas, fams: QUAL.sum.families, mocks: MK.papers.length, concepts: IQ.stats.used, families: IQ.stats.families, dups: IQ.stats.dupExtra,
   docs: new Set([].concat(...Object.values(IQ.data.papers))).size // dated past papers (recalled or official)
 };
 const simLesson = {}; CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { if (l.sim) (simLesson[l.sim] = simLesson[l.sim] || []).push(l.id); })));

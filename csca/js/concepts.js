@@ -6,16 +6,16 @@
   const M = () => window.MEEP, E = () => window.MEEP_ENGINE, FD = window.MEEP_FOUNDER;
   const lg = () => M().prefs().lang || 'ar', T = (a, e, z) => lg() === 'ar' ? a : lg() === 'zh' ? z : e;
   const N = x => M().N(x), L = o => M().L(o), esc = s => M().esc(s), ic = n => window.ICO ? ICO(n) : '', DAY = 86400000;
-  let C = null, P = null, BY = null, NUM = null, QC = null, FAM = null, DUP = null;
+  let C = null, P = null, BY = null, NUM = null, QC = null, FAM = null, DUP = null, QCLS = null;
   function load() {
     if (C) return Promise.resolve(C);
     if (!P) P = Promise.all([fetch(CSCA.M.concepts).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), M().loadIndex()]).then(([d]) => {
       const I = M().idx(); if (!I) throw new Error('index');
-      BY = {}; NUM = {}; QC = {}; FAM = {}; DUP = {};
+      BY = {}; NUM = {}; QC = {}; FAM = {}; DUP = {}; const K = { u: 'unique', m: 'multi', r: 'reverse', c: 'concept', n: 'numeric', x: 'exact' }; QCLS = {};
       d.c.forEach(c => { BY[c.id] = c; (NUM[c.l] = NUM[c.l] || []).push(c); c.qs = []; c.s = M().CUR.lessonById[c.l].s; c.next = []; });
       d.c.forEach(c => c.pre.forEach(p => BY[p] && BY[p].next.push(c.id)));
       Object.keys(d.map).forEach(l => { const row = I[l] || []; for (let i = 0; i < row.length; i++) { const c = NUM[l][parseInt(d.map[l][i], 36)]; if (c) { QC[row[i][0]] = c; c.qs.push(row[i]); } } });
-      d.fam.forEach((g, i) => g.forEach(id => { FAM[id] = i + 1; })); d.dup.forEach((g, i) => g.forEach(id => { DUP[id] = i + 1; }));
+      Object.keys(d.cls || {}).forEach(l => { const row = I[l] || []; for (let i = 0; i < row.length; i++) QCLS[row[i][0]] = K[d.cls[l][i]]; }); d.fam.forEach((g, i) => g.forEach(id => { FAM[id] = i + 1; })); d.dup.forEach((g, i) => g.forEach(id => { DUP[id] = i + 1; }));
       C = d; return d;
     }).catch(e => { P = null; throw e; });
     return P;
@@ -176,7 +176,7 @@
   }
 
   const wrap = fn => (v, params) => { if (C) return fn(v, params); const h = location.hash; if (window.MEEP_UI) MEEP_UI.loading(v); load().then(() => { if (location.hash === h) fn(v, params); }, () => { v.innerHTML = '<div class="card ld-err"><p>' + T('تعذّر تحميل بيانات الأفكار. تحقّق من الاتصال ثم أعد المحاولة.', 'Could not load the concepts. Check your connection and try again.', '考点数据加载失败，请检查网络。') + '</p><button class="btn">' + T('أعد المحاولة', 'Try again', '重试') + '</button></div>'; v.querySelector('.btn').onclick = () => M().route(); }); };
-  window.MEEP_CONCEPTS = { load, of, similar, pick, mastery, practice, stChip, clsChip, byId: id => BY && BY[id], all: () => C ? C.c : [], ofLesson: l => (NUM && NUM[l]) || [], data: () => C, sameText: (a, b) => !!(DUP && DUP[a] && DUP[a] === DUP[b]), famOf: id => FAM && FAM[id], laws, chart };
+  window.MEEP_CONCEPTS = { load, of, similar, pick, mastery, practice, stChip, clsChip, byId: id => BY && BY[id], all: () => C ? C.c : [], ofLesson: l => (NUM && NUM[l]) || [], data: () => C, sameText: (a, b) => !!(DUP && DUP[a] && DUP[a] === DUP[b]), famOf: id => FAM && FAM[id], classOf: id => QCLS && QCLS[id], className: k => C && C.clsN[k] ? L(C.clsN[k]) : '', laws, chart };
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { freq: wrap(vFreq), concepts: wrap(vMap), concept: wrap(vConcept) });
 })();
 /* concept card of one question: the full classification */

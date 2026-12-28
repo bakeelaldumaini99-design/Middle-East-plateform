@@ -93,4 +93,6 @@ const REVIEW = {
   'c-electro.cell': 'الكيمياء الكهربائية لا يذكرها نص المنهج المنشور.|Electrochemistry is not named in the published syllabus.|公布的大纲未列出电化学。'
 };
 const at = {}; Object.keys(S).forEach(s => S[s].m.forEach((m, i) => m.p.forEach((p, j) => { p.ref = (i + 1) + '.' + (j + 1); p.c.forEach(c => { if (at[c]) throw new Error('syllabus: concept twice ' + c); at[c] = s + ' ' + p.ref; }); })));
-module.exports = { S, REVIEW, at, inside: c => !!at[c] && !REVIEW[c] };
+/* the day the points above were last compared with the published syllabus on csca.cn */
+const REVIEWED = '2026-12-28';
+module.exports = { S, REVIEW, REVIEWED, at, inside: c => !!at[c] && !REVIEW[c] };

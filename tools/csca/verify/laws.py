@@ -359,3 +359,59 @@ def mistake(q, L, V, y, x, why, right):
         return None
     c += [z * s for z in list(c) for s in (0.5, 2)] if L.const else []
     return None if any(NEAR(abs(z), abs(x), 0.01) for z in c) else 'NOTE mistake not reproduced: ' + why
+
+
+def chain(q, C):
+    """two or three laws in a row, worked out from the data in the question: each law may lack one quantity only, and what it
+    gives is the one quantity the next law still lacks. The mark is not used until the options are compared."""
+    T, O = q['q']['en'], opts(q)
+    G = {}
+    for g in q['given']:
+        if '$' + g['t'] + '$' not in T and '=' + g['t'] not in T:
+            return 'given ' + g['t'] + ' is not in the question'
+        if (g['sym'], g['n']['en']) in G:
+            return 'given twice: ' + g['sym']
+        G[(g['sym'], g['n']['en'])] = num('$' + g['t'] + '$')
+    if len(re.findall(r'=', re.sub(r'\\times', '', T))) != len(G):
+        return 'the question shows other numbers than the data list'
+    used, got, story = set(), None, {}  # story: what the laws before this one already settled, by symbol and unit
+    for i, L in enumerate(C):
+        name, V, miss = {x['sym']: x['n']['en'] if isinstance(x['n'], dict) else x['n'] for x in L.v}, {}, []
+        for y in L.names:
+            k = (y, name[y])
+            if k in G:
+                x, u = G[k]
+                used.add(k)
+                if y in L.const:
+                    if not NEAR(x, L.const[y]):
+                        return 'constant ' + y
+                else:
+                    V[y] = conv(x, u, L.unit[y])
+            elif y not in L.const:
+                miss.append(y)
+        if got:
+            fit = [y for y in miss if L.unit[y] == got[1] and y != L.d['out'] and (y, L.unit[y]) not in story]
+            if len(fit) != 1:
+                return 'law %d: the linking quantity is not clear %s' % (i + 1, miss)
+            V[fit[0]] = got[0]
+            miss.remove(fit[0])
+        for y in [y for y in miss if (y, L.unit[y]) in story]:
+            V[y] = story[(y, L.unit[y])]
+            miss.remove(y)
+        if len(miss) != 1:
+            return 'law %d: unknowns %s' % (i + 1, miss)
+        y = miss[0]
+        z = [x for x in L.solve(y, V) if x > 0]
+        if len(z) != 1:
+            return 'law %d: %d solutions' % (i + 1, len(z))
+        got = (z[0], L.unit[y])
+        story.update({(n, L.unit[n]): x for n, x in V.items()})
+        if i == len(C) - 1 and name[y] not in T:
+            return 'asked quantity not named: ' + name[y]
+    if used != set(G):
+        return 'data that no law uses: %s' % (set(G) - used)
+
+    def ok(s):
+        x, u = num(s)
+        return NEAR(conv(x, u, got[1]), got[0], 0.0075)
+    return pick(q, [ok(o) for o in O])
