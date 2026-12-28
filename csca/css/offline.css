@@ -1,0 +1,13 @@
+/* downloads page */
+.of-top { display: grid; gap: 10px; }
+.of-msg { margin: 0; min-height: 1.4em; font-weight: 600; }
+.of-w > .card + .card { margin-top: 14px; }
+.of-r { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+h3 + .of-r { border-top: 0; }
+.of-t { display: grid; gap: 2px; min-width: 0; }
+.of-t small { line-height: 1.6; }
+.of-st { font-size: 13px; text-align: end; }
+.of-ch > summary { padding: 10px 0; cursor: pointer; font-weight: 700; border-top: 1px solid var(--line); }
+.of-y { color: var(--ok); } .of-n { color: var(--bad); }
+.of-how li { margin: 6px 0; }
+@media (max-width: 640px) { .of-r { grid-template-columns: 1fr auto; } .of-st { grid-column: 1; text-align: start; } .of-r .of-b { grid-row: 1 / span 2; grid-column: 2; } }

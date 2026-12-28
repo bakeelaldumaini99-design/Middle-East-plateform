@@ -1,9 +1,9 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261228h";
+var VERSION = "mep-20261228i";
 /* CSCA content files carry a hash in their name, so a file never changes: they live in their own cache, kept across
    versions (the academy page removes files that are no longer used) — a chapter opened once stays available offline */
 var CSCA_DATA = "mep-data-csca";
-var CSCA_FILE = /\/csca\/(dist\/|data\/(?:q\/|x\/|idx\.|concepts\.|match\.|mocks\.|quality\.|passages\.)|vendor\/)/;
+var CSCA_FILE = /\/csca\/(dist\/|data\/(?:q\/|x\/|idx\.|concepts\.|match\.|mocks\.|quality\.|sizes\.|deep\.|passages\.)|vendor\/)/;
 var CORE = [
   "./", "index.html", "guide.html", "assets/brand/logo-96.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/brand.css?v=20261214v", "fonts/fonts.css?v=20261211m", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261226a", "opportunities/opp.js?v=20261227d",
@@ -14,7 +14,7 @@ var CORE = [
   "stories/", "stories/data.js?v=20261211g", "stories/stories.js?v=20261211g",
   "opportunities/account.html", "opportunities/channels.html", "opportunities/student.js?v=20261227b", "opportunities/student-profile.js?v=20261227b", "opportunities/student.css?v=20261214g", "explore/countries.js",
   "academy/", "academy/academy.css?v=20261215c", "academy/academy.js?v=20261227b", "academy/content/index.json", "csca/js/qr.js",
-  "offline.html"
+  "csca/", "offline.html"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {

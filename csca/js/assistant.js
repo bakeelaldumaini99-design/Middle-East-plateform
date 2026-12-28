@@ -11,7 +11,8 @@
 (function () {
   'use strict';
   const WEBLLM_URL = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.87/+esm';
-  const MODEL_ID = 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC';
+  /* open models that run in the browser. Sizes are close estimates of the download; memory is what the library states. */
+  const MODELS = [{ k: 'lite', id: 'Qwen2.5-0.5B-Instruct-q4', gb: '0.3', mem: 1 }, { k: 'full', id: 'Qwen2.5-1.5B-Instruct-q4', gb: '0.9', mem: 1.7 }];
   const CFG = window.MEEP_CONFIG || window.MEEF_CONFIG || {};
   const M = () => window.MEEP;
   const lang = () => (M() && M().prefs().lang) || document.documentElement.lang || 'ar';
@@ -78,7 +79,7 @@
     defaultChips();
   }
   function defaultChips() {
-    chips([[tx('ماذا أراجع اليوم؟', 'What should I review today?', '今天复习什么？'), () => ask(tx('ماذا أراجع؟', 'What should I review?', '我该复习什么？'))],
+    chips([[tx('صوّر سؤالًا أو ارفعه', 'Photograph or upload a question', '拍照或上传题目'), toScan], [tx('ماذا أراجع اليوم؟', 'What should I review today?', '今天复习什么？'), () => ask(tx('ماذا أراجع؟', 'What should I review?', '我该复习什么？'))],
       [tx('قانون نيوتن الثاني', 'Newton’s second law', '牛顿第二定律'), () => ask(tx('قانون نيوتن', 'Newton law', '牛顿'))],
       [tx('ترجم: 速度', 'Translate: 速度', '翻译：速度'), () => ask('速度')]]);
   }
@@ -98,12 +99,15 @@
   const C = () => ctx && ctx.kind === 'q' ? (window.LESSONS || {})[ctx.q.l] || {} : ctx && ctx.kind === 'lesson' ? (window.LESSONS || {})[ctx.l.id] || {} : {};
   const lessonOfCtx = () => ctx && (ctx.kind === 'q' ? M().CUR.lessonById[ctx.q.l] : ctx.l);
   const rctx = l => l && l.s === 'chinese' ? 'none' : (l && l.ctx) || ({ math: 'math', physics: 'phys', chemistry: 'chem' })[l && l.s] || 'math';
+  /* the buttons of the open question live in js/tutor.js and load with the first use */
+  const tutor = () => CSCA.need({ ch: ['tutor'] }).then(() => window.MEEP_TUTOR);
+  function kit() { const c = ctx; return { q: c.q, sel: () => c.sel, st: c.st || (c.st = {}), say, chips, home: qChips }; }
   function qChips() {
-    chips([[tx('اشرح لي ببساطة', 'Explain simply', '简单讲解'), simple], [tx('أعطني مثالًا', 'Give me an example', '举个例子'), example], [tx('ما القانون المستخدم؟', 'Which law is used?', '用到什么公式？'), law],
-      [tx('لماذا إجابتي خاطئة؟', 'Why is my answer wrong?', '我为什么错了？'), whyWrong], [tx('أعطني سؤالًا مشابهًا', 'A similar question', '类似题'), similar],
-      [tx('اشرح بالصينية', 'Explain in Chinese', '用中文讲解'), () => inLang('zh')], [tx('اشرح بالعربية', 'Explain in Arabic', '用阿拉伯语讲解'), () => inLang('ar')]]
-      .concat(mode === 'ai' && (engine || CFG.assistantEndpoint) ? [[tx('اشرح بطريقة أخرى', 'Explain differently', '换种讲法'), () => ask(tx('اشرح لي حل هذا السؤال بطريقة أبسط', 'Explain the solution to this question more simply', '请更简单地讲解这道题'))]] : []));
+    const c = ctx, wait = say('<span class="asst-typing">…</span>');
+    tutor().then(t => { wait.remove(); if (ctx !== c) return; chips(t.buttons(kit()).concat([[tx('صوّر سؤالًا أو ارفعه', 'Photograph or upload a question', '拍照或上传题目'), toScan]])); })
+      .catch(() => { wait.innerHTML = tx('تعذّر تحميل المدرّس. تحقّق من الاتصال.', 'Could not load the tutor. Check your connection.', '加载失败，请检查网络。'); });
   }
+  const toScan = () => { toggle(false); location.hash = '#/scan'; };
   function lChips() {
     chips([[tx('اشرح لي ببساطة', 'Explain simply', '简单讲解'), simple], [tx('أعطني مثالًا', 'Give me an example', '举个例子'), example], [tx('ما القوانين؟', 'Which laws?', '有哪些公式？'), law],
       [tx('الأخطاء الشائعة', 'Common mistakes', '常见错误'), trap], [tx('أعطني سؤالًا', 'Give me a question', '出一道题'), similar],
@@ -198,7 +202,7 @@
       const idm = Z.idioms.filter(w => text.includes(w[0])).slice(0, 2);
       if (hit.length || idm.length) return say(hit.concat(idm).map(w => '<span class="zh" style="font-size:20px">' + w[0] + '</span> <span class="py">' + w[1] + '</span> — ' + esc(lang() === 'ar' ? w[3] : w[2])).join('<br>'));
     }
-    const words = t.split(/\s+/).filter(w => w.length > 1);
+    const words = t.replace(/[؟?.,!]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !/^(?:ماذا|كيف|متى|اين|لماذا|هل|على|الى|عن|the|what|how|why|for|and|are)$/.test(w));
     const scored = Object.values(M().CUR.lessonById).map(l => {
       const hay = norm([l.title.ar, l.title.en, l.title.zh, l.kw || ''].join(' '));
       return { l, s: words.reduce((a, w) => a + (hay.includes(w) ? (w.length > 3 ? 2 : 1) : 0), 0) };
@@ -221,17 +225,18 @@
     if (!navigator.gpu) { mark('quick'); return say(tx('متصفحك لا يدعم تشغيل الذكاء الاصطناعي على الجهاز (WebGPU). الإجابات من محتوى المنصة تعمل دائمًا.', 'Your browser cannot run on-device AI (WebGPU). Answers from the academy’s content always work.', '你的浏览器不支持本机 AI (WebGPU)。平台内容回答始终可用。')); }
     if (engine) { mode = 'ai'; mark('ai'); return say(tx('الذكاء الاصطناعي جاهز.', 'AI ready.', 'AI 已就绪。')); }
     mark('quick');
-    const d = say(tx('سيُنزَّل نموذج مفتوح المصدر (Qwen 2.5) بحجم نحو ١ جيجابايت مرة واحدة ويعمل على جهازك مجانًا. لا يُنزَّل شيء إلا إذا وافقت. يُفضّل الاتصال بشبكة Wi-Fi.', 'An open-source model (Qwen 2.5, about 1 GB) downloads once and runs free on your device. Nothing downloads unless you agree. Wi-Fi recommended.', '将一次性下载约 1 GB 的开源模型 (Qwen 2.5)，在本机免费运行。仅在你同意后下载，建议使用 Wi-Fi。') +
-      '<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" type="button" data-ok>' + tx('موافق، نزّل', 'OK, download', '确定下载') + '</button><button class="btn ghost sm" type="button" data-no>' + tx('لا، شكرًا', 'No thanks', '不用了') + '</button></div>');
-    d.querySelector('[data-ok]').onclick = () => { d.querySelector('.row').remove(); loadAI(); };
+    const small = (navigator.deviceMemory || 8) < 8 || matchMedia('(max-width: 860px)').matches, rec = small ? 'lite' : 'full';
+    const d = say(tx('الإجابات من محتوى المنصة تكفي لأغلب الأسئلة وتعمل على كل جهاز. إن أردت حوارًا حرًا، يمكن تنزيل نموذج مفتوح المصدر (Qwen 2.5) مرة واحدة ليعمل على جهازك مجانًا. لا تُرسل أسئلتك إلى أي خادم، ولا يُنزَّل شيء إلا إذا وافقت. يُفضّل Wi-Fi.', 'Answers from the academy’s content cover most questions and work on every device. For free conversation you can download an open model (Qwen 2.5) once; it runs free on your device. Your questions are not sent to any server, and nothing downloads unless you agree. Wi-Fi recommended.', '平台内容回答适用于所有设备，足以应对大多数问题。如需自由对话，可一次性下载开源模型 (Qwen 2.5) 在本机免费运行。问题不会发送到服务器，未经同意不会下载。建议使用 Wi-Fi。') +
+      '<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">' + MODELS.map(m => '<button class="btn sm' + (m.k === rec ? '' : ' ghost') + '" type="button" data-ok="' + m.k + '">' + (m.k === 'lite' ? tx('الخفيف', 'Light', '轻量') : tx('الأدق', 'Stronger', '更强')) + ' · ' + tx('نحو ', 'about ', '约 ') + '<span dir="ltr">' + m.gb + ' GB</span></button>').join('') + '<button class="btn ghost sm" type="button" data-no>' + tx('لا، شكرًا', 'No thanks', '不用了') + '</button></div><p class="muted" style="font-size:12px;margin-top:6px">' + tx('المناسب لجهازك هو الزر المملوء. النموذج الخفيف أسرع وأقل دقة.', 'The filled button suits your device. The light model is faster and less accurate.', '实心按钮适合你的设备。轻量模型更快但精度较低。') + '</p>');
+    d.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => { d.querySelector('.row').remove(); loadAI(MODELS.find(m => m.k === b.dataset.ok)); });
     d.querySelector('[data-no]').onclick = () => d.querySelector('.row').remove();
   }
-  async function loadAI() {
+  async function loadAI(m) {
     if (loading) return; loading = true;
     const p = say(tx('جارٍ تحميل النموذج…', 'Loading model…', '正在加载模型…') + ' <span class="asst-pct num">0%</span><div class="bar"><i style="width:0%"></i></div>');
     try {
       const webllm = await import(WEBLLM_URL);
-      engine = await webllm.CreateMLCEngine(MODEL_ID, { initProgressCallback: r => { const pct = Math.round((r.progress || 0) * 100); p.querySelector('.asst-pct').textContent = pct + '%'; p.querySelector('i').style.width = pct + '%'; } });
+      const f16 = await navigator.gpu.requestAdapter().then(a => !!a && a.features.has('shader-f16')); engine = await webllm.CreateMLCEngine(m.id + (f16 ? 'f16' : 'f32') + '_1-MLC', { initProgressCallback: r => { const pct = Math.round((r.progress || 0) * 100); p.querySelector('.asst-pct').textContent = pct + '%'; p.querySelector('i').style.width = pct + '%'; } });
       mode = 'ai'; document.querySelectorAll('#asst .asst-mode button').forEach(b => b.classList.toggle('on', b.dataset.m === 'ai'));
       p.innerHTML = tx('الذكاء الاصطناعي جاهز على جهازك.', 'On-device AI ready.', '本机 AI 已就绪。');
       if (ctx && ctx.kind === 'q') qChips();
@@ -250,7 +255,17 @@
       const c = (window.LESSONS || {})[ctx.l.id] || {};
       s += '\n\nCurrent lesson: ' + ctx.l.title.en + '. Key ideas: ' + ((c.ki && c.ki.en) || []).join(' | ');
     }
+    if (notes) s += '\n\nReviewed notes of the academy (your only source of facts; if they do not answer the question, say so):\n' + notes;
     return s.replace(/\$|\\u\{|\\ce\{|\\frac|\\/g, '');
+  }
+  /* the reviewed notes the model must stay with */
+  let notes = '';
+  async function prepare(text) { notes = ''; try { const t = await tutor(), q = ctx && ctx.kind === 'q' ? ctx.q : null; if (q) await t.ready(q); await CSCA.deep().catch(() => { }); notes = t.notes(q, q ? [] : await t.near(text)); } catch (e) { } }
+  /* a service outside the device gets nothing before the student agrees */
+  function agree() {
+    try { if (localStorage.getItem('meep:aiOk')) return Promise.resolve(true); } catch (e) { }
+    return new Promise(ok => { const d = say(tx('لإجابة هذا السؤال يُرسل نصه إلى خادم المنصة ثم إلى خدمة ذكاء اصطناعي خارجية. لا تكتب معلومات شخصية. هل توافق؟', 'To answer, the text of your question is sent to the platform’s server and on to an outside AI service. Do not write personal details. Do you agree?', '为回答问题，题目文本将发送到平台服务器及外部 AI 服务。请勿填写个人信息。是否同意？') + '<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" type="button" data-y>' + tx('أوافق', 'I agree', '同意') + '</button><button class="btn ghost sm" type="button" data-n>' + tx('لا، أجب من المنصة', 'No, use the academy’s content', '不，用平台内容回答') + '</button></div>');
+      d.querySelector('[data-y]').onclick = () => { try { localStorage.setItem('meep:aiOk', '1'); } catch (e) { } d.querySelector('.row').remove(); ok(true); }; d.querySelector('[data-n]').onclick = () => { d.querySelector('.row').remove(); ok(false); }; });
   }
   async function cloudAsk(text) {
     const out = say('<span class="asst-typing">…</span>');
@@ -279,8 +294,15 @@
   }
   function ask(text) {
     build(); say(esc(text), 'me');
-    if (mode === 'ai' && CFG.assistantEndpoint) return cloudAsk(text);
-    if (mode === 'ai' && engine) return aiAsk(text);
+    if (mode === 'ai' && CFG.assistantEndpoint) return agree().then(ok => ok ? prepare(text).then(() => cloudAsk(text)) : answer(text));
+    if (mode === 'ai' && engine) return prepare(text).then(() => aiAsk(text));
+    answer(text);
+  }
+  /* the open question first, then a calculation or the closest idea of the syllabus, then the lesson titles */
+  async function answer(text) {
+    if (/راجع|اراجع|review|复习/.test(norm(text)) && !(ctx && ctx.kind === 'q')) return quick(text);
+    const Z = window.ZH; if (/^[\u4e00-\u9fff]{1,6}$/.test(text.trim()) && Z && Z.words.some(w => w[0] === text.trim())) return quick(text);
+    try { const t = await tutor(); if (ctx && ctx.kind === 'q' && t.intent(text, kit())) return; if (await t.free(text, say)) return; } catch (e) { /* no connection: the lessons already on the device */ }
     quick(text);
   }
   function unmount() { const e = document.getElementById('asst'); if (e) e.remove(); document.documentElement.classList.remove('asst-open'); ctx = null; }

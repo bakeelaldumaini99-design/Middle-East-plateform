@@ -467,7 +467,7 @@
   }
 
   /* --------------------------------------------------------------------- router */
-  let cleanup = null, routeSeq = 0;
+  let cleanup = null, routeSeq = 0, idxTried = false;
   /* what each page needs from js/data.js before it can render */
   function needsFor(p0, parts, params) {
     const s = params.get('s'), one = s && SUBJ[s] ? [s] : 'all', gen = a => (a || []).some(x => /^[SF]-/.test(x) && !inBank(x)) ? ['studio'] : [], rs = k => { const x = safeGet(rk(k)); return gen(x && x.ids); };
@@ -475,7 +475,11 @@
       case 'home': case 'mocks': case 'plan': case 'settings': case 'about': case 'courses': case 'course': case 'watch': case 'start': case 'learn': case 'week': return null;
       case 'admin': return { admin: true };
       case 'adaptive': { const l = CUR.lessonById[params.get('l')]; if (l) return { units: [l.u], les: [l.s] }; return { subj: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all'), les: s && SUBJ[s] ? [s] : (window.MEEP_UI ? MEEP_UI.mySubjects() : 'all') }; }
-      case 'notebook': case 'review-due': case 'saved': return { subj: 'all', les: 'all', ch: gen(Object.keys(D.nb || {}).concat(Object.keys(D.sv || {}))) };
+      case 'offline': return { ch: ['offpage'] };
+      case 'notebook': case 'review-due': case 'saved': { // only the chapters that hold these questions
+        const ids = Object.keys(D.nb || {}).concat(Object.keys(D.sv || {})), us = unitsFor(ids), sj = us && [...new Set(us.map(u => DATA.units[u].s))];
+        return us ? { units: us, les: sj, ch: gen(ids) } : { subj: 'all', les: 'all', ch: gen(ids) };
+      }
       case 'science-lab': return { ch: params.get('t') ? ['tools', 'plot', 'solve', 'concepts'] : ['tools'] };
       case 'picks': { const it = ((window.MEEP_CLOUD && MEEP_CLOUD.setting('picks')) || {}).items || []; return { subj: [...new Set(it.filter(x => x.t === 'q').map(x => subjOfId(x.id)).filter(Boolean))], ch: ['coach', 'concepts'] }; }
       case 'my-uni': return { ch: ['unis'] };
@@ -512,6 +516,9 @@
       default: return { subj: 'all', les: 'all', sims: true, words: true };
     }
   }
+  /* the chapters of some questions, from the index; null when the index is not here yet */
+  let UOF = null;
+  function unitsFor(ids) { if (!IDX) return null; if (!UOF) { UOF = {}; Object.keys(IDX).forEach(l => { const u = (CUR.lessonById[l] || {}).u; IDX[l].forEach(x => { UOF[x[0]] = u; }); }); } return [...new Set(ids.map(i => UOF[i]).filter(Boolean))]; }
   function loaderHTML() {
     return '<div class="ld" role="status" aria-live="polite"><span class="ld-ring" aria-hidden="true"></span><span>' + (prefs.lang === 'ar' ? 'جارٍ تحميل المحتوى…' : prefs.lang === 'zh' ? '正在加载内容…' : 'Loading content…') + '</span><small class="ld-fd">' + MEEP_FOUNDER.say('founded', prefs.lang) + '</small></div>';
   }
@@ -537,6 +544,7 @@
       window.scrollTo(0, 0);
       rsSet(('last'), { h: location.hash, y: 0 });
     };
+    if (!IDX && !idxTried && /^(?:notebook|review-due|saved)$/.test(parts[0])) { idxTried = true; v.innerHTML = loaderHTML(); return loadIndex().then(() => { if (seq === routeSeq) route(); }); }
     const spec = window.CSCA ? needsFor(parts[0], parts, params) : null;
     if (!spec || CSCA.ready(spec)) return render();
     v.innerHTML = loaderHTML();
@@ -1186,7 +1194,7 @@
   }
   window.addEventListener('hashchange', route);
   const weak = () => Object.values(CUR.lessonById).map(l => ({ l, st: lessonStats(l.id) })).filter(x => x.st.attempted >= 2).map(x => ({ l: x.l, acc: x.st.acc })).filter(x => x.acc < 0.7).sort((a, b) => a.acc - b.acc);
-  window.MEEP = { BANK, QBY, CUR, R, L, t, N, questionCard, weak, SUBJ, LESSONS: LESSON_CONTENT, prefs: () => prefs, data: () => D, save: saveData, record: recordAnswer, user: () => user,
+  window.MEEP = { unitsFor: ids => unitsFor(ids), BANK, QBY, CUR, R, L, t, N, questionCard, weak, SUBJ, LESSONS: LESSON_CONTENT, prefs: () => prefs, data: () => D, save: saveData, record: recordAnswer, user: () => user,
     DATA, EXAMS, MOCK_FMT, esc, $, $$, T3, ring, srcPill, diffPill, topicPill, qStem, solHTML, optText, ctxOf, lessonStats, subjectStats, streak, levelInfo, contItems, contHtml, act, today, shuffle, rng,
     rk, rsSet, rmKey, safeGet, safeSet, toast, route, signIn: u => signIn(u), signOut: () => signOut(), loadIndex, idx: () => IDX, subjOfId, heatmap, langPills, bindLang, lessonNum, renderTodayTasks, taskRow, taskHref, taskLabel, taskDone, bindTasks,
     weekCount, planDayIndex, buildPlan, savePrefs, applyPrefs, setCleanup: f => { cleanup = f; }, noteBox, reportBox, exSteps, Rtag, setSession: ids => { sessionIds = ids; }, boot: () => boot(), lessonContent: () => LESSON_CONTENT };

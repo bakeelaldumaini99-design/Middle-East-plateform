@@ -96,9 +96,10 @@ CUR.subjects.forEach(s => s.units.forEach(u => u.lessons.forEach(l => { unitOf[l
 /* the solution details of the new questions (why each option is wrong, short way, givens) travel in a second file per
    chapter, read when a solution is opened. Texts that repeat are stored once. */
 const slim = q => { if (!q.gen) return solvedIds.has(q.id) ? Object.assign({}, q, { v: 1 }) : q; const o = Object.assign({}, q); o.gen = { c: q.gen.c }; if (q.gen.f) o.gen.f = q.gen.f; if (q.gen.fam) o.gen.fam = q.gen.fam; o.sc = q.gen.secs; if (solvedIds.has(q.id)) o.v = 1; return o; };
+const SLIP = require('./why/slip.js');
 const extra = qs => {
   const T = [], at = {}, put1 = x => { if (!x) return -1; const k = JSON.stringify(x); if (!(k in at)) { at[k] = T.length; T.push(x.ar === x.en && x.en === x.zh ? x.en : x); } return at[k]; }, out = {};
-  qs.forEach(q => { const g = q.gen; if (!g) { if (WHY[q.id]) out[q.id] = { w: WHY[q.id].map(put1), k: -1 }; return; } const r = { w: g.why.map(put1), k: put1(g.quick) }; if (g.name && g.name.en) r.n = put1(g.name); if (g.given) r.g = g.given.map(x => [put1(x.n), x.sym, x.t]); if (g.ask) r.a = put1(g.ask); if (g.law && g.law.length) r.l = g.law; out[q.id] = r; });
+  qs.forEach(q => { const g = q.gen; if (!g) { if (WHY[q.id]) out[q.id] = { w: WHY[q.id].map((w, i) => put1(SLIP(q, w, i))), k: -1 }; return; } const r = { w: g.why.map((w, i) => put1(SLIP(q, w, i))), k: put1(g.quick) }; if (g.name && g.name.en) r.n = put1(g.name); if (g.given) r.g = g.given.map(x => [put1(x.n), x.sym, x.t]); if (g.ask) r.a = put1(g.ask); if (g.law && g.law.length) r.l = g.law; out[q.id] = r; });
   return { t: T, q: out };
 };
 const byUnit = {}; const orphan = [];
@@ -217,7 +218,11 @@ const simTitle = k => { const m = String(win.SIMS[k].mount || '').match(/title:\
 const simMeta = {}; Object.keys(win.SIMS || {}).forEach(k => { const s = win.SIMS[k]; simMeta[k] = { t: s.title || simTitle(k), l: simLesson[k] || [] }; });
 
 /* ---------- 5. core bundle ---------- */
-const DATA = { units, idx: idxRel, concepts: conRel, match: matchRel, pass: passRel, deep: deepRel, mocks: mockRel, quality: qualRel, chunks, deps: Object.assign({}, SRC.featureDeps, { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }), n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
+/* what a download costs: [bytes stored on the device, bytes sent over the network] for every content file */
+const zlib = require('zlib'), sizes = {}; const szOf = f => { const b = fs.readFileSync(path.join(ROOT, f)); sizes[f] = [b.length, zlib.gzipSync(b, { level: 6 }).length]; };
+Object.values(units).forEach(u => { szOf(u.f); if (u.x) szOf(u.x); }); Object.values(chunks).concat([idxRel, conRel, matchRel, passRel, deepRel, mockRel, qualRel]).forEach(szOf);
+const sizeBody = JSON.stringify(sizes), sizeRel = 'data/sizes.' + hash(sizeBody) + '.json'; put(sizeRel, sizeBody);
+const DATA = { units, idx: idxRel, concepts: conRel, match: matchRel, pass: passRel, deep: deepRel, mocks: mockRel, quality: qualRel, sizes: sizeRel, chunks, deps: Object.assign({}, SRC.featureDeps, { 'les-chinese': ['zh'], sims: ['zh'], words: ['zh'] }), n: N, simMeta, figs: bankFigs, passages: win.PASSAGES || {} };
 const manifest = 'window.CSCA_DATA=' + JSON.stringify(DATA) + ';';
 put('data/manifest.json', JSON.stringify(DATA, null, 1) + '\n'); // for tools and the service worker; the app reads the copy inside core
 const coreFiles = SRC.core.concat(SRC.app);

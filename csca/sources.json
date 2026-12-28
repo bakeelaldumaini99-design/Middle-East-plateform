@@ -123,6 +123,13 @@
       "js/scan.js",
       "css/scan.css"
     ],
+    "offpage": [
+      "js/offline-ui.js",
+      "css/offline.css"
+    ],
+    "tutor": [
+      "js/tutor.js"
+    ],
     "bulk": [
       "js/bulk.js",
       "css/bulk.css"
@@ -167,6 +174,11 @@
     ]
   },
   "featureDeps": {
+    "tutor": [
+      "idea",
+      "concepts",
+      "expr"
+    ],
     "studio": [
       "expr"
     ],

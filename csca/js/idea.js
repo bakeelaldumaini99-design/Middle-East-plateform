@@ -47,9 +47,10 @@
   /* the letter of the answer is shown in the heading, so it is left out of the text */
   const bare = z => String(z).replace(/\s*(?:Answer [A-H]\.?|→ \(?[A-H]\)?\.?|⇒ [A-H]\.?|الإجابة:? ?\(?[A-H]\)?\.?|← \(?[A-H]\)?\.?|[，,]?\s*选\s*[A-H](?![A-Za-z])\s*。?)\s*$/, '').trim();
   const linesOf = q => { const s = (L(q.e) || '').split('\n').map(z => bare(z) || '').filter(Boolean); return s.length ? s : (L(q.e) || '').split('\n').filter(Boolean); };
+  const SLIP = /^(?:خطأ حسابي(?::| في التعويض)|A calculation slip|计算错误)/;
   function whyNot(q, x, i) {
-    const num = E().numOf, w = x && x.why && x.why[i] ? L(x.why[i]) : relation(num ? num(q.o[i]) : null, num ? num(q.o[q.a]) : null);
-    return w || '';
+    const num = E().numOf, s = x && x.why && x.why[i] ? L(x.why[i]) : '', w = s && !SLIP.test(s) ? s : relation(num ? num(q.o[i]) : null, num ? num(q.o[q.a]) : null);
+    return w || s;
   }
   /* 🟢 / 🔴 every option with its own reason; the right one and the one the student chose are open */
   function optionsHTML(q, x, pick) {

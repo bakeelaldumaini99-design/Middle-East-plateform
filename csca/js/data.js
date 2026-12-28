@@ -75,15 +75,17 @@
     return idxP;
   }
   /* every chapter file of a subject, for "download for offline" */
-  function files(s) {
-    const out = [].concat(...unitsOf(s).map(u => [M.units[u].f, M.units[u].x])); if (s === 'chinese') out.push(M.pass);
-    const names = ['les-' + s, 'sims', 'concepts', 'idea', 'series', 'studio'].concat(s === 'chinese' ? ['zh', 'words'] : []);
+  function files(s) { return parts(unitsOf(s), s, ['les-' + s, 'sims', 'tools', 'plot', 'board', 'coach']); }
+  /* chapters (questions, with or without their solution details) and everything the pages around them need */
+  function parts(us, s, more) {
+    const out = [].concat(...us.map(u => [M.units[u].f, M.units[u].x])); if (s === 'chinese') out.push(M.pass);
+    const names = (more || []).concat(['offpage', 'concepts', 'idea', 'series', 'studio', 'tutor', 'solve', 'scan']).concat(s === 'chinese' ? ['zh', 'words'] : []);
     const all = new Set(); const add = n => { if (all.has(n)) return; all.add(n); (M.deps[n] || []).forEach(add); };
     names.forEach(add);
     all.forEach(n => out.push(M.chunks[n]));
-    out.push(M.idx, M.concepts, M.mocks, M.quality, 'vendor/katex/katex.css', 'vendor/katex/katex.js');
+    out.push(M.idx, M.concepts, M.mocks, M.quality, M.match, M.deep, M.sizes, 'vendor/katex/katex.css', 'vendor/katex/katex.js');
     ['AMS-Regular', 'Main-Regular', 'Main-Bold', 'Main-Italic', 'Math-Italic', 'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular'].forEach(f => out.push('vendor/katex/fonts/KaTeX_' + f + '.woff2'));
     return out.filter(Boolean);
   }
-  window.CSCA = { M, X, DEEP, deep, details, need, ready, unit, chunk, index, files, unitsOf, onAdd: f => addHooks.push(f), loadedQuestions: () => questions, SUBJ };
+  window.CSCA = { M, X, DEEP, deep, details, need, ready, unit, chunk, index, files, parts, unitsOf, onAdd: f => addHooks.push(f), loadedQuestions: () => questions, SUBJ };
 })();

@@ -10,67 +10,67 @@
    "s": "math",
    "f": "data/q/mu2.4bf7965889.json",
    "n": 765,
-   "x": "data/x/mu2.8aaa5ecbbe.json"
+   "x": "data/x/mu2.2504a008c8.json"
   },
   "mu3": {
    "s": "math",
    "f": "data/q/mu3.bd7b1fbb06.json",
    "n": 517,
-   "x": "data/x/mu3.3d6cc522f1.json"
+   "x": "data/x/mu3.4761fe9a06.json"
   },
   "mu4": {
    "s": "math",
    "f": "data/q/mu4.778d7abc9c.json",
    "n": 650,
-   "x": "data/x/mu4.5724813f3f.json"
+   "x": "data/x/mu4.18a2f3b964.json"
   },
   "mu5": {
    "s": "math",
    "f": "data/q/mu5.198b37e2e8.json",
    "n": 552,
-   "x": "data/x/mu5.9575fa2777.json"
+   "x": "data/x/mu5.1624f9e180.json"
   },
   "mu6": {
    "s": "math",
    "f": "data/q/mu6.1dd8df05b3.json",
    "n": 444,
-   "x": "data/x/mu6.9ebf317e9c.json"
+   "x": "data/x/mu6.36e3fac2c0.json"
   },
   "pu1": {
    "s": "physics",
    "f": "data/q/pu1.f629b2ddef.json",
    "n": 1367,
-   "x": "data/x/pu1.fc2d450b14.json"
+   "x": "data/x/pu1.aecd11dd2b.json"
   },
   "pu2": {
    "s": "physics",
    "f": "data/q/pu2.3d4946e02d.json",
    "n": 749,
-   "x": "data/x/pu2.9782fb9149.json"
+   "x": "data/x/pu2.18334eb7a3.json"
   },
   "pu3": {
    "s": "physics",
    "f": "data/q/pu3.b0e2dba2dc.json",
    "n": 220,
-   "x": "data/x/pu3.607cfcf7b5.json"
+   "x": "data/x/pu3.8165c36df4.json"
   },
   "pu4": {
    "s": "physics",
    "f": "data/q/pu4.def1856e03.json",
    "n": 180,
-   "x": "data/x/pu4.ae08f85b08.json"
+   "x": "data/x/pu4.2be0352c32.json"
   },
   "pu5": {
    "s": "physics",
    "f": "data/q/pu5.2c97076665.json",
    "n": 102,
-   "x": "data/x/pu5.c7f0f7b050.json"
+   "x": "data/x/pu5.118a71bfae.json"
   },
   "cu1": {
    "s": "chemistry",
    "f": "data/q/cu1.a45c8c2273.json",
    "n": 509,
-   "x": "data/x/cu1.83c579d2b1.json"
+   "x": "data/x/cu1.3370a45c45.json"
   },
   "cu2": {
    "s": "chemistry",
@@ -82,7 +82,7 @@
    "s": "chemistry",
    "f": "data/q/cu3.b73d26d904.json",
    "n": 606,
-   "x": "data/x/cu3.bb9fd101f2.json"
+   "x": "data/x/cu3.b83ddc6829.json"
   },
   "cu4": {
    "s": "chemistry",
@@ -146,6 +146,7 @@
  "deep": "data/deep.011a7594d9.json",
  "mocks": "data/mocks.41f21b164e.json",
  "quality": "data/quality.44531b1b35.json",
+ "sizes": "data/sizes.1567909b1c.json",
  "chunks": {
   "les-math": "dist/les-math.08ba25d161.js",
   "les-physics": "dist/les-physics.bd4b2df3b7.js",
@@ -158,6 +159,8 @@
   "expr": "dist/expr.4036863372.js",
   "studio": "dist/studio.46eab1cf63.js",
   "scan": "dist/scan.746b327334.js",
+  "offpage": "dist/offpage.2b8556a6b3.js",
+  "tutor": "dist/tutor.1dd1477dd5.js",
   "bulk": "dist/bulk.dcfca7f674.js",
   "solve": "dist/solve.4351be81da.js",
   "plot": "dist/plot.7d2490348a.js",
@@ -166,11 +169,16 @@
   "zhread": "dist/zhread.121bebc12c.js",
   "tools": "dist/tools.f0a1c75b03.js",
   "unis": "dist/unis.faf79342fc.js",
-  "idea": "dist/idea.07f9391775.js",
+  "idea": "dist/idea.36fc53ba75.js",
   "series": "dist/series.acc693f950.js",
   "words": "dist/words.eb709d3b1c.js"
  },
  "deps": {
+  "tutor": [
+   "idea",
+   "concepts",
+   "expr"
+  ],
   "studio": [
    "expr"
   ],
