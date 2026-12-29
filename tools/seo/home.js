@@ -13,7 +13,11 @@ const SITE = 'https://middleeast.stream';
 const T = (ar, en, zh) => ({ ar, en, zh });
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = n => Number(n).toLocaleString('en-US');
-const { cards, majorsCount } = require('./home-cards');
+const { cards, majorsCount, sectionHeader } = require('./home-cards');
+const shell = require('./shell');
+const head2 = (icon, id, title, sub) => sectionHeader({ id, icon, title, sub });
+/* فهرس المنح المختصر (نفس ملف المتصفح) */
+function scholarships() { const w = {}, c = { window: w }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'opportunities/scholarships-index.js'), 'utf8'), c); return w.MEP_SCHOLARSHIPS; }
 
 function exchangeStats() {
   const w = {}, c = { window: w }; vm.createContext(c);
@@ -146,27 +150,27 @@ function blockA(lg, n, base) {
     [n.exchange, T('سؤال للتبادل الثقافي', 'cultural-exchange questions', '道文化交流考试题')], [n.lessons, T('درسًا', 'lessons', '节课')], [n.tests, T('اختبارًا ونموذجًا سابقًا', 'tests and past papers', '套模考与真题')],
     [n.academyCourses, T('دورات بشهادات', 'certified courses', '门证书课程')], [n.scholarships, T('منحة في الدليل', 'scholarships in the directory', '项奖学金')], [n.universities, T('جامعة في الدليل', 'universities in the directory', '所大学')],
     [n.sims, T('محاكاة تفاعلية للعلوم', 'interactive science simulations', '个科学交互实验')], [3, T('لغات', 'languages', '种语言')]];
-  return `<section class="mep-wrap hs" id="services" aria-labelledby="hsOfferT">
-<h2 class="home-sec-title" id="hsOfferT">${esc(L(H.offerT, lg))}</h2>
+  return `<section class="hx-card hs" id="services" aria-labelledby="hsOfferT">
+${head2('layers', 'hsOfferT', L(H.offerT, lg))}
 <div class="hs-grid">${SERVICES(n).map(s => `<article class="hs-card"><span class="hs-ic">${svg(s[0])}</span><h3><a href="${esc(hrefFor(s[3], lg, s[4], base))}">${esc(L(s[1], lg))}</a></h3><p>${esc(L(s[2], lg))}</p></article>`).join('')}</div>
 </section>
-<section class="mep-wrap hs" aria-labelledby="hsWhyT">
-<h2 class="home-sec-title" id="hsWhyT">${esc(L(H.whyT, lg))}</h2>
+<section class="hx-card hs" aria-labelledby="hsWhyT">
+${head2('shield', 'hsWhyT', L(H.whyT, lg))}
 <div class="hs-why">${WHY.map(w => `<div class="hs-w"><span class="hs-ck">${svg('check')}</span><div><h3>${esc(L(w[0], lg))}</h3><p>${esc(L(w[1], lg))}</p></div></div>`).join('')}</div>
 </section>
-<section class="mep-wrap hs" id="numbers" aria-labelledby="hsNumT">
-<h2 class="home-sec-title" id="hsNumT">${esc(L(H.numT, lg))}</h2>
+<section class="hx-card hs" id="numbers" aria-labelledby="hsNumT">
+${head2('chart', 'hsNumT', L(H.numT, lg))}
 <div class="hs-nums">${nums.map(x => `<div class="hs-n"><b data-n="${x[0]}">${fmt(x[0])}</b><span>${esc(L(x[1], lg))}</span></div>`).join('')}</div>
 <p class="home-sec-sub">${esc(L(H.numNote(n), lg))} <a href="${lg === 'ar' ? base + 'csca/guide/about-platform/' : base + 'csca/guide/' + lg + '/about-platform/'}">${esc(L(T('التفاصيل', 'Details', '详情'), lg))}</a></p>
 </section>`;
 }
 function blockB(lg, n) {
-  return `<section class="mep-wrap hs" id="home-faq" aria-labelledby="hsFaqT">
-<h2 class="home-sec-title" id="hsFaqT">${esc(L(H.faqT, lg))}</h2>
+  return `<section class="hx-card hs" id="home-faq" aria-labelledby="hsFaqT">
+${head2('help', 'hsFaqT', L(H.faqT, lg))}
 <div class="hs-faq">${FAQ(n).map(f => `<details class="mep-faq-item"><summary><h3>${esc(L(f[0], lg))}</h3></summary><p>${esc(L(f[1], lg))}</p></details>`).join('')}</div>
 </section>
-<section class="mep-wrap hs" id="channels" aria-labelledby="hsChT">
-<h2 class="home-sec-title" id="hsChT">${esc(L(H.chT, lg))}</h2>
+<section class="hx-card hs" id="channels" aria-labelledby="hsChT">
+${head2('send', 'hsChT', L(H.chT, lg))}
 <p class="home-sec-sub">${esc(L(H.chSub, lg))}</p>
 <div class="hs-ch">${CH.map(c => `<a class="hs-chl" href="${c[0]}" target="_blank" rel="noopener"><b>${esc(L(c[1], lg))}</b><span dir="ltr">${esc(c[2])}</span></a>`).join('')}</div>
 </section>`;
@@ -206,31 +210,22 @@ ${alt}
 <meta property="og:image:alt" content="${lg === 'en' ? 'Middle East Educational Platform — CSCA exam prep and scholarships' : '中东教育平台 — CSCA备考与奖学金'}">
 <meta property="og:locale" content="${lg === 'en' ? 'en_US' : 'zh_CN'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B1F3A">
-<link rel="icon" href="/assets/brand/logo-96.png" type="image/png">
-<link rel="stylesheet" href="/fonts/fonts.css?v=20261211m">
-<link rel="stylesheet" href="/csca/guide/guide.css?v=20261215c">
-<link rel="stylesheet" href="/csca/guide/home.css?v=20261214a">
-<link rel="stylesheet" href="/opportunities/home.css?v=20261226b">
-<link rel="preload" as="image" href="/assets/brand/hero-globe.webp" imagesrcset="/assets/brand/hero-globe-560.webp 560w, /assets/brand/hero-globe.webp 1096w" imagesizes="(min-width: 761px) 44vw, 68vw" fetchpriority="high">
-<script>try{document.documentElement.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<meta name="theme-color" content="#FFFFFF">
+${shell.head(lg, { page: 'home' })}
+<link rel="preload" as="image" href="/assets/brand/hero-globe-560.webp" fetchpriority="high">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
-<body class="mh2 fx">
-<header class="top"><div class="wrap"><a class="brand" href="/${lg}/"><img class="mk" src="/assets/brand/meep-mark.webp" alt="" width="54" height="54"><span class="bn"><b>${lg === 'en' ? 'Middle East<i></i>MEEP' : '中东<i></i>MEEP'}</b><small>${lg === 'en' ? 'Educational Platform' : '教育平台'}</small></span></a>
-<nav class="langs" aria-label="Language"><a href="/" hreflang="ar" lang="ar">العربية</a><a href="/en/" hreflang="en" lang="en"${lg === 'en' ? ' aria-current="page"' : ''}>English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans"${lg === 'zh' ? ' aria-current="page"' : ''}>中文</a></nav></div></header>
+<body class="mh2">
+${shell.top(lg, 'home')}
 <main>
 ${cards(lg, { majors: majorsCount() })}
-<section class="mep-wrap hs" aria-label="${lg === 'en' ? 'About the platform' : '关于平台'}"><p class="mh-intro hs-intro">${esc(H.intro(n)[lg])}</p></section>
+<section class="hx-card hs" aria-label="${lg === 'en' ? 'About the platform' : '关于平台'}"><p class="mh-intro hs-intro">${esc(H.intro(n)[lg])}</p></section>
 ${blockA(lg, n, '/')}
 ${blockB(lg, n)}
 </main>
-<footer class="foot"><div class="wrap cols">
-<div><b>Middle East Educational Platform</b><br>مؤسسة الشرق الأوسط التعليمية · MEEP<br><a href="/opportunities/about.html">About</a> · <a href="/opportunities/founder.html">Founder</a></div>
-<div><a href="/csca/guide/${lg}/">CSCA Guide</a><br><a href="/csca/?lang=${lg}">CSCA Academy</a><br><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>
-</div></footer>
-${require('./bbar')(lg, 'home')}
-<script src="/opportunities/home-ui.js?v=20261227c" defer></script>
+${shell.foot(lg, '')}
+<script src="/opportunities/sch-cards.js?v=20261229b" defer></script>
+<script src="/opportunities/home-ui.js?v=20261229b" defer></script>
 ${COUNTER}
 </body>
 </html>
@@ -251,7 +246,7 @@ function run(write) {
   put('cards', cards('ar', { majors: majorsCount() }));
   put('a', blockA('ar', n, ''));
   put('b', blockB('ar', n) + '\n' + COUNTER);
-  put('intro', `<section class="mep-wrap hs" aria-label="عن المنصة"><p class="mh-intro hs-intro">${esc(H.intro(n).ar)}</p></section>`);
+  put('intro', `<section class="hx-card hs" aria-label="عن المنصة"><p class="mh-intro hs-intro">${esc(H.intro(n).ar)}</p></section>`);
   put('faqld', `<script type="application/ld+json">${JSON.stringify(Object.assign({ '@context': 'https://schema.org' }, faqLd('ar', n))).replace(/</g, '\\u003c')}</script>`);
   out.push(['index.html', h]);
   out.push(['en/index.html', foreignPage('en', n)]);
@@ -259,7 +254,7 @@ function run(write) {
   for (const [f, s] of out) { const fp = path.join(ROOT, f); write(fp, s); }
   return n;
 }
-module.exports = { run, H };
+module.exports = { run, H, scholarships };
 if (require.main === module) {
   const n = run((fp, s) => { fs.mkdirSync(path.dirname(fp), { recursive: true }); fs.writeFileSync(fp, s); });
   console.log('home:', JSON.stringify(n));

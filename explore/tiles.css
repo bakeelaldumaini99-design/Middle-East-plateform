@@ -9,7 +9,7 @@
   display: flex; align-items: center; gap: 12px; min-width: 0;
   background: var(--mep-card); border: 1px solid var(--mep-line); border-radius: 16px;
   padding: 13px 14px; text-decoration: none; color: var(--mep-ink);
-  box-shadow: 0 4px 14px rgba(22, 20, 60, .06);
+  box-shadow: 0 4px 14px rgba(9, 23, 46, .06);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
 }
 .ex-tile:hover { transform: translateY(-3px); box-shadow: var(--mep-shadow); border-color: var(--mep-wine); }
@@ -21,7 +21,7 @@
 .ex-tile:nth-child(3n+2) .ico { background: var(--mep-grad-bach); }
 .ex-tile:nth-child(3n)   .ico { background: var(--mep-grad-grad); }
 .ex-tile .tx { min-width: 0; }
-.ex-tile b { display: block; font: 800 1rem "Cairo", "Tajawal", sans-serif; color: var(--mep-wine); line-height: 1.35; }
+.ex-tile b { display: block; font: 700 1rem var(--ds-font); color: var(--mep-wine); line-height: 1.35; }
 .ex-tile small { display: block; color: var(--mep-muted); font-size: .8rem; line-height: 1.45; }
 @media (max-width: 400px) {
   .ex-tile { padding: 11px 10px; gap: 9px; }

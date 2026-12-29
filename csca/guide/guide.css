@@ -1,6 +1,6 @@
 /* CSCA public guide — static, crawlable pages. Generated HTML in csca/guide/ uses this sheet.
    Brand tokens follow DESIGN_SYSTEM.md (MEEP). */
-:root{--b:#8B0E1D;--bd:#600A15;--nv:#0B1F3A;--gd:#B8892A;--ink:#111827;--mut:#64748B;--bg:#F8F9FB;--card:#fff;--line:#E2E8F0;--ok:#15803D;--info:#2563EB;
+:root{--b:#142B59;--bd:#142B59;--nv:#0B1F3A;--gd:#B8892A;--ink:#111827;--mut:#64748B;--bg:#F8F9FB;--card:#fff;--line:#E2E8F0;--ok:#15803D;--info:#2563EB;
 --font-ar:'IBM Plex Sans Arabic','Noto Sans Arabic',system-ui,sans-serif;--font-zh:'PingFang SC','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;--font-en:system-ui,sans-serif;--font-math:'Cambria Math','STIX Two Math','Times New Roman',serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--font-ar)}
@@ -42,7 +42,7 @@ td[lang=zh],span[lang=zh]{font-family:var(--font-zh)}
 .q ol{margin:8px 0;padding-inline-start:22px}
 .q details{margin-top:6px}.q summary{cursor:pointer;color:var(--b);font-weight:600}
 .tag{display:inline-block;font-size:12px;background:#F1F5F9;color:#334155;border-radius:999px;padding:1px 8px;margin-inline-end:4px}
-.note{border-inline-start:4px solid var(--gd);background:#FFFBF0;padding:10px 14px;border-radius:8px;font-size:15px}
+.note{border-inline-start:4px solid var(--gd);background:#F5F7FA;padding:10px 14px;border-radius:8px;font-size:15px}
 ul.ki li{margin:3px 0}
 .foot{background:var(--nv);color:#CBD5E1;margin-top:48px;padding:28px 0;font-size:14px}
 .foot a{color:#fff}.foot .cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
@@ -108,7 +108,7 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 html{color-scheme:dark}
 a{color:#F2B8BF}a:hover{color:#fff}
 .gnav,.stat,table,.q,.home-x .hx-hero,.home-x .mep-faq-item,.gbb{background:var(--card)}
-.gnav a{color:var(--ink)}.gnav a[aria-current]{background:#3A1A20;color:#F2B8BF}
+.gnav a{color:var(--ink)}.gnav a[aria-current]{background:#09172E;color:#F2B8BF}
 th{background:#1B2A40;color:var(--ink)}.tag{background:#1B2A40;color:#CBD5E1}
 .lead,.home-x .hx-hero h1 span{color:#CBD5E1}
 .note{background:#2A2414}

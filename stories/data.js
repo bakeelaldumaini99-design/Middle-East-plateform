@@ -17,7 +17,7 @@
   var S = [];
   function A(o) { S.push(o); }
 
-  A({ id: "omar-yaghi", cats: ["sci", "grit"], ico: "⚗️", c: ["#6d28d9", "#2e1065"],
+  A({ id: "omar-yaghi", cats: ["sci", "grit"], ico: "⚗️", c: ["#1E4079", "#142B59"],
     ar: "عمر ياغي", en: "Omar M. Yaghi", role: "كيمياء — جائزة نوبل 2025", roleEn: "Chemistry — Nobel Prize 2025", from: "الأردن / فلسطين",
     tz: "نشأ في بيت متواضع في عمّان، وسافر وحده إلى أمريكا في الخامسة عشرة، وانتهى به الطريق إلى نوبل في الكيمياء.",
     tzEn: "Grew up in a modest home in Amman, moved alone to the US at fifteen, and went on to win the Nobel Prize in Chemistry.",
@@ -43,7 +43,7 @@
     ls: ["الجامعات العربية يمكن أن تخرّج علماء من الطراز الأول.", "المنحة الدراسية في الخارج قد تكون بداية الطريق، فاستعد لها مبكرًا.", "التفوق لا يعني قطع الصلة بالوطن."],
     src: [["NobelPrize.org — Ahmed Zewail", "https://www.nobelprize.org/prizes/chemistry/1999/zewail/facts/"], ["Wikipedia — Ahmed Zewail", W + "Ahmed_Zewail"]] });
 
-  A({ id: "magdi-yacoub", cats: ["sci"], ico: "🫀", c: ["#b3263c", "#5c0b18"],
+  A({ id: "magdi-yacoub", cats: ["sci"], ico: "🫀", c: ["#1E4079", "#142B59"],
     ar: "مجدي يعقوب", en: "Sir Magdi Yacoub", role: "جراحة القلب", roleEn: "Heart surgery", from: "مصر",
     tz: "طبيب من جامعة القاهرة أصبح من أشهر جراحي القلب في العالم، ثم عاد ليعالج الأطفال مجانًا في أسوان.",
     tzEn: "A Cairo University doctor who became one of the world's best-known heart surgeons, then returned to treat children free in Aswan.",
@@ -56,7 +56,7 @@
     ls: ["المهارة تُبنى بالسنين والصبر في المستشفى.", "النجاح الحقيقي أن تعود بخبرتك لخدمة الناس.", "الطب رسالة قبل أن يكون وظيفة."],
     src: [["Wikipedia — Magdi Yacoub", W + "Magdi_Yacoub"]] });
 
-  A({ id: "zaha-hadid", cats: ["women", "grit"], ico: "🏛️", c: ["#be185d", "#5b0a2e"],
+  A({ id: "zaha-hadid", cats: ["women", "grit"], ico: "🏛️", c: ["#1E4079", "#142B59"],
     ar: "زها حديد", en: "Zaha Hadid", role: "عمارة — جائزة بريتزكر 2004", roleEn: "Architecture — Pritzker Prize 2004", from: "العراق",
     tz: "معمارية من بغداد صُنّفت تصاميمها «غير قابلة للتنفيذ» سنوات، ثم صارت أول امرأة تفوز بأرفع جائزة في العمارة.",
     tzEn: "A Baghdad-born architect whose designs were called 'unbuildable' for years, then the first woman to win architecture's top prize.",
@@ -134,7 +134,7 @@
     ls: ["الفشل العلني يمكن أن يكون بداية جديدة.", "ما تتعلمه بدافع الشغف قد ينفعك بعد سنوات.", "لا تقلّد ترك الدراسة؛ قلّد الإصرار والتعلّم الذاتي."],
     src: [["Wikipedia — Steve Jobs", W + "Steve_Jobs"]] });
 
-  A({ id: "malala", cats: ["women", "grit"], ico: "📚", c: ["#9d174d", "#4a0a24"],
+  A({ id: "malala", cats: ["women", "grit"], ico: "📚", c: ["#1E4079", "#09172E"],
     ar: "ملالا يوسفزاي", en: "Malala Yousafzai", role: "حق الفتيات في التعليم — نوبل للسلام 2014", roleEn: "Girls' education — Nobel Peace Prize 2014", from: "باكستان",
     tz: "تعرضت لإطلاق نار لأنها دافعت عن حق الفتيات في المدرسة، فأصبحت أصغر من نال جائزة نوبل.",
     tzEn: "Shot for defending girls' right to go to school, she became the youngest Nobel laureate.",
@@ -160,7 +160,7 @@
     ls: ["الاستثمار في التعليم أثره يبقى قرونًا.", "للمرأة دور أصيل في تاريخ العلم في حضارتنا.", "عمل واحد صادق قد يفيد أجيالًا لا تعرفها."],
     src: [["Wikipedia — Fatima al-Fihri", W + "Fatima_al-Fihri"], ["Wikipedia — University of al-Qarawiyyin", W + "University_of_al-Qarawiyyin"]] });
 
-  A({ id: "al-khwarizmi", cats: ["her", "sci"], ico: "➗", c: ["#7a0d1e", "#3b0610"],
+  A({ id: "al-khwarizmi", cats: ["her", "sci"], ico: "➗", c: ["#142B59", "#09172E"],
     ar: "محمد بن موسى الخوارزمي", en: "Muhammad ibn Musa al-Khwarizmi", role: "رياضيات وفلك", roleEn: "Mathematics & astronomy", from: "بغداد",
     tz: "عالم في بيت الحكمة ببغداد، من اسم كتابه جاءت كلمة «الجبر»، ومن اسمه جاءت كلمة «الخوارزمية» التي تقوم عليها البرمجة اليوم.",
     tzEn: "A scholar at Baghdad's House of Wisdom: his book gave us 'algebra', and his name gave us 'algorithm'.",

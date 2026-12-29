@@ -19,31 +19,33 @@
   }
   function hay(m) { return norm([m.ar, m.en, m.s, m.se, m.sub.join(" "), m.jb.join(" "), m.sk.join(" ")].join(" ")); }
 
+  function sv(n) { return R.svg(n); }
+  function acc(i, h, inner, open) { return '<details class="ds-acc"' + (open ? " open" : "") + "><summary><i>" + sv(i) + "</i><span>" + h + "</span>" + sv("chev") + "</summary><div>" + inner + "</div></details>"; }
+  function dhead(key, on, icon, t, en, sub, share, back) {
+    return '<header class="ds-dh"><div class="ds-dh-t"><a class="ds-ib" href="#/" aria-label="' + esc(back) + '">' + sv(A ? "fwd" : "back") + '</a><span></span><button type="button" class="ds-ib rl-fv" data-fav="' + esc(key) + '" aria-pressed="' + on + '" aria-label="' + x("حفظ في المفضلة", "Save") + '">' + sv("heart") + '</button><button type="button" class="ds-ib rl-sh" data-share="' + esc(share) + '" data-title="' + esc(t) + '" aria-label="' + x("مشاركة", "Share") + '">' + sv("share") + "</button></div>" +
+      '<div class="ds-dh-b"><i class="ds-dh-i">' + sv(icon) + "</i><h1>" + esc(t) + '</h1><p class="en" dir="auto">' + esc(en) + "</p>" + (sub ? '<p class="mt">' + esc(sub) + "</p>" : "") + "</div></header>";
+  }
+  function fact(i, k, v) { return '<div class="' + (String(v).length > 34 ? "wide" : "") + '"><i>' + sv(i) + "</i><span><small>" + esc(k) + "</small><b>" + esc(v) + "</b></span></div>"; }
   function hero() {
-    return '<div class="rl-hero"><span class="rl-pill">📚 ' + x(DATA.list.length + " تخصص في " + DATA.cats.length + " مجالات", DATA.list.length + " majors in " + DATA.cats.length + " fields") + "</span>" +
-      "<h2>" + x("دليل التخصصات الجامعية", "University majors guide") + "</h2>" +
-      "<p>" + x("قبل أن تختار منحة أو جامعة، اختر التخصص المناسب لك: ماذا ستدرس، وكم سنة، وما المهارات المطلوبة، وأين تعمل بعد التخرج.",
-        "Before choosing a scholarship or university, choose the right major: what you'll study, for how long, which skills you need and where you'll work.") + "</p></div>" +
-      '<div class="rl-search"><input id="mjQ" type="search" autocomplete="off" placeholder="' + x("ابحث عن تخصص أو مادة أو وظيفة…", "Search a major, subject or job…") + '" aria-label="' + x("بحث في التخصصات", "Search majors") + '"></div>';
+    return '<div class="rl-hero"><h2>' + x("دليل التخصصات الجامعية", "University majors guide") + "</h2><p>" + x(DATA.list.length + " تخصصًا في " + DATA.cats.length + " مجالات: ماذا ستدرس، وكم سنة، وأين تعمل بعد التخرج.", DATA.list.length + " majors in " + DATA.cats.length + " fields: what you'll study, for how long, and where you'll work.") + "</p></div>" +
+      '<div class="mep-wrap"><div class="mep-tools"><input id="mjQ" type="search" autocomplete="off" placeholder="' + x("ابحث عن تخصص أو مادة أو وظيفة", "Search a major, subject or job") + '" aria-label="' + x("بحث في التخصصات", "Search majors") + '"></div></div>';
   }
   function chips(active) {
-    var list = [["", x("الكل", "All"), DATA.list.length], ["future", "🚀 " + catName(DATA.future), inCat("future").length]]
-      .concat(DATA.cats.map(function (c) { return [c.id, c.ico + " " + catName(c).replace(/^(التخصصات|تخصصات) /, ""), inCat(c.id).length]; }));
-    var fv = inCat("fav").length;
-    if (fv) list.push(["fav", "❤️ " + x("مفضلتي", "My saved"), fv]);
-    return '<div class="rl-chips" role="navigation" aria-label="' + x("المجالات", "Fields") + '">' + list.map(function (c) {
-      return '<a class="rl-chip' + (c[0] === active ? " on" : "") + '" href="#/' + (c[0] ? "c/" + c[0] : "") + '">' + esc(c[1]) + "<small>" + c[2] + "</small></a>";
+    var list = [["", x("الكل", "All")], ["future", catName(DATA.future)]].concat(DATA.cats.map(function (c) { return [c.id, catName(c).replace(/^(التخصصات|تخصصات) /, "")]; }));
+    if (inCat("fav").length) list.push(["fav", x("مفضلتي", "My saved")]);
+    return '<div class="ex-chips" role="navigation" aria-label="' + x("المجالات", "Fields") + '">' + list.map(function (c) {
+      return '<a class="mep-chip' + (c[0] === active ? " on" : "") + '" href="#/' + (c[0] ? "c/" + c[0] : "") + '">' + sv(c[0] ? R.catIcon[c[0]] : "grid") + esc(c[1]) + "</a>";
     }).join("") + "</div>";
   }
   function railFor(c) {
     var items = inCat(c.id);
-    return R.rail({ id: "cat-" + c.id, ico: c.ico, title: catName(c), count: items.length + x(" تخصص", " majors"),
+    return R.rail({ id: "cat-" + c.id, icon: R.catIcon[c.id], title: catName(c), count: items.length,
       sub: x(c.sub, c.sube), all: "#/c/" + c.id, cards: items.slice(0, 12).map(cardOf) });
   }
   function homeView() {
     var fav = inCat("fav");
     var rails = [];
-    if (fav.length) rails.push(R.rail({ id: "cat-fav", ico: "❤️", title: x("مفضلتي", "My saved majors"), count: fav.length, all: "#/c/fav", cards: fav.map(cardOf) }));
+    if (fav.length) rails.push(R.rail({ id: "cat-fav", icon: "heart", title: x("مفضلتي", "My saved majors"), count: fav.length, all: "#/c/fav", cards: fav.map(cardOf) }));
     rails.push(railFor(DATA.future));
     DATA.cats.forEach(function (c) { rails.push(railFor(c)); });
     return '<div class="mep-wrap">' + chips("") + '<div id="mjOut">' + rails.join("") + "</div>" + help() + "</div>";
@@ -60,10 +62,8 @@
     if (!c) return notFound();
     var items = inCat(id);
     return '<div class="mep-wrap">' + chips(id) +
-      '<p class="rl-crumb"><a href="#/">' + x("دليل التخصصات", "Majors guide") + "</a> › " + esc(catName(c)) + "</p>" +
-      '<div class="rl-head"><div class="tt"><h3><span class="ico">' + esc(c.ico) + "</span>" + esc(catName(c)) + '<span class="rl-count">' + items.length + x(" تخصص", " majors") + "</span></h3>" +
-      (c.sub ? "<p>" + esc(x(c.sub, c.sube)) + "</p>" : "") + "</div></div>" +
-      (items.length ? '<div class="rl-grid">' + items.map(cardOf).join("") + "</div>" : '<p class="rl-empty">' + x("لم تحفظ أي تخصص بعد. اضغط ♡ على أي بطاقة لحفظها.", "Nothing saved yet. Tap ♡ on any card.") + "</p>") +
+      '<div class="ds-sh rl-sec"><span class="ds-sh-i">' + sv(R.catIcon[id]) + "</span><h2>" + esc(catName(c)) + "</h2><p>" + items.length + x(" تخصص", " majors") + (c.sub ? " · " + esc(x(c.sub, c.sube)) : "") + "</p></div>" +
+      (items.length ? '<div class="ds-grid">' + items.map(cardOf).join("") + "</div>" : '<p class="mep-empty-sm">' + x("لم تحفظ أي تخصص بعد. اضغط زر القلب على أي بطاقة لحفظها.", "Nothing saved yet. Tap the heart on any card.") + "</p>") +
       "</div>";
   }
   function list(arr) { return '<ul class="rl-list"' + (A ? "" : ' dir="rtl" lang="ar"') + ">" + arr.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }
@@ -71,43 +71,28 @@
     var m = BY[id]; if (!m) return notFound();
     var c = CAT[m.c[0]], on = R.isFav("major:" + m.id);
     var rel = DATA.list.filter(function (o) { return o.id !== m.id && o.c.some(function (k) { return m.c.indexOf(k) >= 0; }); }).slice(0, 10);
-    var extra = m.id === "chinese" ? '<a class="rl-btn" href="../opportunities/china-language.html">🀄 ' + x("منح اللغة الصينية", "Chinese language scholarships") + "</a>" : "";
     document.title = x(m.ar, m.en) + " | " + x("دليل التخصصات", "Majors guide");
-    return '<div class="mep-wrap">' +
-      '<p class="rl-crumb"><a href="#/">' + x("دليل التخصصات", "Majors guide") + '</a> › <a href="#/c/' + c.id + '">' + esc(catName(c)) + "</a> › " + esc(x(m.ar, m.en)) + "</p>" +
-      '<article class="rl-detail">' + R.cover({ c: c.c, ico: m.ico, lbl: catName(c), badge: m.f ? x("تخصص مستقبل", "Future major") : "" }) +
-      '<div class="rl-dbody"><h2>' + esc(x(m.ar, m.en)) + '</h2><div class="en">' + esc(x(m.en, m.ar)) + "</div>" +
-      '<p class="rl-lead">' + esc(x(m.s, m.se)) + "</p>" +
-      '<div class="rl-facts">' +
-        '<div class="rl-fact"><b>⏱ ' + x("مدة الدراسة", "Duration") + "</b><span>" + esc(x(m.y, m.ye)) + "</span></div>" +
-        '<div class="rl-fact"><b>🎒 ' + x("المسار في الثانوية", "School track") + "</b><span>" + esc(x(m.tr, m.tre)) + "</span></div>" +
-        '<div class="rl-fact"><b>🗂 ' + x("المجال", "Field") + "</b><span>" + esc(m.c.map(function (k) { return catName(CAT[k]).replace(/^(التخصصات|تخصصات) /, ""); }).join(" · ")) + "</span></div>" +
-      "</div>" +
-      '<div class="rl-block"><h4>📖 ' + x("أبرز ما ستدرسه", "What you'll study") + "</h4>" + list(m.sub) + "</div>" +
-      '<div class="rl-block"><h4>💼 ' + x("أين تعمل بعد التخرج", "Where graduates work") + "</h4>" + list(m.jb) + "</div>" +
-      '<div class="rl-block"><h4>🧠 ' + x("مهارات تساعدك على النجاح", "Helpful skills") + "</h4>" + list(m.sk) + "</div>" +
-      (A ? "" : '<p class="rl-src">Subject, job and skill lists are in Arabic.</p>') +
-      (m.tip ? '<div class="rl-tip"' + (A ? "" : ' dir="rtl" lang="ar"') + '>💡 <b>' + x("نصيحة المنصة:", "Our tip:") + "</b> " + esc(m.tip) + "</div>" : "") +
-      '<div class="rl-actions">' +
-        '<a class="rl-btn pri" href="../opportunities/index.html">🎓 ' + x("ابحث عن منحة", "Find a scholarship") + "</a>" +
-        '<a class="rl-btn" href="../explore/#/universities">🏛 ' + x("تصفح الجامعات", "Browse universities") + "</a>" + extra +
-        '<button type="button" class="rl-btn" data-share="#/m/' + m.id + '" data-title="' + esc(x(m.ar, m.en)) + '">' + R.icons.share + x("مشاركة", "Share") + "</button>" +
-        '<button type="button" class="rl-btn fav' + (on ? " on" : "") + '" data-fav="major:' + m.id + '">❤️ ' + x("حفظ", "Save") + "</button>" +
-      "</div>" +
-      '<p class="rl-src">' + x("ملاحظة: المدة والمسار تقريبيان ويختلفان حسب البلد والجامعة. راجع شروط القبول من موقع الجامعة الرسمي قبل التقديم.",
-        "Note: duration and track are approximate and vary by country and university. Check the official admission requirements before applying.") + "</p>" +
-      "</div></article>" +
-      (rel.length ? R.rail({ ico: "🔗", title: x("تخصصات قريبة", "Related majors"), count: rel.length, cards: rel.map(cardOf) }) : "") +
-      "</div>";
+    return '<div class="mep-wrap ds-dt">' + dhead("major:" + m.id, on, R.catIcon[m.c[0]], x(m.ar, m.en), x(m.en, m.ar), m.f ? x("تخصص مستقبل", "Future major") : catName(c), "#/m/" + m.id, x("رجوع إلى دليل التخصصات", "Back to the majors guide")) +
+      '<div class="ex-detail"><p class="ds-lead">' + esc(x(m.s, m.se)) + "</p>" +
+      '<div class="ds-info">' + fact("timer", x("مدة الدراسة", "Duration"), x(m.y, m.ye)) + fact("grad", x("المسار في الثانوية", "School track"), x(m.tr, m.tre)) +
+        fact("layers", x("المجال", "Field"), m.c.map(function (k) { return catName(CAT[k]).replace(/^(التخصصات|تخصصات) /, ""); }).join(x("، ", ", "))) + "</div>" +
+      acc("book", x("أبرز ما ستدرسه", "What you'll study"), list(m.sub), true) + acc("brief", x("أين تعمل بعد التخرج", "Where graduates work"), list(m.jb), true) + acc("sparkles", x("مهارات تساعدك على النجاح", "Helpful skills"), list(m.sk), true) +
+      (A ? "" : '<p class="mep-note">Subject, job and skill lists are in Arabic.</p>') +
+      (m.tip ? '<div class="mep-note"' + (A ? "" : ' dir="rtl" lang="ar"') + "><b>" + x("نصيحة المنصة:", "Our tip:") + "</b> " + esc(m.tip) + "</div>" : "") +
+      '<div class="ex-actions"><a class="mep-btn" href="../opportunities/index.html">' + x("ابحث عن منحة", "Find a scholarship") + '</a><a class="mep-btn ghost" href="../explore/#/universities">' + x("تصفح الجامعات", "Browse universities") + "</a>" +
+        (m.id === "chinese" ? '<a class="mep-btn ghost" href="../opportunities/china-language.html">' + x("منح اللغة الصينية", "Chinese language scholarships") + "</a>" : "") + "</div>" +
+      '<p class="ex-src">' + x("ملاحظة: المدة والمسار تقريبيان ويختلفان حسب البلد والجامعة. راجع شروط القبول من موقع الجامعة الرسمي قبل التقديم.",
+        "Note: duration and track are approximate and vary by country and university. Check the official admission requirements before applying.") + "</p></div>" +
+      (rel.length ? R.rail({ icon: "layers", title: x("تخصصات قريبة", "Related majors"), cards: rel.map(cardOf) }) : "") + "</div>";
   }
   function notFound() {
-    return '<div class="mep-wrap"><p class="rl-empty">' + x("لم نجد هذه الصفحة.", "Page not found.") + ' <a href="#/">' + x("العودة إلى دليل التخصصات", "Back to the guide") + "</a></p></div>";
+    return '<div class="mep-wrap"><p class="mep-empty-sm">' + x("لم نجد هذه الصفحة.", "Page not found.") + ' <a href="#/">' + x("العودة إلى دليل التخصصات", "Back to the guide") + "</a></p></div>";
   }
   function searchView(q) {
     var n = norm(q).trim().split(/\s+/).filter(Boolean);
     var r = DATA.list.filter(function (m) { var h = hay(m); return n.every(function (w) { return h.indexOf(w) >= 0; }); });
-    return '<div class="rl-head"><div class="tt"><h3>🔎 ' + x("نتائج البحث", "Search results") + '<span class="rl-count">' + r.length + "</span></h3></div></div>" +
-      (r.length ? '<div class="rl-grid">' + r.map(cardOf).join("") + "</div>" : '<p class="rl-empty">' + x("لا توجد نتائج. جرّب كلمة أخرى.", "No results. Try another word.") + "</p>");
+    return '<div class="ds-sh rl-sec"><span class="ds-sh-i">' + sv("search") + "</span><h2>" + x("نتائج البحث", "Search results") + " (" + r.length + ")</h2></div>" +
+      (r.length ? '<div class="ds-grid">' + r.map(cardOf).join("") + "</div>" : '<p class="mep-empty-sm">' + x("لا توجد نتائج. جرّب كلمة أخرى.", "No results. Try another word.") + "</p>");
   }
 
   var main, pendingQ = "";

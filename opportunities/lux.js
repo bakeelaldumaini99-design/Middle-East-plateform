@@ -1,13 +1,9 @@
-/* الواجهة الفاخرة للصفحات الداخلية (مرجع التصميم: كحلي وذهبي) — صفحة «المنح» (opportunities/).
-   البانر، البحث مع زر التصفية، رقائق الدول، و«المنح الدراسية» ببطاقات صور كبيرة: الصين أولًا ثم بقية الدول بعدد منحها.
-   بطاقة كبيرة لأول منحة في كل دولة، وبقية منحها صفوف مختصرة. «كل الدول» يعرض أهم المنح الصينية فقط، واختيار دولة يعرض كل منحها.
+/* صفحة «المنح» (opportunities/): البانر، البحث مع زر التصفية، رقائق الدول، وبطاقات المنح الموحّدة (بطاقتان في صف الهاتف)، الصين أولًا.
    البيانات: opportunities/scholarships-index.js (مولَّد بعد سياسة المحتوى) ثم تحديث حيّ من قاعدة البيانات.
    الاستخدام (opp.js): MEPLUX.top({ en: false }) يعيد HTML، ثم MEPLUX.bind() بعد التركيب. الأنماط: opportunities/lux.css */
 (function () {
   "use strict";
   var BASE = (function () { try { return new URL("../", document.currentScript.src).href; } catch (e) { return "/"; } })();
-  var IMG = { CN: ["assets/lux/sch-cn.webp", 804, 446], TR: ["assets/lux/sch-tr.webp", 803, 423], MY: ["assets/lux/sch-my.webp", 840, 472], HU: ["assets/lux/sch-hu.webp", 900, 506] };
-  var LV = [["بكالوريوس", "Bachelor"], ["ماجستير", "Master's"], ["دكتوراه", "PhD"]];
   var CN_TOP = 4, EN = false;
   var S = {
     t: ["منحتك القادمة تبدأ من هنا", "Your next scholarship starts here"],
@@ -25,17 +21,10 @@
   function ic(n) { return window.MEPICON ? window.MEPICON.svg(n) : ""; }
   var ARROW = { l: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>', r: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>' };
   function arrow() { return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ARROW[EN ? "r" : "l"] + "</svg>"; }
-  function chev() { return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (EN ? "m9 18 6-6-6-6" : "m15 18-6-6 6-6") + '"/></svg>'; }
   /* أعلام نقطية صغيرة لكل الدول (assets/flags/r/، من flag-icons) */
   function flag(c) { return /^[A-Z]{2}$/.test(c || "") ? '<img class="lx-fl" src="' + BASE + "assets/flags/r/" + c.toLowerCase() + '.webp" alt="" width="22" height="16" decoding="async">' : ""; }
   function names() { var n = {}; (window.MEP_SCH_COUNTRIES || []).forEach(function (c) { n[c.c] = c.n; }); return n; }
   function cname(c, N) { return (N[c] || [])[EN ? 1 : 0] || c; }
-  function levels(r) { return LV.filter(function (l) { return (r.tags || []).indexOf(l[0]) > -1; }).map(function (l) { return esc(l[EN ? 1 : 0]); }).join(" • "); }
-  function href(r) { return BASE + "explore/#/scholarships/" + encodeURIComponent(r.slug); }
-  function more(n, c) {
-    if (EN) return "+" + n + " more in " + c;
-    return n === 1 ? "منحة أخرى في " + c : n === 2 ? "منحتان أخريان في " + c : n <= 10 ? n + " منح أخرى في " + c : n + " منحة أخرى في " + c;
-  }
   function clean(rows) { return window.MEPPOLICY ? window.MEPPOLICY.clean(rows || []) : rows || []; }
 
   /* ---------- البناء ---------- */
@@ -46,36 +35,20 @@
     cs.forEach(function (c) { by[c].sort(function (a, b) { return (a.position || 0) - (b.position || 0); }); });
     return { cs: cs, by: by, N: N, n: cs.reduce(function (s, c) { return s + by[c].length; }, 0) };
   }
-  function grpHtml(G, c, gi) {
-    var list = G.by[c], f = list[0], img = IMG[c] || ["assets/scholar/graduate.webp", 800, 500], name = cname(c, G.N);
-    /* نسخة الصورة بعلامة المنصة المائية (assets/ph/) إن وُجدت، ثم صورة الدولة */
-    var PH = window.MEPPH, wm = PH && (PH.sch(c) || (!IMG[c] && PH.country(c)));
-    var rest = list.slice(1), shown = c === "CN" ? Math.min(CN_TOP, rest.length) : 0, n = rest.length - shown, lv = levels(f);
-    return '<div class="lx-grp" data-c="' + esc(c) + '">' +
-      '<article class="lx-card"><a class="lx-ln" href="' + esc(href(f)) + '">' +
-        '<img class="lx-ph" src="' + (wm || BASE + img[0]) + '" width="' + img[1] + '" height="' + img[2] + '" alt=""' + (gi ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"') + ">" +
-        '<span class="lx-ct"><span>' + esc(name) + "</span>" + flag(c) + "</span>" +
-        '<span class="lx-cap"><b class="lx-t">' + esc(lo(f.title)) + "</b>" + (lv ? '<span class="lx-lv">' + lv + "</span>" : "") +
-        '<span class="lx-more">' + esc(tx(S.details)) + arrow() + "</span></span></a>" +
-        '<button type="button" class="lx-bm" data-fav="scholarship:' + esc(f.slug) + '" aria-pressed="false" aria-label="' + esc(tx(S.save) + ": " + lo(f.title)) + '">' + ic("bookmark") + "</button>" +
-      "</article>" +
-      (rest.length ? '<div class="lx-rows' + (shown ? "" : " x") + '">' + rest.map(function (r, i) {
-        var l = levels(r);
-        return '<a class="lx-row' + (i < shown ? " top" : "") + '" href="' + esc(href(r)) + '"><i>' + ic("grad") + '</i><span class="tx"><b>' + esc(lo(r.title)) + "</b>" +
-          (l ? "<small>" + l + "</small>" : "") + '</span><span class="lx-chev">' + chev() + "</span></a>";
-      }).join("") + "</div>" : "") +
-      (n > 0 ? '<a class="lx-gmore" href="' + BASE + "explore/#/scholarships?c=" + esc(c) + '" data-c="' + esc(c) + '"><span>' + esc(more(n, name)) + "</span>" + chev() + "</a>" : "") +
-    "</div>";
-  }
+  /* «كل الدول»: أهم المنح الصينية ثم بقية الدول، ثمانٍ أولًا و«عرض المزيد»؛ واختيار دولة يعرض كل منحها. البطاقة الموحّدة: sch-cards.js */
+  var FIRST = 8;
   function schInner(rows) {
-    var G = groups(rows);
-    if (!G.cs.length) return "";
+    var G = groups(rows); if (!G.cs.length) return "";
+    var list = [], rest = [];
+    G.cs.forEach(function (c) { G.by[c].forEach(function (r, i) { r.cn = r.cn || G.N[c]; (c === "CN" ? (i < CN_TOP ? list : rest) : i < 2 ? list : rest).push(r); }); });
+    list = list.concat(rest);
     return '<div class="lx-chips" role="group" aria-label="' + esc(tx(S.byC)) + '">' +
         '<button type="button" class="lx-chip" data-c="" aria-pressed="true"><span>' + esc(tx(S.all)) + "</span></button>" +
         G.cs.map(function (c) { return '<button type="button" class="lx-chip" data-c="' + esc(c) + '" aria-pressed="false"><span>' + esc(cname(c, G.N)) + "</span>" + flag(c) + "</button>"; }).join("") +
       "</div>" +
-      '<h2 class="lx-h" id="schT"><span>' + esc(tx(S.h)) + "</span></h2>" +
-      '<div class="lx-grps">' + G.cs.map(function (c, i) { return grpHtml(G, c, i); }).join("") + "</div>" +
+      '<h2 class="lx-h" id="schT">' + esc(tx(S.h)) + "</h2>" +
+      '<div class="ds-grid">' + list.map(function (r, i) { return window.MEPSCH.card(r, { li: EN ? 1 : 0, base: BASE, eager: i < 2 }); }).join("") + "</div>" +
+      (list.length > FIRST ? '<button type="button" class="lx-all lx-morebtn" data-more><span>' + (EN ? "Show more" : "عرض المزيد") + '</span><span class="lx-n">' + (list.length - FIRST) + "</span></button>" : "") +
       '<a class="lx-all" href="' + BASE + 'explore/#/scholarships"><span>' + esc(tx(S.allSch)) + '</span><span class="lx-n">' + G.n + "</span>" + arrow() + "</a>";
   }
   function top(o) {
@@ -94,34 +67,22 @@
         '<section class="lx-sch" id="sch" data-f="" aria-labelledby="schT">' + schInner(window.MEP_SCHOLARSHIPS) + "</section>" +
       "</div>";
   }
-  function title(t) { return '<h2 class="lx-h"><span>' + esc(t || tx(S.types)) + "</span></h2>"; }
+  function title(t) { return '<h2 class="lx-h">' + esc(t || tx(S.types)) + "</h2>"; }
 
   /* ---------- السلوك ---------- */
-  function favKey() { var u = null; try { u = JSON.parse(localStorage.getItem("meep:session") || "null"); } catch (e) {} return "mep-ex-favs" + (u && u.sub ? ":" + u.sub : ""); }
-  function favs() { try { var f = JSON.parse(localStorage.getItem(favKey()) || "{}"); return f && typeof f === "object" ? f : {}; } catch (e) { return {}; } }
   function bindSch(sch) {
-    var chips = [].slice.call(sch.querySelectorAll(".lx-chip")), grps = [].slice.call(sch.querySelectorAll(".lx-grp"));
-    var allA = sch.querySelector(".lx-all"), allH = allA ? allA.getAttribute("href") : "";
-    function setF(c, scroll) {
+    var chips = [].slice.call(sch.querySelectorAll(".lx-chip")), cards = [].slice.call(sch.querySelectorAll(".ds-sc"));
+    var allA = sch.querySelector("a.lx-all"), allH = allA ? allA.getAttribute("href") : "", more = sch.querySelector("[data-more]"), open = false;
+    function setF(c) {
       sch.setAttribute("data-f", c);
       chips.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-c") === c ? "true" : "false"); });
-      grps.forEach(function (g) { g.hidden = !!c && g.getAttribute("data-c") !== c; });
+      cards.forEach(function (g, i) { g.hidden = c ? g.getAttribute("data-c") !== c : !open && i >= FIRST; });
+      if (more) more.hidden = !!c || open;
       if (allA) allA.setAttribute("href", allH + (c ? "?c=" + c : ""));
-      if (scroll) { var h = sch.querySelector(".lx-h"); if (h && h.scrollIntoView) h.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
     }
     chips.forEach(function (b) { b.addEventListener("click", function () { setF(b.getAttribute("data-c") || ""); }); });
-    [].forEach.call(sch.querySelectorAll(".lx-gmore"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); setF(a.getAttribute("data-c") || "", true); }); });
-    var bms = [].slice.call(sch.querySelectorAll(".lx-bm"));
-    function paint() { var f = favs(); bms.forEach(function (b) { b.setAttribute("aria-pressed", f[b.getAttribute("data-fav")] ? "true" : "false"); }); }
-    bms.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var f = favs(), k = b.getAttribute("data-fav");
-        if (f[k]) delete f[k]; else f[k] = 1;
-        try { localStorage.setItem(favKey(), JSON.stringify(f)); } catch (e) {}
-        paint();
-      });
-    });
-    paint();
+    if (more) more.addEventListener("click", function () { open = true; setF(""); });
+    setF(""); window.MEPSCH.bind(sch);
   }
   function search(q) {
     if (window.MEEP_SEARCH) { window.MEEP_SEARCH.open(q); return; }
@@ -152,7 +113,7 @@
     var f = document.getElementById("lxSearch");
     if (f) f.addEventListener("submit", function (e) { e.preventDefault(); search((f.q.value || "").trim()); });
     var sch = document.getElementById("sch");
-    if (sch && sch.classList.contains("lx-sch")) { bindSch(sch); live(sch); }
+    if (sch && window.MEPSCH && sch.classList.contains("lx-sch")) { bindSch(sch); live(sch); }
     document.body.classList.add("lx-page");
   }
   window.MEPLUX = { top: top, title: title, bind: bind };

@@ -43,20 +43,25 @@ const S = {
   annTg: T('انضم لقناة التليجرام', 'Join our Telegram channel', '加入Telegram频道'),
   annGuide: T('دليل المنحة الصينية', 'CSC guide (Arabic)', '中国奖学金指南（阿语）'),
   heroLabel: T('مؤسسة الشرق الأوسط التعليمية', 'Middle East Educational Platform', '中东教育平台'),
-  big1: T('الشرق الأوسط.. بوابتك', 'Your gateway', '你的留学之门，'), big2: T('نحو مستقبل أكاديمي عالمي.', 'to a global academic future.', '通向全球学术未来。'),
-  lead: T('منح دراسية موثقة من مصادرها الرسمية، وأكاديمية CSCA للتحضير، وأدلة تأخذك خطوة بخطوة حتى القبول.',
-    'Verified scholarships from their official sources, a CSCA prep academy, and step-by-step guides all the way to admission.',
-    '来自官方渠道的可靠奖学金信息、CSCA备考学院，以及一步步带你走到录取的申请指南。'),
-  cta: T('اكتشف الفرص', 'Prepare for CSCA', '开始CSCA备考'),
+  big1: T('الشرق الأوسط.. بوابتك', 'Your gateway', '你的留学之门，'), big2: T('نحو مستقبل أكاديمي عالمي', 'to a global academic future.', '通向全球学术未来。'),
+  lead: T('اكتشف المنح والجامعات واستعد لاختبار CSCA.',
+    'Find scholarships and universities, and prepare for the CSCA exam.',
+    '查找奖学金和大学，备考CSCA考试。'),
+  cta: T('اكتشف الفرص', 'Explore opportunities', '探索机会'),
   catsT: T('تصفح حسب الفئة', 'Browse by category', '按类别浏览'),
   langNote: T('', 'Most service pages are in Arabic; the CSCA guide and the CSCA Academy are fully available in English.', '多数服务页面为阿拉伯语；CSCA指南和CSCA学院提供完整中文版。'),
+  allT: T('عرض الكل', 'View all', '全部'),
   newB: T('جديد', 'New', '新'),
   tabsL: T('نوع الدورات', 'Course type', '课程类型')
 };
-const CATS = [['explore/#/scholarships', 'grad', T('المنح', 'Scholarships', '奖学金')], ['explore/#/universities', 'landmark', T('الجامعات', 'Universities', '大学')],
+const CATS = [['explore/#/scholarships', 'grad', T('المنح', 'Funding', '奖学金')], ['explore/#/universities', 'landmark', T('الجامعات', 'Universities', '大学')],
   ['explore/#/countries', 'globe', T('الدول', 'Countries', '国家')], ['majors/', 'book', T('التخصصات', 'Majors', '专业')], ['explore/#/courses', 'play', T('الدورات', 'Courses', '课程')],
   ['explore/#/articles', 'news', T('المقالات', 'Articles', '文章')], ['explore/#/services', 'brief', T('الخدمات', 'Services', '服务')], ['explore/#/tests', 'clip', T('الاختبارات', 'Tests', '考试')],
   ['explore/#/jobs', 'users', T('الوظائف', 'Jobs', '工作')], ['explore/#/tools', 'calc', T('الأدوات', 'Tools', '工具')]];
+
+/* الإعلانات: أضف عنصرًا هنا ليظهر في الشريط بالتناوب. من يغلق إعلانًا لا يراه مرة أخرى على جهازه (يُحفظ برقمه id) */
+const ANNS = [{ id: 'csc-2027', t: T('فُتح التقديم على المنحة الصينية (CSC) 2027', 'China\'s CSC scholarship 2027 is open', '2027年中国政府奖学金开放申请'), p: S.annP,
+  act: [['https://t.me/mideast99', 'send', S.annTg, ''], ['scholarships/china-comprehensive.html', 'book', S.annGuide, 'gold']] }];
 
 /* card: [id, icon, title, sub, more-link, more-label] */
 const C = {
@@ -98,6 +103,11 @@ const C = {
     'guide.html', T('تصفح الخطوات', 'Browse the steps', '查看步骤')]
 };
 
+/* ---------- SectionHeader: أيقونة كحلية بركن ذهبي + عنوان بخط متدرج + وصف + «عرض الكل» (الأنماط: ‎.ds-sh‎ في opportunities/ds.css) ---------- */
+function sectionHeader(o) {
+  return `<div class="ds-sh"><span class="ds-sh-i">${ic(o.icon)}</span><h2 id="${o.id}">${esc(o.title)}</h2>${o.all ? `<a class="ds-all" href="${esc(o.all)}" aria-label="${esc(o.allL)}">${esc(o.allT)}${ic(o.chev)}</a>` : ''}${o.sub ? `<p>${esc(o.sub)}</p>` : ''}</div>`;
+}
+
 /* ---------- البناء ---------- */
 function cards(lg, opts) {
   const ar = lg === 'ar', B = ar ? '' : '/';                                  // روابط نسبية في العربية، مطلقة في /en/ و/zh/
@@ -108,10 +118,8 @@ function cards(lg, opts) {
   const go = ar ? 'arrow-ul' : 'arrow-ur', chev = ar ? 'chev-l' : 'chev-r';
   const more = (href, label) => `<a class="hx-more" href="${esc(u(href))}"><span>${esc(L(label))}</span><span class="hx-go">${ic(go)}</span></a>`;
   const card = (c, body, moreHref) => `    <section class="hx-card" id="${c[0]}" aria-labelledby="${c[0]}T">
-      <div class="hx-head"><span class="hx-badge">${ic(c[1])}</span><h2 class="hx-title" id="${c[0]}T">${esc(L(c[2]))}</h2></div>
-      <p class="hx-sub">${esc(L(c[3]))}</p>
-${body ? '      <div class="hx-body">' + body + '</div>\n' : ''}      ${more(moreHref || c[4], c[5])}
-    </section>`;
+      ${sectionHeader({ id: c[0] + 'T', icon: c[1], title: L(c[2]), sub: L(c[3]), all: body ? u(moreHref || c[4]) : '', allT: L(S.allT), allL: L(c[5]), chev: chev })}
+${body ? '      <div class="hx-body">' + body + '</div>\n' : '      ' + more(moreHref || c[4], c[5]) + '\n'}    </section>`;
   const tile = ([href, icon, label, adv]) => adv && ar
     ? `<button type="button" class="hx-tile" data-adv="1"><i>${ic(icon)}</i><span>${esc(L(label))}</span></button>`
     : `<a class="hx-tile" href="${esc(u(href))}"><i>${ic(icon)}</i><span>${esc(L(label))}</span></a>`;
@@ -121,26 +129,16 @@ ${body ? '      <div class="hx-body">' + body + '</div>\n' : ''}      ${more(mor
   // البحث
   out.push(`    <form class="hx-search" role="search" action="${u('explore/')}" id="hxSearch">
       <label class="hx-sf"><span class="hx-sr">${esc(L(S.qLabel))}</span><input type="search" name="q" placeholder="${esc(L(S.q))}" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="${esc(L(S.search))}">${ic('search')}<span>${esc(L(S.search))}</span></button></label>
-      ${ar ? `<button type="button" class="hx-ai" data-adv="1">${ic('sparkles')}<span>${esc(L(S.ai))}</span></button>` : `<a class="hx-ai" href="${app()}">${ic('sparkles')}<span>${esc(L(S.ai))}</span></a>`}
+      <button type="button" class="hx-ai" data-adv="1">${ic('sparkles')}<span>${esc(L(S.ai))}</span></button>
     </form>`);
 
   // إعلان المنحة الصينية
-  if (ANNOUNCE) out.push(`    <!--announce:csc-2027 — إعلان فتح المنحة الصينية. لإخفائه: ANNOUNCE = false في tools/seo/home-cards.js -->
-    <section class="mep-wrap ann-wrap" aria-labelledby="annCscT">
-      <div class="ann">
-        <span class="ann-ic">${ic('grad')}</span>
-        <div class="ann-tx">
-          <span class="ann-badge"><i></i>${esc(L(S.annBadge))}</span>
-          <h2 id="annCscT">${esc(L(S.annT))}</h2>
-          <p>${esc(L(S.annP))}</p>
-        </div>
-        <div class="ann-act">
-          <a class="ann-btn" href="https://t.me/mideast99" target="_blank" rel="noopener">${ic('send')}<span>${esc(L(S.annTg))}</span><small dir="ltr">t.me/mideast99</small></a>
-          <a class="ann-btn ghost" href="${u('scholarships/china-comprehensive.html')}">${ic('book')}<span>${esc(L(S.annGuide))}</span></a>
-        </div>
-      </div>
+  if (ANNOUNCE) out.push(`    <!--announce — شريط الإعلانات. الإعلانات في ANNS أعلى الملف؛ لإخفائه كله: ANNOUNCE = false -->
+    <section class="hx-ann" id="hxAnn" aria-label="${esc(L(S.annBadge))}">
+${ANNS.map((a, k) => `      <div class="hx-an" data-id="${a.id}"${k ? ' hidden' : ''}><span class="hx-an-i">${ic('megaphone')}</span><button type="button" class="hx-an-t" data-d="${a.id}">${esc(L(a.t))}</button><button type="button" class="hx-an-b" data-d="${a.id}">${esc(L(T('التفاصيل', 'Details', '详情')))}</button><button type="button" class="hx-an-x" aria-label="${esc(L(T('إغلاق الإعلان', 'Close announcement', '关闭公告')))}">${ic('x')}</button></div>`).join('\n')}
+${ANNS.map(a => `      <dialog class="hx-dlg" id="dlg-${a.id}" aria-labelledby="dlgT-${a.id}"><div class="ds-sh"><span class="ds-sh-i">${ic('megaphone')}</span><h2 id="dlgT-${a.id}">${esc(L(a.t))}</h2></div><p>${esc(L(a.p))}</p><div class="hx-dlg-a">${a.act.map(([h, i, t, k]) => `<a class="ds-btn ${k}" href="${/^https?:/.test(h) ? h : u(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${ic(i)}${esc(L(t))}</a>`).join('')}<button type="button" class="ds-btn ghost" data-close>${esc(L(T('إغلاق', 'Close', '关闭')))}</button></div></dialog>`).join('\n')}
     </section>
-    <!--/announce:csc-2027-->`);
+    <!--/announce-->`);
 
   // البانر
   out.push(`    <section class="hx-hero" aria-label="${esc(L(S.heroLabel))}">
@@ -148,9 +146,9 @@ ${body ? '      <div class="hx-body">' + body + '</div>\n' : ''}      ${more(mor
         <h1>${esc(L(S.heroLabel))}</h1>
         <p class="big">${esc(L(S.big1))}<span>${esc(L(S.big2))}</span></p>
         <p class="lead">${esc(L(S.lead))}</p>
-        <a class="hx-cta" href="${ar ? 'opportunities/' : guideP()}"><span>${esc(L(S.cta))}</span>${ic(ar ? 'arrow-l' : 'arrow-r')}</a>
+        <a class="hx-cta" href="${u('opportunities/')}"><span>${esc(L(S.cta))}</span>${ic(ar ? 'arrow-l' : 'arrow-r')}</a>
       </div>
-      <div class="ph"><img src="${u('assets/brand/hero-globe.webp')}" srcset="${u('assets/brand/hero-globe-560.webp')} 560w, ${u('assets/brand/hero-globe.webp')} 1096w" sizes="(min-width: 761px) 44vw, 68vw" width="1096" height="660" alt="" fetchpriority="high"></div>
+      <div class="ph"><img src="${u('assets/brand/hero-globe.webp')}" srcset="${u('assets/brand/hero-globe-560.webp')} 560w, ${u('assets/brand/hero-globe.webp')} 1096w" sizes="(min-width: 761px) 50vw, 56vw" width="1096" height="660" alt="" fetchpriority="high"></div>
     </section>`);
 
   // الفئات
@@ -161,11 +159,11 @@ ${CATS.map(([h, i, t]) => `        <a class="hx-cat" href="${u(h)}"><i>${ic(i)}<
       </div>${ar ? '' : `\n      <p class="hx-note">${esc(L(S.langNote))}</p>`}
     </section>`);
 
-  // المنح: مستكشف الدول في العربية، وصور أشهر الوجهات في en/zh
-  const schBody = ar ? '<section class="mh-gx" id="mhGx" aria-label="مستكشف المنح"></section>'
-    : '<div class="hx-imgs">' + [['scholarships/china-comprehensive.html', 'cn', T('', 'China (CSC)', '中国（CSC）')], ['scholarships/turkiye-application.html', 'tr', T('', 'Türkiye (YTB)', '土耳其（YTB）')],
-      ['scholarships/russia-government.html', 'ru', T('', 'Russia', '俄罗斯')], ['opportunities/hungary.html', 'hu', T('', 'Hungary (Stipendium Hungaricum)', '匈牙利（Stipendium Hungaricum）')]]
-      .map(([h, c, t]) => `<a class="hx-img" href="${u(h)}"><img src="${u('assets/scholar/land/' + c + '.webp')}" alt="" loading="lazy" decoding="async"><span>${esc(L(t))}</span></a>`).join('') + '</div>';
+  // المنح: ست بطاقات حقيقية من الدليل بكل اللغات (الصين أولًا)، وتحتها مستكشف المنح حسب المرحلة والدولة في العربية
+  const li = { ar: 0, en: 1, zh: 2 }[lg], SCH = require('../../opportunities/sch-cards.js'), all = require('./home').scholarships();
+  const pick = ['csc', 'hungary', 'csc-university', 'turkiye', 'pkus', 'beijing-gov', 'csc-bilateral', 'shanghai-gov'].map(k => all.find(x => x.slug === k)).filter(Boolean);
+  const schBody = '<div class="ds-grid" id="homeSch">' + pick.map((r, k) => SCH.card(r, { li, base: ar ? '' : '/', eager: k < 2 })).join('') + '</div>' +
+    (ar ? `<details class="hx-x"><summary>${ic('globe')}<span>استكشف المنح حسب المرحلة والدولة</span>${ic('chev')}</summary><section class="mh-gx" id="mhGx" aria-label="مستكشف المنح"></section></details>` : '');
   out.push(card(C.sch, schBody));
 
   // CSCA
@@ -244,4 +242,4 @@ function majorsCount() {
   return n;
 }
 
-module.exports = { cards, majorsCount, ic };
+module.exports = { cards, majorsCount, ic, sectionHeader };

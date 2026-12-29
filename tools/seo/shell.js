@@ -4,7 +4,7 @@
    المحتوى نفسه يبقى HTML ثابتًا تقرؤه محركات البحث، وشكله من /assets/css/pages.css. */
 const { ORG } = require('./content');
 
-const V = { opp: '20261204b', brand: '20261214v', meep: '20261227d', pages: '20261227d', theme: '20261227d', fonts: '20261211m' };
+const V = { opp: '20261229b', brand: '20261229b', meep: '20261229b', pages: '20261229b', theme: '20261229b', fonts: '20261229b', ds: '20261229b', home: '20261229b' };
 const BRAND = {
   ar: { name: 'الشرق الأوسط', sub: 'المنصة التعليمية', logoAlt: 'شعار منصة الشرق الأوسط التعليمية MEEP' },
   en: { name: 'Middle East', sub: 'Educational Platform', logoAlt: 'MEEP — Middle East Educational Platform logo' },
@@ -22,15 +22,17 @@ const FOOT = {
 };
 
 /* ما يوضع في <head> بعد الوسوم الوصفية */
-function head(lg) {
+function head(lg, o) {
+  const home = o && o.page === 'home';
   return `<link rel="icon" href="/assets/brand/logo-96.png" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${lg === 'en' ? ['ibm-plex-sans-arabic-latin-400', 'ibm-plex-sans-arabic-latin-700', 'noto-kufi-arabic-latin-700'].map(f => '<link rel="preload" href="/fonts/' + f + '-normal.woff2" as="font" type="font/woff2" crossorigin>\n').join('') : ''}<link rel="stylesheet" href="/fonts/fonts.css?v=${V.fonts}">
+${lg === 'en' ? ['ibm-plex-sans-arabic-latin-400', 'ibm-plex-sans-arabic-latin-700', 'ibm-plex-sans-arabic-latin-600'].map(f => '<link rel="preload" href="/fonts/' + f + '-normal.woff2" as="font" type="font/woff2" crossorigin>\n').join('') : ''}<link rel="stylesheet" href="/fonts/fonts.css?v=${V.fonts}">
 <link rel="stylesheet" href="/opportunities/opp.css?v=${V.opp}">
 <link rel="stylesheet" href="/opportunities/brand.css?v=${V.brand}">
 <link rel="stylesheet" href="/opportunities/meep.css?v=${V.meep}">
-<link rel="stylesheet" href="/assets/css/pages.css?v=${V.pages}">
+<link rel="stylesheet" href="${home ? '/opportunities/home.css?v=' + V.home : '/assets/css/pages.css?v=' + V.pages}">
+<link rel="stylesheet" href="/opportunities/ds.css?v=${V.ds}">
 <script src="/opportunities/theme.js?v=${V.theme}"></script>`;
 }
 

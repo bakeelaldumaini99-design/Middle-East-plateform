@@ -3,72 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2a0710">
+  <meta name="theme-color" content="#142B59">
   <meta name="description" content="مؤقت المذاكرة: الساعة والوقت والتايمر وتشجيع يساعدك تركّز. منصة الشرق الأوسط التعليمية.">
   <title>مؤقت المذاكرة | منصة الشرق الأوسط التعليمية</title>
   <link rel="icon" href="../assets/brand/logo-96.png" type="image/png">
   <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../fonts/fonts.css?v=20261211m"><link rel="stylesheet" href="../opportunities/brand.css?v=20261214v">
-  <style>
-    :root { --wine:#7a0d1e; --gold:#d97b1f; --gold2:#f2b463; --ink:#fff; --muted:rgba(255,255,255,.72); }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body {
-      font-family: "Tajawal", "Cairo", system-ui, sans-serif; color: var(--ink);
-      background:
-        radial-gradient(900px 500px at 15% -10%, rgba(217,123,31,.28), transparent 60%),
-        radial-gradient(800px 500px at 110% 110%, rgba(122,13,30,.55), transparent 60%),
-        linear-gradient(160deg, #1b0309, #2a0710 45%, #120207);
-      display: flex; flex-direction: column; align-items: center; padding: 18px 16px 28px; min-height: 100vh;
-    }
-    .top { width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .top a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: .95rem; border: 1px solid rgba(255,255,255,.18); padding: 7px 12px; border-radius: 999px; }
-    .top a:hover { color: #fff; border-color: var(--gold2); }
-    .brand { font: 800 1.05rem "Cairo", sans-serif; color: var(--gold2); }
-
-    .clock { margin-top: 18px; text-align: center; }
-    .clock .now { font: 800 clamp(2.6rem, 11vw, 3.8rem) "Cairo", sans-serif; letter-spacing: 1px; font-variant-numeric: tabular-nums; direction: ltr; }
-    .clock .date { color: var(--muted); font-size: 1rem; margin-top: 2px; }
-
-    .ringWrap { position: relative; width: min(74vw, 300px); aspect-ratio: 1; margin: 22px 0 6px; }
-    .ringWrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .ringWrap .track { stroke: rgba(255,255,255,.12); }
-    .ringWrap .bar { stroke: url(#g); transition: stroke-dashoffset .6s linear; }
-    .ringWrap .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
-    .ringWrap .left { font: 800 clamp(2.8rem, 12vw, 4rem) "Cairo", sans-serif; font-variant-numeric: tabular-nums; direction: ltr; line-height: 1; }
-    .ringWrap .lbl { color: var(--muted); font-size: .95rem; margin-top: 6px; }
-
-    .presets { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
-    .chip { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; border-radius: 999px; padding: 8px 14px; font: 700 .95rem "Tajawal", sans-serif; cursor: pointer; }
-    .chip.on { background: linear-gradient(120deg, var(--gold), var(--wine)); border-color: transparent; }
-    .custom { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .9rem; }
-    .custom input { width: 70px; padding: 7px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(0,0,0,.25); color: #fff; font: 700 1rem "Tajawal", sans-serif; text-align: center; }
-
-    .controls { display: flex; gap: 10px; margin-top: 18px; }
-    .btn { min-width: 120px; border: 0; border-radius: 14px; padding: 13px 22px; font: 800 1.05rem "Cairo", sans-serif; color: #fff; cursor: pointer; background: linear-gradient(120deg, var(--gold), var(--wine)); box-shadow: 0 10px 24px rgba(217,123,31,.25); }
-    .btn.alt { background: rgba(255,255,255,.1); box-shadow: none; border: 1px solid rgba(255,255,255,.2); }
-    .btn:active { transform: scale(.98); }
-
-    .cheer { margin-top: 22px; width: 100%; max-width: 560px; min-height: 84px; display: grid; place-items: center; text-align: center; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
-    .cheer b { font: 800 clamp(1.15rem, 4.6vw, 1.45rem) "Cairo", sans-serif; color: var(--gold2); line-height: 1.7; transition: opacity .4s; }
-
-    .music { margin-top: 16px; width: 100%; max-width: 560px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 14px 16px; border-radius: 16px; background: rgba(0,0,0,.22); border: 1px dashed rgba(242,180,99,.45); }
-    .music .tx { color: var(--muted); font-size: .95rem; line-height: 1.7; flex: 1; min-width: 200px; }
-    .music .tx b { color: #fff; }
-    .music a { background: #ff0033; color: #fff; text-decoration: none; font-weight: 800; padding: 10px 16px; border-radius: 12px; white-space: nowrap; }
-
-    .done { position: fixed; inset: 0; background: rgba(10,1,4,.82); display: none; place-items: center; padding: 20px; z-index: 9; }
-    .done.on { display: grid; }
-    .done .box { background: linear-gradient(160deg, #3a0b16, #1d0509); border: 1px solid rgba(242,180,99,.4); border-radius: 22px; padding: 26px 22px; text-align: center; max-width: 380px; width: 100%; }
-    .done .box h2 { font: 800 1.6rem "Cairo", sans-serif; margin: 0 0 8px; color: var(--gold2); }
-    .done .box p { color: var(--muted); margin: 0 0 16px; line-height: 1.8; }
-    .done .box .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-
-    .foot { margin-top: 22px; color: rgba(255,255,255,.5); font-size: .85rem; text-align: center; }
-    .foot a { color: var(--gold2); }
-    @media (max-width: 380px) { .btn { min-width: 100px; padding: 12px 16px; } }
-  </style>
+  <link rel="stylesheet" href="../fonts/fonts.css?v=20261229b"><link rel="stylesheet" href="../opportunities/opp.css?v=20261229b"><link rel="stylesheet" href="../opportunities/brand.css?v=20261229b"><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../opportunities/meep.css?v=20261229b">
+  <script src="../opportunities/theme.js?v=20261229b"></script>
 <!--seo:start-->
 <link rel="canonical" href="https://middleeast.stream/study-timer/">
 <meta property="og:type" content="website">
@@ -84,25 +26,52 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://middleeast.stream/study-timer/#page","url":"https://middleeast.stream/study-timer/","name":"مؤقت المذاكرة","description":"مؤقت المذاكرة: الساعة والوقت والتايمر وتشجيع يساعدك تركّز. منصة الشرق الأوسط التعليمية.","inLanguage":"ar","isPartOf":{"@id":"https://middleeast.stream/#site"},"publisher":{"@id":"https://middleeast.stream/#org"},"breadcrumb":{"@id":"https://middleeast.stream/study-timer/#bc"}},{"@type":"BreadcrumbList","@id":"https://middleeast.stream/study-timer/#bc","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://middleeast.stream/"},{"@type":"ListItem","position":2,"name":"مؤقت المذاكرة","item":"https://middleeast.stream/study-timer/"}]}]}</script>
 <!--seo:end-->
+<link rel="stylesheet" href="../opportunities/ds.css?v=20261229b">
+<style>
+  .tm { max-width: 620px; margin: 10px auto 24px; padding: 0 var(--ds-page); display: grid; gap: 10px; text-align: center; }
+  .tm > section { padding: 14px 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-r-card); background: var(--ds-surface); box-shadow: var(--ds-sh); }
+  .tm h1 { margin: 0; color: #fff; font: 700 1.125rem/1.5 var(--ds-font); }
+  .tm .clock { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 0; background: var(--ds-grad-tl); color: #fff; text-align: start; }
+  .clock .now { font: 700 1.5rem/1.3 var(--ds-font); font-variant-numeric: tabular-nums; direction: ltr; } .clock .date { color: #DCE6F6; font-size: .8125rem; }
+  .ringWrap { position: relative; width: min(58vw, 230px); aspect-ratio: 1; margin: 2px auto 8px; } .ringWrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ringWrap .track { stroke: var(--ds-line); } .ringWrap .bar { stroke: url(#g); transition: stroke-dashoffset .6s linear; }
+  .ringWrap .center { position: absolute; inset: 0; display: grid; place-items: center; } .ringWrap .left { color: var(--ds-ink); font: 700 2.5rem/1.1 var(--ds-font); font-variant-numeric: tabular-nums; direction: ltr; } .ringWrap .lbl { margin-top: 4px; color: var(--ds-muted); font-size: .8125rem; }
+  .presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; } .presets .chip { min-height: 40px; padding: 0 14px; border: 1px solid var(--ds-line); border-radius: 11px; background: var(--ds-surface); color: var(--ds-text); font: 500 .875rem var(--ds-font); cursor: pointer; } .presets .chip.on { background: var(--ds-grad); border-color: transparent; color: #fff; }
+  .custom { display: inline-flex; align-items: center; gap: 6px; color: var(--ds-muted); font-size: .8125rem; } .custom input { width: 62px; height: 40px; box-sizing: border-box; border: 1px solid var(--ds-line-2); border-radius: 11px; background: var(--ds-surface-2); color: var(--ds-text); font: 600 1rem var(--ds-font); text-align: center; }
+  .tm .btn, .done .btn { min-height: 46px; padding: 0 20px; border: 1px solid transparent; border-radius: 12px; background: var(--ds-grad); color: #fff; font: 600 1rem var(--ds-font); cursor: pointer; } .tm .btn:active { transform: scale(.98); } .btn.alt { background: var(--ds-surface) !important; border-color: var(--ds-line-2) !important; color: var(--ds-ink) !important; }
+  .controls { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-top: 12px; }
+  .cheer b { color: var(--ds-teal-ink); font: 600 1rem/1.7 var(--ds-font); transition: opacity .3s; }
+  .tm .music { display: flex; align-items: center; gap: 10px; text-align: start; } .music .tx { flex: 1; min-width: 0; color: var(--ds-muted); font-size: .8125rem; line-height: 1.7; } .music .tx b { color: var(--ds-ink); font-size: .9375rem; font-weight: 600; } .music a { flex: none; display: inline-grid; place-items: center; min-height: 44px; padding: 0 13px; border-radius: 12px; background: var(--ds-grad-tl); color: #fff; font: 600 .8125rem var(--ds-font); text-decoration: none; }
+  .tm .foot { color: var(--ds-muted); font-size: .8125rem; }
+  .done { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: 16px; background: rgba(9, 23, 46, .6); } .done.on { display: grid; } .done .box { max-width: 360px; width: 100%; box-sizing: border-box; padding: 18px 16px; border-radius: 18px; background: var(--ds-surface); text-align: center; } .done h2 { margin: 0 0 4px; color: var(--ds-ink); font: 700 1.25rem/1.5 var(--ds-font); } .done p { margin: 0 0 14px; color: var(--ds-muted); font-size: .9375rem; line-height: 1.8; } .done .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+</style>
 </head>
 <body>
-  <div class="top">
-    <a href="../">← المنصة</a>
-    <div class="brand">⏱ مؤقت المذاكرة</div>
-  </div>
+  <header class="mep-topbar">
+    <div class="mep-wrap">
+      <a class="pg-logo" href="../" aria-label="الرئيسية"><img class="mep-logo mep-mark" src="../assets/brand/meep-mark.webp" alt="شعار منصة الشرق الأوسط التعليمية MEEP" width="70" height="57"></a>
+      <a class="mep-brand mep-b2" href="../">
+        <div class="mep-h1"><span class="b2-ar">الشرق الأوسط</span><i class="b2-sep" aria-hidden="true"></i><b class="b2-meep" lang="en">MEEP</b></div>
+        <span class="b2-sub">مؤقت المذاكرة</span>
+      </a>
+    </div>
+  </header>
+  <nav class="mep-nav" aria-label="القائمة الرئيسية"><div class="mep-wrap"><a href="../">الرئيسية</a></div></nav>
+  <script>window.MEPNAV && MEPNAV.fill("tools");</script>
+  <main class="tm">
 
   <section class="clock" aria-label="الساعة">
+    <div><h1>مؤقت المذاكرة</h1><div class="date" id="date"></div></div>
     <div class="now" id="now">--:--:--</div>
-    <div class="date" id="date"></div>
   </section>
 
-  <section aria-label="المؤقت" style="display:flex;flex-direction:column;align-items:center;width:100%">
+  <section aria-label="المؤقت">
     <div class="ringWrap">
       <svg viewBox="0 0 220 220" aria-hidden="true">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f2b463"/>
-            <stop offset="1" stop-color="#d97b1f"/>
+            <stop offset="0" stop-color="#087F83"/>
+            <stop offset="1" stop-color="#D9B65C"/>
           </linearGradient>
         </defs>
         <circle class="track" cx="110" cy="110" r="98" fill="none" stroke-width="12"/>
@@ -135,14 +104,16 @@
 
   <section class="music" aria-label="موسيقى التركيز">
     <div class="tx"><b>موسيقى تساعدك تركّز؟</b><br>افتح اليوتيوب في تبويب جديد، واختر موسيقى هادية. ارجع لهذي الصفحة، التايمر يكمل عادي.</div>
-    <a href="https://www.youtube.com/results?search_query=study+music+lofi" target="_blank" rel="noopener">▶ افتح اليوتيوب</a>
+    <a href="https://www.youtube.com/results?search_query=study+music+lofi" target="_blank" rel="noopener">افتح يوتيوب</a>
   </section>
 
-  <div class="foot">لا تفتح الجوال إلا بعد ما يخلص التايمر 💪</div>
+  <div class="foot">لا تفتح الجوال إلا بعد ما يخلص التايمر.</div>
+
+  </main>
 
   <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneT">
     <div class="box">
-      <h2 id="doneT">🎉 أحسنت!</h2>
+      <h2 id="doneT">أحسنت!</h2>
       <p id="doneP">خلصت جلسة المذاكرة. خذ استراحة قصيرة، واشرب ماء، ثم ارجع لجلسة جديدة.</p>
       <div class="row">
         <button class="btn" id="again">جلسة جديدة</button>

@@ -62,7 +62,8 @@
       if (a === 'subject') return go('#/subject/' + b.dataset.s);
       if (a === 'lab') return go('#/lab?sim=' + b.dataset.sim);
       if (a === 'labs') return go('#/lab');
-      if (a === 'explore') return go('#/learn');
+      if (a === 'explore' || a === 'learn') return go('#/learn');
+      if (a === 'mocks') return go('#/mocks');
       if (a === 'upload') return go('#/scan');
     });
     return true;
@@ -138,11 +139,24 @@
       sec(T('الأكاديمية', 'Academy', '学院'), [['offline', 'download', T('التنزيل والعمل دون إنترنت', 'Downloads and offline', '下载与离线')], ['settings', 'gear', T('الإعدادات', 'Settings', '设置')], ['about', 'info', T('عن الأكاديمية', 'About', '关于')]].concat(isAdmin() ? [['admin', 'shield', T('لوحة الإدارة', 'Admin', '管理')]] : []));
   }
   function isAdmin() { const u = M().user(); return !!(u && (u.admin || u.is_admin)) || !!M().safeGet('meep:admin'); }
-  function tabbar() {
-    const t = (r, i, l) => '<a href="#/' + r + '" data-r="' + r + '">' + ic(i) + '<span>' + l + '</span></a>';
-    const due = E() ? E().dueCount() : 0;
-    return '<nav class="btab" aria-label="' + T('التنقل السريع', 'Quick navigation', '快速导航') + '">' + t('home', 'grid', T('لوحتي', 'Home', '主页')) + t('learn', 'route', T('تعلّم', 'Learn', '学习')) + t('adaptive', 'bolt', T('تدرّب', 'Practise', '练习')) +
-      '<a href="#/notebook" data-r="notebook">' + ic('notebook') + '<span>' + T('أخطائي', 'Mistakes', '错题') + '</span>' + (due ? '<i class="dot">' + N(due) + '</i>' : '') + '</a>' + t('mocks', 'timer', T('اختبار', 'Exams', '模考')) + '</nav>';
+  function tabbar() { return MEEP_FOUNDER.bar(lg(), ic); }
+  /* the academy's own daily shortcuts, one row under the header (phones and tablets) */
+  function quick() {
+    const due = E() ? E().dueCount() : 0, t = (r, i, l, x) => '<a href="#/' + r + '" data-r="' + r + '">' + ic(i) + '<span>' + l + '</span>' + (x || '') + '</a>';
+    return '<nav class="acad-nav" aria-label="' + T('أقسام الأكاديمية', 'Academy sections', '学院栏目') + '">' + t('home', 'grid', T('لوحتي', 'Dashboard', '主页')) + t('learn', 'route', T('تعلّم', 'Learn', '学习')) + t('adaptive', 'bolt', T('تدرّب', 'Practise', '练习')) + t('notebook', 'notebook', T('أخطائي', 'Mistakes', '错题'), due ? '<i class="dot">' + N(due) + '</i>' : '') + t('mocks', 'timer', T('اختبار', 'Exams', '模考')) + t('bank', 'layers', T('بنك الأسئلة', 'Bank', '题库')) + '</nav>';
+  }
+  /* one floating button: assistant, WhatsApp, Telegram */
+  function fab() {
+    return '<div class="cs-fab"><div class="cs-fab-m" hidden><button type="button" data-f="asst">' + ic('spark') + T('المساعد الذكي', 'Study assistant', '学习助手') + '</button><a href="https://wa.me/967716621214" target="_blank" rel="noopener">' + ic('chat') + T('واتساب', 'WhatsApp', 'WhatsApp') + '</a><a href="https://t.me/mideast99" target="_blank" rel="noopener">' + ic('send') + T('تيليجرام', 'Telegram', 'Telegram') + '</a></div><button type="button" class="cs-fab-b" aria-expanded="false" aria-label="' + T('المساعدة والتواصل', 'Help and contact', '帮助与联系') + '">' + ic('chat') + '</button></div>';
+  }
+  function bindFab(root) {
+    const f = root.querySelector('.cs-fab'); if (!f) return;
+    const m = f.querySelector('.cs-fab-m'), b = f.querySelector('.cs-fab-b'), set = o => { m.hidden = !o; b.setAttribute('aria-expanded', String(o)); };
+    b.onclick = e => { e.stopPropagation(); set(m.hidden); };
+    f.querySelector('[data-f]').onclick = () => { set(false); if (window.Assistant && Assistant.toggle) Assistant.toggle(); };
+    if (bindFab.on) return; bindFab.on = 1; let y = 0;
+    document.addEventListener('click', e => { const x = document.querySelector('.cs-fab'); if (x && !x.contains(e.target)) { x.querySelector('.cs-fab-m').hidden = true; x.querySelector('.cs-fab-b').setAttribute('aria-expanded', 'false'); } });
+    addEventListener('scroll', () => { const x = document.querySelector('.cs-fab'), n = scrollY; if (x && Math.abs(n - y) > 8) { x.classList.toggle('off', n > y && n > 200); y = n; } }, { passive: true });
   }
 
   /* ================================================================ helpers */
@@ -353,6 +367,6 @@
     const c = window.MEEP_CLOUD, F = MEEP_FOUNDER, m = c && c.setting('founder_message'), p = c && c.setting('picks'), t = m && m.text && M().L(m.text);
     return (t ? '<section class="card dh-msg"><small>' + esc(F.sec('message', lg())) + '</small><blockquote>' + esc(t) + '</blockquote><b>' + esc(F.name(lg())) + '</b></section>' : '') + (p && (p.items || []).length ? '<a class="dh-uni" href="#/picks">' + ic('star') + '<span><b>' + esc(F.sec('picks', lg())) + '</b><small>' + N(p.items.length) + ' ' + T('اختيارات', 'picks', '项精选') + '</small></span>' + ic('chevron', 'flip') + '</a>' : '');
   }
-  window.MEEP_UI = { guestFree, copyGuestTo, tgCard, tgShare, landing, accountDialog, dialog, nav, tabbar, mySubjects, daysLeft, gauge, levelChip, loading, withIndex, kpi, prof };
+  window.MEEP_UI = { guestFree, copyGuestTo, tgCard, tgShare, landing, accountDialog, dialog, nav, tabbar, quick, fab, bindFab, mySubjects, daysLeft, gauge, levelChip, loading, withIndex, kpi, prof };
   window.MEEP_VIEWS = Object.assign(window.MEEP_VIEWS || {}, { home: vDash, start: vStart, learn: vLearn });
 })();

@@ -39,7 +39,7 @@
     { r: "majors", kind: "major", ico: "📚", name: { ar: "التخصصات", en: "Majors" },
       tile: { ar: "اختر مجالك الدراسي", en: "Choose your field" },
       sub: { ar: "نظرة عامة على أشهر التخصصات وما يناسب كلًّا منها.", en: "An overview of popular majors and what suits each." } },
-    { r: "courses", kind: "course", ico: "▶️", name: { ar: "الدورات", en: "Courses" },
+    { r: "courses", kind: "course", ico: "🎬", name: { ar: "الدورات", en: "Courses" },
       tile: { ar: "دورات مجانية وأكاديمية CSCA", en: "Free courses and the CSCA Academy" },
       sub: { ar: "دورات مجانية من جهات معروفة مع بيان واضح لحالة الشهادة، إضافة إلى دورات الأكاديمية المسجّلة والاختبارات التجريبية.", en: "Free courses from well-known providers with a clear statement of the certificate status, plus the academy's recorded courses and mock exams." } },
     { r: "languages", kind: "language", ico: "🗣", name: { ar: "اللغات", en: "Languages" },
@@ -158,43 +158,28 @@
   function lxChip(val, label, on, flag, attr) {
     return '<button type="button" class="lx-chip" ' + (attr || "data-c") + '="' + esc(val) + '" aria-pressed="' + (on ? "true" : "false") + '"><span>' + esc(label) + "</span>" + (flag ? fImg(flag) : "") + "</button>";
   }
-  function lxH(t, n) { return '<h2 class="lx-h"><span>' + esc(t) + (n != null ? ' <small class="lx-hn">' + esc(num(n)) + "</small>" : "") + "</span></h2>"; }
+  function lxH(t, n) { return '<h2 class="lx-h">' + esc(t) + (n != null ? ' <small class="lx-hn">' + esc(num(n)) + "</small>" : "") + "</h2>"; }
   /* بطاقة صورة كبيرة (جامعة لها صورتها أو دولة) */
   function lxBig(o) {
     return '<article class="lx-card ' + (o.cls || "") + '"><a class="lx-ln" href="' + esc(o.href) + '">' +
-      '<img class="lx-ph" src="' + esc(o.img) + '" width="1200" height="675" alt="" loading="lazy" decoding="async">' +
+      '<img class="lx-ph" src="' + esc(sm(o.img)) + '" width="480" height="300" alt="" loading="lazy" decoding="async">' +
       (o.c ? '<span class="lx-ct"><span>' + esc(cName(o.c)) + "</span>" + fImg(o.c) + "</span>" : "") +
       '<span class="lx-cap"><b class="lx-t">' + esc(o.t) + "</b>" + (o.sub ? '<span class="lx-lv">' + esc(o.sub) + "</span>" : "") +
       '<span class="lx-more">' + esc(o.more || X("عرض التفاصيل", "View details")) + arr() + "</span></span></a>" +
-      (o.fav ? '<button type="button" class="lx-bm" data-fav="' + esc(o.fav) + '" aria-pressed="' + (favs()[o.fav] ? "true" : "false") + '" aria-label="' + esc(X("احفظ", "Save") + ": " + o.t) + '">' + ico("bookmark") + "</button>" : "") +
       "</article>";
   }
-  /* صف جامعة مختصر: صورة مدينتها أو دولتها، الاسم، المدينة والدولة والرسوم */
-  function uniMeta(it) {
-    var m = it.meta || {}, p = [];
-    if (it.city) p.push(cityLabel(it));
-    if (COUNTRIES[it.country]) p.push(cName(it.country));
-    return p.join(" · ");
+  /* البطاقة الموحّدة (الأنماط: .ds-sc في ds.css): صورة 16:10، المفضلة، العلم، الاسم، الجهة، ثلاثة أسطر حقيقية، وزر التفاصيل */
+  function sm(u) { return String(u || "").replace(/(assets\/ph\/)(?!sm\/)/, "$1sm/"); }
+  function favBtn(it) { var k = fkey(it), on = !!favs()[k]; return '<button type="button" class="ds-fav" data-fav="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(X("أضف إلى المفضلة", "Save") + ": " + pick(it.title)) + '">' + ico("heart") + "</button>"; }
+  function scRow(i, t) { return t ? "<li>" + ico(i) + "<span>" + esc(t) + "</span></li>" : ""; }
+  function photoCard(it) {
+    var m = it.meta || {}, sub = subTitle(it), fee = m.tuition ? clip(pick(m.tuition), 60) : "", ty = (it.tags || []).slice(0, 2).map(tagLabel).join(X("، ", ", "));
+    return '<article class="ds-sc"><div class="ds-sc-ph"><img class="ph" src="' + esc(sm(PH.best(it, "campus"))) + '" width="480" height="300" alt="" loading="lazy" decoding="async"></div>' + favBtn(it) +
+      '<div class="ds-sc-b"><div class="ds-sc-c">' + fImg(it.country, 18) + "<span>" + esc(cName(it.country)) + '</span></div><h3><a href="' + esc(itemHref(it)) + '">' + esc(pick(it.title)) + "</a></h3>" + (sub ? '<div class="ds-sc-o" dir="auto">' + esc(sub) + "</div>" : "") +
+      "<ul>" + scRow("pin", it.city ? cityLabel(it) : "") + scRow("landmark", ty) + scRow("wallet", fee) + "</ul>" +
+      '<span class="ds-sc-go" aria-hidden="true">' + X("التفاصيل", "Details") + chv() + "</span></div></article>";
   }
-  function uniRow(it) {
-    var m = it.meta || {}, href = itemHref(it), k = fkey(it), on = !!favs()[k], sub = subTitle(it), fee = m.tuition ? clip(pick(m.tuition), 70) : "";
-    return '<article class="lx-ur"><a class="lx-ur-a" href="' + esc(href) + '">' +
-      '<img class="lx-ur-ph" src="' + esc(PH.best(it, "campus")) + '" width="160" height="160" alt="" loading="lazy" decoding="async">' +
-      '<span class="tx"><b>' + esc(pick(it.title)) + "</b>" + (sub ? '<small class="en">' + esc(sub) + "</small>" : "") +
-      '<small class="mt">' + fImg(it.country, 18) + esc(uniMeta(it)) + "</small>" + (fee ? '<small class="fee">' + esc(fee) + "</small>" : "") + "</span>" +
-      '<span class="lx-chev">' + chv() + "</span></a>" +
-      '<button type="button" class="lx-bm sm" data-fav="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(X("احفظ", "Save") + ": " + pick(it.title)) + '">' + ico("bookmark") + "</button></article>";
-  }
-  function uniBig(it) {
-    var t = (it.tags || []).slice(0, 3).map(tagLabel).join(" • ");
-    return lxBig({ href: itemHref(it), img: PH.uni(it.slug), c: it.country, t: pick(it.title), sub: (it.city ? cityLabel(it) + (t ? " • " : "") : "") + t, fav: fkey(it), cls: "lx-uc" });
-  }
-  /* قائمة جامعات: ذوات الصور أولًا ببطاقات كبيرة، ثم البقية صفوفًا */
-  function uniList(rows) {
-    /* حتى ثلاث بطاقات كبيرة للجامعات التي لها صورة، والباقي صفوف مختصرة */
-    var big = rows.filter(function (i) { return PH.uni(i.slug); }).slice(0, 3), small = rows.filter(function (i) { return big.indexOf(i) < 0; });
-    return (big.length ? '<div class="lx-ugrid">' + big.map(uniBig).join("") + "</div>" : "") + (small.length ? '<div class="lx-urows">' + small.map(uniRow).join("") + "</div>" : "");
-  }
+  function uniList(rows) { return '<div class="ds-grid">' + rows.map(photoCard).join("") + "</div>"; }
 
   /* الوسوم مخزّنة بالعربية؛ هذا القاموس لعرضها بالإنجليزية */
   var TAGS_EN = {
@@ -425,7 +410,7 @@
     return i._s || (i._s = norm([vals(i.title), vals(i.summary), i.city || "", (i.meta && (i.meta.cityAr || i.meta.cityZh)) || "", COUNTRIES[i.country] ? vals(COUNTRIES[i.country].name) : "", (i.tags || []).join(" ")].join(" ")));
   }
   function banner(title, sub) {
-    return '<section class="mep-banner"><h2>' + esc(title) + "</h2>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</section>";
+    return '<section class="mep-banner"><h2 role="heading" aria-level="1">' + esc(title) + "</h2>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</section>";
   }
   function crumbs() {
     var p = Array.prototype.slice.call(arguments);
@@ -465,24 +450,24 @@
     }
     return r;
   }
+  var KICO = { test: "clip", ai: "sparkles", course: "play", major: "library", language: "languages", article: "news", service: "buoy", job: "brief" };
+  var RICO = { "المدينة": "pin", City: "pin", "الدولة": "globe", Country: "globe", "الرسوم": "wallet", Tuition: "wallet", "المخصص الشهري": "wallet", "Monthly stipend": "wallet", "الموعد": "calendar", Deadline: "calendar", "الشهادة": "award", Certificate: "award", "اللغة": "languages", Language: "languages", "الجهة": "landmark", Provider: "landmark", Organiser: "landmark", "الدرجات": "level", Scores: "level", "السعر": "wallet", Price: "wallet", "النوع": "sliders", Type: "sliders", "التصنيف": "tag", Category: "tag" };
   function cardHtml(it, showKind) {
-    var s = secByKind(it.kind), href = itemHref(it), on = !!favs()[fkey(it)], sub = subTitle(it), rows = cardRows(it);
-    return '<article class="mep-card ex-card">' +
-      '<div class="mep-card-head"><div><h3><a href="' + esc(href) + '">' + esc(pick(it.title)) + "</a>" + (sub ? '<span class="en">' + esc(sub) + "</span>" : "") + "</h3></div>" +
-      (s && showKind ? '<span class="ex-badge">' + s.ico + " " + esc(pick(s.name)) + "</span>" : "") + "</div>" +
-      '<div class="mep-card-body">' +
-      (rows.length ? '<ul class="mep-rows">' + rows.map(function (r) { return '<li><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + "</span></li>"; }).join("") + "</ul>" : "") +
-      '<p class="ex-sum">' + esc(pick(it.summary)) + "</p>" + tagsHtml(it) +
-      '<div class="mep-card-foot"><a class="mep-btn" href="' + esc(href) + '">' + (it.kind === "article" ? X("اقرأ", "Read") : X("التفاصيل", "Details")) + " ←</a>" +
-      '<button type="button" class="mep-fav' + (on ? " on" : "") + '" data-fav="' + esc(fkey(it)) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(X("حفظ في المفضلة", "Save")) + '">' + (on ? "❤" : "♡") + "</button>" +
-      linkBtn(it) + "</div></div></article>";
+    var s = secByKind(it.kind), href = itemHref(it), badge = s && showKind ? '<span class="ds-badge teal">' + esc(pick(s.name)) + "</span>" : "";
+    if (it.kind === "scholarship" && window.MEPSCH) return window.MEPSCH.card({ slug: it.slug, country: it.country, cn: COUNTRIES[it.country] ? [COUNTRIES[it.country].name.ar, COUNTRIES[it.country].name.en] : null, title: it.title, tags: it.tags }, { li: lang === "en" ? 1 : 0, base: "../", href: href });
+    if (it.kind === "university" || it.kind === "destination") return photoCard(it);
+    var sub = subTitle(it), rows = cardRows(it).slice(0, 3);
+    return '<article class="ds-sc ds-ti">' + favBtn(it) + '<div class="ds-sc-b"><div class="ds-ti-h"><i>' + ico(KICO[it.kind] || "file") + "</i>" + badge + "</div>" +
+      '<h3><a href="' + esc(href) + '">' + esc(pick(it.title)) + "</a></h3>" + (sub ? '<div class="ds-sc-o" dir="auto">' + esc(sub) + "</div>" : "") +
+      '<p class="ds-ti-p">' + esc(pick(it.summary)) + "</p>" +
+      (rows.length ? "<ul>" + rows.map(function (r) { return scRow(RICO[r[0]] || "check", String(r[1]).replace(/^[^\w\u0600-\u06FF\u4e00-\u9fff(]+/, "")); }).join("") + "</ul>" : "") +
+      '<span class="ds-sc-go" aria-hidden="true">' + (it.kind === "article" ? X("اقرأ", "Read") : X("التفاصيل", "Details")) + chv() + "</span></div></article>";
   }
   function wireFavs(root, onChange) {
     $$("[data-fav]", root).forEach(function (b) {
       b.addEventListener("click", function () {
         var on = toggleFav(b.getAttribute("data-fav"));
         b.setAttribute("aria-pressed", on ? "true" : "false");
-        if (!b.classList.contains("lx-bm")) { b.classList.toggle("on", on); b.textContent = on ? "❤" : "♡"; }
         if (onChange) onChange();
       });
     });
@@ -523,8 +508,8 @@
       var cl = CORDER.filter(function (c) { return byC[c]; });
       var top = cl.slice().sort(function (a, b) { return byC[b] - byC[a] || cl.indexOf(a) - cl.indexOf(b); }).slice(0, 12);
       var ctiles = cl.filter(function (c) { return top.indexOf(c) > -1; }).map(function (c) {
-        return '<a class="ex-tile" href="#/country/' + c + '"><span class="ico">' + COUNTRIES[c].flag + '</span><span class="tx"><b>' + esc(cName(c)) + "</b><small>" + esc(num(byC[c]) + " " + X("عنصر", "items")) + "</small></span></a>";
-      }).join("") + (cl.length > top.length ? '<a class="ex-tile" href="#/countries"><span class="ico">🌏</span><span class="tx"><b>' + X("كل الدول", "All countries") + "</b><small>" + esc(num(cl.length) + " " + X("دولة", "countries")) + "</small></span></a>" : "");
+        return '<a class="ex-tile" href="#/country/' + c + '"><span class="ico fl">' + fImg(c, 30) + '</span><span class="tx"><b>' + esc(cName(c)) + "</b><small>" + esc(num(byC[c]) + " " + X("عنصر", "items")) + "</small></span></a>";
+      }).join("") + (cl.length > top.length ? '<a class="ex-tile" href="#/countries"><span class="ico">' + ico("globe") + '</span><span class="tx"><b>' + X("كل الدول", "All countries") + "</b><small>" + esc(num(cl.length) + " " + X("دولة", "countries")) + "</small></span></a>" : "");
       var html = banner(X("استكشف", "Explore"), X("الجامعات والمنح والدول والتخصصات والدورات والاختبارات في مكان واحد — من الصين وتركيا وماليزيا إلى روسيا وأوروبا والعالم.", "Universities, scholarships, countries, majors, courses and tests in one place — from China, Turkey and Malaysia to Russia, Europe and beyond.")) +
         '<div class="mep-wrap ex-wrap">' + crumbs() +
         '<div class="mep-tools"><input type="search" id="exq" placeholder="' + esc(X("ابحث في كل الأقسام: جامعة، منحة، مدينة، تخصص…", "Search everything: university, scholarship, city, major…")) + '" value="' + esc(qs.get("q") || "") + '" autocomplete="off"></div>' +
@@ -540,7 +525,7 @@
           if (!v) { box.innerHTML = ""; return; }
           var rows = lv.filter(function (i) { return searchText(i).indexOf(v) > -1; });
           box.innerHTML = '<p class="ex-count">' + (rows.length ? X("النتائج: ", "Results: ") + num(rows.length) + (rows.length > 30 ? X(" (يعرض أول 30)", " (showing first 30)") : "") : "") + "</p>" +
-            (rows.length ? '<div class="ex-grid">' + rows.slice(0, 30).map(function (i) { return cardHtml(i, true); }).join("") + "</div>" : '<div class="mep-empty ex-empty"><div class="big">🔎</div><p>' + esc(X("لا توجد نتائج مطابقة.", "No matching results.")) + "</p></div>");
+            (rows.length ? '<div class="ds-grid">' + rows.slice(0, 30).map(function (i) { return cardHtml(i, true); }).join("") + "</div>" : '<div class="mep-empty ex-empty"><div class="big">🔎</div><p>' + esc(X("لا توجد نتائج مطابقة.", "No matching results.")) + "</p></div>");
           wireFavs(box);
         }
         q.addEventListener("input", draw);
@@ -630,7 +615,7 @@
             (c.seats_left != null && c.seats_left !== "" ? '<ul class="mep-rows"><li><span class="k">' + X("المقاعد المتبقية", "Seats left") + '</span><span class="v">' + esc(num(c.seats_left)) + "</span></li></ul>" : "") +
             '<div class="mep-card-foot"><a class="mep-btn" href="../csca/#/course/' + encodeURIComponent(c.id) + '">' + X("تفاصيل الدورة", "Course details") + " ←</a></div></div></article>";
         }).join("");
-        box.innerHTML = '<h2 class="ex-h">' + X("دورات المنصة (أكاديمية CSCA)", "Platform courses (CSCA Academy)") + '</h2><div class="ex-grid">' + cards + "</div>" +
+        box.innerHTML = '<h2 class="ex-h">' + X("دورات المنصة (أكاديمية CSCA)", "Platform courses (CSCA Academy)") + '</h2><div class="ds-grid">' + cards + "</div>" +
           '<h2 class="ex-h">' + X("دورات مجانية من جهات أخرى", "Free courses from other providers") + "</h2>";
       })
       .catch(function () {});
@@ -695,7 +680,7 @@
         (countries.length > 1 && !manyC ? '<div class="ex-chips" id="exctry"><button type="button" class="mep-chip' + (st.c ? "" : " on") + '" data-c="">' + X("كل الدول", "All countries") + "</button>" + countries.map(function (c) { return '<button type="button" class="mep-chip' + (st.c === c ? " on" : "") + '" data-c="' + c + '">' + COUNTRIES[c].flag + " " + esc(cName(c)) + "</button>"; }).join("") + "</div>" : "") +
         (tags.length > 1 && showTools ? '<div class="ex-chips" id="extags"><button type="button" class="mep-chip' + (st.tag ? "" : " on") + '" data-t="">' + X("الكل", "All") + "</button>" + tags.map(function (t) { return '<button type="button" class="mep-chip' + (st.tag === t ? " on" : "") + '" data-t="' + esc(t) + '">' + esc(tagLabel(t)) + "</button>"; }).join("") + "</div>" : "") +
         (kind === "university" || kind === "scholarship" ? notesHtml(kind, st.c) : "") +
-        '<p class="ex-count" id="excount"></p><div id="exlist" class="ex-grid"></div><div class="ex-more"><button type="button" class="mep-btn ghost" id="exmore" hidden></button></div>' +
+        '<p class="ex-count" id="excount"></p><div id="exlist" class="ds-grid"></div><div class="ex-more"><button type="button" class="mep-btn ghost" id="exmore" hidden></button></div>' +
         (kind === "course" ? courseBottom() : (extraBottom(kind) ? '<h2 class="ex-h">' + X("روابط مفيدة", "Useful links") + "</h2>" + extraBottom(kind) : "")) + "</div>";
       paint(tok, { nav: navKey(sec), title: pick(sec.name), html: html, lux: LX, wire: function (root) {
         var lh = $("#labhub", root); if (lh && window.MEEP_LAB) window.MEEP_LAB.hub(lh);
@@ -729,27 +714,28 @@
   /* ---------- صفحة عنصر ---------- */
   var FACTS = [["org", X("الجهة المنظِّمة", "Organiser")], ["score", X("الدرجات", "Scores")], ["tuition", X("الرسوم", "Tuition")], ["coverage", X("ما تغطيه", "Coverage")], ["stipend", X("المخصص الشهري", "Monthly stipend")], ["scholarships", X("المنح المتاحة", "Scholarships")], ["deadline", X("موعد التقديم", "Deadline")],
     ["provider", X("الجهة المقدّمة", "Provider")], ["certificate", X("الشهادة", "Certificate")], ["language", X("لغة الدورة", "Course language")]];
+  var FICO = { org: "landmark", score: "level", tuition: "wallet", coverage: "shield", stipend: "wallet", scholarships: "grad", deadline: "calendar", provider: "landmark", certificate: "award", language: "languages" };
+  function fact(i, k, v) { return '<div class="' + (String(v).length > 34 ? "wide" : "") + '"><i>' + ico(i) + "</i><span><small>" + esc(k) + "</small><b>" + esc(v) + "</b></span></div>"; }
   function factsHtml(it) {
     var m = it.meta || {};
     var aiRows = "";
     if (it.kind === "ai") {
       var at = aiType(it);
-      aiRows = (at ? "<div><dt>" + esc(X("النوع", "Type")) + "</dt><dd>" + at.ico + " " + esc(pick(at.name)) + "</dd></div>" : "") +
-        (m.cat ? "<div><dt>" + esc(X("التصنيف", "Category")) + "</dt><dd>" + esc(tagLabel(m.cat)) + "</dd></div>" : "") +
-        (m.price && PRICE[m.price] ? "<div><dt>" + esc(X("السعر", "Price")) + "</dt><dd>" + esc(pick(PRICE[m.price])) + " · " + esc(X("قد يتغيّر", "may change")) + "</dd></div>" : "");
+      aiRows = (at ? fact("sliders", X("النوع", "Type"), pick(at.name)) : "") + (m.cat ? fact("tag", X("التصنيف", "Category"), tagLabel(m.cat)) : "") +
+        (m.price && PRICE[m.price] ? fact("wallet", X("السعر", "Price"), pick(PRICE[m.price]) + " · " + X("قد يتغيّر", "may change")) : "");
     }
     var caution = m.caution || (it.kind === "ai" && aiType(it) ? aiType(it).note : null);
     var rows = aiRows + FACTS.filter(function (f) { return m[f[0]]; }).map(function (f) {
       var v = pick(m[f[0]]), cf = f[0] === "certificate" ? certOf(it) : null;
-      if (cf) v = v === pick(cf.name) ? certLine(it) : certLine(it) + " — " + v;
-      return "<div><dt>" + esc(f[1]) + "</dt><dd>" + esc(v) + "</dd></div>";
+      if (cf) v = v === pick(cf.name) ? pick(cf.name) : pick(cf.name) + " — " + v;
+      return fact(FICO[f[0]] || "info", f[1], v);
     }).join("");
     var src = (m.sources || []).filter(function (u) { return /^https?:\/\//i.test(u); }).map(function (u) {
       return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + " ↗</a>";
     }).join(" · ");
     var noFee = it.kind === "university" && !m.tuition ? '<p class="mep-note" style="margin:0 0 4px">ℹ ' + esc(X("لا تتوفر لدينا رسوم موثقة لهذه الجامعة بعد. راجع صفحة القبول الدولي في موقعها الرسمي.", "We do not have documented fees for this university yet. Check the international admissions page on its official site.")) + "</p>" : "";
     if (!rows) return noFee ? '<section class="mep-section">' + noFee + "</section>" : "";
-    return '<section class="mep-section"><h3>' + (it.kind === "course" ? X("تفاصيل الدورة", "Course details") : it.kind === "test" ? X("تفاصيل الاختبار", "Test details") : it.kind === "ai" ? X("التفاصيل", "Details") : X("الرسوم والتفاصيل", "Fees and details")) + '</h3><dl class="ex-facts">' + rows + "</dl>" +
+    return '<section class="mep-section"><h3>' + (it.kind === "course" ? X("تفاصيل الدورة", "Course details") : it.kind === "test" ? X("تفاصيل الاختبار", "Test details") : it.kind === "ai" ? X("التفاصيل", "Details") : X("الرسوم والتفاصيل", "Fees and details")) + '</h3><div class="ds-info">' + rows + "</div>" +
       (caution ? '<p class="mep-note">⚠ ' + esc(pick(caution)) + "</p>" : "") + noFee +
       (src ? '<p class="ex-src">' + X("المصادر", "Sources") + (m.asof ? " — " + esc(m.asof) : "") + ": " + src + "</p>" : "") + "</section>";
   }
@@ -840,7 +826,7 @@
       (srcs.length ? '<p class="ex-src">' + X("المصادر", "Sources") + ((sp.asof || m.asof) ? " — " + esc(sp.asof || m.asof) : "") + ": " + srcs.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + " ↗</a>"; }).join(" · ") + "</p>" : "") +
       '<div class="ex-actions"><button type="button" class="mep-btn ghost" id="exfav">' + (on ? "❤ " + X("محفوظ", "Saved") : "♡ " + X("احفظ", "Save")) + "</button>" +
       '<a class="mep-btn ghost" href="#/' + sec.r + '">← ' + esc(pick(sec.name)) + "</a></div>" +
-      (related.length ? '<h2 class="ex-h">' + X("اختبارات مشابهة", "Similar tests") + '</h2><div class="ex-grid">' + related.map(function (i) { return cardHtml(i); }).join("") + "</div>" : "") +
+      (related.length ? '<h2 class="ex-h">' + X("اختبارات مشابهة", "Similar tests") + '</h2><div class="ds-grid">' + related.map(function (i) { return cardHtml(i); }).join("") + "</div>" : "") +
       "</div></div>";
     return html;
   }
@@ -859,26 +845,38 @@
         if (it.kind === "ai") return !!(it.meta && i.meta && it.meta.cat === i.meta.cat);
         if (it.kind === "course" || it.kind === "test") return topics(i).some(function (t) { return tp.indexOf(t) > -1; });
         return i.country === it.country;
-      }).slice(0, 3);
+      }).slice(0, 4);
       var l = linkOf(it);
       var needForm = it.kind === "service" && (it.url === "wa" || !it.url);
       /* صورة حقيقية للجامعة (أو مدينتها أو دولتها) أعلى بطاقة التعريف */
       var hph = it.kind === "university" || it.kind === "destination" ? PH.best(it, "campus") : "";
-      var html = it.kind === "test" ? testPage(it, sec, on, related) : banner(pick(sec.name), "") + '<div class="mep-wrap ex-wrap">' + crumbs(secLink(sec), esc(clip(pick(it.title), 60))) +
-        '<section class="mep-hero-card' + (hph ? " has-ph" : "") + '">' + (hph ? '<figure class="ex-hfig"><img src="' + esc(hph) + '" width="1200" height="675" alt="" fetchpriority="high" decoding="async"></figure>' : "") + '<span class="badge2">' + sec.ico + " " + esc(pick(sec.name)) + (it.city ? " · " + esc(cityLabel(it)) : "") + (c ? " · " + c.flag + " " + esc(cName(it.country)) : "") + (it.kind === "course" && certOf(it) ? " · " + esc(certLine(it)) : "") + (aiType(it) ? " · " + aiType(it).ico + " " + esc(pick(aiType(it).name)) : "") + "</span>" +
-        "<h2>" + esc(pick(it.title)) + "</h2>" + (sub ? '<p class="ex-hero-sub">' + esc(sub) + "</p>" : "") + "<p>" + esc(pick(it.summary)) + "</p></section>" +
-        '<div class="ex-detail">' + (it.kind === "ai" && it.meta && (it.meta.type === "tool" || it.meta.type === "prompt") ? '<section class="mep-section ai-box"><h3>' + X("استخدم الأداة", "Use the tool") + '</h3><div id="aibox"></div></section>' : "") + factsHtml(it) + (it.kind === "course" ? '<section class="mep-section">' + platformCerts() + "</section>" : "") +
-        (it.body ? '<section class="mep-section ex-body">' + bodyHtml(pick(it.body)) + srcOnly(it) + "</section>" : "") +
-        (it.tags && it.tags.length ? '<div>' + tagsHtml(it) + "</div>" : "") +
-        '<div class="ex-actions">' + (l ? linkBtn(it, "") : "") +
-        '<button type="button" class="mep-btn ghost" id="exfav">' + (on ? "❤ " + X("محفوظ", "Saved") : "♡ " + X("احفظ", "Save")) + "</button>" +
-        '<a class="mep-btn ghost" href="#/' + sec.r + '">← ' + esc(pick(sec.name)) + "</a></div>" +
+      var body = it.body ? bodyHtml(pick(it.body)) : "", more = X("المزيد", "More");
+      function acc(i, h, inner, open) { return inner ? '<details class="ds-acc"' + (open ? " open" : "") + "><summary><i>" + ico(i) + "</i><span>" + esc(h) + "</span>" + ico("chev") + "</summary><div>" + inner + "</div></details>" : ""; }
+      var pic = hph || (it.kind === "scholarship" && window.MEPSCH ? (PH.country(it.country) || PH.topic("grad")) : "");
+      var html = it.kind === "test" ? testPage(it, sec, on, related) : '<div class="mep-wrap ex-wrap ds-dt">' +
+        '<header class="ds-dh' + (pic ? " ph" : "") + '">' + (pic ? '<img src="' + esc(pic) + '" width="1200" height="675" alt="" fetchpriority="high" decoding="async">' : "") +
+          '<div class="ds-dh-t"><a class="ds-ib" href="#/' + sec.r + '" aria-label="' + esc(X("رجوع إلى ", "Back to ") + pick(sec.name)) + '">' + ico(lang === "en" ? "back" : "fwd") + '</a><span></span>' +
+          '<button type="button" class="ds-ib" id="exfav" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(on ? X("محفوظ في المفضلة", "Saved") : X("أضف إلى المفضلة", "Save")) + '">' + ico("heart") + '</button><button type="button" class="ds-ib" id="exshare" aria-label="' + esc(X("مشاركة", "Share")) + '">' + ico("share") + "</button></div>" +
+          '<div class="ds-dh-b">' + (pic ? "" : '<i class="ds-dh-i">' + ico(KICO[it.kind] || "grad") + "</i>") + "<h1>" + esc(pick(it.title)) + "</h1>" + (sub ? '<p class="en" dir="auto">' + esc(sub) + "</p>" : "") +
+          '<p class="mt">' + (c ? fImg(it.country, 18) + " " + esc(cName(it.country)) : esc(pick(sec.name))) + (it.city ? " · " + esc(cityLabel(it)) : "") + (it.kind === "course" && certOf(it) ? " · " + esc(pick(certOf(it).name)) : "") + (aiType(it) ? " · " + esc(pick(aiType(it).name)) : "") + "</p></div></header>" +
+        crumbs(secLink(sec), esc(clip(pick(it.title), 60))) +
+        '<div class="ex-detail">' + (it.kind === "ai" && it.meta && (it.meta.type === "tool" || it.meta.type === "prompt") ? '<section class="mep-section ai-box"><h3>' + X("استخدم الأداة", "Use the tool") + '</h3><div id="aibox"></div></section>' : "") +
+        factsHtml(it) +
+        acc("info", X("نبذة", "Overview"), "<p>" + esc(pick(it.summary)) + "</p>" + tagsHtml(it), true) +
+        acc("book", it.kind === "course" ? X("محتويات الدورة وطريقة الاستفادة", "What the course covers") : X("التفاصيل الكاملة", "Full details"), body ? '<div class="ex-body">' + body + srcOnly(it) + "</div>" : "", true) +
+        (it.kind === "course" ? acc("award", X("شهادات المنصة", "Platform certificates"), platformCerts()) : "") +
+        '<div class="ex-actions">' + (l ? linkBtn(it, "") : "") + '<a class="mep-btn ghost" href="#/' + sec.r + '">' + esc(pick(sec.name)) + "</a></div>" +
         (needForm ? requestForm(it) : "") +
         '<p class="mep-note">' + esc(X("المعلومات تعريفية وقد تتغير؛ تحقّق من الموقع الرسمي قبل أي قرار أو دفع. لا تَعِد المنصة بقبول مضمون.", "The information is introductory and may change; check the official site before any decision or payment. The platform does not promise guaranteed admission.")) + "</p>" +
-        (related.length ? '<h2 class="ex-h">' + X("المزيد", "More") + '</h2><div class="ex-grid">' + related.map(function (i) { return cardHtml(i); }).join("") + "</div>" : "") +
+        (related.length ? lxH(more) + '<div class="ds-grid">' + related.map(function (i) { return cardHtml(i); }).join("") + "</div>" : "") +
         "</div></div>";
       paint(tok, { nav: navKey(sec), title: pick(it.title), html: html, ph: hph ? PH.city(it.country, it.city) || PH.country(it.country) || PH.topic("campus") : undefined, wire: function (root) {
         $("#exfav", root).addEventListener("click", function () { toggleFav(fkey(it)); vItem(TOKEN, sec, slug); });
+        var sh = $("#exshare", root); if (sh) sh.addEventListener("click", function () {
+          var d = { title: pick(it.title), url: location.href };
+          if (navigator.share) navigator.share(d).catch(function () {});
+          else if (navigator.clipboard) navigator.clipboard.writeText(d.url).then(function () { sh.innerHTML = ico("check"); sh.setAttribute("aria-label", X("نُسخ الرابط", "Link copied")); setTimeout(function () { sh.innerHTML = ico("share"); }, 1600); });
+        });
         wireFavs(root);
         wireRequest(root, it);
         var ab = $("#aibox", root); if (ab && window.MEEP_AI) window.MEEP_AI.mount(it, ab);
@@ -925,7 +923,7 @@
         '<section id="exbig">' + lxH(X("أبرز الوجهات الدراسية", "Top study destinations")) + '<div class="lx-cgrid">' + cards + "</div></section>" +
         '<section id="exall">' + lxH(X("كل الدول", "All countries")) + '<div class="lx-ctiles">' + tiles + "</div></section>" +
         '<div class="mep-empty ex-empty" id="exnone" hidden><p>' + esc(X("لا توجد دولة بهذا الاسم.", "No country matches.")) + "</p></div>" +
-        (dest.length ? lxH(X("المدن والوجهات", "Cities and destinations")) + '<div class="ex-grid">' + dest.map(function (i) { return cardHtml(i); }).join("") + "</div>" : "") +
+        (dest.length ? lxH(X("المدن والوجهات", "Cities and destinations")) + '<div class="ds-grid">' + dest.map(function (i) { return cardHtml(i); }).join("") + "</div>" : "") +
         infoLinks([["🗺️", { ar: "خريطة الجامعات التفاعلية", en: "Interactive universities map" }, "../opportunities/map.html", { ar: "اضغط على مدينة لترى جامعاتها ومنحها", en: "Tap a city to see its universities and scholarships" }],
           ["🇭🇺", { ar: "المنحة المجرية", en: "Hungary scholarship" }, "../opportunities/hungary.html", { ar: "Stipendium Hungaricum بالتفصيل", en: "Stipendium Hungaricum in detail" }],
           ["🇰🇿", { ar: "المنحة الكازاخستانية", en: "Kazakhstan scholarship" }, "../opportunities/kazakhstan.html", { ar: "550 مقعدًا سنويًا", en: "550 seats a year" }]]) + "</div>";
@@ -1038,7 +1036,7 @@
       var F = favs(), rows = live(items).filter(function (i) { return F[fkey(i)]; });
       var html = banner(X("المفضلة", "Saved"), X("ما حفظته من جامعات ومنح وأقسام — محفوظ على جهازك فقط.", "The universities, scholarships and items you saved — stored on this device only.")) +
         '<div class="mep-wrap ex-wrap">' + crumbs(X("المفضلة", "Saved")) +
-        (rows.length ? '<div class="ex-grid">' + rows.map(function (i) { return cardHtml(i, true); }).join("") + "</div>" : '<div class="mep-empty ex-empty"><div class="big">♡</div><p>' + esc(X("لم تحفظ شيئًا بعد. اضغط ♡ على أي بطاقة.", "Nothing saved yet. Tap ♡ on any card.")) + "</p></div>") + "</div>";
+        (rows.length ? '<div class="ds-grid">' + rows.map(function (i) { return cardHtml(i, true); }).join("") + "</div>" : '<div class="mep-empty ex-empty"><div class="big">♡</div><p>' + esc(X("لم تحفظ شيئًا بعد. اضغط ♡ على أي بطاقة.", "Nothing saved yet. Tap ♡ on any card.")) + "</p></div>") + "</div>";
       paint(tok, { nav: "", title: X("المفضلة", "Saved"), html: html, wire: function (root) { wireFavs(root, function () { vFavs(TOKEN); }); } });
     });
   }

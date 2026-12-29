@@ -90,7 +90,7 @@ function pages() {
   return P;
 }
 
-const STYLE = '<script>document.documentElement.classList.add("mep-js")</script><style>.mep-js .mep-pre{display:none}.mep-pre{max-width:960px;margin:0 auto;padding:20px 16px 48px;font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;color:#0B1F3A}.mep-pre a{color:#8B0E1D}.mep-pre table{border-collapse:collapse;width:100%}.mep-pre th,.mep-pre td{border:1px solid #E3E8F0;padding:6px 8px;text-align:start}</style>';
+const STYLE = '<script>document.documentElement.classList.add("mep-js")</script><style>.mep-js .mep-pre{display:none}.mep-pre{max-width:960px;margin:0 auto;padding:20px 16px 48px;font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;color:#0B1F3A}.mep-pre a{color:#142B59}.mep-pre table{border-collapse:collapse;width:100%}.mep-pre th,.mep-pre td{border:1px solid #E3E8F0;padding:6px 8px;text-align:start}</style>';
 
 function block(f, h, body) {
   const title = ((h.match(/<title>([^<]*)<\/title>/) || [])[1] || '').trim();

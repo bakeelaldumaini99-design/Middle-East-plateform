@@ -172,7 +172,7 @@
       '<section class="lp-sec"><a class="lp-founder" href="..' + FD.page[lg] + '">' + FD.svg(72) + '<span><small>' + esc(x.fdH) + '</small><b' + (lg === 'ar' ? '' : ' lang="en"') + '>' + esc(FD.name(lg)) + '</b><i>' + esc(x.fdP) + '</i></span><em>' + esc(x.fdGo) + ' ' + ic('chevron') + '</em></a></section>' +
       '<footer class="lp-foot"><div class="lp-foot-in"><div><a class="lp-brand" href="../"><img src="../assets/brand/meep-mark-180.webp" alt="" width="36" height="36" loading="lazy"><span><b>' + esc(x.brand) + '</b><small>' + esc(x.brandSub) + '</small></span></a><p>' + esc(x.foot.disc) + '</p></div>' +
       '<nav aria-label="' + esc(x.foot.links) + '"><b>' + esc(x.foot.links) + '</b><a href="../">' + esc(x.foot.home) + '</a><a href="../opportunities/">' + esc(x.foot.opp) + '</a><a href="guide/' + (lg === 'ar' ? '' : lg + '/') + '">' + esc(x.foot.guide) + '</a><a href="https://t.me/mideast99" rel="noopener" target="_blank">' + esc(x.foot.tg) + '</a><a href="' + esc(official) + '" rel="noopener" target="_blank">' + esc(x.foot.official) + '</a><a href="../credits/">' + esc(x.foot.credits) + '</a></nav></div>' +
-      '<div class="lp-copy"><span>© <span data-year>2026</span> ' + esc(x.brand) + ' — ' + esc(x.foot.rights) + '</span><span>' + esc(x.foot.design) + '</span></div></footer></div>';
+      '<div class="lp-copy"><span>© <span data-year>2026</span> ' + esc(x.brand) + ' — ' + esc(x.foot.rights) + '</span><span>' + esc(x.foot.design) + '</span></div></footer>' + FD.bar(lg, ic) + '</div>';
   }
   function cdText(lg, date) {
     const x = X[lg] || X.ar;

@@ -5,21 +5,21 @@
 (function () {
   "use strict";
   var CATS = [
-    { id: "h",    ico: "🩺", ar: "التخصصات الطبية والصحية", en: "Medical & health majors", c: ["#b3263c", "#5c0b18"],
+    { id: "h",    ico: "🩺", ar: "التخصصات الطبية والصحية", en: "Medical & health majors", c: ["#1E4079", "#142B59"],
       sub: "طب وتمريض وصيدلة ومهن صحية تخدم الناس مباشرة.", sube: "Medicine, nursing, pharmacy and health professions." },
     { id: "e",    ico: "🏗️", ar: "التخصصات الهندسية", en: "Engineering majors", c: ["#1f3a8a", "#0e1a45"],
       sub: "تصميم وبناء وتشغيل الأنظمة والمنشآت والآلات.", sube: "Designing, building and running systems, structures and machines." },
     { id: "it",   ico: "💻", ar: "تخصصات تكنولوجيا المعلومات", en: "Information technology majors", c: ["#0f766e", "#063b37"],
       sub: "برمجة وبيانات وأمن وشبكات، ومن أكثرها فرصًا للعمل عن بعد.", sube: "Programming, data, security and networks, with many remote-work options." },
-    { id: "sci",  ico: "🔬", ar: "العلوم الأساسية", en: "Natural sciences", c: ["#6d28d9", "#2e1065"],
+    { id: "sci",  ico: "🔬", ar: "العلوم الأساسية", en: "Natural sciences", c: ["#1E4079", "#142B59"],
       sub: "رياضيات وفيزياء وكيمياء وأحياء: أساس البحث العلمي والتدريس.", sube: "Maths, physics, chemistry and biology: the base of research and teaching." },
     { id: "biz",  ico: "💼", ar: "تخصصات الأعمال والاقتصاد", en: "Business & economics", c: ["#b45309", "#5c2a05"],
       sub: "إدارة ومحاسبة وتمويل وتسويق، مطلوبة في كل القطاعات.", sube: "Management, accounting, finance and marketing, needed in every sector." },
-    { id: "hum",  ico: "⚖️", ar: "التخصصات الإنسانية والاجتماعية", en: "Humanities & social sciences", c: ["#9d174d", "#4a0a24"],
+    { id: "hum",  ico: "⚖️", ar: "التخصصات الإنسانية والاجتماعية", en: "Humanities & social sciences", c: ["#1E4079", "#09172E"],
       sub: "القانون والشريعة والسياسة وعلم النفس والتربية.", sube: "Law, Islamic studies, politics, psychology and education." },
     { id: "lng",  ico: "🗣️", ar: "اللغات والإعلام", en: "Languages & media", c: ["#0369a1", "#0c2f4d"],
       sub: "الترجمة واللغات والصحافة وصناعة المحتوى.", sube: "Translation, languages, journalism and content creation." },
-    { id: "art",  ico: "🎨", ar: "الفنون والتصميم", en: "Arts & design", c: ["#be185d", "#5b0a2e"],
+    { id: "art",  ico: "🎨", ar: "الفنون والتصميم", en: "Arts & design", c: ["#1E4079", "#142B59"],
       sub: "لمن يملك حسًّا فنيًّا ويحب الإبداع البصري.", sube: "For creative people with a visual sense." },
     { id: "agri", ico: "🌾", ar: "الزراعة والبيئة والمياه", en: "Agriculture, environment & water", c: ["#3f7d20", "#1c3d0e"],
       sub: "الغذاء والمياه والبيئة: تخصصات مهمة لبلداننا.", sube: "Food, water and the environment: majors that matter for our countries." }

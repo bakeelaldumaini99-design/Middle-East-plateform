@@ -94,7 +94,8 @@
     "css/v2.css",
     "css/landing.css",
     "css/ui.css",
-    "css/v3.css"
+    "css/v3.css",
+    "css/ds.css"
   ],
   "admin": [
     "js/admin.js",

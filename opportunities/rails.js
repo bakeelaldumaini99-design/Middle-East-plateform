@@ -1,8 +1,8 @@
 /* ============================================================
    محرك صفوف البطاقات (rails.css) — مشترك بين دليل التخصصات وقصص النجاح ومعاينات الرئيسية.
    MEPR.card(o)  ← HTML بطاقة واحدة
-   MEPR.rail(o)  ← HTML قسم كامل (عنوان + عدّاد + عرض الكل + أسهم + شريط أفقي)
-   MEPR.bind(root) ← يفعّل الأسهم والمفضلة والمشاركة داخل root (مرة واحدة يكفي، يعمل بالتفويض)
+   MEPR.rail(o)  ← HTML قسم كامل (رأس قسم موحّد + شبكة بطاقات)
+   MEPR.bind(root) ← يفعّل المفضلة والمشاركة داخل root (مرة واحدة يكفي، يعمل بالتفويض)
    ============================================================ */
 (function () {
   "use strict";
@@ -17,46 +17,26 @@
     try { localStorage.setItem(FK, JSON.stringify(f.slice(0, 300))); } catch (e) {}
     return i < 0;
   }
-  var IC = {
-    share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
-    heart: '<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>'
-  };
-  function cover(o) {
-    var c = o.c || ["#7a0d1e", "#3b0610"];
-    return '<div class="rl-cover' + (o.img ? " has-ph" : "") + '" style="background:linear-gradient(135deg,' + esc(c[0]) + "," + esc(c[1]) + ')">' +
-      (o.img ? '<img class="rl-ph" src="' + esc(o.img) + '" alt="" loading="lazy" decoding="async"><span class="rl-flag" aria-hidden="true">' + esc(o.ico || "") + "</span>"
-        : '<span class="emo" aria-hidden="true">' + esc(o.ico || "📘") + "</span>") +
-      (o.lbl ? '<span class="lbl">' + esc(o.lbl) + "</span>" : "") +
-      (o.badge ? '<span class="new">' + esc(o.badge) + "</span>" : "") + "</div>";
-  }
-  /* o: {href, ico, img, c, lbl, badge, tags[], title, en, sum, meta, key, share} */
+  function svg(n) { return window.MEPICON && MEPICON.has(n) ? MEPICON.svg(n) : ""; }
+  var IC = { get share() { return svg("share"); }, get heart() { return svg("heart"); } };
+  /* أيقونة كل مجال (بدل الرموز التعبيرية) */
+  var CI = { h: "steth", e: "wrench", it: "screen", sci: "flask", biz: "brief", hum: "scale", lng: "languages", art: "palette", agri: "leaf", future: "rocket", fav: "heart", grit: "pulse", women: "star", her: "library" };
+  /* البطاقة الموحّدة (.ds-sc في ds.css). o: {href, icon, img, flag, badge, title, en, sum, rows[[أيقونة، نص]], key, cta} */
   function card(o) {
     var on = o.key && isFav(o.key);
-    return '<article class="rl-card">' +
-      '<a class="rl-link" href="' + esc(o.href) + '">' + cover(o) +
-        '<div class="rl-body">' +
-          (o.tags && o.tags.length ? '<div class="rl-tags">' + o.tags.map(function (t) { return '<span class="rl-tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "") +
-          '<h4 class="rl-title">' + esc(o.title) + (o.en ? '<span class="en">' + esc(o.en) + "</span>" : "") + "</h4>" +
-          (o.sum ? '<p class="rl-sum">' + esc(o.sum) + "</p>" : "") +
-        "</div></a>" +
-      '<div class="rl-foot"><span class="meta">' + esc(o.meta || "") + "</span>" +
-        '<button type="button" class="rl-ib" data-share="' + esc(o.share || o.href) + '" data-title="' + esc(o.title) + '" aria-label="' + (ar() ? "مشاركة" : "Share") + '">' + IC.share + "</button>" +
-        (o.key ? '<button type="button" class="rl-ib fav' + (on ? " on" : "") + '" data-fav="' + esc(o.key) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + (ar() ? "حفظ في المفضلة" : "Save") + '">' + IC.heart + "</button>" : "") +
-      "</div></article>";
+    return '<article class="ds-sc' + (o.img ? "" : " ds-ti") + '">' + (o.img ? '<div class="ds-sc-ph"><img class="ph" src="' + esc(o.img) + '" width="480" height="300" alt="" loading="lazy" decoding="async">' + (o.badge ? '<span class="ds-badge gold">' + esc(o.badge) + "</span>" : "") + "</div>" : "") +
+      (o.key ? '<button type="button" class="ds-fav rl-ib" data-fav="' + esc(o.key) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + (ar() ? "حفظ في المفضلة: " : "Save: ") + esc(o.title) + '">' + IC.heart + "</button>" : "") +
+      '<div class="ds-sc-b">' + (o.img ? "" : '<div class="ds-ti-h"><i>' + svg(o.icon || "book") + "</i>" + (o.badge ? '<span class="ds-badge gold">' + esc(o.badge) + "</span>" : "") + "</div>") +
+      '<h3><a href="' + esc(o.href) + '">' + esc(o.title) + "</a></h3>" + (o.en ? '<div class="ds-sc-o" dir="auto">' + esc(o.en) + "</div>" : "") +
+      (o.sum ? '<p class="ds-ti-p">' + esc(o.sum) + "</p>" : "") +
+      "<ul>" + (o.rows || []).filter(function (r) { return r && r[1]; }).map(function (r) { return "<li>" + svg(r[0]) + "<span>" + esc(r[1]) + "</span></li>"; }).join("") + "</ul>" +
+      '<span class="ds-sc-go" aria-hidden="true">' + esc(o.cta || (ar() ? "التفاصيل" : "Details")) + svg(ar() ? "cl" : "cr") + "</span></div></article>";
   }
-  /* o: {id, ico, title, count, sub, all, allLabel, cards[] (HTML)} */
+  /* o: {id, icon, title, count, sub, all, cards[] (HTML)} — أول أربع بطاقات على الهاتف وثمانٍ على الشاشات الأكبر، والباقي في «عرض الكل» */
   function rail(o) {
-    var A = ar();
-    return '<section class="rl-sec"' + (o.id ? ' id="' + esc(o.id) + '"' : "") + ">" +
-      '<div class="rl-head"><div class="tt"><h3>' + (o.ico ? '<span class="ico" aria-hidden="true">' + esc(o.ico) + "</span>" : "") + esc(o.title) +
-        (o.count != null ? '<span class="rl-count">' + esc(o.count) + "</span>" : "") + "</h3>" +
-        (o.sub ? "<p>" + esc(o.sub) + "</p>" : "") + "</div>" +
-        '<div class="rl-ctrl">' +
-          (o.all ? '<a class="rl-all" href="' + esc(o.all) + '">' + esc(o.allLabel || (A ? "عرض الكل ←" : "View all →")) + "</a>" : "") +
-          '<button type="button" class="rl-arrow" data-dir="-1" aria-label="' + (A ? "السابق" : "Previous") + '">' + (A ? "→" : "←") + "</button>" +
-          '<button type="button" class="rl-arrow" data-dir="1" aria-label="' + (A ? "التالي" : "Next") + '">' + (A ? "←" : "→") + "</button>" +
-        "</div></div>" +
-      '<div class="rl-track">' + o.cards.join("") + "</div></section>";
+    return '<section class="rl-sec"' + (o.id ? ' id="' + esc(o.id) + '"' : "") + '><div class="ds-sh"><span class="ds-sh-i">' + svg(o.icon || "book") + "</span><h2>" + esc(o.title) + "</h2>" +
+      (o.all ? '<a class="ds-all" href="' + esc(o.all) + '">' + esc((ar() ? "عرض الكل" : "View all") + (o.count != null ? " (" + String(o.count).replace(/[^0-9]/g, "") + ")" : "")) + svg(ar() ? "cl" : "cr") + "</a>" : "") +
+      (o.sub ? "<p>" + esc(o.sub) + "</p>" : "") + '</div><div class="ds-grid rl-track">' + o.cards.slice(0, 8).join("") + "</div></section>";
   }
   function toast(msg) {
     var t = document.createElement("div");
@@ -65,39 +45,24 @@
     setTimeout(function () { t.remove(); }, 2200);
   }
   function absUrl(h) { try { return new URL(h, location.href).href; } catch (e) { return h; } }
-  /* حالة الأسهم: في RTL يكون scrollLeft سالبًا في المتصفحات الحديثة */
-  function arrows(sec) {
-    var tr = sec.querySelector(".rl-track"); if (!tr) return;
-    var max = tr.scrollWidth - tr.clientWidth, x = Math.abs(tr.scrollLeft);
-    var b = sec.querySelectorAll(".rl-arrow");
-    if (b[0]) b[0].disabled = x <= 2;
-    if (b[1]) b[1].disabled = x >= max - 2;
-    if (max <= 2) sec.querySelector(".rl-ctrl").classList.add("noscroll");
-  }
   function bind(root) {
     root = root || document;
-    if (root.__rlBound) { root.querySelectorAll(".rl-sec").forEach(arrows); return; }
+    /* الشريحة المختارة تظهر كاملة في الشريط الأفقي */
+    var on = root.querySelector(".ex-chips .on"); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) { var a = on.getBoundingClientRect(), b = on.parentNode.getBoundingClientRect(); on.parentNode.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2; }
+    if (root.__rlBound) return;
     root.__rlBound = true;
     root.addEventListener("click", function (e) {
-      var a = e.target.closest(".rl-arrow");
-      if (a) {
-        var tr = a.closest(".rl-sec").querySelector(".rl-track");
-        var rtl = getComputedStyle(tr).direction === "rtl";
-        var d = +a.getAttribute("data-dir") * tr.clientWidth * .9;
-        tr.scrollBy({ left: rtl ? -d : d, behavior: "smooth" });
-        return;
-      }
-      var f = e.target.closest("[data-fav]");
+      var f = e.target.closest("[data-fav].rl-ib, [data-fav].rl-fv");
       if (f) {
         var on = toggleFav(f.getAttribute("data-fav"));
         document.querySelectorAll('[data-fav="' + f.getAttribute("data-fav") + '"]').forEach(function (x) {
           x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
         });
-        toast(on ? (ar() ? "أُضيف إلى المفضلة ❤️" : "Saved ❤️") : (ar() ? "أُزيل من المفضلة" : "Removed"));
+        toast(on ? (ar() ? "أُضيف إلى المفضلة" : "Saved") : (ar() ? "أُزيل من المفضلة" : "Removed"));
         root.dispatchEvent(new CustomEvent("rl-fav"));
         return;
       }
-      var s = e.target.closest("[data-share]");
+      var s = e.target.closest("[data-share].rl-sh");
       if (s) {
         var url = absUrl(s.getAttribute("data-share")), title = s.getAttribute("data-title") || document.title;
         if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
@@ -106,11 +71,6 @@
         else prompt("", url);
       }
     });
-    root.addEventListener("scroll", function (e) {
-      if (e.target.classList && e.target.classList.contains("rl-track")) arrows(e.target.closest(".rl-sec"));
-    }, true);
-    window.addEventListener("resize", function () { root.querySelectorAll(".rl-sec").forEach(arrows); });
-    root.querySelectorAll(".rl-sec").forEach(arrows);
   }
 
   /* ---------- معاينات الرئيسية: صف تخصصات + صف قصص ---------- */
@@ -124,12 +84,12 @@
       /* تخصص من كل مجال أولًا ثم تخصصات المستقبل */
       M.cats.forEach(function (c) { var m = M.list.filter(function (x) { return x.c[0] === c.id; })[0]; if (m) { pick.push(m); seen[m.id] = 1; } });
       M.list.forEach(function (m) { if (m.f && !seen[m.id] && pick.length < 14) { pick.push(m); seen[m.id] = 1; } });
-      out.push(rail({ id: "homeMajors", ico: "📚", title: "دليل التخصصات", count: M.list.length + " تخصص",
+      out.push(rail({ id: "homeMajors", icon: "library", title: "دليل التخصصات", count: M.list.length + " تخصص",
         sub: "تعرّف على كل تخصص: ماذا تدرس فيه، ومدته، والمهارات المطلوبة، وأين تعمل بعد التخرج.",
         all: base + "majors/", cards: pick.map(function (m) { return majorCard(m, cat, base + "majors/"); }) }));
     }
     if (S) {
-      out.push(rail({ id: "homeStories", ico: "🌟", title: "قصص نجاح ملهمة", count: S.list.length + " قصة",
+      out.push(rail({ id: "homeStories", icon: "star", title: "قصص نجاح ملهمة", count: S.list.length + " قصة",
         sub: "شخصيات حقيقية بدأت مثلك طالبًا، وتجاوزت الصعوبات حتى وصلت.",
         all: base + "stories/", cards: S.list.map(function (s) { return storyCard(s, base + "stories/"); }) }));
     }
@@ -138,20 +98,16 @@
   }
   function majorCard(m, cat, pre) {
     var A = ar(), c = cat[m.c[0]] || {};
-    var tags = m.c.slice(0, 2).map(function (id) { var x = cat[id]; return x ? (A ? x.ar : x.en).replace(/^(التخصصات|تخصصات) /, "") : ""; }).filter(Boolean);
-    if (m.f) tags.push(A ? "تخصص مستقبل" : "Future");
-    return card({ href: pre + "#/m/" + m.id, ico: m.ico, c: c.c, lbl: "⏱ " + (A ? m.y.replace(/ \(.*\)$/, "").replace(" غالبًا", "").replace("سنة امتياز", "امتياز") : m.ye.replace(/ \(.*\)$/, "").replace("Usually ", "").replace(" year", "")),
-      tags: tags, title: A ? m.ar : m.en, en: A ? m.en : m.ar, sum: A ? m.s : m.se,
-      meta: (A ? "المسار: " + m.tr.replace(/ \(.*\)$/, "") : "Track: " + m.tre.replace(/ \(.*\)$/, "")), key: "major:" + m.id });
+    var y = A ? m.y.replace(/ \(.*\)$/, "").replace(" غالبًا", "").replace("سنة امتياز", "امتياز") : m.ye.replace(/ \(.*\)$/, "").replace("Usually ", "");
+    return card({ href: pre + "#/m/" + m.id, icon: CI[m.c[0]], badge: m.f ? (A ? "مستقبلي" : "Future") : "", title: A ? m.ar : m.en, en: A ? m.en : m.ar, sum: A ? m.s : m.se,
+      rows: [["timer", y], ["grad", (A ? m.tr : m.tre).replace(/ \(.*\)$/, "")]], key: "major:" + m.id });
   }
   function storyCard(s, pre) {
-    var A = ar(), cats = window.MEP_STORIES.cats, cm = {};
-    cats.forEach(function (c) { cm[c.id] = c; });
-    return card({ href: pre + "#/s/" + s.id, ico: s.ico, c: s.c, lbl: s.from,
-      tags: s.cats.slice(0, 2).map(function (id) { return cm[id] ? (A ? cm[id].ar : cm[id].en) : ""; }).filter(Boolean),
-      title: A ? s.ar : s.en, en: A ? s.en : s.ar, sum: A ? s.tz : s.tzEn, meta: A ? s.role : s.roleEn, key: "story:" + s.id });
+    var A = ar();
+    return card({ href: pre + "#/s/" + s.id, icon: CI[s.cats[0]], title: A ? s.ar : s.en, en: A ? s.en : s.ar, sum: A ? s.tz : s.tzEn,
+      rows: [["brief", A ? s.role : s.roleEn], ["pin", s.from]], key: "story:" + s.id, cta: A ? "اقرأ القصة" : "Read" });
   }
 
-  window.MEPR = { card: card, rail: rail, bind: bind, toast: toast, favs: favs, isFav: isFav, esc: esc, cover: cover,
+  window.MEPR = { card: card, rail: rail, bind: bind, toast: toast, favs: favs, isFav: isFav, esc: esc, svg: svg, catIcon: CI,
     homeRails: homeRails, majorCard: majorCard, storyCard: storyCard, icons: IC };
 })();

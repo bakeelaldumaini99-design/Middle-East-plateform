@@ -1,19 +1,19 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261228l";
+var VERSION = "mep-20261229a";
 /* CSCA content files carry a hash in their name, so a file never changes: they live in their own cache, kept across
    versions (the academy page removes files that are no longer used) — a chapter opened once stays available offline */
 var CSCA_DATA = "mep-data-csca";
 var CSCA_FILE = /\/csca\/(dist\/|data\/(?:q\/|x\/|idx\.|concepts\.|match\.|mocks\.|quality\.|sizes\.|deep\.|passages\.)|vendor\/)/;
 var CORE = [
   "./", "index.html", "guide.html", "assets/brand/logo-96.png", "icon-192.png", "manifest.webmanifest",
-  "opportunities/", "opportunities/opp.css?v=20261204b", "opportunities/brand.css?v=20261214v", "fonts/fonts.css?v=20261211m", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261226a", "opportunities/opp.js?v=20261227d",
-  "opportunities/extras.js?v=20261228d", "opportunities/advisor.js?v=20261204b", "opportunities/theme.js?v=20261227d", "search/search.js?v=20261227b", "search/search.css?v=20261211i", "search/site-index.js?v=20261228d", "opportunities/touches.js?v=20261214t", "opportunities/touches.css?v=20261214t", "opportunities/meep.css?v=20261227d", "opportunities/home.css?v=20261226b", "opportunities/home-ui.js?v=20261227c",
+  "opportunities/", "opportunities/opp.css?v=20261229b", "opportunities/ds.css?v=20261229b", "opportunities/sch-cards.js?v=20261229b", "opportunities/meep.css?v=20261229b", "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2", "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2", "opportunities/brand.css?v=20261229b", "fonts/fonts.css?v=20261229b", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261228e", "opportunities/opp.js?v=20261229b",
+  "opportunities/extras.js?v=20261229a", "opportunities/advisor.js?v=20261229b", "opportunities/theme.js?v=20261229b", "search/search.js?v=20261229b", "search/search.css?v=20261229b", "search/site-index.js?v=20261228d", "opportunities/touches.js?v=20261229b", "opportunities/touches.css?v=20261229b", "opportunities/meep.css?v=20261229b", "opportunities/home.css?v=20261229b", "opportunities/home-ui.js?v=20261229b",
   "opportunities/china-language.html", "opportunities/hungary.html", "opportunities/kazakhstan.html", "opportunities/exchange.html",
   "opportunities/file-prep.html", "opportunities/calendar.html", "opportunities/compare.html", "opportunities/about.html",
-  "opportunities/rails.css?v=20261215b", "opportunities/rails.js?v=20261215b", "majors/", "majors/data.js?v=20261211g", "majors/majors.js?v=20261211g",
-  "stories/", "stories/data.js?v=20261211g", "stories/stories.js?v=20261211g",
-  "opportunities/account.html", "opportunities/channels.html", "opportunities/student.js?v=20261227b", "opportunities/student-profile.js?v=20261227b", "opportunities/student.css?v=20261214g", "explore/countries.js",
-  "academy/", "academy/academy.css?v=20261215c", "academy/academy.js?v=20261227b", "academy/content/index.json", "csca/js/qr.js",
+  "opportunities/rails.css?v=20261229b", "opportunities/rails.js?v=20261229b", "majors/", "majors/data.js?v=20261229b", "majors/majors.js?v=20261229b",
+  "stories/", "stories/data.js?v=20261229b", "stories/stories.js?v=20261229b",
+  "opportunities/account.html", "opportunities/channels.html", "opportunities/student.js?v=20261227b", "opportunities/student-profile.js?v=20261227b", "opportunities/student.css?v=20261229b", "explore/countries.js",
+  "academy/", "academy/academy.css?v=20261229b", "academy/academy.js?v=20261229b", "academy/content/index.json", "csca/js/qr.js",
   "csca/", "offline.html"
 ];
 self.addEventListener("install", function (e) {

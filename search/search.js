@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   if (window.MEEP_SEARCH) return;
-  var CS = document.currentScript, ROOT, V = "20261227b";
+  var CS = document.currentScript, ROOT, V = "20261229b";
   try { ROOT = new URL("../", CS.src).href; } catch (e) { return; }
 
   /* ---------- لغة واتجاه ---------- */
@@ -481,27 +481,55 @@
     try { if (OPENER && OPENER.focus && document.contains(OPENER)) OPENER.focus(); } catch (e) {}
   }
 
-  /* ---------- زر الرأس ---------- */
+  /* ---------- صف البحث في الصفحة (‎.ds-srch‎ من theme.js و‎.hx-search‎ في الرئيسية و‎.lx-search‎ في المنح): اقتراحات فورية مرتبة حسب القسم ---------- */
   var TRIG = [];
-  function mountTrigger() {
-    if (document.getElementById("mepSearchBtn")) return;
-    var host = document.querySelector(".mep-topbar .mep-wrap, .guide-nav .guide-wrap");
-    if (!host) return;
-    var b = document.createElement("button");
-    b.type = "button"; b.id = "mepSearchBtn"; b.className = "sr-trigger"; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
-    function label() {
-      b.innerHTML = '<span class="sr-ti" aria-hidden="true">🔍</span><span class="sr-ph">' + esc(X("ابحث في المنصة…", "Search the platform…")) + '</span><kbd aria-hidden="true">/</kbd>';
-      b.setAttribute("aria-label", X("ابحث في المنصة", "Search the platform"));
-    }
-    label();
-    var before = host.querySelector("#mepTheme, #mepAcct, .mep-lang-btn");
-    if (before) host.insertBefore(b, before); else host.appendChild(b);
-    b.addEventListener("click", function () { open(); });
-    b.addEventListener("pointerenter", function () { loadSite(); }, { once: true });
-    b.addEventListener("focus", function () { loadSite(); }, { once: true });
-    TRIG.push(b);
-    /* لا تحميل مسبق في الخمول: الفهرس (~160KB) يُحمَّل عند نية البحث فقط (مرور/تركيز/فتح) لتوفير بيانات الجوال */
+  var SICO = { scholarship: "grad", university: "landmark", country: "globe", test: "clip", ai: "sparkles", course: "play", major: "library", destination: "pin", language: "languages", article: "news", service: "buoy", job: "brief", opp: "target", tool: "calc", guide: "book", lib: "folder", faq: "info", tmpl: "file", csca: "flask", page: "house", story: "star" };
+  /* المنح ثم الجامعات والدورات والتخصصات أولًا، ثم بقية الأقسام حسب قوة المطابقة */
+  var FIRST = ["scholarship", "university", "course", "major"];
+  function icon(g) { return window.MEPICON ? window.MEPICON.svg(SICO[g] || "search") : ""; }
+  function suggest(q) {
+    var res = search(q), by = {}, order = [], html = "", n = 0;
+    res.forEach(function (r) { var g = r.d.g; if (!by[g]) { by[g] = []; order.push(g); } by[g].push(r); });
+    order.sort(function (a, b) { var x = FIRST.indexOf(a), y = FIRST.indexOf(b); return (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || by[b][0].s - by[a][0].s; });
+    var re = hlRe(q);
+    order.slice(0, 5).forEach(function (g) {
+      html += "<h4>" + esc(glabel(g)) + "</h4>" + by[g].slice(0, n > 6 ? 1 : 2).map(function (r) {
+        var d = r.d, ti = isEn() ? (d.tEn || d.tAr) : (d.tAr || d.tEn), sub = (d.sub || []).map(function (s) { return isEn() ? s.en : s.ar; }).filter(Boolean).join(" · ") || snippet(isEn() ? (d.xEn || d.xAr) : (d.xAr || d.xEn), null);
+        n++; return '<a role="option" href="' + esc(d.url) + '"><i>' + icon(g) + "</i><span><b>" + hl(ti, re) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span></a>";
+      }).join("");
+    });
+    return { html: html, n: res.length };
   }
+  function bindForm(f) { if (f.hasAttribute("data-nobind")) return;
+    if (!f || f.getAttribute("data-sr")) return; f.setAttribute("data-sr", "1");
+    var inp = f.querySelector('input[type="search"]'); if (!inp) return;
+    var box = document.createElement("div"), t = 0, act = -1; box.className = "ds-sug"; box.id = (f.id || "sr") + "Sug"; box.hidden = true; box.setAttribute("role", "listbox"); f.appendChild(box);
+    inp.setAttribute("role", "combobox"); inp.setAttribute("aria-autocomplete", "list"); inp.setAttribute("aria-controls", box.id); inp.setAttribute("aria-expanded", "false");
+    function hide() { box.hidden = true; inp.setAttribute("aria-expanded", "false"); act = -1; }
+    function draw() {
+      var q = inp.value.trim(); if (norm(q).length < 2) return hide();
+      var r = suggest(q), loading = !READY.site || !READY.cat; act = -1;
+      box.innerHTML = (r.html || '<p class="ds-sug-no">' + (loading ? X("جارٍ البحث…", "Searching…") : X("لا نتائج مطابقة. جرّب كلمة أقصر.", "No matches. Try a shorter word.")) + "</p>") +
+        (r.n ? '<a class="ds-sug-all" href="#" data-all-res>' + X("كل النتائج", "All results") + " (" + nf(r.n) + ")</a>" : "");
+      box.hidden = false; inp.setAttribute("aria-expanded", "true");
+    }
+    function warm() { loadSite().then(function () { if (document.activeElement === inp) draw(); }); }
+    inp.addEventListener("focus", function () { warm(); draw(); });
+    inp.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { draw(); if (!READY.cat && inp.value.trim().length > 1) loadCatalog().then(function () { if (document.activeElement === inp) draw(); }); }, 90); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") return hide();
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Enter") return;
+      var l = [].slice.call(box.querySelectorAll("a")); if (box.hidden || !l.length) return;
+      if (e.key === "Enter") { if (act >= 0) { e.preventDefault(); l[act].click(); } return; }
+      e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : -1) + l.length) % l.length;
+      l.forEach(function (a, i) { a.setAttribute("aria-selected", i === act ? "true" : "false"); }); l[act].scrollIntoView({ block: "nearest" });
+    });
+    box.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) return; saveRecent(inp.value); if (a.hasAttribute("data-all-res")) { e.preventDefault(); var q = inp.value; hide(); open(q); } else hide(); });
+    f.addEventListener("submit", function (e) { e.preventDefault(); var q = inp.value.trim(); hide(); inp.blur(); saveRecent(q); open(q); });
+    document.addEventListener("click", function (e) { if (!f.contains(e.target)) hide(); });
+    f.addEventListener("focusout", function (e) { if (e.relatedTarget && !f.contains(e.relatedTarget)) hide(); });
+  }
+  function bindForms() { [].forEach.call(document.querySelectorAll(".ds-srch, .hx-search, .lx-search"), bindForm); }
   document.addEventListener("keydown", function (e) {
     var tg = e.target, typing = tg && (/^(input|textarea|select)$/i.test(tg.tagName) || tg.isContentEditable);
     if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (OV && !OV.hidden) close(); else open(); return; }
@@ -510,7 +538,7 @@
 
   var css = document.createElement("link"); css.rel = "stylesheet"; css.href = ROOT + "search/search.css?v=" + V; document.head.appendChild(css);
   buildCountries(); rebuild();
-  window.MEEP_SEARCH = { open: open, close: close, _search: search, _norm: norm };
-  function start() { mountTrigger(); }
+  window.MEEP_SEARCH = { open: open, close: close, bind: bindForms, _search: search, _norm: norm };
+  function start() { bindForms(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 0); }); else start();
 })();

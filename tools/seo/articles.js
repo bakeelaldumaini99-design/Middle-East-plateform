@@ -139,10 +139,8 @@ function homeBlock() {
   const list = sorted();
   const rows = list.slice(0, 4).map(a => `<a class="hx-row" href="articles/${a.slug}/"><i>${IC_DOC}</i><span class="tx"><b>${esc(a.title)}</b><small><em>${esc(a.tag)}</em><span>· ${dateAr(a.modified)}</span></small></span><span class="hx-chev">${IC_CHEV}</span></a>`).join('');
   return `    <section class="hx-card" id="arts" aria-labelledby="artsT">
-      <div class="hx-head"><span class="hx-badge">${IC_DOC}</span><h2 class="hx-title" id="artsT">أحدث المقالات</h2></div>
-      <p class="hx-sub">مواعيد دورة 2027-2028 وخطوات التقديم على المنح واختبار CSCA، موثقة بالمصادر الرسمية.</p>
+      ${require('./home-cards').sectionHeader({ id: 'artsT', icon: 'file', title: 'أحدث المقالات', sub: 'مواعيد دورة 2027-2028 وخطوات التقديم على المنح واختبار CSCA، موثقة بالمصادر الرسمية.', all: 'articles/', allT: 'عرض الكل', allL: 'كل المقالات', chev: 'chev-l' })}
       <div class="hx-body"><div class="hx-list svc two">${rows}</div></div>
-      <a class="hx-more" href="articles/"><span>كل المقالات</span><span class="hx-go">${IC_GO}</span></a>
     </section>`;
 }
 

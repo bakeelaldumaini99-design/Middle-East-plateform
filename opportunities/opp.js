@@ -162,9 +162,9 @@
     return '' +
     '<header class="mep-topbar"><div class="mep-wrap">' +
       '<img class="mep-logo mep-mark" src="' + (window.MEP_NAV_BASE || "") + '../assets/brand/meep-mark.webp" alt="MEEP" width="70" height="57">' +
-      '<div class="mep-brand mep-b2"><h1 class="mep-h1" aria-label="' + esc(t(T.siteName)) + '">' +
+      '<div class="mep-brand mep-b2"><div class="mep-h1" role="img" aria-label="' + esc(t(T.siteName)) + '">' +
         (lang === "ar" ? '<span class="b2-ar">الشرق الأوسط</span><i class="b2-sep" aria-hidden="true"></i><b class="b2-meep" lang="en">MEEP</b>'
-                       : '<b class="b2-meep">MEEP</b><i class="b2-sep" aria-hidden="true"></i><span class="b2-ar">Middle East</span>') + "</h1>" +
+                       : '<b class="b2-meep">MEEP</b><i class="b2-sep" aria-hidden="true"></i><span class="b2-ar">Middle East</span>') + "</div>" +
       '<span class="b2-sub">' + (lang === "ar" ? "المنصة التعليمية" : "Educational Platform") + "</span></div>" +
       '<a class="mep-acct" id="mepAcct" href="' + B + 'account.html"></a>' +
       '<button class="mep-lang-btn" id="mepLangBtn">' + (lang === "ar" ? "English" : "العربية") + "</button>" +
@@ -174,7 +174,7 @@
   }
 
   function banner(title, sub) {
-    return '<section class="mep-banner"><h2>' + esc(t(title)) + "</h2>" + (sub ? "<p>" + esc(t(sub)) + "</p>" : "") + "</section>";
+    return '<section class="mep-banner"><h2 role="heading" aria-level="1">' + esc(t(title)) + "</h2>" + (sub ? "<p>" + esc(t(sub)) + "</p>" : "") + "</section>";
   }
 
   function footer() {
@@ -188,11 +188,9 @@
     return '<footer class="mep-footer"><div class="mep-wrap">' +
       "<h3>" + esc(t(T.footerContact)) + "</h3>" +
       '<div class="mep-social">' + s.join("") + "</div>" +
-      '<p class="mep-foot-links"><a href="' + (window.MEP_NAV_BASE || "") + 'about.html">' + esc(t(T.nav.about)) + '</a> · <a href="' + (window.MEP_NAV_BASE || "") + '../privacy.html">' + esc(lang === "ar" ? "سياسة الخصوصية" : "Privacy") + '</a> · <a href="' + (window.MEP_NAV_BASE || "") + '../terms.html">' + esc(lang === "ar" ? "شروط الاستخدام" : "Terms") + '</a> · <a href="' + (window.MEP_NAV_BASE || "") + '../credits/">' + esc(lang === "ar" ? "حقوق الصور" : "Photo credits") + '</a> · <a href="/founder/' + (lang === "ar" ? "" : lang === "zh" ? "zh/" : "en/") + '">' + esc(lang === "ar" ? "المؤسس: بكيل شاجع شاجع الدميني" : "Founder: BAKEEL SHAJEA SHAJEA ALDUMAINI") + "</a></p>" +
+      '<p class="mep-foot-links"><a href="' + (window.MEP_NAV_BASE || "") + 'about.html">' + esc(t(T.nav.about)) + '</a> · <a href="' + (window.MEP_NAV_BASE || "") + '../privacy.html">' + esc(lang === "ar" ? "سياسة الخصوصية" : "Privacy") + '</a> · <a href="' + (window.MEP_NAV_BASE || "") + '../terms.html">' + esc(lang === "ar" ? "شروط الاستخدام" : "Terms") + '</a> · <a href="' + (window.MEP_NAV_BASE || "") + '../credits/">' + esc(lang === "ar" ? "حقوق الصور" : "Photo credits") + '</a><br><a href="/founder/' + (lang === "ar" ? "" : lang === "zh" ? "zh/" : "en/") + '">' + esc(lang === "ar" ? "المؤسس: بكيل شاجع شاجع الدميني" : "Founder: BAKEEL SHAJEA SHAJEA ALDUMAINI") + "</a></p>" +
       '<div class="copy">' + esc(t(T.rights)) + " — " + esc(t(T.lastUpd)) + ": " + esc(D.updated) + "</div>" +
-      "</div></footer>" +
-      (c.whatsapp ? '<a class="mep-wa" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener" aria-label="WhatsApp">' +
-        '<svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.6.8 5 2.3 7L4 29l7.2-2.2c1.9 1 3.9 1.5 6 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22c-1.9 0-3.7-.6-5.3-1.6l-.4-.2-4 1.2 1.2-3.9-.3-.4C5.7 18.4 5 16.7 5 15 5 9 9.9 4.5 16 4.5S27 9 27 15s-4.9 10-11 10zm6-7.5c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-2-.9-3.4-1.9-4.7-3.6-.4-.5 0-.7.3-1 .2-.2.4-.5.6-.7.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.6 5.7 5 2.7 1.1 3.2.9 3.8.8.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>' : "");
+      "</div></footer>";
   }
 
   function mount(active, mainHtml) {
@@ -349,20 +347,11 @@
       .sort(function (a, b) { return (a.position || 0) - (b.position || 0); });
   }
   function schCard(r, cat) {
-    var m = r.meta || {}, cn = r.cn || [r.country, r.country], cname = lang === "en" ? cn[1] : cn[0];
-    var lv = (r.tags || []).filter(function (x) { return SCH_TXT.lv[x]; });
-    function row(k, v) { return v && (v.ar || v.en) ? "<li><span class='k'>" + esc(t(SCH_TXT[k])) + '</span><span class="v">' + esc(t(v)) + "</span></li>" : ""; }
-    var rows = row("coverage", m.coverage) + row("stipend", m.stipend) + row("deadline", m.deadline);
-    var id = "sch:" + r.slug, url = /^https?:\/\//.test(r.url || "") ? r.url : "";
-    return '<article class="mep-card mep-sch mep-fade" data-id="' + esc(id) + '" data-c="' + esc(r.country) + '" data-lv="' + esc(lv.join(" ")) + '" data-text="' + esc((t(r.title) + " " + (r.title ? r.title.en : "") + " " + cn[0] + " " + cn[1]).toLowerCase()) + '">' +
-      '<div class="mep-card-head"><div><h3>' + esc(t(r.title)) + '<span class="en">' + flagOf(r.country) + " " + esc(cname) + "</span></h3></div>" +
-      '<span class="sch-lv">' + lv.map(function (x) { return "<i>" + esc(t(SCH_TXT.lv[x])) + "</i>"; }).join("") + "</span></div>" +
-      '<div class="mep-card-body"><p class="sch-sum">' + esc(t(r.summary)) + "</p>" + (rows ? '<ul class="mep-rows sch-rows">' + rows + "</ul>" : "") +
-      '<div class="mep-card-foot"><a class="mep-btn" href="../explore/#/scholarships/' + encodeURIComponent(r.slug) + '">' + esc(t(SCH_TXT.details)) + " ←</a>" +
-      (url ? '<a class="mep-btn ghost" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t(SCH_TXT.site)) + " ↗</a>" : "") +
-      '<button class="mep-fav' + (isFav(id) ? " on" : "") + '" data-fav="' + esc(id) + '" aria-label="favorite">' + (isFav(id) ? "❤" : "♡") + "</button>" +
-      (m.asof ? '<span class="mep-src">' + esc(t(SCH_TXT.asof)) + ": " + esc(m.asof) + "</span>" : "") +
-      "</div></div></article>";
+    var cn = r.cn || [r.country, r.country];
+    var id = "sch:" + r.slug;
+    /* البطاقة الموحّدة (sch-cards.js)؛ التغطية والمخصص والرابط الرسمي في صفحة التفاصيل */
+    return window.MEPSCH.card({ slug: r.slug, country: r.country, cn: cn, title: r.title, tags: r.tags }, { li: lang === "en" ? 1 : 0, base: "../" })
+      .replace('class="ds-sc" ', 'class="ds-sc mep-sch" data-id="' + esc(id) + '" data-text="' + esc((t(r.title) + " " + (r.title ? r.title.en : "") + " " + cn[0] + " " + cn[1]).toLowerCase()) + '" ');
   }
   function schSection(cat, rows) {
     var list = schFor(cat, rows);
@@ -374,7 +363,7 @@
     return '<section class="mep-sch-sec" id="schSec"><div class="sch-hd"><h2>' + esc(t(SCH_TXT.head)) + '</h2><span id="schN">' + esc(t(SCH_TXT.count).replace("{n}", list.length)) + "</span></div>" +
       '<div class="mep-tools"><input type="search" id="schQ" placeholder="' + esc(t(SCH_TXT.search)) + '">' +
       '<select id="schC" aria-label="country"><option value="">' + esc(t(SCH_TXT.allC)) + "</option>" + copts + "</select>" + lopts + "</div>" +
-      '<div class="mep-list" id="schList">' + list.map(function (r) { return schCard(r, cat); }).join("") + "</div>" +
+      '<div class="ds-grid" id="schList">' + list.map(function (r) { return schCard(r, cat); }).join("") + "</div>" +
       '<p class="mep-empty-sm" id="schNone" hidden>' + esc(t(SCH_TXT.none)) + "</p></section>";
   }
   function bindSch() {
@@ -389,7 +378,7 @@
       document.getElementById("schNone").hidden = n > 0;
     }
     q.addEventListener("input", apply); c.addEventListener("change", apply); if (l) l.addEventListener("change", apply);
-    bindCards(document.getElementById("schList"));
+    window.MEPSCH.bind(document.getElementById("schList"));
   }
   /* تحديث حيّ: إن اختلفت قاعدة البيانات عن الملف المولَّد تُعاد رسم القائمة بصمت */
   function liveSch(cat) {

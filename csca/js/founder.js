@@ -50,7 +50,13 @@
   F.places = { school: { ar: 'أكاديمية بكيل', en: 'Bakeel Academy', zh: 'Bakeel 学院' }, center: { ar: 'مركز الدميني للتعلّم', en: 'Aldumaini Learning Center', zh: 'Aldumaini 学习中心' }, lab: { ar: 'مختبر بكيل', en: 'Bakeel Science Lab', zh: 'Bakeel 实验室' } };
   F.storyNote = { ar: 'الأسماء في الأمثلة قصص تعليمية من تأليف الأكاديمية وليست وقائع حقيقية.', en: 'Names in the examples are fictional teaching stories written by the academy, not real events.', zh: '例题中的人物与情节为学院编写的教学故事，并非真实事件。' };
   /* geometric BA monogram (gold), beside — never instead of — the platform's logo */
-  F.svg = size => '<svg class="fd-mono" viewBox="0 0 64 64" width="' + (size || 40) + '" height="' + (size || 40) + '" aria-hidden="true" focusable="false"><path d="M32 2 58 17v30L32 62 6 47V17z" fill="#07182E" stroke="#D4AF37" stroke-width="1.8"/><path d="M32 7.5 53.2 19.7v24.6L32 56.5 10.8 44.3V19.7z" fill="none" stroke="#D4AF37" stroke-opacity=".35"/><g fill="none" stroke="#E8D39A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M17 21v22M17 21h7.2a5.2 5.2 0 0 1 0 10.4H17M17 31.4h8.6a5.8 5.8 0 0 1 0 11.6H17"/><path d="m34 43 7.5-22L49 43M36.6 36.2h9.8"/></g></svg>';
+  F.svg = size => '<svg class="fd-mono" viewBox="0 0 64 64" width="' + (size || 40) + '" height="' + (size || 40) + '" aria-hidden="true" focusable="false"><path d="M32 2 58 17v30L32 62 6 47V17z" fill="#142B59" stroke="#D9B65C" stroke-width="1.8"/><path d="M32 7.5 53.2 19.7v24.6L32 56.5 10.8 44.3V19.7z" fill="none" stroke="#D9B65C" stroke-opacity=".35"/><g fill="none" stroke="#E8D39A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M17 21v22M17 21h7.2a5.2 5.2 0 0 1 0 10.4H17M17 31.4h8.6a5.8 5.8 0 0 1 0 11.6H17"/><path d="m34 43 7.5-22L49 43M36.6 36.2h9.8"/></g></svg>';
+  /* the phone bar of the whole platform: same five places on every page */
+  F.bar = (lg, ic) => {
+    const T = (a, e, z) => lg === 'ar' ? a : lg === 'zh' ? z : e, h = lg === 'ar' ? '../' : '../' + lg + '/';
+    const it = [[h, '', 'home', T('الرئيسية', 'Home', '首页')], ['#/learn', 'learn', 'book', T('التعلّم', 'Learn', '学习')], ['#/mocks', 'mocks', 'clip', T('الاختبارات', 'Exams', '模考')], ['../opportunities/', '', 'cap', T('المنح', 'Scholarships', '奖学金')], ['../opportunities/account.html', '', 'user', T('حسابي', 'Account', '我的')]];
+    return '<nav class="btab" aria-label="' + T('التنقل السريع', 'Quick navigation', '快速导航') + '">' + it.map(x => '<a href="' + x[0] + '"' + (x[1] ? ' data-r="' + x[1] + '" data-act="' + x[1] + '"' : '') + '>' + ic(x[2]) + '<span>' + x[3] + '</span></a>').join('') + '</nav>';
+  };
   if (typeof module === 'object' && module.exports) module.exports = F;
   g.MEEP_FOUNDER = F;
 })(typeof window === 'object' ? window : globalThis);

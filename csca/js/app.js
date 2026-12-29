@@ -11,7 +11,9 @@
 
   /* ------------------------------------------------------------------ prefs */
   const PREF_KEY = 'meep:prefs';
-  const prefs = Object.assign({ lang: 'ar', digits: 'ea', theme: 'auto', eq: 'intl' }, safeGet(PREF_KEY) || {});
+  const prefs = Object.assign({ lang: 'ar', digits: 'ea', theme: 'light', eq: 'intl' }, safeGet(PREF_KEY) || {});
+  /* one light/dark choice for the whole platform (key mep-theme); light for new visitors, 'sys' only when the student picks it */
+  try { const m = localStorage.getItem('mep-theme'); if (prefs.theme !== 'sys') prefs.theme = m === 'dark' || m === 'light' ? m : prefs.theme === 'dark' ? 'dark' : 'light'; } catch (e) { }
   if (window.MathR) MathR.sym = prefs.eq === 'ar' ? 'ar' : 'intl'; // equations left to right with international symbols, or the Arabic school notation
   /* ?lang=ar|en|zh (from the /en/ and /zh/ home pages): open in that language, remember it, then drop it from the address */
   (function () { try { const u = new URL(location.href), q = u.searchParams.get('lang'); if (q === 'ar' || q === 'en' || q === 'zh') { prefs.lang = q; safeSet(PREF_KEY, prefs); u.searchParams.delete('lang'); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) { } })();
@@ -51,7 +53,7 @@
   CUR.lessonById = {}; CUR.unitById = {};
   CUR.subjects.forEach(s => s.units.forEach(u => { CUR.unitById[u.id] = Object.assign(u, { s: s.id }); u.lessons.forEach(l => { l.s = s.id; l.u = u.id; CUR.lessonById[l.id] = l; }); }));
   const SUBJ = {}; CUR.subjects.forEach(s => SUBJ[s.id] = s);
-  const PALETTE = { math: '#2A5CAA', physics: '#5B43A6', chemistry: '#0E7A68', chinese: '#A73A2E' };
+  const PALETTE = { math: '#1E4079', physics: '#3E6A9E', chemistry: '#087F83', chinese: '#8F6B14' };
   const SUBJ_ICON = { math: 'sigma', physics: 'atom', chemistry: 'flask', chinese: 'hanzi' };
   CUR.subjects.forEach(s => { if (PALETTE[s.id]) s.color = PALETTE[s.id]; s.ico = SUBJ_ICON[s.id]; });
   const LESSON_CONTENT = window.LESSONS || {};
@@ -187,7 +189,7 @@
   function applyPrefs() {
     const h = document.documentElement;
     h.lang = prefs.lang; h.dir = prefs.lang === 'ar' ? 'rtl' : 'ltr';
-    if (prefs.theme === 'auto') h.removeAttribute('data-theme'); else h.setAttribute('data-theme', prefs.theme);
+    h.setAttribute('data-theme', prefs.theme === 'sys' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : prefs.theme === 'dark' ? 'dark' : 'light');
     document.title = t('brand') + ' | ' + t('brandSub');
     h.style.setProperty('--fs', prefs.fs || 1); h.classList.toggle('focus-on', !!prefs.focus); h.classList.toggle('py-off', prefs.py === 0);
   }
@@ -382,6 +384,7 @@
         <nav class="nav" id="nav">
           ${window.MEEP_UI ? MEEP_UI.nav() : nav.slice(0, 1).map(navItem).join('') + '<div class="nav-cap">' + t('subjects') + '</div>' + nav.slice(1, 5).map(n => navItem(n, cnt(n[3]))).join('') + '<div class="nav-cap">CSCA</div>' + nav.slice(5).map(n => navItem(n)).join('')}
         </nav>
+        <div class="side-tools">${langPills()}<button type="button" class="btn ghost sm" id="outBtn2">${ICO('logout')} ${t('signOut')}</button></div>
         <div class="side-foot">
           <a class="fd-side" href="..${MEEP_FOUNDER.page[prefs.lang]}">${MEEP_FOUNDER.svg(38)}<span><small>${t('designerRole')}</small><b>${t('designerName')}</b></span></a>
           <a href="${CFG.officialSite}" target="_blank" rel="noopener">${t('officialSite')} ↗</a><br>
@@ -390,21 +393,23 @@
       </aside>
       <div class="main">
         <header class="top">
-          <button class="menu" id="menuBtn" aria-label="Menu">${ICO('menu')}</button>
+          <a class="top-brand" href="#/home"><img src="../assets/brand/meep-mark-180.webp" alt="" width="40" height="40"><span><b>${T3('أكاديمية CSCA', 'CSCA Academy', 'CSCA 学院')}</b><small>${T3('الشرق الأوسط', 'Middle East', '中东')} · MEEP</small></span></a>
+          <button class="menu" id="menuBtn" aria-label="${T3('القائمة', 'Menu', '菜单')}">${ICO('menu')}</button>
           <div class="search"><input id="q" placeholder="${t('search')}" autocomplete="off"><div class="search-res hidden" id="qres"></div></div>
           <div class="top-right">
             ${langPills()}
             <button type="button" class="user-chip" id="accChip" data-mep-acc style="cursor:pointer;font:inherit;color:inherit" title="${inAccount() ? esc(user.email) : (prefs.lang === 'ar' ? 'احفظ تقدمك في حساب ليظهر على كل الأجهزة' : prefs.lang === 'zh' ? '登录账户以同步进度' : 'Save your progress to an account')}">${user.picture ? '<img src="' + esc(user.picture) + '" alt="" referrerpolicy="no-referrer">' : '<span class="ph">' + ICO(inAccount() ? 'cloud' : 'user') + '</span>'}<span>${esc(user.name)}${inAccount() ? '' : ' · ' + (prefs.lang === 'ar' ? 'احفظ تقدمك' : prefs.lang === 'zh' ? '保存进度' : 'Save progress')}</span></button>
             <button type="button" class="btn ghost sm asst-top" id="asstBtn" title="${prefs.lang === 'ar' ? 'المساعد' : prefs.lang === 'zh' ? '学习助手' : 'Assistant'}" aria-label="${prefs.lang === 'ar' ? 'المساعد' : prefs.lang === 'zh' ? '学习助手' : 'Assistant'}">${ICO('chat')}</button>
             <button type="button" class="btn ghost sm" id="readBtn" title="${T3('حجم الخط ووضع التركيز', 'Text size and focus mode', '字号与专注模式')}" aria-label="${T3('حجم الخط ووضع التركيز', 'Text size and focus mode', '字号与专注模式')}" aria-expanded="false">${ICO('textsize')}</button>
-            <button type="button" class="btn ghost sm" id="themeBtn" title="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}" aria-label="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}">${ICO((document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : '')) === 'dark' ? 'sun' : 'moon')}</button>
+            <button type="button" class="btn ghost sm" id="themeBtn" title="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}" aria-label="${prefs.lang === 'ar' ? 'الوضع الليلي / النهاري' : prefs.lang === 'zh' ? '深色/浅色' : 'Dark / light'}">${ICO(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}</button>
             <button type="button" class="btn ghost sm" id="viewBtn" title="${desk() ? (prefs.lang === 'ar' ? 'عرض الجوال' : prefs.lang === 'zh' ? '手机视图' : 'Phone view') : (prefs.lang === 'ar' ? 'عرض الكمبيوتر' : prefs.lang === 'zh' ? '电脑视图' : 'Computer view')}">${ICO(desk() ? 'phone' : 'desktop')}</button>
             <button class="btn ghost sm" id="outBtn" title="${t('signOut')}" aria-label="${t('signOut')}">${ICO('logout')}</button>
           </div>
         </header>
+        ${window.MEEP_UI ? MEEP_UI.quick() : ''}
         <div class="print-head"><img src="../assets/brand/logo-96.png" alt="" width="54" height="54"><div><b>${t('brand')}</b><span>${MEEP_FOUNDER.say('founder', prefs.lang)}</span></div><i>middleeast.stream/csca</i></div>
         <main class="view" id="view" tabindex="-1"></main>
-        ${window.MEEP_UI ? MEEP_UI.tabbar() : ''}
+        ${window.MEEP_UI ? MEEP_UI.tabbar() + MEEP_UI.fab() : ''}
         <footer class="foot">
           <span>© ${new Date().getFullYear()} <b>${t('brand')}</b></span>
           <a class="fd-line" href="..${MEEP_FOUNDER.page[prefs.lang]}">${MEEP_FOUNDER.svg(20)}<span>${MEEP_FOUNDER.say('founder', prefs.lang)}</span></a>
@@ -413,11 +418,11 @@
       </div>
     </div>`;
     bindLang($('#root'));
-    $('#outBtn').onclick = signOut;
+    $('#outBtn').onclick = signOut; $('#outBtn2').onclick = signOut; if (window.MEEP_UI) MEEP_UI.bindFab($('#root'));
     $('#viewBtn').onclick = () => { try { localStorage.setItem('mep-view', desk() ? 'phone' : 'desk'); } catch (e) {} location.reload(); };
     $('#accChip').onclick = () => { if (window.MEEP_UI) MEEP_UI.accountDialog(false); else if (window.MEPAccount) MEPAccount.open(); };
     $('#asstBtn').onclick = () => { if (window.Assistant && Assistant.toggle) Assistant.toggle(); };
-    $('#themeBtn').onclick = () => { const now = document.documentElement.dataset.theme, dark = now ? now === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; prefs.theme = dark ? 'light' : 'dark'; savePrefs(); applyPrefs(); $('#themeBtn').innerHTML = ICO(dark ? 'moon' : 'sun'); };
+    $('#themeBtn').onclick = () => { const dark = document.documentElement.dataset.theme === 'dark'; prefs.theme = dark ? 'light' : 'dark'; savePrefs(); try { localStorage.setItem('mep-theme', prefs.theme); } catch (e) { } applyPrefs(); $('#themeBtn').innerHTML = ICO(dark ? 'moon' : 'sun'); };
     $('#readBtn').onclick = e => { e.stopPropagation(); readMenu($('#readBtn')); };
     if (prefs.focus) focusExit();
     $('#menuBtn').onclick = () => toggleSide(true);
@@ -548,7 +553,7 @@
     const [path, qs] = h.split('?');
     const parts = path.split('/');
     const params = new URLSearchParams(qs || '');
-    $$('#nav a, .btab a').forEach(a => { const on = path === a.dataset.r || (parts[0] === 'subject' && a.dataset.r === path) || (parts[0] === 'lesson' && CUR.lessonById[parts[1]] && a.dataset.r === 'subject/' + CUR.lessonById[parts[1]].s); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $$('#nav a, .btab a, .acad-nav a').forEach(a => { const on = path === a.dataset.r || (a.closest('.btab') && !!a.dataset.r && (a.dataset.r === 'mocks' ? ['mock', 'exam', 'series', 'papers'] : ['home', 'subject', 'lesson', 'adaptive', 'practice', 'notebook', 'bank']).includes(parts[0])) || (parts[0] === 'subject' && a.dataset.r === path) || (parts[0] === 'lesson' && CUR.lessonById[parts[1]] && a.dataset.r === 'subject/' + CUR.lessonById[parts[1]].s); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     toggleSide(false);
     const v = $('#view');
     const views = { home: vHome, subject: () => vSubject(parts[1]), lesson: (v2, p2) => vLesson(parts[1], v2, p2), bank: vBank, practice: vPractice, plan: vPlan, progress: vProgress, settings: vSettings, about: vAbout, q: () => vSingle(parts[1]) };
@@ -826,16 +831,16 @@
       <div class="crumbs"><a href="#/home">${t('home')}</a> / ${L(s.name)}</div>
       <div class="subj-head"><span class="sym" style="background:${s.color}">${ICO(s.ico)}</span><div><h1 style="margin:0">${L(s.name)}</h1><div class="muted">${L(s.desc)}</div></div></div>
       ${(() => { const x = contItems().find(c => c.s.id === sid); if (!x) return ''; const ar = prefs.lang === 'ar', zh = prefs.lang === 'zh'; return '<a class="cont-item cont-one" href="#/lesson/' + x.l.id + '" style="--c:' + s.color + '"><span class="sym">📍</span><span class="tx"><small>' + (x.next ? (ar ? 'الدرس التالي لك' : zh ? '你的下一课' : 'Your next lesson') : (ar ? 'وقفت هنا' : zh ? '你停在这里' : 'You stopped here')) + ' · ' + t('lesson') + ' ' + lessonNum(s, x.l) + '</small><b>' + L(x.l.title) + '</b>' + (!x.next && x.p > .03 ? '<em>' + (x.sec ? esc(secName(x.sec, x.l.id)) + ' · ' : '') + N(Math.round(x.p * 100)) + '%</em>' : '') + '</span><span class="go">' + (ar ? 'كمّل ←' : zh ? '继续 →' : 'Continue →') + '</span></a>'; })()}
-      <div class="grid g4" style="margin-bottom:22px">
+      <div class="grid g4 subj-kpi">
         <div class="card kpi"><span class="l">${t('lessonsDone')}</span><span class="v">${N(st.lessonsDone)} / ${N(st.lessons)}</span></div>
         <div class="card kpi"><span class="l">${t('solved')}</span><span class="v">${N(st.attempted)} / ${N(st.total)}</span></div>
         <div class="card kpi"><span class="l">${t('accuracy')}</span><span class="v">${st.acc == null ? '—' : N(Math.round(st.acc * 100)) + '%'}</span></div>
-        <div class="card kpi" style="justify-content:center;gap:8px"><a class="btn" href="#/practice?s=${sid}&n=10">✍️ ${t('randomPractice')}</a><a class="btn ghost" href="#/bank?s=${sid}">❖ ${t('bank')}</a><a class="btn ghost" href="#/review?s=${sid}">🌙 ${prefs.lang === 'ar' ? 'مراجعة ليلة الاختبار' : prefs.lang === 'zh' ? '考前复习' : 'Exam-night review'}</a></div>
+        <div class="card kpi subj-go"><a class="btn" href="#/practice?s=${sid}&n=10">✍️ ${t('randomPractice')}</a><a class="btn ghost" href="#/bank?s=${sid}">❖ ${t('bank')}</a><a class="btn ghost" href="#/review?s=${sid}">🌙 ${prefs.lang === 'ar' ? 'مراجعة ليلة الاختبار' : prefs.lang === 'zh' ? '考前复习' : 'Exam-night review'}</a></div>
       </div>
       ${s.examInfo ? '<div class="callout ex" style="margin-bottom:20px"><span class="ic">ℹ️</span><div>' + R(L(s.examInfo), 'none') + '</div></div>' : ''}
       ${s.units.map((u, ui) => `
         <section class="unit">
-          <div class="unit-h"><span class="no">${t('unit')} ${N(ui + 1)}</span><h2 style="margin:0;font-size:20px">${L(u.title)}</h2>${u.track ? '<span class="pill">' + t('track_' + u.track) + '</span>' : ''}</div>
+          <div class="unit-h"><span class="no">${t('unit')} ${N(ui + 1)}</span><h2>${L(u.title)}</h2>${u.track ? '<span class="pill">' + t('track_' + u.track) + '</span>' : ''}</div>
           <div class="lessons">${u.lessons.map((l, li) => { const ls = lessonStats(l.id); return `
             <a class="lcard ${D.les[l.id] ? 'done' : ''} ${(() => { const x = contItems().find(c => c.s.id === sid); return x && x.l.id === l.id ? 'here' : ''; })()}" href="#/lesson/${l.id}">
               <span class="muted" style="font-size:12px;font-weight:700">${t('lesson')} ${N(ui + 1)}.${N(li + 1)}</span>
@@ -1174,7 +1179,7 @@
         ${prefs.lang === 'ar' ? '<div class="row" style="justify-content:space-between"><b>كتابة المعادلات</b><div class="seg" id="eqd"><button data-v="intl" class="' + (prefs.eq !== 'ar' ? 'on' : '') + '">كما في الاختبار (x = 2)</button><button data-v="ar" class="' + (prefs.eq === 'ar' ? 'on' : '') + '">بالرموز العربية (س = ٢)</button></div></div>' : ''}
         <div class="row" style="justify-content:space-between"><b>${T3('حجم الخط', 'Text size', '字号')}</b><div class="seg" id="fsz">${SIZES.map(k => '<button data-v="' + k + '" class="' + ((prefs.fs || 1) === k ? 'on' : '') + '">' + N(Math.round(k * 100)) + '%</button>').join('')}</div></div>
         <div class="row" style="justify-content:space-between"><b>${T3('نطق الكلمات الصينية (Pinyin)', 'Pinyin of Chinese words', '中文词语拼音')}</b><div class="seg" id="pyn">${[[1, T3('ظاهر', 'Shown', '显示')], [0, T3('مخفي', 'Hidden', '隐藏')]].map(k => '<button data-v="' + k[0] + '" class="' + ((prefs.py !== 0) === !!k[0] ? 'on' : '') + '">' + k[1] + '</button>').join('')}</div></div>
-        <div class="row" style="justify-content:space-between"><b>${t('theme')}</b><div class="seg" id="th">${['auto', 'light', 'dark'].map(k => '<button data-v="' + k + '" class="' + (prefs.theme === k ? 'on' : '') + '">' + t(k) + '</button>').join('')}</div></div>
+        <div class="row" style="justify-content:space-between"><b>${t('theme')}</b><div class="seg" id="th">${['light', 'dark', 'sys'].map(k => '<button data-v="' + k + '" class="' + (prefs.theme === k ? 'on' : '') + '">' + t(k === 'sys' ? 'auto' : k) + '</button>').join('')}</div></div>
         <div class="card" style="background:var(--card-2);box-shadow:none">${MathR.renderMath('f(x)=\\frac{2x^2-3}{\\sqrt{x+1}}, \\ \\sin^2 \\theta+\\cos^2 \\theta=1', { lang: prefs.lang, digits: prefs.digits, ctx: 'math' })}<br>${MathR.renderMath('v=v_0+at, \\ F=ma=60\\u{N}', { lang: prefs.lang, digits: prefs.digits, ctx: 'phys' })}</div>
         <div><label class="row" style="gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="shr" ${prefs.share === false ? '' : 'checked'} style="width:auto;margin-top:4px"><span><b>${T3('شارك إحصاءات مجهولة الهوية', 'Share anonymous statistics', '分享匿名统计')}</b><br><small class="muted">${T3('نرسل إلى الأكاديمية رقم السؤال، وهل كانت الإجابة صحيحة، والوقت بالثواني، ورقم الدرس الذي فتحته؛ دون اسمك أو حسابك أو جهازك. نستعملها لمعرفة الأسئلة الأصعب وتحسين الشروح.', 'We send the question id, whether the answer was right, the seconds spent and the lesson you opened — never your name, account or device. It shows the academy which questions are hardest so the explanations can improve.', '只发送题号、对错、用时和打开的课程编号，不含姓名、账号或设备信息，用于找出最难的题并改进讲解。')}</small></span></label></div>
         <div id="offCard"></div>
@@ -1185,7 +1190,7 @@
     bindLang(v);
     $$('#eqd button', v).forEach(b => b.onclick = () => { prefs.eq = b.dataset.v; MathR.sym = prefs.eq; savePrefs(); vSettings(v); });
     $$('#dg button', v).forEach(b => b.onclick = () => { prefs.digits = b.dataset.v; savePrefs(); vSettings(v); });
-    $$('#th button', v).forEach(b => b.onclick = () => { prefs.theme = b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
+    $$('#th button', v).forEach(b => b.onclick = () => { prefs.theme = b.dataset.v; savePrefs(); applyPrefs(); try { localStorage.setItem('mep-theme', document.documentElement.dataset.theme); } catch (e) { } vSettings(v); });
     $$('#pyn button', v).forEach(b => b.onclick = () => { prefs.py = +b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
     $$('#fsz button', v).forEach(b => b.onclick = () => { prefs.fs = +b.dataset.v; savePrefs(); applyPrefs(); vSettings(v); });
     $('#shr', v).onchange = e => { prefs.share = e.target.checked; savePrefs(); if (!prefs.share) safeSet('meep:tally', { q: [], l: [] }); toast('✓'); };

@@ -14,18 +14,21 @@
   }
   function cardOf(s) { return R.storyCard(s, ""); }
 
+  function sv(n) { return R.svg(n); }
+  function acc(i, h, inner, open) { return '<details class="ds-acc"' + (open ? " open" : "") + "><summary><i>" + sv(i) + "</i><span>" + h + "</span>" + sv("chev") + "</summary><div>" + inner + "</div></details>"; }
+  function dhead(key, on, icon, t, en, sub, share, back) {
+    return '<header class="ds-dh"><div class="ds-dh-t"><a class="ds-ib" href="#/" aria-label="' + esc(back) + '">' + sv(A ? "fwd" : "back") + '</a><span></span><button type="button" class="ds-ib rl-fv" data-fav="' + esc(key) + '" aria-pressed="' + on + '" aria-label="' + x("حفظ في المفضلة", "Save") + '">' + sv("heart") + '</button><button type="button" class="ds-ib rl-sh" data-share="' + esc(share) + '" data-title="' + esc(t) + '" aria-label="' + x("مشاركة", "Share") + '">' + sv("share") + "</button></div>" +
+      '<div class="ds-dh-b"><i class="ds-dh-i">' + sv(icon) + "</i><h1>" + esc(t) + '</h1><p class="en" dir="auto">' + esc(en) + "</p>" + (sub ? '<p class="mt">' + esc(sub) + "</p>" : "") + "</div></header>";
+  }
+  function fact(i, k, v) { return '<div class="' + (String(v).length > 34 ? "wide" : "") + '"><i>' + sv(i) + "</i><span><small>" + esc(k) + "</small><b>" + esc(v) + "</b></span></div>"; }
   function hero() {
-    return '<div class="rl-hero"><span class="rl-pill">🌟 ' + x(DATA.list.length + " قصة حقيقية من مصادر منشورة", DATA.list.length + " true stories from published sources") + "</span>" +
-      "<h2>" + x("قصص نجاح ملهمة", "Inspiring success stories") + "</h2>" +
-      "<p>" + x("كل واحد منهم بدأ طالبًا مثلك: رسب أو لجأ أو رُفض أو سافر وحده بلغة ضعيفة… ثم وصل. اقرأ رحلتهم والدروس التي تنفعك.",
-        "Each of them started as a student like you: failed, was displaced, rejected or travelled alone with weak language… and made it. Read their journeys and the lessons.") + "</p></div>";
+    return '<div class="rl-hero"><h2>' + x("قصص نجاح ملهمة", "Inspiring success stories") + "</h2><p>" + x(DATA.list.length + " قصة حقيقية من مصادر منشورة: كل واحد منهم بدأ طالبًا مثلك، ثم وصل.", DATA.list.length + " true stories from published sources: each of them started as a student like you.") + "</p></div>";
   }
   function chips(active) {
-    var list = [["", x("الكل", "All"), DATA.list.length]].concat(DATA.cats.map(function (c) { return [c.id, c.ico + " " + x(c.ar, c.en), inCat(c.id).length]; }));
-    var fv = inCat("fav").length;
-    if (fv) list.push(["fav", "❤️ " + x("مفضلتي", "My saved"), fv]);
-    return '<div class="rl-chips" style="margin-top:14px">' + list.map(function (c) {
-      return '<a class="rl-chip' + (c[0] === active ? " on" : "") + '" href="#/' + (c[0] ? "c/" + c[0] : "") + '">' + esc(c[1]) + "<small>" + c[2] + "</small></a>";
+    var list = [["", x("الكل", "All")]].concat(DATA.cats.map(function (c) { return [c.id, x(c.ar, c.en)]; }));
+    if (inCat("fav").length) list.push(["fav", x("مفضلتي", "My saved")]);
+    return '<div class="ex-chips">' + list.map(function (c) {
+      return '<a class="mep-chip' + (c[0] === active ? " on" : "") + '" href="#/' + (c[0] ? "c/" + c[0] : "") + '">' + sv(c[0] ? R.catIcon[c[0]] : "grid") + esc(c[1]) + "</a>";
     }).join("") + "</div>";
   }
   function cta() {
@@ -37,10 +40,10 @@
   }
   function homeView() {
     var rails = [], fav = inCat("fav");
-    if (fav.length) rails.push(R.rail({ ico: "❤️", title: x("مفضلتي", "My saved stories"), count: fav.length, all: "#/c/fav", cards: fav.map(cardOf) }));
+    if (fav.length) rails.push(R.rail({ icon: "heart", title: x("مفضلتي", "My saved stories"), count: fav.length, all: "#/c/fav", cards: fav.map(cardOf) }));
     DATA.cats.forEach(function (c) {
       var it = inCat(c.id);
-      rails.push(R.rail({ id: "cat-" + c.id, ico: c.ico, title: x(c.ar, c.en), count: it.length + x(" قصة", " stories"), sub: x(c.sub, c.sube), all: "#/c/" + c.id, cards: it.map(cardOf) }));
+      rails.push(R.rail({ id: "cat-" + c.id, icon: R.catIcon[c.id], title: x(c.ar, c.en), count: it.length, sub: x(c.sub, c.sube), all: "#/c/" + c.id, cards: it.map(cardOf) }));
     });
     return '<div class="mep-wrap">' + chips("") + rails.join("") + cta() + "</div>";
   }
@@ -49,43 +52,27 @@
     if (!c) return notFound();
     var it = inCat(id);
     return '<div class="mep-wrap">' + chips(id) +
-      '<p class="rl-crumb"><a href="#/">' + x("قصص النجاح", "Success stories") + "</a> › " + esc(x(c.ar, c.en)) + "</p>" +
-      '<div class="rl-head"><div class="tt"><h3><span class="ico">' + esc(c.ico) + "</span>" + esc(x(c.ar, c.en)) + '<span class="rl-count">' + it.length + x(" قصة", " stories") + "</span></h3>" +
-      (c.sub ? "<p>" + esc(x(c.sub, c.sube)) + "</p>" : "") + "</div></div>" +
-      (it.length ? '<div class="rl-grid">' + it.map(cardOf).join("") + "</div>" : '<p class="rl-empty">' + x("لم تحفظ أي قصة بعد.", "Nothing saved yet.") + "</p>") +
+      '<div class="ds-sh rl-sec"><span class="ds-sh-i">' + sv(R.catIcon[id]) + "</span><h2>" + esc(x(c.ar, c.en)) + "</h2><p>" + it.length + x(" قصة", " stories") + (c.sub ? " · " + esc(x(c.sub, c.sube)) : "") + "</p></div>" +
+      (it.length ? '<div class="ds-grid">' + it.map(cardOf).join("") + "</div>" : '<p class="mep-empty-sm">' + x("لم تحفظ أي قصة بعد.", "Nothing saved yet.") + "</p>") +
       cta() + "</div>";
   }
   function detailView(id) {
     var s = BY[id]; if (!s) return notFound();
-    var on = R.isFav("story:" + s.id), c0 = CAT[s.cats[0]];
+    var on = R.isFav("story:" + s.id);
     var rel = DATA.list.filter(function (o) { return o.id !== s.id && o.cats.some(function (k) { return s.cats.indexOf(k) >= 0; }); });
     document.title = x(s.ar, s.en) + " | " + x("قصص النجاح", "Success stories");
-    return '<div class="mep-wrap">' +
-      '<p class="rl-crumb"><a href="#/">' + x("قصص النجاح", "Success stories") + '</a> › <a href="#/c/' + c0.id + '">' + esc(x(c0.ar, c0.en)) + "</a> › " + esc(x(s.ar, s.en)) + "</p>" +
-      '<article class="rl-detail">' + R.cover({ c: s.c, ico: s.ico, lbl: s.from }) +
-      '<div class="rl-dbody"><div class="rl-tags">' + s.cats.map(function (k) { return '<span class="rl-tag">' + esc(x(CAT[k].ar, CAT[k].en)) + "</span>"; }).join("") + "</div>" +
-      "<h2>" + esc(x(s.ar, s.en)) + '</h2><div class="en">' + esc(x(s.en, s.ar)) + '</div><div class="rl-role">' + esc(x(s.role, s.roleEn)) + "</div>" +
-      '<p class="rl-lead"><b>' + esc(x(s.tz, s.tzEn)) + "</b></p>" +
-      (A ? "" : '<p class="rl-src">The full story below is in Arabic.</p>') +
-      '<div class="rl-story"' + (A ? "" : ' dir="rtl" lang="ar"') + '>' + s.p.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" +
-      '<div class="rl-block"><h4>🧭 ' + x("محطات في الرحلة", "Milestones") + '</h4><ol class="rl-steps"' + RTL + '>' +
-        s.st.map(function (t) { return "<li><b>" + esc(t[0]) + "</b>" + esc(t[1]) + "</li>"; }).join("") + "</ol></div>" +
-      '<div class="rl-block"><h4>🎯 ' + x("دروس لك كطالب", "Lessons for you") + '</h4><ul class="rl-lessons"' + RTL + '>' +
-        s.ls.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul></div>" +
-      '<div class="rl-actions">' +
-        '<a class="rl-btn pri" href="../opportunities/index.html">🎓 ' + x("ابدأ رحلتك: تصفح المنح", "Start your journey: scholarships") + "</a>" +
-        '<a class="rl-btn" href="../majors/">📚 ' + x("دليل التخصصات", "Majors guide") + "</a>" +
-        '<button type="button" class="rl-btn" data-share="#/s/' + s.id + '" data-title="' + esc(x(s.ar, s.en)) + '">' + R.icons.share + x("مشاركة", "Share") + "</button>" +
-        '<button type="button" class="rl-btn fav' + (on ? " on" : "") + '" data-fav="story:' + s.id + '">❤️ ' + x("حفظ", "Save") + "</button>" +
-      "</div>" +
-      '<p class="rl-src">' + x("كُتبت هذه القصة بأسلوب المنصة اعتمادًا على مصادر منشورة: ", "Written by our team from published sources: ") +
-        s.src.map(function (r) { return '<a href="' + esc(r[1]) + '" target="_blank" rel="noopener">' + esc(r[0]) + "</a>"; }).join(" · ") + "</p>" +
-      "</div></article>" +
-      (rel.length ? R.rail({ ico: "✨", title: x("قصص قد تلهمك أيضًا", "More stories"), count: rel.length, cards: rel.map(cardOf) }) : "") +
-      "</div>";
+    return '<div class="mep-wrap ds-dt">' + dhead("story:" + s.id, on, R.catIcon[s.cats[0]], x(s.ar, s.en), x(s.en, s.ar), [x(s.role, s.roleEn), s.from].filter(Boolean).join(" · "), "#/s/" + s.id, x("رجوع إلى قصص النجاح", "Back to success stories")) +
+      '<div class="ex-detail"><p class="ds-lead"><b>' + esc(x(s.tz, s.tzEn)) + "</b></p>" + (A ? "" : '<p class="mep-note">The full story below is in Arabic.</p>') +
+      '<section class="mep-section ex-body"' + RTL + ">" + s.p.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</section>" +
+      acc("route", x("محطات في الرحلة", "Milestones"), '<ol class="rl-steps"' + RTL + ">" + s.st.map(function (t) { return "<li><b>" + esc(t[0]) + "</b>" + esc(t[1]) + "</li>"; }).join("") + "</ol>", true) +
+      acc("bulb", x("دروس لك كطالب", "Lessons for you"), '<ul class="ds-checks"' + RTL + ">" + s.ls.map(function (l) { return "<li>" + sv("check") + "<span>" + esc(l) + "</span></li>"; }).join("") + "</ul>", true) +
+      '<div class="ex-actions"><a class="mep-btn" href="../opportunities/index.html">' + x("ابدأ رحلتك: تصفح المنح", "Start your journey: scholarships") + '</a><a class="mep-btn ghost" href="../majors/">' + x("دليل التخصصات", "Majors guide") + "</a></div>" +
+      '<p class="ex-src">' + x("كُتبت هذه القصة بأسلوب المنصة اعتمادًا على مصادر منشورة: ", "Written by our team from published sources: ") +
+        s.src.map(function (r) { return '<a href="' + esc(r[1]) + '" target="_blank" rel="noopener">' + esc(r[0]) + "</a>"; }).join(" · ") + "</p></div>" +
+      (rel.length ? R.rail({ icon: "sparkles", title: x("قصص قد تلهمك أيضًا", "More stories"), cards: rel.map(cardOf) }) : "") + "</div>";
   }
   function notFound() {
-    return '<div class="mep-wrap"><p class="rl-empty">' + x("لم نجد هذه القصة.", "Story not found.") + ' <a href="#/">' + x("كل القصص", "All stories") + "</a></p></div>";
+    return '<div class="mep-wrap"><p class="mep-empty-sm">' + x("لم نجد هذه القصة.", "Story not found.") + ' <a href="#/">' + x("كل القصص", "All stories") + "</a></p></div>";
   }
 
   var main;
