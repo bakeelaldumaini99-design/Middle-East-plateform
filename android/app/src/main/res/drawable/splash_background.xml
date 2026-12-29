@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Splash screen on Android 11 and older: gold cap-and-book seal on navy -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@android:color/white" />
-    <item android:gravity="center" android:width="180dp" android:height="180dp">
+    <item android:drawable="@color/brand_navy" />
+    <item>
         <bitmap android:src="@drawable/splash_logo" android:gravity="center" />
     </item>
 </layer-list>

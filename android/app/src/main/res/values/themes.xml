@@ -3,20 +3,20 @@
 
     <!-- Main app theme -->
     <style name="Theme.MiddleEast" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:colorPrimary">#7a0d1e</item>
-        <item name="android:colorPrimaryDark">#5a0916</item>
-        <item name="android:colorAccent">#c8a84e</item>
-        <item name="android:statusBarColor">#7a0d1e</item>
-        <item name="android:navigationBarColor">#1a1a2e</item>
+        <item name="android:colorPrimary">@color/brand_navy</item>
+        <item name="android:colorPrimaryDark">@color/brand_navy_deep</item>
+        <item name="android:colorAccent">@color/brand_gold</item>
+        <item name="android:statusBarColor">@color/brand_navy</item>
+        <item name="android:navigationBarColor">@color/brand_navy</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowBackground">#f6f4fa</item>
+        <item name="android:windowBackground">#F5F7FA</item>
     </style>
 
     <!-- Splash theme — the logo is shown as a window background -->
     <style name="Theme.MiddleEast.Splash" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@drawable/splash_background</item>
-        <item name="android:statusBarColor">#7a0d1e</item>
-        <item name="android:navigationBarColor">#1a1a2e</item>
+        <item name="android:statusBarColor">@color/brand_navy</item>
+        <item name="android:navigationBarColor">@color/brand_navy</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 

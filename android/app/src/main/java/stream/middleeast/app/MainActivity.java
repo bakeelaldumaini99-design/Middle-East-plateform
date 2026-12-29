@@ -30,8 +30,8 @@ public class MainActivity extends Activity {
 
     private static final String HOST = "middleeast.stream";
     private static final String HOME_URL = "https://" + HOST + "/?source=android";
-    private static final int WINE = Color.parseColor("#7a0d1e");
-    private static final int PAPER = Color.parseColor("#f6f4fa");
+    private static final int NAVY = Color.parseColor("#142B59");
+    private static final int PAPER = Color.parseColor("#F5F7FA");
 
     private WebView webView;
     private ProgressBar progressBar;
@@ -45,8 +45,8 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         FrameLayout root = new FrameLayout(this);
-        // The area behind the status bar / navigation bar shows the platform's wine colour.
-        root.setBackgroundColor(WINE);
+        // The area behind the status bar / navigation bar shows the platform's navy colour.
+        root.setBackgroundColor(NAVY);
 
         FrameLayout content = new FrameLayout(this);
         content.setBackgroundColor(PAPER);
@@ -220,7 +220,7 @@ public class MainActivity extends Activity {
         btn.setText("إعادة المحاولة ↻");
         btn.setTextSize(17);
         btn.setTextColor(Color.WHITE);
-        btn.setBackgroundColor(WINE);
+        btn.setBackgroundColor(NAVY);
         btn.setPadding(dp(32), dp(12), dp(32), dp(12));
         btn.setGravity(Gravity.CENTER);
         btn.setOnClickListener(x -> retry());
