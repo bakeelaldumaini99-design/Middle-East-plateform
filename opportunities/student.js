@@ -324,10 +324,28 @@
       (A.reqs.length ? '<ul class="stu-list">' + A.reqs.map(function (r) { var d = r.details || {}; return '<li class="stu-row col"><div><strong>' + esc(who(r.user_id)) + " — " + esc(r.kind === "course" ? courseName(d) : d.name || d.service || "") + "</strong><small>" + esc(when(r.created_at)) + (d.note ? " · " + esc(d.note) : "") + '</small></div><input data-note="' + r.id + '" maxlength="300" placeholder="' + tx("ملاحظة للطالب (اختياري)", "Note to student (optional)") + '"><div class="stu-acts"><button type="button" class="mep-btn sm" data-decide="' + r.id + '" data-s="approved">' + tx("قبول", "Approve") + '</button><button type="button" class="mep-btn sm ghost" data-decide="' + r.id + '" data-s="rejected">' + tx("رفض", "Decline") + "</button></div></li>"; }).join("") + "</ul>" : "<p class='mep-src'>" + tx("لا طلبات معلّقة.", "Nothing pending.") + "</p>") + "</section>" +
       '<section class="mep-section"><h3>' + ic("msg") + tx("مراسلات الطلاب", "Student messages") + "</h3>" +
       (Object.keys(threads).length ? '<ul class="stu-list">' + Object.keys(threads).sort(function (a, b) { return threads[a].created_at < threads[b].created_at ? 1 : -1; }).map(function (id) { var m = threads[id]; return '<li class="stu-row col"><div><strong>' + esc(who(id)) + (m.from_admin ? "" : ' <span class="stu-pill s-pending">' + tx("بانتظار الرد", "Awaiting reply") + "</span>") + "</strong><small>" + esc(m.body.slice(0, 140)) + '</small></div><form class="stu-send" data-reply="' + id + '"><textarea name="body" rows="1" maxlength="2000" required></textarea><button class="mep-btn sm">' + tx("رد", "Reply") + "</button></form></li>"; }).join("") + "</ul>" : "<p class='mep-src'>" + tx("لا مراسلات.", "No messages.") + "</p>") + "</section>" +
-      '<section class="mep-section"><h3>' + ic("megaphone") + tx("نشر إشعار لكل الطلاب", "Broadcast a notification") + '</h3><form id="ntfForm" class="stu-form"><label>' + tx("النوع", "Type") + '<select name="kind">' + Object.keys(KINDS).filter(function (k) { return k !== "request" && k !== "message"; }).map(function (k) { return '<option value="' + k + '">' + esc(tx(KINDS[k][0], KINDS[k][1])) + "</option>"; }).join("") + '</select></label><label>' + tx("الأهمية", "Priority") + '<select name="priority"><option value="normal">' + tx("عادية", "Normal") + '</option><option value="high">' + tx("مهمة", "High") + '</option><option value="low">' + tx("منخفضة", "Low") + '</option></select></label><label>' + tx("العنوان بالعربية", "Title (Arabic)") + '<input name="ar" required maxlength="160"></label><label>' + tx("العنوان بالإنجليزية", "Title (English)") + '<input name="en" maxlength="160" dir="ltr"></label><label>' + tx("التفاصيل", "Details") + '<textarea name="body" maxlength="600" rows="2"></textarea></label><label>' + tx("الرابط (اختياري)", "Link (optional)") + '<input name="url" dir="ltr" placeholder="https://… / explore/#/scholarships/…"></label><label>' + tx("موعد الإغلاق (اختياري)", "Deadline (optional)") + '<input name="deadline" type="date"></label><button class="mep-btn">' + tx("نشر", "Publish") + "</button></form><p class='mep-src'>" + tx("تُنشأ الإشعارات تلقائيًا أيضًا عند نشر منحة أو دورة أو اختبار جديد في قاعدة البيانات.", "Notifications are also created automatically when a new scholarship, course or test is published.") + "</p></section>";
+      vPush() +
+      '<section class="mep-section"><h3>' + ic("megaphone") + tx("نشر إشعار لكل الطلاب", "Broadcast a notification") + '</h3><form id="ntfForm" class="stu-form"><label>' + tx("النوع", "Type") + '<select name="kind">' + Object.keys(KINDS).filter(function (k) { return k !== "request" && k !== "message"; }).map(function (k) { return '<option value="' + k + '">' + esc(tx(KINDS[k][0], KINDS[k][1])) + "</option>"; }).join("") + '</select></label><label>' + tx("الأهمية", "Priority") + '<select name="priority"><option value="normal">' + tx("عادية", "Normal") + '</option><option value="high">' + tx("مهمة", "High") + '</option><option value="low">' + tx("منخفضة", "Low") + '</option></select></label><label>' + tx("العنوان بالعربية", "Title (Arabic)") + '<input name="ar" required maxlength="160"></label><label>' + tx("العنوان بالإنجليزية", "Title (English)") + '<input name="en" maxlength="160" dir="ltr"></label><label>' + tx("التفاصيل", "Details") + '<textarea name="body" maxlength="600" rows="2"></textarea></label><label>' + tx("الرابط (اختياري)", "Link (optional)") + '<input name="url" dir="ltr" placeholder="https://… / explore/#/scholarships/…"></label><label>' + tx("موعد الإغلاق (اختياري)", "Deadline (optional)") + '<input name="deadline" type="date"></label>' + (PS && PS.ready ? '<label class="stu-chk"><input type="checkbox" name="devices" checked> ' + tx("أرسله أيضًا إلى أجهزة الطلاب", "Also send it to student devices") + " (" + PS.total + ")</label>" : "") + '<button class="mep-btn">' + tx("نشر", "Publish") + "</button></form><p class='mep-src'>" + tx("تُنشأ الإشعارات تلقائيًا أيضًا عند نشر منحة أو دورة أو اختبار جديد في قاعدة البيانات.", "Notifications are also created automatically when a new scholarship, course or test is published.") + "</p></section>";
+  }
+  /* إشعارات أجهزة الطلاب: الأعداد من push_stats، والإرسال من دالة الخادم push */
+  var PS = null, PSE = false;
+  function loadPush() { return sb.rpc("push_stats").then(function (r) { PSE = !!r.error; PS = r.error ? null : r.data; }, function () { PSE = true; }); }
+  function vPush() {
+    var h = '<section class="mep-section" id="pushBox"><h3>' + ic("bell") + tx("إشعارات أجهزة الطلاب", "Student device notifications") + "</h3>";
+    if (!PS) return h + '<p class="mep-src">' + (PSE ? tx("لم يُجهّز الخادم بعد: شغّل ملف supabase_push.sql في Supabase.", "The server is not ready: run supabase_push.sql in Supabase.") : tx("جارٍ التحميل...", "Loading...")) + "</p></section>";
+    if (!PS.ready) return h + "<p>" + tx("قاعدة البيانات جاهزة. بعد نشر دالة push اضغط الزر مرة واحدة.", "The database is ready. Once the push function is deployed, press this once.") + '</p><button type="button" class="mep-btn" id="pushSetup">' + tx("تشغيل الإشعارات", "Switch on notifications") + "</button></section>";
+    var p = PS.platforms || {}, nm = { android: tx("أندرويد", "Android"), ios: tx("آيفون", "iPhone"), desktop: tx("حاسوب", "Desktop"), other: tx("أخرى", "Other") };
+    return h + "<p><strong>" + PS.total + "</strong> " + tx("جهازًا يستقبل الإشعارات", "devices receive notifications") + (PS.total ? " · " + Object.keys(p).map(function (k) { return nm[k] + " " + p[k]; }).join(" · ") : "") + "</p>" +
+      (PS.log.length ? '<ul class="stu-list">' + PS.log.map(function (x) { return '<li class="stu-row"><div><strong>' + esc((x.title || {}).ar || "") + "</strong><small>" + esc(when(x.started_at)) + " · " + tx("أُرسل إلى ", "Sent to ") + x.sent + (x.failed ? " · " + tx("تعذّر ", "Failed ") + x.failed : "") + "</small></div>" + (x.done_at ? "" : '<button type="button" class="mep-btn sm" data-push="' + x.id + '">' + tx("أكمل الإرسال", "Resume") + "</button>") + "</li>"; }).join("") + "</ul>" : "") + "</section>";
+  }
+  function pushCall(body) { return sb.functions.invoke("push", { body: body }).then(function (r) { if (r.error || !r.data || r.data.error) throw new Error((r.data && r.data.error) || (r.error && r.error.message) || "push"); return r.data; }); }
+  function pushSend(id) {
+    var step = function () { return pushCall({ action: "send", id: id }).then(function (d) { return d.more ? step() : d; }); };
+    return step().then(function (d) { toast(tx("وصل الإشعار إلى خدمة الإرسال لعدد ", "Handed to the push service for ") + d.sent + tx(" من الأجهزة.", " devices.") + (d.failed ? " " + tx("تعذّر: ", "Failed: ") + d.failed : "")); },
+      function (e) { toast(tx("نُشر الإشعار داخل المنصة، لكن الإرسال إلى الأجهزة لم يكتمل: ", "Published on the platform, but sending to devices did not finish: ") + e.message, true); }).then(loadPush).then(draw);
   }
   function loadAdmin() {
-    return Promise.all([SP ? SP.adminLoad(C()) : Promise.resolve(),
+    return Promise.all([Promise.all([SP ? SP.adminLoad(C()) : 0, loadPush()]),
       sb.from("student_requests").select("*").eq("status", "pending").order("created_at").limit(200),
       sb.from("student_messages").select("*").order("created_at").limit(1000),
       sb.from("profiles").select("id,email,full_name").limit(5000)
@@ -455,6 +473,8 @@
       else if (d.nk != null) { NF.kind = d.nk; draw(); }
       else if (d.np) { NF.prio = NF.prio ? "" : "high"; draw(); }
       else if (b.id === "pushOn") askPush().then(draw);
+      else if (b.id === "pushSetup") { b.disabled = true; pushCall({ action: "setup" }).then(function () { toast(tx("الإشعارات تعمل الآن.", "Notifications are on.")); }, function (e) { toast(tx("لم تعمل دالة push: ", "The push function did not answer: ") + e.message, true); }).then(loadPush).then(draw); }
+      else if (d.push) { b.disabled = true; pushSend(+d.push); }
       else if (d.pick) { pick[d.pick] = d.v; draw(); }
       else if (b.id === "pickBack") { for (var i = STEPS.length - 1; i >= 0; i--) if (pick[STEPS[i][0]]) { delete pick[STEPS[i][0]]; break; } draw(); }
       else if (b.id === "pickSend") {
@@ -481,7 +501,7 @@
       if (d.jr) { var j = LS.get(key("mep-journey"), {}); if (el.checked) j[d.jr] = new Date().toISOString().slice(0, 10); else delete j[d.jr]; LS.set(key("mep-journey"), j); push(); draw(); }
       else if ("themeT" in d) { var tb = document.getElementById("mepTheme"); if (tb) tb.click(); else if (window.MEPTheme) MEPTheme.apply(el.checked ? "dark" : "light"); }
       else if ("langT" in d) { var lb = document.getElementById("mepLangBtn"); if (lb) lb.click(); }
-      else if ("pushT" in d) { var p = LS.get("mep-prefs", {}); p.push = el.checked; LS.set("mep-prefs", p); push(); if (el.checked) askPush().then(draw); }
+      else if ("pushT" in d) { var p = LS.get("mep-prefs", {}); p.push = el.checked; LS.set("mep-prefs", p); push(); if (el.checked) askPush().then(draw); else if (window.MEPPush) MEPPush.disable(); }
       else if (d.mute) { var q = LS.get("mep-prefs", {}); q.mute = q.mute || {}; if (el.checked) delete q.mute[d.mute]; else q.mute[d.mute] = 1; LS.set("mep-prefs", q); push(); }
       else if (el.name === "kind" && el.closest("#reqForm")) $$("#reqForm [data-for]").forEach(function (l) { l.hidden = l.dataset.for !== el.value; });
     });
@@ -508,11 +528,12 @@
       } else if (f.id === "pwForm") {
         sb.auth.updateUser({ password: String(fd.get("password")) }).then(function (r) { if (r.error) return toast(r.error.message, true); f.reset(); toast(tx("تم تغيير كلمة المرور.", "Password updated.")); });
       } else if (f.id === "ntfForm") {
-        var url = String(fd.get("url") || "").trim(), dl = fd.get("deadline");
+        var url = String(fd.get("url") || "").trim(), dl = fd.get("deadline"), dev = !!fd.get("devices");
         if (window.MEPPOLICY && MEPPOLICY.blockedText([fd.get("ar"), fd.get("en"), fd.get("body"), url].join(" "))) return toast(tx("لا يمكن النشر: هذا المحتوى غير مسموح في المنصة حسب سياسة المحتوى.", "Not published: this content is not allowed on the platform (content policy)."), true);
         sb.from("student_notifications").insert({ kind: fd.get("kind"), priority: fd.get("priority"), title: { ar: fd.get("ar"), en: fd.get("en") || fd.get("ar") },
-          body: fd.get("body") ? { ar: fd.get("body"), en: fd.get("body") } : null, url: url || null, deadline: dl ? dl + "T23:59:59" : null }).then(function (r) {
+          body: fd.get("body") ? { ar: fd.get("body"), en: fd.get("body") } : null, url: url || null, deadline: dl ? dl + "T23:59:59" : null }).select("id").single().then(function (r) {
           if (r.error) return toast(r.error.message, true); f.reset(); toast(tx("تم نشر الإشعار.", "Notification published.")); loadNotifs();
+          if (dev) pushSend(r.data.id);
         });
       }
     });
@@ -525,6 +546,7 @@
   }
   function askPush() {
     if (!("Notification" in window)) return Promise.resolve("unsupported");
+    if (window.MEPPush && MEPPush.supported) return MEPInstall.notify().then(function (r) { LS.set("mep-nt-shown", (cache.ntf || []).map(function (n) { return n.id; })); push(); return r; });
     return Promise.resolve(Notification.requestPermission()).then(function (p) { var q = LS.get("mep-prefs", {}); q.push = p === "granted"; LS.set("mep-prefs", q); LS.set("mep-nt-shown", (cache.ntf || []).map(function (n) { return n.id; })); push(); return p; });
   }
 

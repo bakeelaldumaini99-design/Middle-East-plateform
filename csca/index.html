@@ -56,6 +56,6 @@
   <!--csca-js:start-->
   <script>(function(){var d=document,done=0;function go(){if(done)return;done=1;var s=d.createElement("script");s.src="dist/core.07bc8d4c29.js";d.body.appendChild(s)}if(/\b(has-ses|lp-x)\b/.test(d.documentElement.className)||location.hash.length>2)go();else{requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})});setTimeout(go,600)}})()</script>
   <!--csca-js:end-->
-<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})});</script>
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.MEEP_INSTALL=e});addEventListener("load",function(){if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js").catch(function(){});var j=document.createElement("script");j.src="../opportunities/install.js?v=20261229i";document.head.appendChild(j)});</script>
 </body>
 </html>

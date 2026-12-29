@@ -42,3 +42,6 @@
 1. ارفع رقم `?v=` للملف في الصفحات وفي `sw.js` مع `VERSION`.
 2. شغّل `node tools/csca/build.js` ثم `node tools/seo/build.js`.
 3. افحص 320 و390 و768 و1440 في الوضعين.
+
+## التثبيت والإشعارات (`opportunities/install.js`)
+نافذة واحدة `.mpi` في كل الصفحات وأكاديمية CSCA: تثبيت في أول زيارة، ثم طلب الإشعارات. `MEPInstall.prompt()` للفتح من زر، و`?install=1` في أي رابط لفتحها مباشرة. لا تظهر داخل اختبار أو صفحة إدارة أو نسخة APK. طلب الإشعارات لا يظهر حتى يعيد `push_key()` مفتاحًا (أي بعد `supabase_push.sql` ودالة `tools/push/index.ts`).

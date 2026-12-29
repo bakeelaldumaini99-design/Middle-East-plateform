@@ -1,18 +1,18 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261229h";
+var VERSION = "mep-20261229i";
 /* CSCA content files carry a hash in their name, so a file never changes: they live in their own cache, kept across
    versions (the academy page removes files that are no longer used) — a chapter opened once stays available offline */
 var CSCA_DATA = "mep-data-csca";
 var CSCA_FILE = /\/csca\/(dist\/|data\/(?:q\/|x\/|idx\.|concepts\.|match\.|mocks\.|quality\.|sizes\.|deep\.|passages\.)|vendor\/)/;
 var CORE = [
-  "./", "index.html", "guide.html", "assets/brand/logo-96.png", "assets/brand/favicon-96.png", "assets/brand/seal-480.png", "icon-192.png", "manifest.webmanifest",
+  "./", "index.html", "guide.html", "assets/brand/logo-96.png", "assets/brand/favicon-96.png", "assets/brand/seal-480.png", "assets/brand/badge-96.png", "opportunities/install.js?v=20261229i", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261229c", "opportunities/ds.css?v=20261229c", "opportunities/sch-cards.js?v=20261229c", "opportunities/meep.css?v=20261229c", "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2", "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2", "opportunities/brand.css?v=20261229c", "fonts/fonts.css?v=20261229c", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261228e", "opportunities/opp.js?v=20261229c",
-  "opportunities/extras.js?v=20261229a", "opportunities/advisor.js?v=20261229c", "opportunities/theme.js?v=20261229c", "search/search.js?v=20261229c", "search/search.css?v=20261229c", "search/site-index.js?v=20261228d", "opportunities/touches.js?v=20261229c", "opportunities/touches.css?v=20261229c", "opportunities/meep.css?v=20261229c", "opportunities/home.css?v=20261229c", "opportunities/home-ui.js?v=20261229c",
+  "opportunities/extras.js?v=20261229a", "opportunities/advisor.js?v=20261229c", "opportunities/theme.js?v=20261229i", "search/search.js?v=20261229c", "search/search.css?v=20261229c", "search/site-index.js?v=20261228d", "opportunities/touches.js?v=20261229c", "opportunities/touches.css?v=20261229c", "opportunities/meep.css?v=20261229c", "opportunities/home.css?v=20261229c", "opportunities/home-ui.js?v=20261229c",
   "opportunities/china-language.html", "opportunities/hungary.html", "opportunities/kazakhstan.html", "opportunities/exchange.html",
   "opportunities/file-prep.html", "opportunities/calendar.html", "opportunities/compare.html", "opportunities/about.html",
   "opportunities/rails.css?v=20261229c", "opportunities/rails.js?v=20261229c", "majors/", "majors/data.js?v=20261229c", "majors/majors.js?v=20261229c",
   "stories/", "stories/data.js?v=20261229c", "stories/stories.js?v=20261229c",
-  "opportunities/account.html", "opportunities/channels.html", "opportunities/student.js?v=20261227b", "opportunities/student-profile.js?v=20261227b", "opportunities/student.css?v=20261229c", "explore/countries.js",
+  "opportunities/account.html", "opportunities/channels.html", "opportunities/student.js?v=20261229i", "opportunities/student-profile.js?v=20261227b", "opportunities/student.css?v=20261229c", "explore/countries.js",
   "academy/", "academy/academy.css?v=20261229c", "academy/academy.js?v=20261229f", "academy/content/index.json", "csca/js/qr.js",
   "csca/", "offline.html"
 ];
@@ -65,6 +65,25 @@ self.addEventListener("fetch", function (e) {
     }).catch(function () { return cached; });
     return cached || net;
   }));
+});
+
+/* إشعار من خادم المنصة (tools/push/index.ts) */
+self.addEventListener("push", function (e) {
+  var d = {}; try { d = e.data.json(); } catch (x) {}
+  var base = self.registration.scope, u = base + "opportunities/account.html#notifs", ar = !/^(en|zh)$/.test(d.l || "");
+  if (d.u) try { var t = new URL(d.u, base); if (t.protocol === "https:" || t.origin === self.location.origin) u = t.href; } catch (x) {}
+  e.waitUntil(self.registration.showNotification(d.t || (ar ? "إشعار جديد من منصة الشرق الأوسط" : "New notification from MEEP"), {
+    body: d.b || "", icon: base + "icon-192.png?v=2", badge: base + "assets/brand/badge-96.png", tag: "mep-" + (d.id || "new"), dir: ar ? "rtl" : "ltr", lang: d.l || "ar", data: { url: u }
+  }));
+});
+/* المتصفح غيّر عنوان الإشعارات لهذا الجهاز: نسجّل العنوان الجديد */
+self.addEventListener("pushsubscriptionchange", function (e) {
+  var api = "https://pzpybzjuheksnguysnwp.supabase.co/rest/v1/rpc/", h = { apikey: "sb_publishable_pbRB3Q1EnQWLq32LFZTCDQ_31Btqxk8", "Content-Type": "application/json" };
+  var call = function (f, b) { return fetch(api + f, { method: "POST", headers: h, body: JSON.stringify(b) }); };
+  e.waitUntil((e.newSubscription ? Promise.resolve(e.newSubscription) : e.oldSubscription ? self.registration.pushManager.subscribe(e.oldSubscription.options) : Promise.reject()).then(function (s) {
+    var j = s.toJSON();
+    return call("push_subscribe", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth }).then(function () { if (e.oldSubscription && e.oldSubscription.endpoint !== j.endpoint) return call("push_unsubscribe", { p_endpoint: e.oldSubscription.endpoint }); });
+  }).catch(function () {}));
 });
 
 /* الضغط على تنبيه الجهاز يفتح الصفحة المرتبطة به */
