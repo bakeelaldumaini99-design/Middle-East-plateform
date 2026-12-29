@@ -358,7 +358,7 @@ function vars(k) {
 /* ---------- layout ---------- */
 function orgLd() {
   return { '@type': ['Organization', 'EducationalOrganization'], '@id': SITE + '/#org', name: ORG.name.en, alternateName: [ORG.name.ar, 'منصة الشرق الأوسط التعليمية', ORG.name.zh, ORG.short],
-    url: SITE + '/', logo: SITE + '/meep-emblem.png', founder: { '@type': 'Person', name: ORG.founder.en, alternateName: ORG.founder.ar, url: SITE + '/founder/' }, sameAs: ORG.sameAs };
+    url: SITE + '/', logo: SITE + '/assets/brand/seal-480.png', founder: { '@type': 'Person', name: ORG.founder.en, alternateName: ORG.founder.ar, url: SITE + '/founder/' }, sameAs: ORG.sameAs };
 }
 function page(slug, lg) {
   const p = PAGES[slug], v = vars(slug), { body, ld } = BODY[slug](lg);

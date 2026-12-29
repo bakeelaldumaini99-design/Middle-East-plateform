@@ -185,7 +185,7 @@ function faqLd(lg, n) {
 function foreignPage(lg, n) {
   const HREF = { ar: 'ar', en: 'en', zh: 'zh-Hans' }, url = SITE + '/' + lg + '/';
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': ['Organization', 'EducationalOrganization'], '@id': SITE + '/#org', name: 'Middle East Educational Platform', alternateName: ['مؤسسة الشرق الأوسط التعليمية', '中东教育平台', 'MEEP'], url: SITE + '/', logo: SITE + '/meep-emblem.png', sameAs: CH.slice(0, 2).map(c => c[0]) },
+    { '@type': ['Organization', 'EducationalOrganization'], '@id': SITE + '/#org', name: 'Middle East Educational Platform', alternateName: ['مؤسسة الشرق الأوسط التعليمية', '中东教育平台', 'MEEP'], url: SITE + '/', logo: SITE + '/assets/brand/seal-480.png', sameAs: CH.slice(0, 2).map(c => c[0]) },
     { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: 'Middle East Educational Platform', inLanguage: ['ar', 'en', 'zh-Hans'], publisher: { '@id': SITE + '/#org' } },
     { '@type': 'WebPage', '@id': url, url, name: H.title[lg], description: H.desc[lg], inLanguage: HREF[lg], isPartOf: { '@id': SITE + '/#site' } },
     faqLd(lg, n)] };

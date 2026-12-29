@@ -57,7 +57,7 @@ ${SHELL.foot('ar', `<a href="/articles/">كل المقالات</a> · <a href="$
 `;
 }
 
-const orgRef = { '@type': 'Organization', '@id': SITE + '/#org', name: ORG.name.ar, alternateName: [ORG.name.en, 'منصة الشرق الأوسط التعليمية', ORG.short], url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/meep-emblem.png' } };
+const orgRef = { '@type': 'Organization', '@id': SITE + '/#org', name: ORG.name.ar, alternateName: [ORG.name.en, 'منصة الشرق الأوسط التعليمية', ORG.short], url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/brand/seal-480.png' } };
 const crumbsLd = (id, list) => ({ '@type': 'BreadcrumbList', '@id': id + '#bc', itemListElement: list.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) });
 
 function articlePage(a) {
