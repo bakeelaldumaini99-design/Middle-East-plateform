@@ -204,7 +204,7 @@ ${alt}
 <meta property="og:title" content="${esc(H.title[lg])}">
 <meta property="og:description" content="${esc(H.desc[lg])}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/assets/brand/og-cover.jpg">
+<meta property="og:image" content="${SITE}/assets/brand/og-cover-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${lg === 'en' ? 'Middle East Educational Platform — CSCA exam prep and scholarships' : '中东教育平台 — CSCA备考与奖学金'}">

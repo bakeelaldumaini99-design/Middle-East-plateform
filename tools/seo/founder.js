@@ -67,7 +67,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${HREF[l]}" href="${SITE + url
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(L(S.desc))}">
 <meta property="og:url" content="${SITE + url(lg)}">
-<meta property="og:image" content="${SITE}/assets/brand/og-cover.jpg">
+<meta property="og:image" content="${SITE}/assets/brand/og-cover-2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07182E">
 ${SHELL.head(lg)}

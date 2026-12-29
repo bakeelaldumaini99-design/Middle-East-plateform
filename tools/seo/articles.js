@@ -35,7 +35,7 @@ function shell({ title, desc, canon, ld, body, ogType }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE + canon}">
-<meta property="og:image" content="${SITE}/assets/brand/og-cover.jpg">
+<meta property="og:image" content="${SITE}/assets/brand/og-cover-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="منصة الشرق الأوسط التعليمية — اختبار CSCA والمنح الدراسية">
@@ -66,7 +66,7 @@ function articlePage(a) {
   const rel = a.related.map(s => A.find(x => x.slug === s)).filter(Boolean);
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', '@id': abs + '#article', headline: a.h1, name: a.title, description: a.desc, inLanguage: 'ar', datePublished: a.published, dateModified: a.modified,
-      image: { '@type': 'ImageObject', url: SITE + '/assets/brand/og-cover.jpg', width: 1200, height: 630 }, author: orgRef, publisher: orgRef,
+      image: { '@type': 'ImageObject', url: SITE + '/assets/brand/og-cover-2.jpg', width: 1200, height: 630 }, author: orgRef, publisher: orgRef,
       mainEntityOfPage: { '@type': 'WebPage', '@id': abs }, articleSection: a.tag, isPartOf: { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: ORG.name.en },
       citation: a.sources.map(s => s[0]) },
     crumbsLd(abs, [['الرئيسية', '/'], ['المقالات', '/articles/'], [a.h1, u]]),

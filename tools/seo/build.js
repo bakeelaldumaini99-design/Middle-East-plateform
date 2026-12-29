@@ -387,7 +387,7 @@ ${alt}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${abs(url)}">
-<meta property="og:image" content="${SITE}/assets/brand/og-cover.jpg">
+<meta property="og:image" content="${SITE}/assets/brand/og-cover-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(OG_ALT[lg] || OG_ALT.ar)}">
@@ -438,7 +438,7 @@ function headBlock(f, h) {
   const lang = (h.match(/<html[^>]*lang="([a-z]+)/) || [])[1] || 'ar';
   const out = [`<link rel="canonical" href="${url}">`, '<meta property="og:type" content="website">', `<meta property="og:site_name" content="${esc(ORG.name.ar)}">`,
     `<meta property="og:title" content="${title}">`, desc && `<meta property="og:description" content="${desc}">`, `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${SITE}/assets/brand/og-cover.jpg">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(OG_ALT[lang] || OG_ALT.ar)}">`, `<meta property="og:locale" content="${LOCALE[lang] || 'ar_AR'}">`, '<meta name="twitter:card" content="summary_large_image">'].filter(Boolean);
+    `<meta property="og:image" content="${SITE}/assets/brand/og-cover-2.jpg">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', `<meta property="og:image:alt" content="${esc(OG_ALT[lang] || OG_ALT.ar)}">`, `<meta property="og:locale" content="${LOCALE[lang] || 'ar_AR'}">`, '<meta name="twitter:card" content="summary_large_image">'].filter(Boolean);
   if (f === 'index.html') {
     out.push(`<link rel="alternate" hreflang="ar" href="${SITE}/">`, `<link rel="alternate" hreflang="en" href="${SITE}/en/">`, `<link rel="alternate" hreflang="zh-Hans" href="${SITE}/zh/">`, `<link rel="alternate" hreflang="x-default" href="${SITE}/">`);
     out.push(`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [orgLd(),
