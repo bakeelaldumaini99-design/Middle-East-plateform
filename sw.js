@@ -1,5 +1,5 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261229d";
+var VERSION = "mep-20261229e";
 /* CSCA content files carry a hash in their name, so a file never changes: they live in their own cache, kept across
    versions (the academy page removes files that are no longer used) — a chapter opened once stays available offline */
 var CSCA_DATA = "mep-data-csca";
