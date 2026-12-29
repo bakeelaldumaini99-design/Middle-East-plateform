@@ -1,11 +1,11 @@
 /* Service worker — يجعل المنصة قابلة للتثبيت ويحفظ الصفحات للتصفح بدون إنترنت */
-var VERSION = "mep-20261229c";
+var VERSION = "mep-20261229d";
 /* CSCA content files carry a hash in their name, so a file never changes: they live in their own cache, kept across
    versions (the academy page removes files that are no longer used) — a chapter opened once stays available offline */
 var CSCA_DATA = "mep-data-csca";
 var CSCA_FILE = /\/csca\/(dist\/|data\/(?:q\/|x\/|idx\.|concepts\.|match\.|mocks\.|quality\.|sizes\.|deep\.|passages\.)|vendor\/)/;
 var CORE = [
-  "./", "index.html", "guide.html", "assets/brand/logo-96.png", "icon-192.png", "manifest.webmanifest",
+  "./", "index.html", "guide.html", "assets/brand/logo-96.png", "assets/brand/favicon-96.png", "icon-192.png", "manifest.webmanifest",
   "opportunities/", "opportunities/opp.css?v=20261229c", "opportunities/ds.css?v=20261229c", "opportunities/sch-cards.js?v=20261229c", "opportunities/meep.css?v=20261229c", "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2", "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2", "opportunities/brand.css?v=20261229c", "fonts/fonts.css?v=20261229c", "meep-emblem.png", "meep-emblem-sm.png", "opportunities/data.js?v=20261228e", "opportunities/opp.js?v=20261229c",
   "opportunities/extras.js?v=20261229a", "opportunities/advisor.js?v=20261229c", "opportunities/theme.js?v=20261229c", "search/search.js?v=20261229c", "search/search.css?v=20261229c", "search/site-index.js?v=20261228d", "opportunities/touches.js?v=20261229c", "opportunities/touches.css?v=20261229c", "opportunities/meep.css?v=20261229c", "opportunities/home.css?v=20261229c", "opportunities/home-ui.js?v=20261229c",
   "opportunities/china-language.html", "opportunities/hungary.html", "opportunities/kazakhstan.html", "opportunities/exchange.html",
