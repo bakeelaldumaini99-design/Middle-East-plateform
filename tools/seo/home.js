@@ -224,8 +224,8 @@ ${blockA(lg, n, '/')}
 ${blockB(lg, n)}
 </main>
 ${shell.foot(lg, '')}
-<script src="/opportunities/sch-cards.js?v=20261229b" defer></script>
-<script src="/opportunities/home-ui.js?v=20261229b" defer></script>
+<script src="/opportunities/sch-cards.js?v=20261229c" defer></script>
+<script src="/opportunities/home-ui.js?v=20261229c" defer></script>
 ${COUNTER}
 </body>
 </html>

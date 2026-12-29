@@ -117,11 +117,11 @@
   (function () {
     var s = document.currentScript && document.currentScript.src, base;
     try { base = new URL("./", s).href; } catch (e) { return; }
-    var v = "?v=20261229b";
+    var v = "?v=20261229c";
     if (!document.getElementById("mepTouchCss")) { var l = document.createElement("link"); l.id = "mepTouchCss"; l.rel = "stylesheet"; l.href = base + "touches.css" + v; var ds = document.querySelector('link[href*="/ds.css"], link[href^="ds.css"]'); if (ds) ds.parentNode.insertBefore(l, ds); else document.head.appendChild(l); }
     if (!document.getElementById("mepTouchJs")) { var j = document.createElement("script"); j.id = "mepTouchJs"; j.src = base + "touches.js" + v; j.defer = true; document.head.appendChild(j); }
     // بوابة البحث العامة (زر في رأس الصفحة + نافذة بحث) — لا تُحمَّل داخل أكاديمية CSCA لأنها لا تستدعي theme.js
-    if (!document.getElementById("mepSearchJs")) { var q = document.createElement("script"); q.id = "mepSearchJs"; q.src = base + "../search/search.js?v=20261229b"; q.defer = true; document.head.appendChild(q); }
+    if (!document.getElementById("mepSearchJs")) { var q = document.createElement("script"); q.id = "mepSearchJs"; q.src = base + "../search/search.js?v=20261229c"; q.defer = true; document.head.appendChild(q); }
   })();
   window.MEPTheme = { apply: apply };
 })();
@@ -594,7 +594,7 @@
   function advisor() {
     var go = function () { var a = document.querySelector(".adv-fab"); if (a) a.click(); else location.href = ROOT + "explore/#/ai"; };
     if (document.querySelector(".adv-fab")) return go();
-    (window.MEP_DATA ? Promise.resolve() : loadJs(ROOT + "opportunities/data.js?v=20261226a")).then(function () { return loadJs(ROOT + "opportunities/advisor.js?v=20261229b"); }).then(function () { setTimeout(go, 30); });
+    (window.MEP_DATA ? Promise.resolve() : loadJs(ROOT + "opportunities/data.js?v=20261226a")).then(function () { return loadJs(ROOT + "opportunities/advisor.js?v=20261229c"); }).then(function () { setTimeout(go, 30); });
   }
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-adv]"); if (a) { e.preventDefault(); advisor(); } });
   var WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-2.900.8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.3-.4.700-1.300.1-.200 0-.300 0-.400l-.8-1.800c-.2-.5-.4-.400-.6-.400h-.5a.9.9 0 0 0-.7.300 2.700 2.700 0 0 0-.9 2c0 1.200.9 2.400 1 2.500s1.700 2.700 4.200 3.700c1.600.7 2.200.7 3 .6a2.500 2.500 0 0 0 1.700-1.200c.2-.4.2-.8.1-.9l-.3-.300z"/></svg>';

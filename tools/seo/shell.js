@@ -4,7 +4,7 @@
    المحتوى نفسه يبقى HTML ثابتًا تقرؤه محركات البحث، وشكله من /assets/css/pages.css. */
 const { ORG } = require('./content');
 
-const V = { opp: '20261229b', brand: '20261229b', meep: '20261229b', pages: '20261229b', theme: '20261229b', fonts: '20261229b', ds: '20261229b', home: '20261229b' };
+const V = { opp: '20261229c', brand: '20261229c', meep: '20261229c', pages: '20261229c', theme: '20261229c', fonts: '20261229c', ds: '20261229c', home: '20261229c' };
 const BRAND = {
   ar: { name: 'الشرق الأوسط', sub: 'المنصة التعليمية', logoAlt: 'شعار منصة الشرق الأوسط التعليمية MEEP' },
   en: { name: 'Middle East', sub: 'Educational Platform', logoAlt: 'MEEP — Middle East Educational Platform logo' },

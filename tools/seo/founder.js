@@ -71,7 +71,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${HREF[l]}" href="${SITE + url
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07182E">
 ${SHELL.head(lg)}
-<link rel="stylesheet" href="/founder/founder.css?v=20261229b">
+<link rel="stylesheet" href="/founder/founder.css?v=20261229c">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="pg fdp" data-lang="${lg}">

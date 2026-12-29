@@ -267,7 +267,7 @@ html body .mep-card, html body .ex-card, html body .rl-card, html body .mep-abou
 .ds-sc-c img { flex: none; width: 18px; height: 13px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(20, 43, 89, .1); }
 .ds-sc-c span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ds-sc-ph .ds-badge { box-shadow: 0 1px 5px rgba(9, 23, 46, .18); }
-html body .ds-sc h3 { margin: 0; font: 600 .875rem/1.5 var(--ds-font); color: var(--ds-ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3em; }
+html body .ds-sc h3 { margin: 0; font: 600 .9375rem/1.45 var(--ds-font); color: var(--ds-ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.9em; }
 .ds-sc h3 a { color: inherit; text-decoration: none; } .ds-sc h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .ds-sc-o { color: var(--ds-muted); font: 400 .75rem/1.5 var(--ds-font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ds-sc ul { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 3px; }
