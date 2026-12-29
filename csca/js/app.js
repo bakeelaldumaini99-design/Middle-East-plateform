@@ -407,7 +407,7 @@
           </div>
         </header>
         ${window.MEEP_UI ? MEEP_UI.quick() : ''}
-        <div class="print-head"><img src="../assets/brand/logo-96.png" alt="" width="54" height="54"><div><b>${t('brand')}</b><span>${MEEP_FOUNDER.say('founder', prefs.lang)}</span></div><i>middleeast.stream/csca</i></div>
+        <div class="print-head"><img src="../assets/brand/seal-480.png" alt="" width="54" height="54"><div><b>${t('brand')}</b><span>${MEEP_FOUNDER.say('founder', prefs.lang)}</span></div><i>middleeast.stream/csca</i></div>
         <main class="view" id="view" tabindex="-1"></main>
         ${window.MEEP_UI ? MEEP_UI.tabbar() + MEEP_UI.fab() : ''}
         <footer class="foot">

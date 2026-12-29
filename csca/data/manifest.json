@@ -146,7 +146,7 @@
  "deep": "data/deep.011a7594d9.json",
  "mocks": "data/mocks.41f21b164e.json",
  "quality": "data/quality.45496a4d1f.json",
- "sizes": "data/sizes.c294df085b.json",
+ "sizes": "data/sizes.227b65afbe.json",
  "chunks": {
   "les-math": "dist/les-math.08ba25d161.js",
   "les-physics": "dist/les-physics.bd4b2df3b7.js",
@@ -165,7 +165,7 @@
   "solve": "dist/solve.4351be81da.js",
   "plot": "dist/plot.7d2490348a.js",
   "board": "dist/board.1aa2fb7dba.js",
-  "coach": "dist/coach.001a76457e.js",
+  "coach": "dist/coach.424fed4502.js",
   "zhread": "dist/zhread.e88a563904.js",
   "tools": "dist/tools.f0a1c75b03.js",
   "unis": "dist/unis.faf79342fc.js",

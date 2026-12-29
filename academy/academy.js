@@ -599,7 +599,7 @@
     var cv = $("#meaCert"); if (!cv) return;
     var x = cv.getContext("2d"), W = 2000, H = 1414, wine = "#142B59", gold = "#b8892a";
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    Promise.all([loadImg("../meep-emblem.png"), fonts]).then(function (r) {
+    Promise.all([loadImg("../assets/brand/seal-480.png"), fonts]).then(function (r) {
       var logo = r[0];
       x.fillStyle = "#F5F7FA"; x.fillRect(0, 0, W, H);
       x.strokeStyle = wine; x.lineWidth = 26; x.strokeRect(40, 40, W - 80, H - 80);
@@ -607,7 +607,7 @@
       if (logo) x.drawImage(logo, W / 2 - 110, 130, 220, 220 * logo.height / logo.width);
       x.textAlign = "center"; x.direction = "rtl"; x.fillStyle = wine;
       x.font = "800 64px 'MEP Sans', Tajawal, Arial"; x.fillText("منصة الشرق الأوسط التعليمية", W / 2, 440);
-      x.fillStyle = gold; x.font = "700 34px Cinzel, Georgia, serif"; x.direction = "ltr"; x.fillText("MIDDLE EAST EDUCATIONAL PLATFORM", W / 2, 494);
+      x.fillStyle = gold; x.font = "700 34px 'MEP Sans', Georgia, serif"; x.direction = "ltr"; x.fillText("MIDDLE EAST EDUCATIONAL PLATFORM", W / 2, 494);
       x.direction = "rtl"; x.fillStyle = "#2a2430"; x.font = "800 78px 'MEP Sans', Tajawal, Arial"; x.fillText("شهادة إتمام", W / 2, 620);
       x.direction = "ltr"; x.font = "600 36px Georgia, serif"; x.fillStyle = "#6f6880"; x.fillText("Certificate of Completion", W / 2, 676);
       x.direction = "rtl"; x.font = "500 40px Tajawal, Arial"; x.fillText("تشهد المنصة بأن", W / 2, 770);
@@ -620,8 +620,8 @@
       x.fillText("المدة: " + cert.hours + " ساعات · تاريخ الإتمام: " + date + " · نتيجة الاختبار النهائي: " + cert.score + "%", W / 2, 1180);
       x.font = "500 26px Tajawal, Arial"; x.fillStyle = "#6f6880";
       x.fillText("شهادة إتمام صادرة عن منصة الشرق الأوسط التعليمية، ولا تمثل اعتمادًا أكاديميًا من جهة خارجية.", W / 2, 1250);
-      x.direction = "ltr"; x.textAlign = "left"; x.fillStyle = wine; x.font = "700 30px monospace"; x.fillText("No. " + cert.serial, 150, 1300);
-      x.font = "400 22px monospace"; x.fillStyle = "#6f6880"; x.fillText(verifyUrl(cert.serial), 150, 1336);
+      x.direction = "ltr"; x.textAlign = "left"; x.fillStyle = wine; x.font = "700 30px monospace"; x.fillText("No. " + cert.serial, 150, 1266);
+      x.font = "400 22px monospace"; x.fillStyle = "#6f6880"; x.fillText(verifyUrl(cert.serial), 150, 1302);
       if (window.MEEP_QR) {
         var mtx = window.MEEP_QR.matrix(verifyUrl(cert.serial)), n = mtx.length, size = 220, cell = size / (n + 8), ox = W - 150 - size, oy = H - 150 - size;
         x.fillStyle = "#fff"; x.fillRect(ox, oy, size, size); x.fillStyle = "#111";
